@@ -9,3 +9,4 @@ build/
 dist/*
 !dist/atlas.html
 htmlcov/
+.david-software-learnings/
