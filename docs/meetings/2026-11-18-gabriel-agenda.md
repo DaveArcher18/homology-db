@@ -1,151 +1,159 @@
 # Gabriel Ong — 18 November 2026
 
-**Purpose:** get the data contract and the query surface reviewed by a
-mathematician before either hardens, and settle four decisions that are currently
-blocking the plan.
+**What this meeting is:** review the **display schema** and agree the **questions
+the atlas must answer**. It is not a maths sign-off and not a review gate.
 
-**What I need from the meeting:** his verdict on the schema questions in Part 2,
-five to ten real queries in Part 3, and the four decisions in Part 5.
-
----
-
-## Pre-read (optional, 2 minutes)
-
-- The corpus: 194 Conceptual spaces, 49 spectra, 10,934 Homology assertions,
-  1,374 cohomology ring records, 612 citations. Still labelled
-  `development_corpus_not_externally_reviewed`.
-- Today it ships as one 19 MB static HTML file on GitHub Pages. Every space lives
-  on the same page.
-- v0.1 is a hosted, read-only, queryable atlas: one page per space, a search page
-  with structured filters, sources visible per value.
-- v0.1 does **not** include: pattern query language, similarity search, natural
-  language, an MCP server, corpus growth, or the CW-complex renderer.
-- External review is not a release gate; it is a later milestone. The unreviewed
-  label stays until it actually happens.
+**What I need to leave with:** his verdict on five schema questions and five to ten
+real queries in his own words.
 
 ---
 
-## Part 1 — What I tell him (5 minutes)
+## Scope — say these out loud at the start
 
-1. What the project is now, in numbers (above).
-2. What v0.1 is, and what it explicitly is not.
-3. What I found in the data that surprised me:
-   - two legitimate group encodings, integral (`free_rank` + torsion) versus
-     field (`dimension`), 154 versus 924 assertions in the sample;
-   - a "completeness" object that is a region with a vanishing bound, not a
-     highest-computed degree;
-   - duplicate ring records that are intentional (the 2-torus has twelve);
-   - every space has exactly one computation system, so no space has an
-     independent cross-check recorded.
-4. What I am **not** asking him to do: no sign-off, no review gate, no deadline.
+- **No computation runs on the hosted service.** Computation happens offline (Colab
+  or a laptop) and arrives as data. Cloudflare only stores and displays.
+- **Certificates and formalisation are deferred.** Not discussed today.
+- **Cross-checks and independent recomputation are wanted later**, once there are
+  many more spaces and real search machinery. Not now.
+- **Only spaces with a usable finite presentation get computed.** A triangulation
+  or finite CW structure is a precondition, not a limitation we are hiding.
 
 ---
 
-## Part 2 — Schema review (20 minutes)
+## Part 1 — What I tell him (5 min)
 
-The core of the meeting. For each: my current choice, then the question.
-
-1. **Group encoding.** I store an abelian group two ways: integral as a free rank
-   plus a list of torsion orders; over a field as a single dimension, because
-   torsion does not exist structurally there.
-   *Is that the right shape, or would you rather see one canonical group object
-   with a coefficient-dependent rendering?*
-
-2. **Completeness.** I model it as a materialised range **plus** an explicit
-   upper vanishing bound, because `point` and `S^1` are fully known while their
-   highest computed degree is 0 and 1.
-   *Do you think in terms of "known through degree N", or "known in degrees X..Y
-   plus vanishing above Z"? Is there a third shape I am missing?*
-
-3. **Duplicate claims.** I allow multiple ring records per space, coefficient,
-   and convention, because literature and external engines disagree or simply
-   differ in provenance. The 2-torus has five literature and seven engine
-   records.
-   *Should the interface show all of them, or pick one and label the choice?*
-
-4. **Conventions.** Reduced versus unreduced, and the grading convention, are
-   stored per assertion rather than assumed globally.
-   *How much does this need to be visible in a table? Is there a default you
-   would consider safe?*
-
-5. **Uncertainty states.** I distinguish exact, bounded, conjectural, unknown, not
-   computed, and not applicable. Every assertion in the current corpus is
-   `exact`, so the other states are untested.
-   *Are those the right states? Is `bounded` useful, or a distraction?*
-
-6. **Evidence granularity.** Evidence is linked per assertion in the contract,
-   but every space currently has a single Evidence record.
-   *Would you ever check a per-value source, or is page-level provenance enough
-   for your purposes?*
-
-7. **Certificates.** The contract has a placeholder and the corpus has none: no
-   theorem checks, no verification certificates.
-   *Worth modelling now, or is that a later problem?*
+1. 194 Conceptual spaces, 49 spectra, 10,934 homology assertions, 1,374 ring
+   records, 612 citations. Still `development_corpus_not_externally_reviewed`.
+2. v0.1 is one page per space plus a search page. Sources visible per value.
+3. Two findings worth his reaction:
+   - the corpus stores two shapes of group — integral (rank + torsion) and field
+     (dimension only);
+   - some records are deliberately duplicated, because literature and an external
+     engine both made a claim.
 
 ---
 
-## Part 3 — The questions topologists actually ask (20 minutes)
+## Part 2 — Five schema questions (the main event)
 
-This is the part I most need. Concrete examples beat abstractions.
+Each one: what it is, what I picked, then the question. If he is unsure, offer the
+options.
 
-Ask him to talk through:
+### Q1. How do we store one homology group?
 
-- **Five queries you would run this week**, in your own words. "Find me a space
-  with…", "which spaces have…".
-- **What you do first** when you look up a space you half-remember.
-- **Integral versus *p*-local.** Dan said he does not care about integral
-  coefficients; rational and *p*-local are what he uses. Do you agree? Is there a
-  case where you need the integral torsion *order*, not just its presence? (The
-  `Z/4` versus `(Z/2)^2` distinction is invisible to `F_2` alone.)
-- **Search by property or by name** — which is more common in your work?
-- **Vanishing and boundedness.** Do you want to filter on "vanishes above degree
-  *n*"? How do you phrase it when you ask a colleague?
-- **Cup products.** Do you search on ring structure, or only read it once you have
-  the space?
+**What it is.** A group like `Z^2 ⊕ Z/4` needs a rank and a torsion list. A group
+like `F_2^3` needs only a dimension — torsion does not exist over a field.
+
+**What I picked.** Two explicit shapes, chosen by the coefficient system, rather
+than one nullable set of columns.
+
+**Question.** Is that the right pair of shapes, or would you rather see one
+canonical group object with a coefficient-dependent rendering?
+
+**If unsure, the options are:** (a) two shapes as now; (b) always the integral
+shape, deriving field dimensions; (c) always a canonical abstract group, formatted
+per coefficient.
+
+### Q2. What identifies a single claim?
+
+**What it is.** Two rows are the same claim only if they agree on every axis:
+space, homology or cohomology, coefficient system, degree, reduced or unreduced,
+and convention.
+
+**What I picked.** All of those axes, with the convention stored per assertion
+rather than assumed globally.
+
+**Question.** Is anything missing from that list? Is "convention" better as a
+named, versioned object than as a set of flags?
+
+### Q3. Do we store models in v0.1?
+
+**What it is.** A Model is the concrete presentation — a specific triangulation.
+Since nothing is computed on the server, a model is currently only provenance:
+"this number came from a 16-vertex triangulation".
+
+**Question.** Do we need a models table in v0.1, or is a citation plus a sentence
+of provenance enough for display?
+
+**If unsure:** (a) citation only, (b) model identity stored but no geometry,
+(c) full model records now.
+
+### Q4. When two sources disagree, what does the page show?
+
+**What it is.** The 2-torus has twelve ring records — five from literature, seven
+from an external engine, including two for `F_2`. They are different claims with
+different provenance, not duplicates to merge.
+
+**Question.** Show all of them, or pick one and label the choice?
+
+**If unsure:** (a) show all with provenance, (b) pick by a stated rule and show the
+others behind a disclosure, (c) show one and drop the rest.
+
+### Q5. How does a table say "we stopped looking"?
+
+**What it is.** A table of `H_0 … H_6` can mean three different things: values above
+6 are zero, or they were never computed, or there is nothing to compute. The point
+and the circle are fully known while their highest computed degree is 0 and 1.
+
+**Question.** Do you want that distinction shown per degree, or is one line above
+the table — "known through degree *n*, vanishes above" — enough?
+
+**If unsure:** (a) one line above the table, (b) per-degree markers, (c) both.
+
+---
+
+## Part 3 — Ask him for queries (15 min)
+
+The most valuable part. Write his words down verbatim; my paraphrase is not a
+specification.
+
+- **Five queries you would run this week**, phrased as you would say them.
+- **Integral versus *p*-local.** Dan said integral coefficients do not matter to
+  him — rational and *p*-local are what he uses. Do you agree? Is there a case
+  where you need the torsion *order*, not just its presence?
+- **Property or name?** Which is more common when you look something up?
 - **Comparison.** Would you ever want two spaces side by side?
-- **Spectra and Steenrod modules.** Should those be in the same tool as spaces,
-  or is that a different product?
-- **What would make you stop reaching for nLab, LMFDB, or KnotInfo** for this kind
-  of question?
+- **Citing.** Would you cite a query result? What would a citable result need — a
+  stable URL, a snapshot id, a date, the source list?
+- **What would make you stop reaching for nLab or LMFDB** for this kind of
+  question?
 
 ---
 
-## Part 4 — Product surface (10 minutes)
+## Part 4 — Deferred, mention only if he raises it
 
-- On a space page, what is the **first** thing you want to see? What is noise?
-- Would you cite a query result? What would a citable result need — a stable URL,
-  a snapshot id, a date, a source list?
-- Do you read this kind of thing on a laptop or a phone?
-- Is there anything the current single-file atlas does that you would miss?
+Certificates and theorem checks. Formalisation. Spectral sequences. Cross-checks
+and independent recomputation. CW-complex rendering. GPU work. Corpus growth.
 
 ---
 
-## Part 5 — Decisions to leave with (5 minutes)
+## Part 5 — Decisions to leave with
 
-1. **The offline `dist/atlas.html`**: keep it as a downloadable export, or drop
-   it? (This one is currently unresolved and blocks nothing, but I want his view.)
-2. **Coefficient priority**: should the interface lead with rational and *p*-local
-   coefficients, with integral as a secondary axis?
-3. **Duplicate ring claims**: show all, or one plus a label?
-4. **Review timing**: is there a version he would want to review before it goes
-   public, or is after-publication review fine?
+1. Group encoding (Q1).
+2. Claim identity (Q2).
+3. Models in or out (Q3).
+4. Duplicate claims displayed how (Q4).
+5. Completeness shown how (Q5).
+6. Coefficient priority: rational and *p*-local first, or integral first?
+7. `dist/atlas.html`: keep as a downloadable export, or drop it?
 
 ---
 
-## What I owe him afterwards
+## Crib sheet — terms I should be able to use without hesitating
 
-- The four decisions written up, in the issue tracker, within a day.
-- A follow-up only if his answers change something material.
-
-## Open questions I should not pretend to have answered
-
-- Whether every space genuinely lacks an independent cross-check, or whether the
-  corpus simply does not record one.
-- How much of the 194-space corpus has been checked by a human at all.
-- Whether the spectra work and the spaces work should ship as one product.
+- **Conceptual space** — the named mathematical object; may have several models.
+- **Model** — one concrete finite presentation of it, such as a triangulation.
+- **Homology assertion** — one sourced claim about one group, at one degree, for
+  one coefficient system and convention.
+- **Coefficient system** — the ring or field the group is computed over (`Z`, `Q`,
+  `F_2`, …).
+- **Convention** — reduced or unreduced, and the grading rule. Two tables computed
+  different ways are not comparable.
+- **Completeness** — the claim that nothing is missing in a stated range, including
+  an explicit vanishing bound above it.
+- **Snapshot** — the immutable release view that a page is generated from.
 
 ---
 
 ## Notes
 
-<!-- fill in after the meeting; keep takeaways, not a transcript -->
+<!-- takeaways only, written up after the meeting -->
