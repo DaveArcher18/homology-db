@@ -1,0 +1,50 @@
+---
+import "../styles/global.css";
+import { snapshot } from "../lib/atlas";
+
+type Props = {
+  title: string;
+  description?: string;
+};
+
+const { title, description = "A throwaway Astro spike over real Homology DB fixture data." } = Astro.props;
+const snapshotId = typeof snapshot.snapshot_id === "string" ? snapshot.snapshot_id : "unknown snapshot";
+const releaseStatus = typeof snapshot.release_status === "string" ? snapshot.release_status : "unknown release status";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" href="data:," />
+    <title>{title} · Homology Atlas spike</title>
+  </head>
+  <body>
+    <header class="border-b border-[var(--color-rule)] bg-white/70 backdrop-blur">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+        <a href="/" class="flex items-baseline gap-2">
+          <span class="text-sm font-semibold tracking-tight">Homology Atlas</span>
+          <span class="text-[11px] uppercase tracking-[0.18em] text-slate-500">Astro spike</span>
+        </a>
+        <nav class="flex items-center gap-4 text-sm text-slate-600">
+          <a class="hover:text-[var(--color-ink)]" href="/search">Search</a>
+          <a class="hover:text-[var(--color-ink)]" href="/query">Query</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-6xl px-4 py-8">
+      <slot />
+    </main>
+
+    <footer class="mx-auto max-w-6xl px-4 pb-10 text-xs text-slate-500">
+      <p>
+        Fixture snapshot <code class="mono">{snapshotId}</code>. Release status
+        <code class="mono"> {releaseStatus}</code>. This is a development corpus, not external-review-qualified
+        evidence.
+      </p>
+    </footer>
+  </body>
+</html>
