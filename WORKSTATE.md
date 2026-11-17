@@ -1,17 +1,19 @@
 # Work state
 
-Status: COMPLETE
+Status: ACTIVE
 
 ## Objective
 
-Critically audit and improve every static space page using the user's Notion UX
-guidance. Improve reading hierarchy, clarity and access while preserving formulas,
-citations, review bindings, downloads and links. No settings agent, backend or
-mathematical expansion. Existing autonomous verification/publication authority.
+Find the way to a locked, buildable v0.1 plan: a hosted, read-only, queryable
+atlas on Cloudflare's free tier (D1 for queries), standing on a canonical data
+contract validated against all 194 spaces, built from a codebase culled to
+something one person can review end to end.
 
 ## Active map
 
-`.scratch/space-reading-v1/map.md`
+GitHub issue #17 — `wayfinder: v0.1 atlas plan`
+(<https://github.com/DaveArcher18/homology-db/issues/17>). Child tickets are its
+sub-issues; the frontier is the open, unblocked, unassigned children.
 
 ## Control mode
 
@@ -21,14 +23,27 @@ without an explicit user request here.
 
 ## Current ticket
 
-`.scratch/space-reading-v1/issues/01-reading.md` — audit and improve static space pages.
+None claimed. Charting completed; the map was created in this session and no
+ticket has been worked yet.
 
 ## Active run lease
 
-Claimed by: `/root (interactive chat)`
-Heartbeat: `2026-09-06` — completed; lease released.
+Claimed by: none. Interactive chat only.
 
 ## Last checkpoint
+
+- 2026-11-17: Wayfinder map charted as GitHub issue #17 with eight decision
+  tickets. Destination locked after grilling: v0.1 is a hosted, read-only,
+  queryable atlas on Cloudflare's free tier with D1 answering structured
+  queries, a data contract validated against all 194 spaces, and a codebase
+  culled to a reviewable size (no file over 500 lines). Out of scope: pattern
+  language, similarity, natural language, MCP, corpus growth, Postgres,
+  external review as a gate, UI graphics, GPU work, family reviews #12/#13.
+  Blocked edges: framework lock (#19) waits on the spike review (#18); D1 query
+  architecture (#23) waits on the limits research (#24), which is running.
+  Both frontend preview servers were restarted for review at
+  `http://localhost:4321` (Astro) and `http://localhost:4322` (Next static).
+  Nothing pushed; spike branch `spike/session-1` unchanged.
 
 - COMPLETE: static reading improvement live. Source66b5507, release7174f93;
   Pages34034689672 succeeded. Live HTTP200 bytes match the 5,280,258-byte artifact
@@ -513,9 +528,13 @@ Heartbeat: `2026-09-06` — completed; lease released.
 
 ## Exact next action
 
-No automatic continuation. Static reading improvements are published and verified.
-Await user feedback. Current iteration's Codex in-app check remains unavailable
-while the Mac is locked; Chrome/live verification is complete and separately logged.
+Claim the first open, unblocked, unassigned child of map #17, in this order:
+*Look at both frontend spikes and record the verdict* (#18), *Decide whether the
+SQL schema or the Python contract is authoritative* (#20), *Validate the data
+contract against all 194 spaces* (#21), *Decide the v0.1 data path and the fate
+of export_static_atlas.py* (#22), *Decide the culled repo layout and how this
+plan lands on main* (#25). Do not resolve more than one HITL ticket per session;
+research tickets may batch.
 
 ## Verification state
 
