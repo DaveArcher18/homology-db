@@ -3,8 +3,12 @@
 **What this meeting is:** review the **display schema** and agree the **questions
 the atlas must answer**. It is not a maths sign-off and not a review gate.
 
-**What I need to leave with:** his verdict on five schema questions and five to ten
-real queries in his own words.
+**What I need to leave with:** his verdict on five schema questions, his corrections
+to the vocabulary, and five to ten real queries in his own words.
+
+**Companion document:** `2026-11-18-language-sheet.md`. Bring it up after the schema
+questions — the two are the same conversation, because a schema's column names *are*
+the vocabulary.
 
 ---
 
@@ -101,6 +105,21 @@ the table — "known through degree *n*, vanishes above" — enough?
 
 ---
 
+## Part 2b — Vocabulary (10 min)
+
+Use the language sheet. Priority order:
+
+1. **"Model"** — I use it for a concrete triangulation; mathematics uses it for a
+   structure satisfying a theory. If he wants it renamed, it cascades through the
+   schema, so better to know now.
+2. **"Completeness"** — collides with complete metric spaces, complete varieties,
+   complete theories. "Coverage region" may be cleaner.
+3. **The trust words** — knowledge state, review state, release status, reliability.
+   Ask whether his split is the same four.
+4. The rest can be ratified in a sentence each.
+
+---
+
 ## Part 3 — Ask him for queries (15 min)
 
 The most valuable part. Write his words down verbatim; my paraphrase is not a
@@ -135,6 +154,8 @@ and independent recomputation. CW-complex rendering. GPU work. Corpus growth.
 5. Completeness shown how (Q5).
 6. Coefficient priority: rational and *p*-local first, or integral first?
 7. `dist/atlas.html`: keep as a downloadable export, or drop it?
+8. Vocabulary: ratify or rename the risky terms, so the glossary can be settled
+   within a day.
 
 ---
 
