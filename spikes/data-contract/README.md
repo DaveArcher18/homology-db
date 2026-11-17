@@ -216,7 +216,18 @@ The schema stores `multiplication_complete` and `omitted_products` beside the
 JSON algebra. A query may treat an absent product as zero only when both agree.
 This is the same rule as Steenrod action completeness, applied to cup products.
 
-### 7. The full corpus was not validated
+### 7. Duplicate ring records are intentional, not duplicates to merge
+
+The 2-torus has 12 cohomology-ring records: five literature records
+(`human_review_pending`) and seven external-engine records
+(`imported_unreviewed`), including two records for each of `Q` and `F2`.
+
+They are different claims with different provenance, not a single ring to
+deduplicate. The schema must allow multiple rings per space, coefficient, and
+convention, and the frontend must show the source. A Postgres unique constraint
+on that tuple would reject the real fixture.
+
+### 8. The full corpus was not validated
 
 The 20-space fixture is clean. The 194-space document may contain shapes the
 fixture does not. The next step is to run this validator against a projected

@@ -128,13 +128,13 @@ CREATE TABLE cohomology_rings (
     omitted_products           TEXT NOT NULL,
     sources                    JSONB NOT NULL DEFAULT '[]'::jsonb,
     provenance                 JSONB NOT NULL DEFAULT '{}'::jsonb,
-    algebra                    JSONB NOT NULL DEFAULT '{}'::jsonb,
-    CONSTRAINT cohomology_ring_slot_unique
-        UNIQUE (space_id, theory, coefficient, convention)
+    algebra                    JSONB NOT NULL DEFAULT '{}'::jsonb
 );
 
 CREATE INDEX cohomology_rings_space_idx ON cohomology_rings(space_id);
 CREATE INDEX cohomology_rings_coefficient_idx ON cohomology_rings(coefficient);
+CREATE INDEX cohomology_rings_space_coefficient_idx
+    ON cohomology_rings(space_id, theory, coefficient, convention);
 
 CREATE TABLE cohomology_groups (
     record_id    TEXT NOT NULL REFERENCES cohomology_rings(record_id) ON DELETE CASCADE,
