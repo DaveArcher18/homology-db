@@ -56,6 +56,7 @@ cross-checked against [D1 Pricing](https://developers.cloudflare.com/d1/platform
 | Simultaneous D1 connections per Worker invocation | 6 | 6 | D1 Limits, FAQ "How many simultaneous connections can a Worker open to D1?" |
 | Maximum query result size | 50 MB | 50 MB (no plan split) | D1 Limits, row "Maximum query result size", footnote 5 |
 | Maximum rows per table | Unlimited, excluding per-database storage limits | same | D1 Limits, row "Maximum number of rows per table" |
+| **Maximum columns per table** | **100** | **100** | D1 Limits, row "Maximum number of columns per table" |
 | Maximum string / BLOB / row size | 2,000,000 bytes | same | D1 Limits, row "Maximum string, `BLOB` or table row size" |
 | Maximum SQL statement length | 100,000 bytes | same | D1 Limits, row "Maximum SQL statement length" |
 | Maximum bound parameters per query | 100 | same | D1 Limits, row "Maximum bound parameters per query" |
@@ -277,6 +278,7 @@ structured filter returns tens of rows.
 | 5,000,000 rows read/day | Low, but the only number that could bind | Whole corpus is ~12,500 rows across three tables. Even an unindexed full scan of all 11,000 assertions per query gives roughly 450 queries/day (5,000,000 / 11,000, arithmetic mine, not Cloudflare's). An index on the filter columns makes a query read ~tens of rows, so the budget is effectively unbounded for this corpus. This is the limit to monitor, not to fear. |
 | 100,000 rows written/day | Very low | Bulk-loading 11,000 assertions plus 1,374 rings plus index rows stays far below 100,000 in one day. Re-loading the whole corpus twice in a day would also fit. Only a repeated destructive rebuild loop could breach it. |
 | 500 MB per database; 5 GB per account; 10 databases | None | 12,500 small rows is kilobytes-to-low-megabytes. This ceiling is irrelevant for this corpus and would only matter at millions of assertions. |
+| **100 columns per table** | **Decisive for schema shape** | A table cannot carry one column per degree. A 100-degree or 1,000-degree wide table is impossible on D1, and even 100 columns would consume the entire budget for one table. Degrees must therefore be **rows**, not columns. This is the single limit that rules out a wide-table design. |
 | 30 s maximum query duration | None | tens-of-rows filters over 11k rows are microseconds of SQL. Note the limit also covers an entire `batch()` call, so keep builder-time batches modest. |
 | 50 queries per Worker invocation (Free) | **High, if querying at request time** | This is the number that would shape a dynamic UI. One page render can afford 50 D1 round trips total; not one per filter facet across 194 spaces. Batch via `db.batch()` — the limits page notes a batch counts as one query against this limit. If the site stays fully static, this limit never applies. |
 | 6 simultaneous D1 connections per invocation | Low | Fine for a handful of parallel prepared statements; a naive per-space fan-out across 194 spaces would queue and possibly hit "overloaded". |
