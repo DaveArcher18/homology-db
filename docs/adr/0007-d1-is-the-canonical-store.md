@@ -14,8 +14,7 @@ disagreement about where the data lives:
 | **Rendered output** | `out/` — static HTML generated from D1. |
 
 The static pages therefore duplicate *bytes*, not *truth*. They are a rendering,
-in the same sense that a printed report is not a second database. The same applies
-to the downloadable release export.
+in the same sense that a printed report is not a second database.
 
 ## Consequences
 
@@ -26,8 +25,10 @@ to the downloadable release export.
   There is no second store to keep in sync.
 - **Any future query surface reads the same database**, so there is exactly one
   place where a value can be wrong.
-- **The release export is generated from D1**, not maintained by hand. It is a
-  citable artifact, not a store.
+- **There is no download endpoint in v0.1.** David's decision: the repository is
+  open source, so the corpus is reachable from git, and a generated export is not
+  worth building yet. If a citation needs a fixed artifact later, that is a new
+  decision rather than an assumption baked in now.
 
 ## Page rendering, and the escape hatch
 
