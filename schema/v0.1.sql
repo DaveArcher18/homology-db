@@ -112,6 +112,8 @@ CREATE TABLE coverage (
   period          INTEGER,
   detail          TEXT,
   PRIMARY KEY (space_id, theory_id, variant, aspect),
+  CHECK (aspect <> 'ring'            OR variant = 'cohomology'),
+  CHECK (aspect <> 'steenrod_module' OR variant = 'cohomology'),
   CHECK (kind <> 'window'         OR through_degree IS NOT NULL),
   CHECK (kind <> 'vanishes_above' OR (through_degree IS NOT NULL AND vanishes_above IS NOT NULL)),
   CHECK (kind <> 'periodic'       OR (through_degree IS NOT NULL AND period IS NOT NULL)),
