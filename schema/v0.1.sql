@@ -38,31 +38,24 @@ CREATE TABLE spaces (
 -- ---------------------------------------------------------------- groups
 
 -- One row per degree of one invariant of one space under one theory.
+--
 -- `variant` is explicit: H_n(X) and H^n(X) are different data, not one datum at
 -- two signs.
 --
--- Homology is stored UNREDUCED ONLY. The source carries both reduced and
--- unreduced rows (every slot twice, differing only at degree 0), and reduced
--- homology is derivable: H~_k = H_k for k > 0, and H~_0 = ker(H_0 -> Z). The
--- loader keeps the unreduced row and discards the duplicate. Storing both
--- doubled the row count for no information.
+-- `rank` covers both cases. Over a field, rank IS the dimension (F_2^3 has rank 3).
+-- Over Z, rank is the free rank (Z^2 + Z/4 has rank 2, plus one torsion row).
+-- The theory says which ring we are over, so no encoding column is needed.
+--
+-- Homology is stored UNREDUCED ONLY. Reduced homology is derivable
+-- (H~_k = H_k for k > 0, H~_0 = ker(H_0 -> Z)), and the source duplicates every
+-- slot; the loader keeps one row and discards the other.
 CREATE TABLE groups (
-  space_id         TEXT    NOT NULL REFERENCES spaces(id),
-  theory_id        TEXT    NOT NULL REFERENCES theories(id),
-  variant          TEXT    NOT NULL CHECK (variant IN ('homology', 'cohomology')),
-  degree           INTEGER NOT NULL,
-  encoding         TEXT    NOT NULL CHECK (encoding IN ('integral', 'field')),
-  free_rank        INTEGER,
-  dimension        INTEGER,
-  knowledge_state  TEXT    NOT NULL
-                     CHECK (knowledge_state IN ('exact', 'bounded', 'conjectural', 'unknown')),
-  PRIMARY KEY (space_id, theory_id, variant, degree),
-  -- An integral group must carry a rank and no dimension...
-  CHECK (encoding <> 'integral' OR (free_rank IS NOT NULL AND dimension IS NULL)),
-  -- ...and a field group must carry a dimension and no rank.
-  CHECK (encoding <> 'field'    OR (dimension IS NOT NULL AND free_rank IS NULL)),
-  CHECK (free_rank IS NULL OR free_rank >= 0),
-  CHECK (dimension IS NULL OR dimension >= 0)
+  space_id   TEXT    NOT NULL REFERENCES spaces(id),
+  theory_id  TEXT    NOT NULL REFERENCES theories(id),
+  variant    TEXT    NOT NULL CHECK (variant IN ('homology', 'cohomology')),
+  degree     INTEGER NOT NULL,
+  rank       INTEGER NOT NULL CHECK (rank >= 0),
+  PRIMARY KEY (space_id, theory_id, variant, degree)
 );
 
 -- Torsion summands of an integral group. Rows because the count varies.
@@ -161,7 +154,7 @@ CREATE TABLE space_citations (
 -- ---------------------------------------------------------------- indexes
 
 CREATE INDEX groups_by_degree ON groups(theory_id, variant, degree);
-CREATE INDEX groups_by_rank   ON groups(encoding, free_rank);
+CREATE INDEX groups_by_rank   ON groups(rank);
 CREATE INDEX torsion_by_order ON torsion(order_value);
 CREATE INDEX coverage_lookup  ON coverage(variant, aspect, kind);
 CREATE INDEX computations_by_space ON computations(space_id);
