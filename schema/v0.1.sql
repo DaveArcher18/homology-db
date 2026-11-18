@@ -41,26 +41,26 @@ CREATE TABLE spaces (
 -- `variant` is explicit: H_n(X) and H^n(X) are different data, not one datum at
 -- two signs.
 --
--- `reduced` is part of the key because the corpus stores both reduced and
--- unreduced homology: every (space, theory, degree) currently has two rows, and
--- they differ at degree 0 (5,467 pairs: 1,358 pairs differ, the rest are equal
--- duplicates). Without this column the primary key collides on load.
+-- Homology is stored UNREDUCED ONLY. The source carries both reduced and
+-- unreduced rows (every slot twice, differing only at degree 0), and reduced
+-- homology is derivable: H~_k = H_k for k > 0, and H~_0 = ker(H_0 -> Z). The
+-- loader keeps the unreduced row and discards the duplicate. Storing both
+-- doubled the row count for no information.
 CREATE TABLE groups (
   space_id         TEXT    NOT NULL REFERENCES spaces(id),
   theory_id        TEXT    NOT NULL REFERENCES theories(id),
   variant          TEXT    NOT NULL CHECK (variant IN ('homology', 'cohomology')),
-  reduced          INTEGER NOT NULL DEFAULT 0 CHECK (reduced IN (0, 1)),
   degree           INTEGER NOT NULL,
   encoding         TEXT    NOT NULL CHECK (encoding IN ('integral', 'field')),
   free_rank        INTEGER,
   dimension        INTEGER,
   knowledge_state  TEXT    NOT NULL
                      CHECK (knowledge_state IN ('exact', 'bounded', 'conjectural', 'unknown')),
-  PRIMARY KEY (space_id, theory_id, variant, reduced, degree),
-  CHECK (
-    (encoding = 'integral' AND free_rank IS NOT NULL AND dimension IS NULL) OR
-    (encoding = 'field'    AND dimension IS NOT NULL AND free_rank IS NULL)
-  ),
+  PRIMARY KEY (space_id, theory_id, variant, degree),
+  -- An integral group must carry a rank and no dimension...
+  CHECK (encoding <> 'integral' OR (free_rank IS NOT NULL AND dimension IS NULL)),
+  -- ...and a field group must carry a dimension and no rank.
+  CHECK (encoding <> 'field'    OR (dimension IS NOT NULL AND free_rank IS NULL)),
   CHECK (free_rank IS NULL OR free_rank >= 0),
   CHECK (dimension IS NULL OR dimension >= 0)
 );
@@ -70,14 +70,13 @@ CREATE TABLE torsion (
   space_id     TEXT    NOT NULL,
   theory_id    TEXT    NOT NULL,
   variant      TEXT    NOT NULL,
-  reduced      INTEGER NOT NULL,
   degree       INTEGER NOT NULL,
   position     INTEGER NOT NULL,             -- stable ordering for display
   order_value  INTEGER NOT NULL CHECK (order_value > 1),
   multiplicity INTEGER NOT NULL CHECK (multiplicity >= 1),
-  PRIMARY KEY (space_id, theory_id, variant, reduced, degree, position),
-  FOREIGN KEY (space_id, theory_id, variant, reduced, degree)
-    REFERENCES groups(space_id, theory_id, variant, reduced, degree)
+  PRIMARY KEY (space_id, theory_id, variant, degree, position),
+  FOREIGN KEY (space_id, theory_id, variant, degree)
+    REFERENCES groups(space_id, theory_id, variant, degree)
     ON DELETE CASCADE
 );
 
@@ -161,7 +160,7 @@ CREATE TABLE space_citations (
 
 -- ---------------------------------------------------------------- indexes
 
-CREATE INDEX groups_by_degree ON groups(theory_id, variant, reduced, degree);
+CREATE INDEX groups_by_degree ON groups(theory_id, variant, degree);
 CREATE INDEX groups_by_rank   ON groups(encoding, free_rank);
 CREATE INDEX torsion_by_order ON torsion(order_value);
 CREATE INDEX coverage_lookup  ON coverage(variant, aspect, kind);
