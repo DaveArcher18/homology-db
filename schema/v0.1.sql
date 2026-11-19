@@ -64,9 +64,8 @@ CREATE TABLE group_torsion (
   theory_id    TEXT    NOT NULL,
   variant      TEXT    NOT NULL,
   degree       INTEGER NOT NULL,
-  position     INTEGER NOT NULL,             -- stable ordering for display
+  position     INTEGER NOT NULL,             -- ordinal of this summand
   order_value  INTEGER NOT NULL CHECK (order_value > 1),
-  multiplicity INTEGER NOT NULL CHECK (multiplicity >= 1),
   PRIMARY KEY (space_id, theory_id, variant, degree, position),
   FOREIGN KEY (space_id, theory_id, variant, degree)
     REFERENCES groups(space_id, theory_id, variant, degree)
