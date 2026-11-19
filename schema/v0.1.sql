@@ -27,12 +27,20 @@ CREATE TABLE theories (
 
 -- ---------------------------------------------------------------- spaces
 
+-- A row is a HOMOTOPY TYPE, not a particular presentation of one. Two models of
+-- the same type are one row; models and triangulations are not stored. Every
+-- invariant in this schema (homology, cohomology, cup products, Steenrod
+-- operations) is homotopy invariant, which is why the type is the right unit.
+--
+-- No dimension column: the dimension of a CW model is not a homotopy invariant,
+-- so it cannot be a property of the type. "Nothing above degree n" is a coverage
+-- claim, not a subject property.
 CREATE TABLE spaces (
-  id          TEXT PRIMARY KEY,              -- 'torus:2'
-  name        TEXT NOT NULL,                 -- '2-torus'
-  kind        TEXT NOT NULL CHECK (kind IN ('finite', 'infinite')),
-  dimension   INTEGER CHECK (dimension IS NULL OR dimension >= 0),
-  CHECK (kind <> 'infinite' OR dimension IS NULL)
+  id    TEXT PRIMARY KEY,                    -- 'torus:2'
+  name  TEXT NOT NULL,                       -- '2-torus'
+  -- finite   = homotopy equivalent to a finite CW complex
+  -- infinite = not; RP^inf, CP^inf, Eilenberg-MacLane spaces
+  kind  TEXT NOT NULL CHECK (kind IN ('finite', 'infinite'))
 );
 
 -- ---------------------------------------------------------------- groups
