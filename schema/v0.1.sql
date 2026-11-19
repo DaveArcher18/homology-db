@@ -59,7 +59,7 @@ CREATE TABLE groups (
 );
 
 -- Torsion summands of an integral group. Rows because the count varies.
-CREATE TABLE torsion (
+CREATE TABLE group_torsion (
   space_id     TEXT    NOT NULL,
   theory_id    TEXT    NOT NULL,
   variant      TEXT    NOT NULL,
@@ -72,6 +72,27 @@ CREATE TABLE torsion (
     REFERENCES groups(space_id, theory_id, variant, degree)
     ON DELETE CASCADE
 );
+
+-- The reading shape: one row per group, torsion rendered as an ordered list.
+-- Use this for display and export; use `groups` + `group_torsion` for queries.
+CREATE VIEW group_values AS
+SELECT
+  g.space_id,
+  g.theory_id,
+  g.variant,
+  g.degree,
+  g.rank,
+  COALESCE((
+    SELECT group_concat(order_value, ',')
+    FROM (SELECT order_value
+          FROM group_torsion t
+          WHERE t.space_id = g.space_id
+            AND t.theory_id = g.theory_id
+            AND t.variant = g.variant
+            AND t.degree = g.degree
+          ORDER BY t.position)
+  ), '') AS torsion_orders
+FROM groups g;
 
 -- ---------------------------------------------------------------- rings
 
@@ -155,6 +176,6 @@ CREATE TABLE space_citations (
 
 CREATE INDEX groups_by_degree ON groups(theory_id, variant, degree);
 CREATE INDEX groups_by_rank   ON groups(rank);
-CREATE INDEX torsion_by_order ON torsion(order_value);
+CREATE INDEX torsion_by_order ON group_torsion(order_value);
 CREATE INDEX coverage_lookup  ON coverage(variant, aspect, kind);
 CREATE INDEX computations_by_space ON computations(space_id);
