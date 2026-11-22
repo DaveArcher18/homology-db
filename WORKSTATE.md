@@ -23,8 +23,9 @@ without an explicit user request here.
 
 ## Current ticket
 
-None claimed. Charting completed; the map was created in this session and no
-ticket has been worked yet.
+None claimed. The schema decision (#33) closed on 2026-11-22; the next
+recommended ticket is the full-corpus load test against `schema/v0.1.sql`
+(#21), then Steenrod storage (#34).
 
 ## Active run lease
 
@@ -32,6 +33,19 @@ Claimed by: none. Interactive chat only.
 
 ## Last checkpoint
 
+- 2026-11-22: Core schema decided and closed (#33). `schema/v0.1.sql` — nine tables
+  and one view, applying cleanly to SQLite, every revision tested against a scratch
+  database. A subject is a homotopy type; degrees are rows; a theory replaces the
+  coefficient system; one `rank` column; torsion as rows with a `group_values`
+  reading view; coverage keyed by (space, theory, variant, aspect); homology stored
+  unreduced only; coefficients restricted to PIDs. ADRs 0007 (D1 is the canonical
+  store; static pages are derived, with the runtime-fetch escape hatch at 500 MB or
+  10,000 files) and 0008 (the schema). Research closed: #31 data audit, #32
+  representation survey, #24 Cloudflare limits. Framework #19 locked. The Gabriel
+  meeting (#18) is recorded in `docs/meetings/2026-11-18-gabriel-notes.md`. Frontier
+  now: #21 full-corpus load test, #22 data path and exporter, #23 query mechanism,
+  #25 repo layout, #27 topologist questions, #29 JS budget, #30 glossary rebuild,
+  #34 Steenrod storage, #35 infinite subjects.
 - 2026-11-17: Wayfinder map charted as GitHub issue #17 with eight decision
   tickets. Destination locked after grilling: v0.1 is a hosted, read-only,
   queryable atlas on Cloudflare's free tier with D1 answering structured
@@ -528,13 +542,13 @@ Claimed by: none. Interactive chat only.
 
 ## Exact next action
 
-Claim the first open, unblocked, unassigned child of map #17, in this order:
-*Look at both frontend spikes and record the verdict* (#18), *Decide whether the
-SQL schema or the Python contract is authoritative* (#20), *Validate the data
-contract against all 194 spaces* (#21), *Decide the v0.1 data path and the fate
-of export_static_atlas.py* (#22), *Decide the culled repo layout and how this
-plan lands on main* (#25). Do not resolve more than one HITL ticket per session;
-research tickets may batch.
+Load the full 194-space corpus into `schema/v0.1.sql` and report every failure
+(#21). This is a mechanical task and the strongest available test of the schema:
+it should surface the loader decisions (unreduced only, theory mapping, coverage
+extraction) rather than assume them. Then Steenrod storage (#34), which is the
+next schema block and the one Gabriel is producing data for.
+
+Do not resolve more than one HITL ticket per session; research tickets may batch.
 
 ## Verification state
 
