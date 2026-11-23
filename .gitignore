@@ -10,3 +10,4 @@ dist/*
 !dist/atlas.html
 htmlcov/
 .david-software-learnings/
+learnings/
