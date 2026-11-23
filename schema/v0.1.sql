@@ -117,7 +117,11 @@ CREATE TABLE rings (
                                                     'human_review_pending',
                                                     'human_reviewed')),
   PRIMARY KEY (space_id, theory_id),
-  CHECK (multiplication_complete = 0 OR omitted_products IS NOT NULL)
+  -- "omitted means zero" only when the record is complete AND says so.
+  CHECK (
+    (multiplication_complete = 1 AND omitted_products = 'zero') OR
+    (multiplication_complete = 0 AND (omitted_products IS NULL OR omitted_products = 'unknown'))
+  )
 );
 
 -- ---------------------------------------------------------------- coverage
