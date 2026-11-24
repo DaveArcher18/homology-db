@@ -474,7 +474,8 @@ Two facts that constrain what any stored table can look like:
 - **`A` is generated as an algebra by the `Sq^{2^i}`** (resp. `P^{p^i}` and `β`).
   So a module action is pinned down by the generator operations plus Adem. This
   is why a compact canonical form can store `Sq^{2^k}` on a basis and derive the
-  rest — the convention this repository's GLOSSARY fixes for a *Steenrod module*.
+  rest. The atlas does not take that trade: it stores every `Sq^k` and `P^k`, so a
+  reader never has to run Adem to interpret a row.
 - **Instability makes many slots zero for free.** On a class of degree `n`, only
   `k ≤ n` can be nonzero. Any honest record must distinguish "zero because of
   degree" from "zero because computed" from "not computed" — the distinction the
@@ -758,8 +759,9 @@ catastrophic for the operations.
 2. Never infer a Steenrod operation from a ring.
 3. Never infer zero from an absent row — in either direction: absence of a
    torsion row is not "torsion-free", and absence of a `Sq` entry is not
-   "`Sq = 0`". This is why `coverage` exists, and why the collaborator's records
-   carry three states rather than two.
+   "`Sq = 0`" *unless* a `coverage` row claims the module is complete through
+   that degree. Absence is only zero when the claim says so; the three states in
+   the collaborator's records exist so the claim can be checked at import.
 4. Never present a Steenrod matrix without the basis, the model, and the
    construction that produced it.
 5. Never present `not_applicable` as `pass`.
