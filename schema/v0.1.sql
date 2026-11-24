@@ -9,7 +9,9 @@
 --   * a coefficient system is a theory, and every group is qualified by it;
 --   * an integral group and a field group are discriminated, never inferred;
 --   * a missing row is never zero - coverage says what the rows can be trusted to say;
---   * provenance attaches to a computation, not to each group.
+--   * provenance attaches to a computation, not to each group;
+--   * a basis is rows, because every coordinate vector is written in it;
+--   * a Steenrod image is a row per class, and a zero image still has a row.
 
 PRAGMA foreign_keys = ON;
 
@@ -27,10 +29,11 @@ CREATE TABLE theories (
 
 -- ---------------------------------------------------------------- spaces
 
--- A row is a HOMOTOPY TYPE, not a particular presentation of one. Two models of
--- the same type are one row; models and triangulations are not stored. Every
--- invariant in this schema (homology, cohomology, cup products, Steenrod
--- operations) is homotopy invariant, which is why the type is the right unit.
+-- A row is a HOMOTOPY TYPE, not a particular presentation of one. Two
+-- presentations of the same type are one row; models and triangulations are not
+-- stored. Every invariant in this schema (homology, cohomology, cup products,
+-- Steenrod operations) is homotopy invariant, which is why the type is the right
+-- unit.
 --
 -- No dimension column: the dimension of a CW model is not a homotopy invariant,
 -- so it cannot be a property of the type. "Nothing above degree n" is a coverage
@@ -103,13 +106,14 @@ FROM groups g;
 
 -- ---------------------------------------------------------------- rings
 
--- Cohomology ring records. The algebra stays as JSON because nothing in v0.1
--- filters on product structure; at 1,374 rings a scan is microseconds, and the
--- parts can be exploded into rows later without losing anything.
+-- Cohomology ring records. The basis has moved to cohomology_basis (below); the
+-- algebra holds generators, products and relations, expressed by basis position.
+-- Products stay inside this JSON for now because no v0.1 query filters on them;
+-- the row-per-product form is priced in #36 and would arrive with it.
 CREATE TABLE rings (
   space_id                TEXT    NOT NULL REFERENCES spaces(id),
   theory_id               TEXT    NOT NULL REFERENCES theories(id),
-  algebra                 TEXT    NOT NULL,   -- JSON: basis, generators, products, relations
+  algebra                 TEXT    NOT NULL,   -- JSON: generators, products, relations, unit
   multiplication_complete INTEGER NOT NULL CHECK (multiplication_complete IN (0, 1)),
   omitted_products        TEXT    CHECK (omitted_products IN ('zero', 'unknown')),
   review_state            TEXT    NOT NULL
@@ -122,6 +126,27 @@ CREATE TABLE rings (
     (multiplication_complete = 1 AND omitted_products = 'zero') OR
     (multiplication_complete = 0 AND (omitted_products IS NULL OR omitted_products = 'unknown'))
   )
+);
+
+-- ---------------------------------------------------------------- basis
+
+-- The homogeneous basis of H^*(space; theory), one row per class. It is a table
+-- because every Steenrod coordinate and every ring structure constant is written
+-- in it, so a coordinate vector is meaningless without it.
+--
+-- One basis per (space, theory): the ring record is the header, and it defines
+-- which basis. Position is 1-based, in the producer's canonical order (Smith
+-- normal form over Z, row reduction over a field).
+CREATE TABLE cohomology_basis (
+  space_id  TEXT    NOT NULL,
+  theory_id TEXT    NOT NULL,
+  degree    INTEGER NOT NULL CHECK (degree >= 0),
+  position  INTEGER NOT NULL CHECK (position >= 1),
+  label     TEXT    NOT NULL,               -- '1', 'x', 'x^2'
+  PRIMARY KEY (space_id, theory_id, degree, position),
+  UNIQUE (space_id, theory_id, degree, label),
+  FOREIGN KEY (space_id, theory_id) REFERENCES rings(space_id, theory_id)
+    ON DELETE CASCADE
 );
 
 -- ---------------------------------------------------------------- coverage
@@ -183,6 +208,107 @@ CREATE TABLE space_citations (
   PRIMARY KEY (space_id, citation_id, role)
 );
 
+-- ---------------------------------------------------------------- steenrod
+
+-- One module per (space, theory). The row exists even when nothing was computed:
+-- a stub is a state, not an absence.
+--
+-- The completeness claim is NOT here. It is the coverage row with
+-- aspect = 'steenrod_module', using the same vocabulary as groups ('complete' or
+-- 'vanishes_above' with through_degree). What makes that claim checkable is
+-- slot_rule: the enumeration the importer reconciled the producer's ledger
+-- against. The per-slot states of that ledger are derived, not stored, because
+-- zero-by-degree is the instability theorem (k > n) and "not computed" is a stub.
+CREATE TABLE steenrod_modules (
+  space_id       TEXT NOT NULL REFERENCES spaces(id),
+  theory_id      TEXT NOT NULL REFERENCES theories(id),
+  computation_id TEXT REFERENCES computations(id),
+  slot_rule      TEXT NOT NULL,             -- 'steenrod-slots/1'
+  basis_sha256   TEXT,                      -- null for a stub: no basis exists yet
+  review_state   TEXT NOT NULL
+                   CHECK (review_state IN ('imported_unreviewed',
+                                           'human_review_pending',
+                                           'human_reviewed')),
+  PRIMARY KEY (space_id, theory_id)
+);
+
+-- One row per (operation, power, source class) that was computed. In the shipped
+-- corpus that is about 8,400 rows.
+--
+-- terms is a JSON array of [target_position, coefficient] pairs in the basis at
+-- target_degree; '[]' means the image is zero. The row still exists when the
+-- image is zero, because "computed and zero" must stay distinguishable from
+-- "not computed" - and "not computed" is only ever a stub, which coverage names.
+--
+-- target_degree is one value, not one per term: a linear map sends a homogeneous
+-- class to a homogeneous class. It is a column so that "which spaces have an
+-- operation landing in degree m" is a filter rather than a parse.
+--
+-- Implicitly variant = 'cohomology'; coverage already forces that.
+CREATE TABLE steenrod_actions (
+  space_id        TEXT    NOT NULL,
+  theory_id       TEXT    NOT NULL,
+  op              TEXT    NOT NULL CHECK (op IN ('Sq', 'P', 'beta')),
+  power           INTEGER NOT NULL CHECK (power >= 0),
+  source_degree   INTEGER NOT NULL CHECK (source_degree >= 0),
+  source_position INTEGER NOT NULL CHECK (source_position >= 1),
+  target_degree   INTEGER NOT NULL,
+  terms           TEXT    NOT NULL
+                    CHECK (json_valid(terms) AND json_type(terms) = 'array'),
+  PRIMARY KEY (space_id, theory_id, op, power, source_degree, source_position),
+  -- beta has no power; every other operation has a positive one.
+  CHECK ((op = 'beta' AND power = 0) OR (op <> 'beta' AND power >= 1)),
+  -- Every operation raises degree.
+  CHECK (target_degree > source_degree),
+  FOREIGN KEY (space_id, theory_id)
+    REFERENCES steenrod_modules(space_id, theory_id) ON DELETE CASCADE,
+  FOREIGN KEY (space_id, theory_id, source_degree, source_position)
+    REFERENCES cohomology_basis(space_id, theory_id, degree, position)
+);
+
+-- Wu classes v_k and Stiefel-Whitney classes w_k, both in degree k. They are
+-- elements of the ring, not operations, so they hang off the ring record; the
+-- producer emits them only alongside a mod-2 module on a closed manifold.
+CREATE TABLE characteristic_classes (
+  space_id  TEXT    NOT NULL,
+  theory_id TEXT    NOT NULL,
+  kind      TEXT    NOT NULL CHECK (kind IN ('wu', 'stiefel_whitney')),
+  degree    INTEGER NOT NULL CHECK (degree >= 0),
+  terms     TEXT    NOT NULL
+              CHECK (json_valid(terms) AND json_type(terms) = 'array'),
+  PRIMARY KEY (space_id, theory_id, kind, degree),
+  FOREIGN KEY (space_id, theory_id) REFERENCES rings(space_id, theory_id)
+    ON DELETE CASCADE
+);
+
+-- What produced a run: the input, the code, the tools. Kept out of computations
+-- so that table stays narrow; only the fields worth filtering on are columns.
+CREATE TABLE computation_provenance (
+  computation_id TEXT PRIMARY KEY REFERENCES computations(id) ON DELETE CASCADE,
+  input_sha256   TEXT,
+  git_commit     TEXT,
+  git_dirty      INTEGER CHECK (git_dirty IN (0, 1)),
+  run_date       TEXT,
+  tool_versions  TEXT CHECK (tool_versions IS NULL OR json_valid(tool_versions))
+);
+
+-- Every coordinate in terms must name a class that exists. A vector's positions
+-- live inside JSON, so a foreign key cannot see them; this view is the check
+-- instead. Empty means no dangling coordinate. The importer runs it before
+-- commit and the test suite runs it after.
+CREATE VIEW steenrod_dangling_coordinates AS
+SELECT a.space_id, a.theory_id, a.op, a.power,
+       a.source_degree, a.source_position, a.target_degree,
+       json_extract(j.value, '$[0]') AS target_position
+  FROM steenrod_actions AS a, json_each(a.terms) AS j
+ WHERE NOT EXISTS (
+   SELECT 1 FROM cohomology_basis AS b
+    WHERE b.space_id  = a.space_id
+      AND b.theory_id = a.theory_id
+      AND b.degree    = a.target_degree
+      AND b.position  = json_extract(j.value, '$[0]')
+ );
+
 -- ---------------------------------------------------------------- indexes
 
 CREATE INDEX groups_by_degree ON groups(theory_id, variant, degree);
@@ -190,3 +316,6 @@ CREATE INDEX groups_by_rank   ON groups(rank);
 CREATE INDEX torsion_by_order ON group_torsion(order_value);
 CREATE INDEX coverage_lookup  ON coverage(variant, aspect, kind);
 CREATE INDEX computations_by_space ON computations(space_id);
+CREATE INDEX basis_by_degree ON cohomology_basis(theory_id, degree);
+CREATE INDEX steenrod_by_slot ON steenrod_actions(op, power, source_degree);
+CREATE INDEX steenrod_by_target ON steenrod_actions(target_degree);
