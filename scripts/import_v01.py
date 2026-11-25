@@ -122,7 +122,7 @@ def load_space(connection: sqlite3.Connection, document: dict[str, Any], stats: 
         if ring is not None:
             algebra = {
                 "presentation": ring.get("presentation"),
-                "generators": ring.get("generators", []),
+                "algebra_generators": ring.get("algebra_generators", []),
                 "relations": ring.get("relations", []),
                 "products": ring.get("products", []),
                 "product_shape": ["a_degree", "a_index", "b_degree", "b_index",
@@ -173,7 +173,7 @@ def load_space(connection: sqlite3.Connection, document: dict[str, Any], stats: 
         # ---- cohomology groups, by universal coefficients
         for entry in cohomology:
             degree = entry["degree"]
-            labels = entry.get("basis_labels", [])
+            labels = entry.get("classes", [])
             rank = ranks.get(degree, 0)
             orders = torsions.get(degree - 1, []) if is_integral else []
             connection.execute(
@@ -191,10 +191,10 @@ def load_space(connection: sqlite3.Connection, document: dict[str, Any], stats: 
                 stats["class_count_mismatch"] += 1
             for position, label in enumerate(labels, start=1):
                 connection.execute(
-                    "INSERT INTO cohomology_basis VALUES (?, ?, ?, ?, ?)",
+                    "INSERT INTO cohomology_generators VALUES (?, ?, ?, ?, ?)",
                     (space_id, theory_id, degree, position, label),
                 )
-                stats["basis"] += 1
+                stats["classes"] += 1
 
         claim(theory_id, "homology", "groups")
         claim(theory_id, "cohomology", "groups")
@@ -239,7 +239,7 @@ def load_space(connection: sqlite3.Connection, document: dict[str, Any], stats: 
         basis = [
             (degree, position, label)
             for degree, position, label in connection.execute(
-                "SELECT degree, position, label FROM cohomology_basis "
+                "SELECT degree, position, label FROM cohomology_generators "
                 "WHERE space_id = ? AND theory_id = ? ORDER BY degree, position",
                 (space_id, theory_id),
             )
@@ -501,7 +501,7 @@ def main() -> int:
         stats["rows_total"] = sum(
             connection.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
             for table in (
-                "spaces", "groups", "group_torsion", "cohomology_basis", "rings",
+                "spaces", "groups", "group_torsion", "cohomology_generators", "rings",
                 "steenrod_actions", "characteristic_classes", "citations",
                 "space_citations", "computations", "computation_provenance",
             )

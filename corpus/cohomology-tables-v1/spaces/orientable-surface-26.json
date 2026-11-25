@@ -3240,13 +3240,13 @@
     "complete": false,
     "degrees": [
      {
-      "basis_labels": [
+      "classes": [
        "1"
       ],
       "degree": 0
      },
      {
-      "basis_labels": [
+      "classes": [
        "x1_1",
        "x1_2",
        "x1_3",
@@ -3303,7 +3303,7 @@
       "degree": 1
      },
      {
-      "basis_labels": [
+      "classes": [
        "x2"
       ],
       "degree": 2
@@ -3335,7 +3335,7 @@
    },
    "provenance": "Sage",
    "ring": {
-    "generators": [],
+    "algebra_generators": [],
     "presentation": null,
     "products": [],
     "relations": []
@@ -3346,13 +3346,13 @@
     "complete": false,
     "degrees": [
      {
-      "basis_labels": [
+      "classes": [
        "1"
       ],
       "degree": 0
      },
      {
-      "basis_labels": [
+      "classes": [
        "x1_1",
        "x1_2",
        "x1_3",
@@ -3409,7 +3409,7 @@
       "degree": 1
      },
      {
-      "basis_labels": [
+      "classes": [
        "x2"
       ],
       "degree": 2
@@ -3441,7 +3441,7 @@
    },
    "provenance": "Sage",
    "ring": {
-    "generators": [],
+    "algebra_generators": [],
     "presentation": null,
     "products": [],
     "relations": []
@@ -3452,13 +3452,13 @@
     "complete": false,
     "degrees": [
      {
-      "basis_labels": [
+      "classes": [
        "1"
       ],
       "degree": 0
      },
      {
-      "basis_labels": [
+      "classes": [
        "x1_1",
        "x1_2",
        "x1_3",
@@ -3515,7 +3515,7 @@
       "degree": 1
      },
      {
-      "basis_labels": [
+      "classes": [
        "x2"
       ],
       "degree": 2
@@ -3547,7 +3547,7 @@
    },
    "provenance": "Sage",
    "ring": {
-    "generators": [],
+    "algebra_generators": [],
     "presentation": null,
     "products": [],
     "relations": []
@@ -3558,13 +3558,13 @@
     "complete": false,
     "degrees": [
      {
-      "basis_labels": [
+      "classes": [
        "1"
       ],
       "degree": 0
      },
      {
-      "basis_labels": [
+      "classes": [
        "x1_1",
        "x1_2",
        "x1_3",
@@ -3621,7 +3621,7 @@
       "degree": 1
      },
      {
-      "basis_labels": [
+      "classes": [
        "x2"
       ],
       "degree": 2
@@ -3653,7 +3653,7 @@
    },
    "provenance": "Sage",
    "ring": {
-    "generators": [],
+    "algebra_generators": [],
     "presentation": null,
     "products": [],
     "relations": []
@@ -3664,13 +3664,13 @@
     "complete": false,
     "degrees": [
      {
-      "basis_labels": [
+      "classes": [
        "1"
       ],
       "degree": 0
      },
      {
-      "basis_labels": [
+      "classes": [
        "x1_1",
        "x1_2",
        "x1_3",
@@ -3727,7 +3727,7 @@
       "degree": 1
      },
      {
-      "basis_labels": [
+      "classes": [
        "x2"
       ],
       "degree": 2
@@ -3759,7 +3759,7 @@
    },
    "provenance": "Sage",
    "ring": {
-    "generators": [],
+    "algebra_generators": [],
     "presentation": null,
     "products": [],
     "relations": []
@@ -3770,13 +3770,13 @@
     "complete": false,
     "degrees": [
      {
-      "basis_labels": [
+      "classes": [
        "1"
       ],
       "degree": 0
      },
      {
-      "basis_labels": [
+      "classes": [
        "x1_1",
        "x1_2",
        "x1_3",
@@ -3833,7 +3833,7 @@
       "degree": 1
      },
      {
-      "basis_labels": [
+      "classes": [
        "x2"
       ],
       "degree": 2
@@ -3865,7 +3865,7 @@
    },
    "provenance": "Sage",
    "ring": {
-    "generators": [],
+    "algebra_generators": [],
     "presentation": null,
     "products": [],
     "relations": []
@@ -3876,13 +3876,13 @@
     "complete": false,
     "degrees": [
      {
-      "basis_labels": [
+      "classes": [
        "1"
       ],
       "degree": 0
      },
      {
-      "basis_labels": [
+      "classes": [
        "x1_1",
        "x1_2",
        "x1_3",
@@ -3939,7 +3939,7 @@
       "degree": 1
      },
      {
-      "basis_labels": [
+      "classes": [
        "x2"
       ],
       "degree": 2
@@ -3971,7 +3971,7 @@
    },
    "provenance": "Sage",
    "ring": {
-    "generators": [],
+    "algebra_generators": [],
     "presentation": null,
     "products": [],
     "relations": []

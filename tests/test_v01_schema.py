@@ -62,7 +62,7 @@ class V01SchemaTests(unittest.TestCase):
             INSERT INTO computations VALUES ('c:rp4:HF_2', 'rp4', 'cup-i', 'fpkernel',
                                              '1.0.0', NULL, NULL);
 
-            INSERT INTO cohomology_basis VALUES
+            INSERT INTO cohomology_generators VALUES
               ('rp4','HF_2',0,1,'1'),
               ('rp4','HF_2',1,1,'x1'),
               ('rp4','HF_2',2,1,'x2'),
@@ -181,7 +181,7 @@ class V01SchemaTests(unittest.TestCase):
         )
         self.connection.commit()
         row = self.connection.execute(
-            "SELECT basis_sha256 FROM steenrod_modules WHERE space_id = 'heavy'"
+            "SELECT generators_sha256 FROM steenrod_modules WHERE space_id = 'heavy'"
         ).fetchone()
         self.assertEqual(row, (None,))
 
@@ -194,11 +194,11 @@ class V01SchemaTests(unittest.TestCase):
             "INSERT INTO rings VALUES ('t2','HF_2','{}',1,'zero','human_reviewed')"
         )
         self.connection.execute(
-            "INSERT INTO cohomology_basis VALUES ('t2','HF_2',0,1,'1')"
+            "INSERT INTO cohomology_generators VALUES ('t2','HF_2',0,1,'1')"
         )
         self.connection.execute("DELETE FROM rings WHERE space_id = 't2'")
         left = self.connection.execute(
-            "SELECT COUNT(*) FROM cohomology_basis WHERE space_id = 't2'"
+            "SELECT COUNT(*) FROM cohomology_generators WHERE space_id = 't2'"
         ).fetchone()[0]
         self.assertEqual(left, 0)
 
@@ -206,7 +206,7 @@ class V01SchemaTests(unittest.TestCase):
         """A class an operation acts on is protected by a foreign key."""
         with self.assertRaises(sqlite3.IntegrityError):
             self.connection.execute(
-                "DELETE FROM cohomology_basis "
+                "DELETE FROM cohomology_generators "
                 "WHERE space_id = 'rp4' AND degree = 2"
             )
 
@@ -217,7 +217,7 @@ class V01SchemaTests(unittest.TestCase):
         constrained, targets inside `terms` are detected.
         """
         self.connection.execute(
-            "DELETE FROM cohomology_basis WHERE space_id = 'rp4' AND degree = 4"
+            "DELETE FROM cohomology_generators WHERE space_id = 'rp4' AND degree = 4"
         )
         rows = self.connection.execute(
             "SELECT target_degree, target_position "
@@ -228,7 +228,7 @@ class V01SchemaTests(unittest.TestCase):
     def test_basis_label_is_unique_within_a_degree(self) -> None:
         with self.assertRaises(sqlite3.IntegrityError):
             self.connection.execute(
-                "INSERT INTO cohomology_basis VALUES ('rp4','HF_2',1,2,'x1')"
+                "INSERT INTO cohomology_generators VALUES ('rp4','HF_2',1,2,'x1')"
             )
 
     def test_ring_requires_complete_to_declare_zero(self) -> None:

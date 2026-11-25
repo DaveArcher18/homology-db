@@ -900,6 +900,18 @@ small (about 8 MB for 1,020 records; roughly 8,400 action columns in total), so
 normalising costs little. The ADR should choose rows if these queries are in
 scope, and a blob only as a staging table.
 
+
+11. **Where do the cohomology groups live?** [raised 2026-11-25 while importing]
+    The records emit `cohomology[].basis_labels` and the structure constants, but no
+    per-degree group. Over a field the class count is the dimension, so nothing is
+    lost. Over `Z` the position is subtler: `RP^2` has a class in degree 2 with
+    `H^2 = Z/2`, rank 0, and the torsion is visible only in a relation (`2*x2`).
+    So the information is present, distributed across the presentation rather than
+    stated per degree. Worth asking him to confirm that reading, and whether he
+    would emit a per-degree group as convenience. The loader currently derives
+    cohomology over `Z` from homology by universal coefficients, and the two agree
+    on every space checked.
+
 ## 9. Open questions and what could not be verified
 
 - **Generated artefacts not visible without the cache.** `cache/canonical/`

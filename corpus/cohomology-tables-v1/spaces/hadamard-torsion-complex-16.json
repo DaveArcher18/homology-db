@@ -672,17 +672,17 @@
     "complete": true,
     "degrees": [
      {
-      "basis_labels": [
+      "classes": [
        "1"
       ],
       "degree": 0
      },
      {
-      "basis_labels": [],
+      "classes": [],
       "degree": 1
      },
      {
-      "basis_labels": [],
+      "classes": [],
       "degree": 2
      }
     ]
@@ -712,7 +712,7 @@
    },
    "provenance": "Lutz/library",
    "ring": {
-    "generators": [],
+    "algebra_generators": [],
     "presentation": "F_11",
     "products": [
      [
@@ -733,13 +733,13 @@
     "complete": true,
     "degrees": [
      {
-      "basis_labels": [
+      "classes": [
        "1"
       ],
       "degree": 0
      },
      {
-      "basis_labels": [
+      "classes": [
        "x1_1",
        "x1_2",
        "x1_3",
@@ -759,7 +759,7 @@
       "degree": 1
      },
      {
-      "basis_labels": [
+      "classes": [
        "x2_1",
        "x2_2",
        "x2_3",
@@ -805,7 +805,7 @@
    },
    "provenance": "Lutz/library",
    "ring": {
-    "generators": [],
+    "algebra_generators": [],
     "presentation": null,
     "products": [
      [
@@ -7013,17 +7013,17 @@
     "complete": true,
     "degrees": [
      {
-      "basis_labels": [
+      "classes": [
        "1"
       ],
       "degree": 0
      },
      {
-      "basis_labels": [],
+      "classes": [],
       "degree": 1
      },
      {
-      "basis_labels": [],
+      "classes": [],
       "degree": 2
      }
     ]
@@ -7053,7 +7053,7 @@
    },
    "provenance": "Lutz/library",
    "ring": {
-    "generators": [],
+    "algebra_generators": [],
     "presentation": "F_3",
     "products": [
      [
@@ -7074,17 +7074,17 @@
     "complete": true,
     "degrees": [
      {
-      "basis_labels": [
+      "classes": [
        "1"
       ],
       "degree": 0
      },
      {
-      "basis_labels": [],
+      "classes": [],
       "degree": 1
      },
      {
-      "basis_labels": [],
+      "classes": [],
       "degree": 2
      }
     ]
@@ -7114,7 +7114,7 @@
    },
    "provenance": "Lutz/library",
    "ring": {
-    "generators": [],
+    "algebra_generators": [],
     "presentation": "F_5",
     "products": [
      [
@@ -7135,17 +7135,17 @@
     "complete": true,
     "degrees": [
      {
-      "basis_labels": [
+      "classes": [
        "1"
       ],
       "degree": 0
      },
      {
-      "basis_labels": [],
+      "classes": [],
       "degree": 1
      },
      {
-      "basis_labels": [],
+      "classes": [],
       "degree": 2
      }
     ]
@@ -7175,7 +7175,7 @@
    },
    "provenance": "Lutz/library",
    "ring": {
-    "generators": [],
+    "algebra_generators": [],
     "presentation": "F_7",
     "products": [
      [
@@ -7196,17 +7196,17 @@
     "complete": true,
     "degrees": [
      {
-      "basis_labels": [
+      "classes": [
        "1"
       ],
       "degree": 0
      },
      {
-      "basis_labels": [],
+      "classes": [],
       "degree": 1
      },
      {
-      "basis_labels": [],
+      "classes": [],
       "degree": 2
      }
     ]
@@ -7236,7 +7236,7 @@
    },
    "provenance": "Lutz/library",
    "ring": {
-    "generators": [],
+    "algebra_generators": [],
     "presentation": "Q",
     "products": [
      [
@@ -7257,17 +7257,17 @@
     "complete": true,
     "degrees": [
      {
-      "basis_labels": [
+      "classes": [
        "1"
       ],
       "degree": 0
      },
      {
-      "basis_labels": [],
+      "classes": [],
       "degree": 1
      },
      {
-      "basis_labels": [
+      "classes": [
        "x2_1",
        "x2_2",
        "x2_3",
@@ -7329,7 +7329,7 @@
    },
    "provenance": "Lutz/library",
    "ring": {
-    "generators": [
+    "algebra_generators": [
      {
       "degree": 2,
       "label": "x2_1",

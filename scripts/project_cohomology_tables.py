@@ -26,7 +26,7 @@ What is dropped, and why:
   its section.
 
 Two lists are stored as positional arrays to keep the corpus readable in size.
-Both are lossless: the labels are recoverable from `basis_labels`, and a product's
+Both are lossless: the labels are recoverable from `generators`, and a product's
 degree is the sum of its factors'.
 
     products:    [a_degree, a_index, b_degree, b_index, coefficients]
@@ -297,7 +297,7 @@ def main() -> int:
                     "degrees": [
                         {
                             "degree": entry.get("degree"),
-                            "basis_labels": entry.get("basis_labels", []),
+                            "classes": entry.get("basis_labels", []),
                         }
                         for entry in ring.get("cohomology", [])
                     ],
@@ -305,7 +305,7 @@ def main() -> int:
                 structured = ring.get("ring_presentation_structured") or {}
                 section["ring"] = {
                     "presentation": ring.get("ring_presentation"),
-                    "generators": structured.get("generators", []),
+                    "algebra_generators": structured.get("generators", []),
                     "relations": structured.get("relations", []),
                     "products": compact_products(ring.get("structure_constants", [])),
                 }

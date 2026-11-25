@@ -743,13 +743,13 @@
     "complete": true,
     "degrees": [
      {
-      "basis_labels": [
+      "classes": [
        "1"
       ],
       "degree": 0
      },
      {
-      "basis_labels": [
+      "classes": [
        "x1_1",
        "x1_2",
        "x1_3"
@@ -757,14 +757,14 @@
       "degree": 1
      },
      {
-      "basis_labels": [
+      "classes": [
        "x2_1",
        "x2_2"
       ],
       "degree": 2
      },
      {
-      "basis_labels": [],
+      "classes": [],
       "degree": 3
      }
     ]
@@ -800,7 +800,7 @@
    },
    "provenance": "Lutz/3-manifolds",
    "ring": {
-    "generators": [
+    "algebra_generators": [
      {
       "degree": 1,
       "label": "x1_1",
@@ -966,13 +966,13 @@
     "complete": true,
     "degrees": [
      {
-      "basis_labels": [
+      "classes": [
        "1"
       ],
       "degree": 0
      },
      {
-      "basis_labels": [
+      "classes": [
        "x1_1",
        "x1_2",
        "x1_3",
@@ -981,7 +981,7 @@
       "degree": 1
      },
      {
-      "basis_labels": [
+      "classes": [
        "x2_1",
        "x2_2",
        "x2_3",
@@ -990,7 +990,7 @@
       "degree": 2
      },
      {
-      "basis_labels": [
+      "classes": [
        "x3"
       ],
       "degree": 3
@@ -1028,7 +1028,7 @@
    },
    "provenance": "Lutz/3-manifolds",
    "ring": {
-    "generators": [
+    "algebra_generators": [
      {
       "degree": 1,
       "label": "x1_1",
@@ -1461,13 +1461,13 @@
     "complete": true,
     "degrees": [
      {
-      "basis_labels": [
+      "classes": [
        "1"
       ],
       "degree": 0
      },
      {
-      "basis_labels": [
+      "classes": [
        "x1_1",
        "x1_2",
        "x1_3"
@@ -1475,14 +1475,14 @@
       "degree": 1
      },
      {
-      "basis_labels": [
+      "classes": [
        "x2_1",
        "x2_2"
       ],
       "degree": 2
      },
      {
-      "basis_labels": [],
+      "classes": [],
       "degree": 3
      }
     ]
@@ -1518,7 +1518,7 @@
    },
    "provenance": "Lutz/3-manifolds",
    "ring": {
-    "generators": [
+    "algebra_generators": [
      {
       "degree": 1,
       "label": "x1_1",
@@ -1684,13 +1684,13 @@
     "complete": true,
     "degrees": [
      {
-      "basis_labels": [
+      "classes": [
        "1"
       ],
       "degree": 0
      },
      {
-      "basis_labels": [
+      "classes": [
        "x1_1",
        "x1_2",
        "x1_3"
@@ -1698,14 +1698,14 @@
       "degree": 1
      },
      {
-      "basis_labels": [
+      "classes": [
        "x2_1",
        "x2_2"
       ],
       "degree": 2
      },
      {
-      "basis_labels": [],
+      "classes": [],
       "degree": 3
      }
     ]
@@ -1741,7 +1741,7 @@
    },
    "provenance": "Lutz/3-manifolds",
    "ring": {
-    "generators": [
+    "algebra_generators": [
      {
       "degree": 1,
       "label": "x1_1",
@@ -1907,13 +1907,13 @@
     "complete": true,
     "degrees": [
      {
-      "basis_labels": [
+      "classes": [
        "1"
       ],
       "degree": 0
      },
      {
-      "basis_labels": [
+      "classes": [
        "x1_1",
        "x1_2",
        "x1_3"
@@ -1921,14 +1921,14 @@
       "degree": 1
      },
      {
-      "basis_labels": [
+      "classes": [
        "x2_1",
        "x2_2"
       ],
       "degree": 2
      },
      {
-      "basis_labels": [],
+      "classes": [],
       "degree": 3
      }
     ]
@@ -1964,7 +1964,7 @@
    },
    "provenance": "Lutz/3-manifolds",
    "ring": {
-    "generators": [
+    "algebra_generators": [
      {
       "degree": 1,
       "label": "x1_1",
@@ -2130,13 +2130,13 @@
     "complete": true,
     "degrees": [
      {
-      "basis_labels": [
+      "classes": [
        "1"
       ],
       "degree": 0
      },
      {
-      "basis_labels": [
+      "classes": [
        "x1_1",
        "x1_2",
        "x1_3"
@@ -2144,14 +2144,14 @@
       "degree": 1
      },
      {
-      "basis_labels": [
+      "classes": [
        "x2_1",
        "x2_2"
       ],
       "degree": 2
      },
      {
-      "basis_labels": [],
+      "classes": [],
       "degree": 3
      }
     ]
@@ -2187,7 +2187,7 @@
    },
    "provenance": "Lutz/3-manifolds",
    "ring": {
-    "generators": [
+    "algebra_generators": [
      {
       "degree": 1,
       "label": "x1_1",
@@ -2353,13 +2353,13 @@
     "complete": true,
     "degrees": [
      {
-      "basis_labels": [
+      "classes": [
        "1"
       ],
       "degree": 0
      },
      {
-      "basis_labels": [
+      "classes": [
        "x1_1",
        "x1_2",
        "x1_3"
@@ -2367,7 +2367,7 @@
       "degree": 1
      },
      {
-      "basis_labels": [
+      "classes": [
        "x2_1",
        "x2_2",
        "x2_3"
@@ -2375,7 +2375,7 @@
       "degree": 2
      },
      {
-      "basis_labels": [
+      "classes": [
        "x3"
       ],
       "degree": 3
@@ -2417,7 +2417,7 @@
    },
    "provenance": "Lutz/3-manifolds",
    "ring": {
-    "generators": [
+    "algebra_generators": [
      {
       "degree": 1,
       "label": "x1_1",

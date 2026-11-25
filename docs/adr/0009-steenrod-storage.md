@@ -2,7 +2,7 @@
 status: proposed
 ---
 
-# Steenrod storage: basis, modules and actions
+# Steenrod storage: classes, modules and actions
 
 Five tables and one check view added to `schema/v0.1.sql`. Companion to ADR 0008.
 The research this rests on is `docs/research/gabriel-cohomology-tables.md` and
@@ -16,34 +16,38 @@ Three findings, each from evidence rather than taste.
 1. **The operations are not a function of the ring.** `ΣCP²` and `S³ ∨ S⁵` have
    isomorphic mod-2 cohomology rings and different `Sq²`. So they must be stored,
    not derived.
-2. **Every stored value is a coordinate vector in a chosen basis.** The basis lived
+2. **Every stored value is a coordinate vector in a chosen class set.** That set lived
    inside `rings.algebra` with no key and no version, so an operation had nothing to
-   point at. A matrix without its basis is not a matrix.
+   point at. A matrix without its classes is not a matrix.
 3. **The producer's record is a three-state ledger** per `(op, power, source degree)`
    plus the images. The ledger looked like a table. It is not: two of its three
    states are theorems.
 
-## 1. The basis becomes rows
+## 1. The chosen classes become rows
 
-`cohomology_basis(space_id, theory_id, degree, position, label)`.
+`cohomology_generators(space_id, theory_id, degree, position, label)`.
 
 This reverses part of ADR 0008 §5, which kept the whole algebra in JSON. The reason
-is that the basis is now *shared* by three consumers — the ring's products, the
-Steenrod matrices, and the characteristic classes — and a shared basis has to be
-addressable. In the corpus it costs 11,069 rows.
+is that the class set is now *shared* by three consumers — the ring's products, the
+Steenrod matrices, and the characteristic classes — and a shared set has to be
+addressable. In the corpus it costs about 16,000 rows.
 
-The ring record is the header. One basis per `(space, theory)`, and the basis rows
-cascade from `rings`, because a basis only exists where a ring record defines one.
+**Basis is not quite the word.** Over a field these classes are a basis. Over `Z`
+they are a generating set, and may include torsion classes: `RP²` has a class in
+degree 2 whose group is `Z/2`, of rank 0. The table is named for the general case
+and the field case is the one Steenrod lives in.
 
-`position` is 1-based in the producer's canonical order: Smith normal form over
-`Z`, row reduction over a field. It is an ordinal, not a fact, but it is the thing
-the coordinate vectors name.
+The ring record is the header. One class set per `(space, theory)`, and its rows
+cascade from `rings`, because classes only exist where a ring record defines them.
+
+`position` is 1-based in the producer's canonical order. It is an ordinal, not a
+fact, but it is the thing the coordinate vectors name.
 
 **Two hashes change role.** `ring_sha256` disappears: it existed to bind Steenrod
-coordinates to a basis that lived in a different place. One basis table means there
-is nothing to bind. What survives is `steenrod_modules.basis_sha256`, which detects
-a re-import that changed the basis under an unchanged module. It is null for a stub,
-because a stub has no basis yet.
+coordinates to a class set that lived in a different place. One table means there is
+nothing to bind. What survives is `steenrod_modules.generators_sha256`, which detects
+a re-import that changed the classes under an unchanged module. It is null for a
+stub, because a stub has no classes yet.
 
 ## 2. The ledger is derived, not stored
 
@@ -138,13 +142,13 @@ stored as `review_state`, so a loader can never read "pass" as "reviewed".
 
 ## Rejected alternatives
 
-- **One JSON record per module.** Two tables, no basis refactor, and the mathematics
+- **One JSON record per module.** Two tables, no class refactor, and the mathematics
   becomes opaque. Rejected: it cannot answer the query this project requires, and it
-  hides the basis, which is the thing every value depends on.
+  hides the classes, which are the thing every value depends on.
 - **A `steenrod_slots` ledger table.** Rejected in §2: it stores a theorem.
-- **Basis bound by hash only.** Rejected: the basis has three consumers and a hash
+- **Classes bound by hash only.** Rejected: they have three consumers and a hash
   gives no join and no cascade.
-- **A separate `basis` header table.** Redundant once `rings` is admitted as the
+- **A separate class-set header table.** Redundant once `rings` is admitted as the
   header. A foreign key needs a unique parent key, and `(space, theory)` is already
   unique on `rings`.
 - **Characteristic classes as Steenrod terms.** Rejected: `v_k` is not an operation,
@@ -163,12 +167,12 @@ Recorded now, so the decision can be revisited on evidence rather than taste.
 - **The ledger table** comes back if a producer reports `not_computed` for a single
   slot inside a window, rather than a whole stub.
 - **Basis versioning** comes back if one `(space, theory)` ever has two bases. Today
-  the ring record is the only basis.
+  the ring record is the only class set.
 
 ## Consequences
 
 - `schema/v0.1.sql` grows from nine tables to fourteen, plus the check view.
-- The corpus adds about 8,400 action rows and 11,069 basis rows — nothing for D1.
+- The corpus adds about 8,000 action rows and 16,000 class rows — nothing for D1.
 - The required query is a `WHERE`:
 
   ```sql

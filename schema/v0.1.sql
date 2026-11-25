@@ -10,7 +10,7 @@
 --   * an integral group and a field group are discriminated, never inferred;
 --   * a missing row is never zero - coverage says what the rows can be trusted to say;
 --   * provenance attaches to a computation, not to each group;
---   * a basis is rows, because every coordinate vector is written in it;
+--   * the chosen classes are rows, because every coordinate vector names one;
 --   * a Steenrod image is a row per class, and a zero image still has a row.
 
 PRAGMA foreign_keys = ON;
@@ -106,8 +106,8 @@ FROM groups g;
 
 -- ---------------------------------------------------------------- rings
 
--- Cohomology ring records. The basis has moved to cohomology_basis (below); the
--- algebra holds generators, products and relations, expressed by basis position.
+-- Cohomology ring records. The chosen classes moved to cohomology_generators (below);
+-- the algebra holds generators, products and relations, by class position.
 -- Products stay inside this JSON for now because no v0.1 query filters on them;
 -- the row-per-product form is priced in #36 and would arrive with it.
 CREATE TABLE rings (
@@ -128,16 +128,18 @@ CREATE TABLE rings (
   )
 );
 
--- ---------------------------------------------------------------- basis
+-- ---------------------------------------------------------------- generators
 
--- The homogeneous basis of H^*(space; theory), one row per class. It is a table
--- because every Steenrod coordinate and every ring structure constant is written
--- in it, so a coordinate vector is meaningless without it.
+-- The chosen homogeneous classes of H^*(space; theory), one row per class. They
+-- are a table because every Steenrod coordinate and every ring structure constant
+-- is written in them, so a coordinate vector is meaningless without them.
 --
--- One basis per (space, theory): the ring record is the header, and it defines
--- which basis. Position is 1-based, in the producer's canonical order (Smith
--- normal form over Z, row reduction over a field).
-CREATE TABLE cohomology_basis (
+-- Over a field these are a basis. Over Z they are a generating set and may include
+-- torsion classes: RP^2 has a class in degree 2 whose group is Z/2, of rank 0.
+-- Position is 1-based, in the producer's canonical order.
+--
+-- One set per (space, theory): the ring record is the header and defines it.
+CREATE TABLE cohomology_generators (
   space_id  TEXT    NOT NULL,
   theory_id TEXT    NOT NULL,
   degree    INTEGER NOT NULL CHECK (degree >= 0),
@@ -224,7 +226,7 @@ CREATE TABLE steenrod_modules (
   theory_id      TEXT NOT NULL REFERENCES theories(id),
   computation_id TEXT REFERENCES computations(id),
   slot_rule      TEXT NOT NULL,             -- 'steenrod-slots/1'
-  basis_sha256   TEXT,                      -- null for a stub: no basis exists yet
+  generators_sha256   TEXT,                      -- null for a stub: no classes yet
   review_state   TEXT NOT NULL
                    CHECK (review_state IN ('imported_unreviewed',
                                            'human_review_pending',
@@ -263,7 +265,7 @@ CREATE TABLE steenrod_actions (
   FOREIGN KEY (space_id, theory_id)
     REFERENCES steenrod_modules(space_id, theory_id) ON DELETE CASCADE,
   FOREIGN KEY (space_id, theory_id, source_degree, source_position)
-    REFERENCES cohomology_basis(space_id, theory_id, degree, position)
+    REFERENCES cohomology_generators(space_id, theory_id, degree, position)
 );
 
 -- Wu classes v_k and Stiefel-Whitney classes w_k, both in degree k. They are
@@ -302,7 +304,7 @@ SELECT a.space_id, a.theory_id, a.op, a.power,
        json_extract(j.value, '$[0]') AS target_position
   FROM steenrod_actions AS a, json_each(a.terms) AS j
  WHERE NOT EXISTS (
-   SELECT 1 FROM cohomology_basis AS b
+   SELECT 1 FROM cohomology_generators AS b
     WHERE b.space_id  = a.space_id
       AND b.theory_id = a.theory_id
       AND b.degree    = a.target_degree
@@ -316,6 +318,6 @@ CREATE INDEX groups_by_rank   ON groups(rank);
 CREATE INDEX torsion_by_order ON group_torsion(order_value);
 CREATE INDEX coverage_lookup  ON coverage(variant, aspect, kind);
 CREATE INDEX computations_by_space ON computations(space_id);
-CREATE INDEX basis_by_degree ON cohomology_basis(theory_id, degree);
+CREATE INDEX generators_by_degree ON cohomology_generators(theory_id, degree);
 CREATE INDEX steenrod_by_slot ON steenrod_actions(op, power, source_degree);
 CREATE INDEX steenrod_by_target ON steenrod_actions(target_degree);
