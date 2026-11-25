@@ -1,4 +1,7 @@
 {
+ "aliases": [
+  "(S^2xS^1)#4"
+ ],
  "catalogue_source": "dist/atlas.html",
  "citations": [
   {
@@ -58,9 +61,13 @@
   "kind": "complete_finite_cw",
   "upper_vanishing_starts_at": 4
  },
+ "dimension": 3,
+ "family": "connected_sum_3manifold",
+ "family_label": "Connected sums of 3-manifolds",
  "id": "connected_sum:s2xs1-sum-4",
  "kind": "finite",
  "name": "Connected sum (S^2xS^1)#4",
+ "name_tex": "4(S^{2}\\times S^{1})",
  "schema_version": "homology-db.corpus-space/1",
  "slug": "connected-sum-s2xs1-sum-4",
  "steenrod": {
@@ -914,6 +921,14 @@
    "wu": "not_applicable"
   }
  },
+ "summary": "Reducible closed 3-manifolds, each a connected sum of prime pieces recorded elsewhere in this atlas. By Kneser-Milnor that decomposition is unique, and each entry names its summands.",
+ "tags": [
+  "chromatic_gateway",
+  "closed_3manifold",
+  "connected_sum",
+  "finite_cw",
+  "reducible"
+ ],
  "theories": {
   "HF_11": {
    "cohomology": {

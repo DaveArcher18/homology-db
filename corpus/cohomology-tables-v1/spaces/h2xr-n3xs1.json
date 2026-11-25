@@ -1,4 +1,7 @@
 {
+ "aliases": [
+  "N_3 x S^1"
+ ],
  "catalogue_source": "dist/atlas.html",
  "citations": [
   {
@@ -58,9 +61,13 @@
   "kind": "complete_finite_cw",
   "upper_vanishing_starts_at": 4
  },
+ "dimension": 3,
+ "family": "h2xr_3manifold",
+ "family_label": "H\u00b2 \u00d7 R 3-manifolds",
  "id": "h2xr:n3xs1",
  "kind": "finite",
  "name": "Product N_3 x S^1",
+ "name_tex": "N_{3}\\times S^{1}",
  "schema_version": "homology-db.corpus-space/1",
  "slug": "h2xr-n3xs1",
  "steenrod": {
@@ -738,6 +745,14 @@
    "wu": "not_applicable"
   }
  },
+ "summary": "Products of a hyperbolic surface with the circle. Genus drives the Betti numbers; the surface's orientability decides whether torsion appears at all.",
+ "tags": [
+  "chromatic_gateway",
+  "closed_3manifold",
+  "finite_cw",
+  "h2xr_geometry",
+  "product"
+ ],
  "theories": {
   "HF_11": {
    "cohomology": {

@@ -1,4 +1,7 @@
 {
+ "aliases": [
+  "S2"
+ ],
  "catalogue_source": "dist/atlas.html",
  "citations": [
   {
@@ -20,9 +23,13 @@
   "kind": "complete_finite_cw",
   "upper_vanishing_starts_at": 3
  },
+ "dimension": 2,
+ "family": "sphere",
+ "family_label": "Spheres",
  "id": "sphere:2",
  "kind": "finite",
  "name": "Sphere S^2",
+ "name_tex": "S^{2}",
  "schema_version": "homology-db.corpus-space/1",
  "slug": "sphere-2",
  "steenrod": {
@@ -316,6 +323,14 @@
    "wu": "not_applicable"
   }
  },
+ "summary": "The basic finite CW complexes whose suspension spectra organize stable and chromatic homotopy.",
+ "tags": [
+  "calibration",
+  "chromatic_gateway",
+  "finite_cw",
+  "sphere_spectrum_input",
+  "torsion_free"
+ ],
  "theories": {
   "HF_11": {
    "cohomology": {

@@ -1,4 +1,7 @@
 {
+ "aliases": [
+  "P_5"
+ ],
  "catalogue_source": "dist/atlas.html",
  "citations": [
   {
@@ -58,9 +61,13 @@
   "kind": "complete_finite_cw",
   "upper_vanishing_starts_at": 4
  },
+ "dimension": 3,
+ "family": "prism_polyhedral_3manifold",
+ "family_label": "Prism and polyhedral 3-manifolds",
  "id": "prism_manifold:5",
  "kind": "finite",
  "name": "Prism manifold P_5",
+ "name_tex": "P_{5}",
  "schema_version": "homology-db.corpus-space/1",
  "slug": "prism-manifold-5",
  "steenrod": {
@@ -442,6 +449,15 @@
    "wu": "not_applicable"
   }
  },
+ "summary": "Spherical 3-manifolds other than the lens spaces: quotients of the 3-sphere by binary dihedral and binary polyhedral groups. The lens spaces, RP^3, S^3 and the Poincare sphere are the spherical quotients recorded elsewhere.",
+ "tags": [
+  "2_primary",
+  "chromatic_gateway",
+  "closed_3manifold",
+  "finite_cw",
+  "spherical_geometry",
+  "torsion"
+ ],
  "theories": {
   "HF_11": {
    "cohomology": {

@@ -1,4 +1,8 @@
 {
+ "aliases": [
+  "Brieskorn sphere (3,5,7)",
+  "Sigma(3,5,7)"
+ ],
  "catalogue_source": "dist/atlas.html",
  "citations": [
   {
@@ -44,9 +48,13 @@
   "kind": "complete_finite_cw",
   "upper_vanishing_starts_at": 4
  },
+ "dimension": 3,
+ "family": "homology_sphere",
+ "family_label": "Homology spheres",
  "id": "brieskorn_sphere:3:5:7",
  "kind": "finite",
  "name": "Brieskorn homology sphere Sigma(3,5,7)",
+ "name_tex": "\\Sigma_{\\mathrm{P}}^{3}",
  "schema_version": "homology-db.corpus-space/1",
  "slug": "brieskorn-sphere-3-5-7",
  "steenrod": {
@@ -399,6 +407,15 @@
    "wu": "not_applicable"
   }
  },
+ "summary": "Closed 3-manifolds with the integral homology of the 3-sphere: the Poincare dodecahedral space and six Brieskorn spheres. Homology cannot tell any of them from S^3, or from each other.",
+ "tags": [
+  "chromatic_gateway",
+  "closed_3manifold",
+  "finite_cw",
+  "homology_sphere",
+  "nontrivial_pi1",
+  "same_homology_guard"
+ ],
  "theories": {
   "HF_11": {
    "cohomology": {

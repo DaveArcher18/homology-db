@@ -1,4 +1,7 @@
 {
+ "aliases": [
+  "KxS^1"
+ ],
  "catalogue_source": "dist/atlas.html",
  "citations": [
   {
@@ -58,9 +61,13 @@
   "kind": "complete_finite_cw",
   "upper_vanishing_starts_at": 4
  },
+ "dimension": 3,
+ "family": "flat_3manifold",
+ "family_label": "Flat 3-manifolds",
  "id": "flat:kxs1",
  "kind": "finite",
  "name": "Klein bottle times circle K x S^1",
+ "name_tex": "\\mathrm{K}\\times S^{1}",
  "schema_version": "homology-db.corpus-space/1",
  "slug": "flat-kxs1",
  "steenrod": {
@@ -620,6 +627,14 @@
    "wu": "not_applicable"
   }
  },
+ "summary": "All ten closed flat 3-manifolds: the six orientable Bieberbach manifolds and the four nonorientable ones. The list is complete.",
+ "tags": [
+  "chromatic_gateway",
+  "closed_3manifold",
+  "finite_cw",
+  "flat_geometry",
+  "nonorientable"
+ ],
  "theories": {
   "HF_11": {
    "cohomology": {

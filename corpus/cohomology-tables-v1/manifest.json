@@ -8,6 +8,103 @@
  "criteria": {
   "e8951a44070c4237851fa8c9f0db70ddd7bf1ffc31b1325e2ef2c6c73f8f02fd": "connected closed F_2-homology manifold, decided combinatorially from the facets (the topological type label is not consulted). With n = dim K, the conditions are checked in this order and the first that fails is reported with a witness: (1) pure: every facet has dimension n; (2) connected: the 1-skeleton is connected (in dimension 0: exactly one vertex); (3) every (n-1)-face lies in exactly two facets; (4) for every face of dimension d <= n-2, its link has the reduced F_2-homology of the sphere S^(n-1-d) (Betti numbers over F_2 of the link built as a simplicial complex). Faces are visited by dimension, then in lexicographic order. In dimension 0 conditions (3) and (4) concern no non-empty face, so the one-point space is the only connected closed 0-manifold."
  },
+ "families": [
+  {
+   "count": 54,
+   "id": "connected_sum_3manifold",
+   "label": "Connected sums of 3-manifolds"
+  },
+  {
+   "count": 21,
+   "id": "hyperbolic_3manifold",
+   "label": "Hyperbolic 3-manifolds"
+  },
+  {
+   "count": 14,
+   "id": "four_manifold",
+   "label": "Closed 4-manifolds"
+  },
+  {
+   "count": 13,
+   "id": "surface",
+   "label": "Surfaces"
+  },
+  {
+   "count": 13,
+   "id": "lens_space",
+   "label": "Lens spaces"
+  },
+  {
+   "count": 13,
+   "id": "combinatorial_complex",
+   "label": "Combinatorial complexes"
+  },
+  {
+   "count": 11,
+   "id": "prism_polyhedral_3manifold",
+   "label": "Prism and polyhedral 3-manifolds"
+  },
+  {
+   "count": 10,
+   "id": "flat_3manifold",
+   "label": "Flat 3-manifolds"
+  },
+  {
+   "count": 8,
+   "id": "h2xr_3manifold",
+   "label": "H\u00b2 \u00d7 R 3-manifolds"
+  },
+  {
+   "count": 7,
+   "id": "sphere",
+   "label": "Spheres"
+  },
+  {
+   "count": 7,
+   "id": "homology_sphere",
+   "label": "Homology spheres"
+  },
+  {
+   "count": 7,
+   "id": "moore_space",
+   "label": "Moore spaces"
+  },
+  {
+   "count": 5,
+   "id": "nil_3manifold",
+   "label": "Nil 3-manifolds"
+  },
+  {
+   "count": 4,
+   "id": "real_projective_space",
+   "label": "Real projective spaces"
+  },
+  {
+   "count": 4,
+   "id": "s2xr_3manifold",
+   "label": "S\u00b2 \u00d7 R 3-manifolds"
+  },
+  {
+   "count": 3,
+   "id": "five_manifold",
+   "label": "Closed 5-manifolds"
+  },
+  {
+   "count": 2,
+   "id": "complex_projective_space",
+   "label": "Complex projective spaces"
+  },
+  {
+   "count": 1,
+   "id": "point",
+   "label": "Point"
+  },
+  {
+   "count": 1,
+   "id": "hopf_projective_plane",
+   "label": "Quaternionic and octonionic projective planes"
+  }
+ ],
  "methods": {
   "6396c3c3e2db60e06914dc496a54c72635e160c7f47803a719f111263f55580e": {
    "Sq": "Sq^k x = x cup_(n-k) x for x in H^n(K; F_2), with the cup-i coproduct of Medina-Mardones (arXiv:2105.08025, Def. 7): for U = {u_1 < ... < u_(N-i)} in {0..N}, U^0 = {u_j : u_j = j mod 2} (j counted from 1) and U^1 = U \\ U^0, (a cup_i b)(s) = sum over U of a(d_(U^0) s) b(d_(U^1) s), where d_V deletes the vertices at the positions V. It is evaluated pairwise over the support of the stored representative: an ordered pair (t, t') of support faces contributes to the (n+k)-face s = t u t' when the positions of s \\ t and s \\ t' are (U^0, U^1). The image is checked to be a cocycle, and its coordinates are taken in the stored basis of H^(n+k).",

@@ -1,4 +1,7 @@
 {
+ "aliases": [
+  "Nil_Oo1_2"
+ ],
  "catalogue_source": "dist/atlas.html",
  "citations": [
   {
@@ -58,9 +61,13 @@
   "kind": "complete_finite_cw",
   "upper_vanishing_starts_at": 4
  },
+ "dimension": 3,
+ "family": "nil_3manifold",
+ "family_label": "Nil 3-manifolds",
  "id": "nil:2",
  "kind": "finite",
  "name": "Nil 3-manifold Nil_Oo1_2",
+ "name_tex": "\\mathrm{Nil}_{2}",
  "schema_version": "homology-db.corpus-space/1",
  "slug": "nil-2",
  "steenrod": {
@@ -676,6 +683,14 @@
    "wu": "not_applicable"
   }
  },
+ "summary": "Circle bundles over the torus with nonzero Euler number, modelled on the Heisenberg geometry Nil.",
+ "tags": [
+  "chromatic_gateway",
+  "closed_3manifold",
+  "finite_cw",
+  "nil_geometry",
+  "orientable"
+ ],
  "theories": {
   "HF_11": {
    "cohomology": {

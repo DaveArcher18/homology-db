@@ -1,4 +1,8 @@
 {
+ "aliases": [
+  "C_nu",
+  "HP2"
+ ],
  "catalogue_source": "dist/atlas.html",
  "citations": [
   {
@@ -20,9 +24,13 @@
   "kind": "complete_finite_cw",
   "upper_vanishing_starts_at": 9
  },
+ "dimension": 8,
+ "family": "hopf_projective_plane",
+ "family_label": "Quaternionic and octonionic projective planes",
  "id": "quaternionic_projective_space:2",
  "kind": "finite",
  "name": "Quaternionic projective plane HP^2",
+ "name_tex": "\\mathbb{H}P^{2}",
  "schema_version": "homology-db.corpus-space/1",
  "slug": "quaternionic-projective-space-2",
  "steenrod": {
@@ -915,6 +923,15 @@
    "wu": "not_applicable"
   }
  },
+ "summary": "The quaternionic and octonionic projective planes retain the nu and sigma attaching maps; the complex member of the Hopf-invariant-one trio is CP^2, recorded with the complex projective spaces.",
+ "tags": [
+  "chromatic_gateway",
+  "finite_cw",
+  "hopf_invariant_one",
+  "projective_plane",
+  "quaternionic",
+  "torsion_free"
+ ],
  "theories": {
   "HF_11": {
    "cohomology": {

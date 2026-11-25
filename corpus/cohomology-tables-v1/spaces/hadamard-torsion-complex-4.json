@@ -1,4 +1,7 @@
 {
+ "aliases": [
+  "HMT_4"
+ ],
  "catalogue_source": "dist/atlas.html",
  "citations": [
   {
@@ -44,9 +47,13 @@
   "kind": "complete_finite_cw",
   "upper_vanishing_starts_at": 3
  },
+ "dimension": 2,
+ "family": "combinatorial_complex",
+ "family_label": "Combinatorial complexes",
  "id": "hadamard_torsion_complex:4",
  "kind": "finite",
  "name": "Hadamard torsion complex HMT_4",
+ "name_tex": "\\mathrm{HMT}_{4}",
  "schema_version": "homology-db.corpus-space/1",
  "slug": "hadamard-torsion-complex-4",
  "steenrod": {
@@ -343,6 +350,14 @@
    "wu": "not_applicable"
   }
  },
+ "summary": "Complexes built from combinatorial data rather than geometry: chessboard, matching and Hom complexes, a sum complex, a random 2-complex, and the Hadamard torsion complexes whose first homology is a product of cyclic 2-groups.",
+ "tags": [
+  "2_primary",
+  "chromatic_gateway",
+  "combinatorial",
+  "finite_cw",
+  "torsion"
+ ],
  "theories": {
   "HF_11": {
    "cohomology": {

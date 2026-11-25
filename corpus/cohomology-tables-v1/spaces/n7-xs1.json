@@ -1,10 +1,15 @@
 {
+ "aliases": [],
  "catalogue_source": "derived_from_upstream",
  "citations": [],
  "coverage": null,
+ "dimension": 4,
+ "family": "four_manifold",
+ "family_label": "Closed 4-manifolds",
  "id": "nonorientable_surface:7:xs1",
  "kind": "finite",
- "name": "N_7 x S^1",
+ "name": "N_7 \u00d7 S\u00b9",
+ "name_tex": "N_7 \\times S^{1}",
  "schema_version": "homology-db.corpus-space/1",
  "slug": "n7-xs1",
  "steenrod": {
@@ -1254,6 +1259,10 @@
    "wu": "not_applicable"
   }
  },
+ "summary": null,
+ "tags": [
+  "derived"
+ ],
  "theories": {
   "HF_11": {
    "cohomology": {

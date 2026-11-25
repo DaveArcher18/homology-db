@@ -1,4 +1,8 @@
 {
+ "aliases": [
+  "M(Z/2,1)",
+  "RP2"
+ ],
  "catalogue_source": "dist/atlas.html",
  "citations": [
   {
@@ -32,9 +36,13 @@
   "kind": "complete_finite_cw",
   "upper_vanishing_starts_at": 3
  },
+ "dimension": 2,
+ "family": "real_projective_space",
+ "family_label": "Real projective spaces",
  "id": "real_projective_space:2",
  "kind": "finite",
  "name": "Real projective space RP^2",
+ "name_tex": "\\mathbb{R}P^{2}",
  "schema_version": "homology-db.corpus-space/1",
  "slug": "real-projective-space-2",
  "steenrod": {
@@ -343,6 +351,15 @@
    "wu": "not_applicable"
   }
  },
+ "summary": "Finite skeleta of BC_2 with one cell in every degree and visible 2-primary torsion.",
+ "tags": [
+  "2_primary",
+  "bc2_skeleton",
+  "chromatic_gateway",
+  "finite_cw",
+  "projective",
+  "torsion"
+ ],
  "theories": {
   "HF_11": {
    "cohomology": {

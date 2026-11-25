@@ -1,4 +1,7 @@
 {
+ "aliases": [
+  "S^3xS^1"
+ ],
  "catalogue_source": "dist/atlas.html",
  "citations": [
   {
@@ -44,9 +47,13 @@
   "kind": "complete_finite_cw",
   "upper_vanishing_starts_at": 5
  },
+ "dimension": 4,
+ "family": "four_manifold",
+ "family_label": "Closed 4-manifolds",
  "id": "four_manifold:s3xs1",
  "kind": "finite",
  "name": "Product S^3 x S^1",
+ "name_tex": "S^{3}\\times S^{1}",
  "schema_version": "homology-db.corpus-space/1",
  "slug": "four-manifold-s3xs1",
  "steenrod": {
@@ -580,6 +587,14 @@
    "wu": "not_applicable"
   }
  },
+ "summary": "Closed 4-manifolds, most of them connected sums. The cup product H^2 x H^2 -> H^4 is the intersection form, and it is the only thing separating several of these.",
+ "tags": [
+  "chromatic_gateway",
+  "closed_4manifold",
+  "finite_cw",
+  "intersection_form",
+  "product"
+ ],
  "theories": {
   "HF_11": {
    "cohomology": {

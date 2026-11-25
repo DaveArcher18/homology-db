@@ -1,4 +1,7 @@
 {
+ "aliases": [
+  "hyperbolic vol 1.01494161"
+ ],
  "catalogue_source": "dist/atlas.html",
  "citations": [
   {
@@ -58,9 +61,13 @@
   "kind": "complete_finite_cw",
   "upper_vanishing_starts_at": 4
  },
+ "dimension": 3,
+ "family": "hyperbolic_3manifold",
+ "family_label": "Hyperbolic 3-manifolds",
  "id": "hyperbolic:vol:1.01494161",
  "kind": "finite",
  "name": "Hyperbolic 3-manifold of volume 1.01494161",
+ "name_tex": "\\mathrm{hyp}(1.01494161)",
  "schema_version": "homology-db.corpus-space/1",
  "slug": "hyperbolic-vol-1-01494161",
  "steenrod": {
@@ -487,6 +494,14 @@
    "wu": "not_applicable"
   }
  },
+ "summary": "Closed hyperbolic 3-manifolds of small volume, keyed by that volume, together with the Weber-Seifert dodecahedral space.",
+ "tags": [
+  "chromatic_gateway",
+  "closed_3manifold",
+  "finite_cw",
+  "hyperbolic_geometry",
+  "torsion"
+ ],
  "theories": {
   "HF_11": {
    "cohomology": {

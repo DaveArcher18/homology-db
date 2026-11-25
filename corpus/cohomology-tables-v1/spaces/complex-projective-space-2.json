@@ -1,4 +1,8 @@
 {
+ "aliases": [
+  "C_eta",
+  "CP2"
+ ],
  "catalogue_source": "dist/atlas.html",
  "citations": [
   {
@@ -44,9 +48,13 @@
   "kind": "complete_finite_cw",
   "upper_vanishing_starts_at": 5
  },
+ "dimension": 4,
+ "family": "complex_projective_space",
+ "family_label": "Complex projective spaces",
  "id": "complex_projective_space:2",
  "kind": "finite",
  "name": "Complex projective plane CP^2",
+ "name_tex": "\\mathbb{C}P^{2}",
  "schema_version": "homology-db.corpus-space/1",
  "slug": "complex-projective-space-2",
  "steenrod": {
@@ -528,6 +536,16 @@
    "wu": "not_applicable"
   }
  },
+ "summary": "Finite complex projective spaces carry one cell in every even degree, so every cellular differential vanishes and the homology is free.",
+ "tags": [
+  "chromatic_gateway",
+  "complex",
+  "finite_cw",
+  "hopf_invariant_one",
+  "projective",
+  "projective_plane",
+  "torsion_free"
+ ],
  "theories": {
   "HF_11": {
    "cohomology": {

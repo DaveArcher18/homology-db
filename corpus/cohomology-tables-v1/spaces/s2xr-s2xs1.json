@@ -1,4 +1,7 @@
 {
+ "aliases": [
+  "S^2xS^1"
+ ],
  "catalogue_source": "dist/atlas.html",
  "citations": [
   {
@@ -58,9 +61,13 @@
   "kind": "complete_finite_cw",
   "upper_vanishing_starts_at": 4
  },
+ "dimension": 3,
+ "family": "s2xr_3manifold",
+ "family_label": "S\u00b2 \u00d7 R 3-manifolds",
  "id": "s2xr:s2xs1",
  "kind": "finite",
  "name": "Product S^2 x S^1",
+ "name_tex": "S^{2}\\times S^{1}",
  "schema_version": "homology-db.corpus-space/1",
  "slug": "s2xr-s2xs1",
  "steenrod": {
@@ -530,6 +537,14 @@
    "wu": "not_applicable"
   }
  },
+ "summary": "The four closed 3-manifolds modelled on S^2 x R: two sphere bundles over the circle, one product with the projective plane, and one connected sum. The list is complete.",
+ "tags": [
+  "chromatic_gateway",
+  "closed_3manifold",
+  "finite_cw",
+  "product",
+  "s2xr_geometry"
+ ],
  "theories": {
   "HF_11": {
    "cohomology": {

@@ -1,76 +1,46 @@
 import Link from "next/link";
-import { loadSpace, manifest, spaceSlugs } from "@/lib/corpus";
+import { manifest } from "@/lib/corpus";
+import { Math } from "./components/math";
+
+const EXAMPLES = [
+  { slug: "torus-2", tex: "T^{2}" },
+  { slug: "sphere-0", tex: "S^{0}" },
+  { slug: "real-projective-space-4", tex: "\\mathbb{R}P^{4}" },
+  { slug: "four-manifold-k3", tex: "K3" },
+];
 
 export default function Home() {
   const data = manifest();
-  const spaces = spaceSlugs().map(loadSpace);
-  const steenrod = spaces.reduce((n, s) => n + Object.keys(s.steenrod).length, 0);
-  const operations = spaces.reduce(
-    (n, s) => n + Object.values(s.steenrod).reduce((m, r) => m + r.operations.length, 0),
-    0,
-  );
-
   return (
-    <main>
-      <p className="tag">Atlas</p>
-      <h1>Homology, cohomology and Steenrod operations</h1>
+    <main className="wrap page">
+      <p className="kicker">A topology reference</p>
+      <h1>Homology Atlas</h1>
       <p className="lede">
-        {data.counts.spaces} spaces, each with its ordinary homology and cohomology
-        over seven coefficient theories, the cup-product ring, and its Steenrod
-        module at the primes computed. Every value is a computed record, not a
-        summary.
+        A reference for the homology and cohomology of topological spaces. Compare
+        coefficients, inspect cohomology rings and cup products, read Steenrod
+        operations, and follow each result to its computation and provenance.
       </p>
 
-      <div className="grid">
-        <div>
-          <h3>Spaces</h3>
-          <p className="mono">{data.counts.spaces}</p>
-        </div>
-        <div>
-          <h3>Theory records</h3>
-          <p className="mono">{data.counts.theories}</p>
-        </div>
-        <div>
-          <h3>Steenrod modules</h3>
-          <p className="mono">{steenrod}</p>
-        </div>
-        <div>
-          <h3>Operations</h3>
-          <p className="mono">{operations.toLocaleString("en-GB")}</p>
-        </div>
+      <p style={{ marginTop: "1.4rem" }}>
+        <Link className="button" href="/spaces/">
+          Browse spaces
+        </Link>
+      </p>
+
+      <h2>Examples</h2>
+      <div className="chips">
+        {EXAMPLES.map((example) => (
+          <Link key={example.slug} className="chip" href={`/spaces/${example.slug}/`}>
+            <Math tex={example.tex} />
+          </Link>
+        ))}
       </div>
 
       <p className="small muted">
-        Upstream commit <code>{data.source.commit.slice(0, 12)}</code>.{" "}
-        {data.counts.matched_by_hash} spaces matched by facet hash,{" "}
-        {data.counts.matched_by_name} by reviewed name.
+        {data.counts.spaces} spaces · {data.counts.theories} theory records ·{" "}
+        {data.families.filter((f) => f.id !== "point").length} families. Unavailable and withheld results remain
+        explicitly labelled; absence is never presented as zero.
       </p>
-
-      <h2>Spaces</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Space</th>
-            <th>Type</th>
-            <th>Class</th>
-            <th className="num">Theories</th>
-            <th className="num">Primes</th>
-          </tr>
-        </thead>
-        <tbody>
-          {spaces.map((space) => (
-            <tr key={space.id}>
-              <td>
-                <Link href={`/spaces/${space.slug}/`}>{space.name}</Link>
-              </td>
-              <td className="muted">{space.topological_type ?? "—"}</td>
-              <td className="muted">{space.kind}</td>
-              <td className="num">{Object.keys(space.theories).length}</td>
-              <td className="num">{Object.keys(space.steenrod).length}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
     </main>
   );
 }

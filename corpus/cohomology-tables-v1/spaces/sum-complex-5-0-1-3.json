@@ -1,4 +1,7 @@
 {
+ "aliases": [
+  "SumComplex(5,[0,1,3])"
+ ],
  "catalogue_source": "dist/atlas.html",
  "citations": [
   {
@@ -44,9 +47,13 @@
   "kind": "complete_finite_cw",
   "upper_vanishing_starts_at": 3
  },
+ "dimension": 2,
+ "family": "combinatorial_complex",
+ "family_label": "Combinatorial complexes",
  "id": "sum_complex:5:0-1-3",
  "kind": "finite",
  "name": "Sum complex on five vertices",
+ "name_tex": "X_{5}(0,1,3)",
  "schema_version": "homology-db.corpus-space/1",
  "slug": "sum-complex-5-0-1-3",
  "steenrod": {
@@ -306,6 +313,12 @@
    "wu": "not_applicable"
   }
  },
+ "summary": "Complexes built from combinatorial data rather than geometry: chessboard, matching and Hom complexes, a sum complex, a random 2-complex, and the Hadamard torsion complexes whose first homology is a product of cyclic 2-groups.",
+ "tags": [
+  "chromatic_gateway",
+  "combinatorial",
+  "finite_cw"
+ ],
  "theories": {
   "HF_11": {
    "cohomology": {

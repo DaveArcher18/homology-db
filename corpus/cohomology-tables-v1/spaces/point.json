@@ -1,4 +1,9 @@
 {
+ "aliases": [
+  "*",
+  "contractible point",
+  "pt"
+ ],
  "catalogue_source": "dist/atlas.html",
  "citations": [
   {
@@ -20,9 +25,13 @@
   "kind": "complete_finite_cw",
   "upper_vanishing_starts_at": 1
  },
+ "dimension": 0,
+ "family": "point",
+ "family_label": "Point",
  "id": "point",
  "kind": "finite",
  "name": "Point",
+ "name_tex": "\\ast",
  "schema_version": "homology-db.corpus-space/1",
  "slug": "point",
  "steenrod": {
@@ -176,6 +185,14 @@
    "wu": "not_applicable"
   }
  },
+ "summary": "The terminal one-cell CW complex and zero-dimensional calibration object.",
+ "tags": [
+  "calibration",
+  "chromatic_gateway",
+  "contractible",
+  "finite_cw",
+  "torsion_free"
+ ],
  "theories": {
   "HF_11": {
    "cohomology": {

@@ -1,4 +1,8 @@
 {
+ "aliases": [
+  "L(6,1)",
+  "L^3(6;1,1)"
+ ],
  "catalogue_source": "dist/atlas.html",
  "citations": [
   {
@@ -20,9 +24,13 @@
   "kind": "complete_finite_cw",
   "upper_vanishing_starts_at": 4
  },
+ "dimension": 3,
+ "family": "lens_space",
+ "family_label": "Lens spaces",
  "id": "lens:6:3:1-1",
  "kind": "finite",
  "name": "Lens space L^3(6;1,1)",
+ "name_tex": "L^{3}(6;1,1)",
  "schema_version": "homology-db.corpus-space/1",
  "slug": "lens-6-3-1-1",
  "steenrod": {
@@ -426,6 +434,16 @@
    "wu": "not_applicable"
   }
  },
+ "summary": "Weighted odd-dimensional cyclic sphere quotients with explicit primary torsion and identity-sensitive weights.",
+ "tags": [
+  "2_primary",
+  "3_primary",
+  "bcp_skeleton",
+  "chromatic_gateway",
+  "finite_cw",
+  "torsion",
+  "weighted_quotient"
+ ],
  "theories": {
   "HF_11": {
    "cohomology": {

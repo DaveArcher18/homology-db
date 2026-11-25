@@ -1,4 +1,5 @@
 {
+ "aliases": [],
  "catalogue_source": "dist/atlas.html",
  "citations": [
   {
@@ -58,9 +59,13 @@
   "kind": "complete_finite_cw",
   "upper_vanishing_starts_at": 4
  },
+ "dimension": 3,
+ "family": "prism_polyhedral_3manifold",
+ "family_label": "Prism and polyhedral 3-manifolds",
  "id": "polyhedral:octahedron-space",
  "kind": "finite",
  "name": "Octahedron space",
+ "name_tex": "\\mathrm{octahedron\\ space}",
  "schema_version": "homology-db.corpus-space/1",
  "slug": "polyhedral-octahedron-space",
  "steenrod": {
@@ -435,6 +440,14 @@
    "wu": "not_applicable"
   }
  },
+ "summary": "Spherical 3-manifolds other than the lens spaces: quotients of the 3-sphere by binary dihedral and binary polyhedral groups. The lens spaces, RP^3, S^3 and the Poincare sphere are the spherical quotients recorded elsewhere.",
+ "tags": [
+  "chromatic_gateway",
+  "closed_3manifold",
+  "finite_cw",
+  "spherical_geometry",
+  "torsion"
+ ],
  "theories": {
   "HF_11": {
    "cohomology": {

@@ -192,9 +192,16 @@ def main() -> int:
     arguments = parser.parse_args()
 
     records_directory = arguments.gabriel / "records"
-    catalogue = {
-        space["id"]: space
-        for space in read_atlas(arguments.atlas)["conceptual_spaces"]
+    atlas = read_atlas(arguments.atlas)
+    catalogue = {space["id"]: space for space in atlas["conceptual_spaces"]}
+    section_labels = {
+        section["id"]: (
+            section["label"]
+            .replace("^2", "²")
+            .replace("^3", "³")
+            .replace(" x ", " × ")
+        )
+        for section in atlas.get("sections", [])
     }
 
     rings: dict[str, dict[str, Any]] = {}
@@ -244,9 +251,13 @@ def main() -> int:
         catalogue[space_id] = {
             "id": space_id,
             "slug": f"n{genus}-xs1",
-            "name": {"plain": label},
+            "name": {"plain": label.replace(" x S^1", " × S¹"),
+                     "tex": label.replace(" x S^1", r" \times S^{1}")},
             "models": [],
             "citations": [],
+            # Not in the catalogue: placed in the closed 4-manifolds family by us.
+            "taxonomy": {"family": "four_manifold", "tags": ["derived"]},
+            "properties": [{"key": "dimension", "label": "dimension", "value": 4}],
         }
         by_name[space_id] = label
         catalogue_source[space_id] = "derived_from_upstream"
@@ -263,6 +274,7 @@ def main() -> int:
 
     emitted = 0
     missing: list[str] = []
+    family_counts: dict[str, int] = {}
     for space_id, space in catalogue.items():
         label = by_hash.get(space_id) or by_name.get(space_id)
         if label is None:
@@ -279,6 +291,7 @@ def main() -> int:
             "id": space_id,
             "slug": slug,
             "name": (space.get("name") or {}).get("plain") or space_id,
+            "name_tex": (space.get("name") or {}).get("tex"),
             "kind": "finite" if not space.get("infinite_finite_type") else "infinite",
             "catalogue_source": catalogue_source[space_id],
             "topological_type": sample.get("topological_type"),
@@ -290,6 +303,21 @@ def main() -> int:
             },
             "coverage": space.get("homology_coverage"),
             "citations": space.get("citations", []),
+            "summary": space.get("summary"),
+            "aliases": space.get("aliases", []),
+            "family": (space.get("taxonomy") or {}).get("family"),
+            "family_label": section_labels.get(
+                (space.get("taxonomy") or {}).get("family") or "", None
+            ),
+            "tags": (space.get("taxonomy") or {}).get("tags", []),
+            "dimension": next(
+                (
+                    prop.get("value")
+                    for prop in space.get("properties", [])
+                    if prop.get("key") == "dimension"
+                ),
+                None,
+            ),
             "theories": {},
             "steenrod": {},
         }
@@ -371,6 +399,9 @@ def main() -> int:
             if criterion:
                 criteria[digest(criterion)] = criterion
 
+        if document["family"]:
+            family_counts[document["family"]] = family_counts.get(document["family"], 0) + 1
+
         (spaces_directory / f"{slug}.json").write_text(
             json.dumps(document, sort_keys=True, indent=1) + "\n", encoding="utf-8"
         )
@@ -400,6 +431,14 @@ def main() -> int:
         "unmatched_upstream": unmatched_upstream,
         "unmatched_catalogue": sorted(missing),
         "name_map": NAME_MAP,
+        "families": [
+            {
+                "id": family_id,
+                "label": section_labels.get(family_id, family_id.replace("_", " ")),
+                "count": count,
+            }
+            for family_id, count in sorted(family_counts.items(), key=lambda item: -item[1])
+        ],
         "methods": methods,
         "criteria": criteria,
     }

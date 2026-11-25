@@ -1,4 +1,7 @@
 {
+ "aliases": [
+  "RP^4#11(S^2xS^2)"
+ ],
  "catalogue_source": "dist/atlas.html",
  "citations": [
   {
@@ -44,9 +47,13 @@
   "kind": "complete_finite_cw",
   "upper_vanishing_starts_at": 5
  },
+ "dimension": 4,
+ "family": "four_manifold",
+ "family_label": "Closed 4-manifolds",
  "id": "four_manifold:rp4-sum-11-s2xs2",
  "kind": "finite",
  "name": "Connected sum RP^4 # 11(S^2 x S^2)",
+ "name_tex": "\\mathbb{R}P^{4}\\#11(S^{2}\\times S^{2})",
  "schema_version": "homology-db.corpus-space/1",
  "slug": "four-manifold-rp4-sum-11-s2xs2",
  "steenrod": {
@@ -1736,6 +1743,14 @@
    "wu": "not_applicable"
   }
  },
+ "summary": "Closed 4-manifolds, most of them connected sums. The cup product H^2 x H^2 -> H^4 is the intersection form, and it is the only thing separating several of these.",
+ "tags": [
+  "chromatic_gateway",
+  "closed_4manifold",
+  "connected_sum",
+  "finite_cw",
+  "intersection_form"
+ ],
  "theories": {
   "HF_11": {
    "cohomology": {

@@ -1,4 +1,8 @@
 {
+ "aliases": [
+  "connected sum of 4 projective planes",
+  "N_4"
+ ],
  "catalogue_source": "dist/atlas.html",
  "citations": [
   {
@@ -20,9 +24,13 @@
   "kind": "complete_finite_cw",
   "upper_vanishing_starts_at": 3
  },
+ "dimension": 2,
+ "family": "surface",
+ "family_label": "Surfaces",
  "id": "nonorientable_surface:4",
  "kind": "finite",
  "name": "Genus-4 nonorientable surface",
+ "name_tex": "N_{4}",
  "schema_version": "homology-db.corpus-space/1",
  "slug": "nonorientable-surface-4",
  "steenrod": {
@@ -479,6 +487,16 @@
    "wu": "not_applicable"
   }
  },
+ "summary": "Closed surfaces, classified by orientability and genus: each is a connected sum of tori or of projective planes, with a vanishing degree-two boundary in the orientable case and a single order-two class otherwise.",
+ "tags": [
+  "2_primary",
+  "chromatic_gateway",
+  "connected_sum",
+  "finite_cw",
+  "nonorientable",
+  "surface",
+  "torsion"
+ ],
  "theories": {
   "HF_11": {
    "cohomology": {

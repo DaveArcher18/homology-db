@@ -1,4 +1,9 @@
 {
+ "aliases": [
+  "M(11,2)",
+  "M(Z/11,2)",
+  "P^3(11)"
+ ],
  "catalogue_source": "dist/atlas.html",
  "citations": [
   {
@@ -32,9 +37,13 @@
   "kind": "complete_finite_cw",
   "upper_vanishing_starts_at": 4
  },
+ "dimension": 3,
+ "family": "moore_space",
+ "family_label": "Moore spaces",
  "id": "moore:11:2",
  "kind": "finite",
  "name": "Moore space M(Z/11,2)",
+ "name_tex": "M(\\mathbb{Z}/11,2)",
  "schema_version": "homology-db.corpus-space/1",
  "slug": "moore-11-2",
  "steenrod": {
@@ -355,6 +364,15 @@
    "wu": "not_applicable"
   }
  },
+ "summary": "Degree-m two-cell cofibers isolate torsion at chosen primes, prime powers, and degrees. M(Z/11,2) is the one space in the atlas whose F11 cohomology differs from its rational cohomology.",
+ "tags": [
+  "11_primary",
+  "chromatic_gateway",
+  "finite_cw",
+  "moore",
+  "torsion",
+  "v0_input"
+ ],
  "theories": {
   "HF_11": {
    "cohomology": {

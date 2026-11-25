@@ -66,6 +66,13 @@ export type Space = {
   name: string;
   kind: "finite" | "infinite";
   topological_type: string | null;
+  name_tex: string | null;
+  summary: string | null;
+  aliases: string[];
+  family: string | null;
+  family_label: string | null;
+  tags: string[];
+  dimension: number | null;
   catalogue_source: string;
   upstream: {
     label: string;
@@ -92,6 +99,8 @@ export type Space = {
   steenrod: Record<string, SteenrodRecord>;
 };
 
+export type Family = { id: string; label: string; count: number };
+
 export type Manifest = {
   schema_version: string;
   source: { repository: string; commit: string; license: string; catalogue: string; catalogue_sha256: string };
@@ -100,6 +109,20 @@ export type Manifest = {
   unmatched_catalogue: string[];
   methods: Record<string, string>;
   criteria: Record<string, string>;
+  families: Family[];
+};
+
+export type SpaceSummary = {
+  slug: string;
+  id: string;
+  name: string;
+  name_tex: string | null;
+  family: string | null;
+  family_label: string | null;
+  aliases: string[];
+  kind: string;
+  topological_type: string | null;
+  dimension: number | null;
 };
 
 let manifestCache: Manifest | null = null;
@@ -129,8 +152,20 @@ export function loadSpace(slug: string): Space {
   return space;
 }
 
-export function theoryLabel(theoryId: string): string {
-  if (theoryId === "HZ") return "Z";
-  if (theoryId === "HQ") return "Q";
-  return `F${theoryId.slice(3)}`;
+export function spaceIndex(): SpaceSummary[] {
+  return spaceSlugs().map((slug) => {
+    const space = loadSpace(slug);
+    return {
+      slug,
+      id: space.id,
+      name: space.name,
+      name_tex: space.name_tex ?? null,
+      family: space.family ?? null,
+      family_label: space.family_label ?? null,
+      aliases: space.aliases ?? [],
+      kind: space.kind,
+      topological_type: space.topological_type,
+      dimension: space.dimension ?? null,
+    };
+  });
 }

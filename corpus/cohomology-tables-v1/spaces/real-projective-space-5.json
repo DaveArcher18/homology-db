@@ -1,4 +1,7 @@
 {
+ "aliases": [
+  "RP5"
+ ],
  "catalogue_source": "dist/atlas.html",
  "citations": [
   {
@@ -32,9 +35,13 @@
   "kind": "complete_finite_cw",
   "upper_vanishing_starts_at": 6
  },
+ "dimension": 5,
+ "family": "real_projective_space",
+ "family_label": "Real projective spaces",
  "id": "real_projective_space:5",
  "kind": "finite",
  "name": "Real projective space RP^5",
+ "name_tex": "\\mathbb{R}P^{5}",
  "schema_version": "homology-db.corpus-space/1",
  "slug": "real-projective-space-5",
  "steenrod": {
@@ -620,6 +627,15 @@
    "wu": "not_applicable"
   }
  },
+ "summary": "Finite skeleta of BC_2 with one cell in every degree and visible 2-primary torsion.",
+ "tags": [
+  "2_primary",
+  "bc2_skeleton",
+  "chromatic_gateway",
+  "finite_cw",
+  "projective",
+  "torsion"
+ ],
  "theories": {
   "HF_11": {
    "cohomology": {

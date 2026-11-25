@@ -1,4 +1,8 @@
 {
+ "aliases": [
+  "T^2",
+  "torus"
+ ],
  "catalogue_source": "dist/atlas.html",
  "citations": [
   {
@@ -20,9 +24,13 @@
   "kind": "complete_finite_cw",
   "upper_vanishing_starts_at": 3
  },
+ "dimension": 2,
+ "family": "surface",
+ "family_label": "Surfaces",
  "id": "torus:2",
  "kind": "finite",
  "name": "2-torus T^2",
+ "name_tex": "T^{2}",
  "schema_version": "homology-db.corpus-space/1",
  "slug": "torus-2",
  "steenrod": {
@@ -435,6 +443,14 @@
    "wu": "not_applicable"
   }
  },
+ "summary": "Closed surfaces, classified by orientability and genus: each is a connected sum of tori or of projective planes, with a vanishing degree-two boundary in the orientable case and a single order-two class otherwise.",
+ "tags": [
+  "chromatic_gateway",
+  "finite_cw",
+  "orientable",
+  "surface",
+  "torsion_free"
+ ],
  "theories": {
   "HF_11": {
    "cohomology": {

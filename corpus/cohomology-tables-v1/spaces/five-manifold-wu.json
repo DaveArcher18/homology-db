@@ -1,4 +1,7 @@
 {
+ "aliases": [
+  "Wu manifold"
+ ],
  "catalogue_source": "dist/atlas.html",
  "citations": [
   {
@@ -44,9 +47,13 @@
   "kind": "complete_finite_cw",
   "upper_vanishing_starts_at": 6
  },
+ "dimension": 5,
+ "family": "five_manifold",
+ "family_label": "Closed 5-manifolds",
  "id": "five_manifold:wu",
  "kind": "finite",
  "name": "Wu manifold SU(3)/SO(3)",
+ "name_tex": "\\mathrm{Wu}",
  "schema_version": "homology-db.corpus-space/1",
  "slug": "five-manifold-wu",
  "steenrod": {
@@ -600,6 +607,14 @@
    "wu": "not_applicable"
   }
  },
+ "summary": "Closed 5-manifolds: two products and the Wu manifold SU(3)/SO(3), the standard example of a non-spin five-dimensional manifold.",
+ "tags": [
+  "2_primary",
+  "chromatic_gateway",
+  "closed_5manifold",
+  "finite_cw",
+  "torsion"
+ ],
  "theories": {
   "HF_11": {
    "cohomology": {
