@@ -102,6 +102,17 @@ def load_space(connection: sqlite3.Connection, document: dict[str, Any], stats: 
     coverage = document.get("coverage") or {}
     through = coverage.get("computed_through_degree")
     above = coverage.get("upper_vanishing_starts_at")
+    if through is None:
+        # A space derived from the upstream rather than the catalogue has no
+        # catalogue coverage block; its window is the degrees it reports.
+        degrees = [
+            entry["degree"]
+            for section in document["theories"].values()
+            for entry in (section.get("homology") or {}).get("degrees", [])
+        ]
+        if degrees:
+            through = max(degrees)
+            above = through + 1
 
     def claim(theory_id: str, variant: str, aspect: str) -> None:
         if through is None or above is None:

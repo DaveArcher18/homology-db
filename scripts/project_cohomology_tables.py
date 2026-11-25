@@ -230,6 +230,27 @@ def main() -> int:
         elif space_id in NAME_MAP:
             by_name[space_id] = NAME_MAP[space_id]
 
+    # Four upstream spaces are outside the curated catalogue: products of the
+    # non-orientable surfaces N_7..N_10 with a circle. They are added here, marked
+    # as derived, so the corpus carries every space the upstream computes.
+    catalogue_source = {space_id: "dist/atlas.html" for space_id in catalogue}
+    used = set(by_hash.values()) | set(by_name.values())
+    for label in sorted(set(rings) - used):
+        match = re.fullmatch(r"N_(\d+) x S\^1", label)
+        if not match:
+            continue
+        genus = match.group(1)
+        space_id = f"nonorientable_surface:{genus}:xs1"
+        catalogue[space_id] = {
+            "id": space_id,
+            "slug": f"n{genus}-xs1",
+            "name": {"plain": label},
+            "models": [],
+            "citations": [],
+        }
+        by_name[space_id] = label
+        catalogue_source[space_id] = "derived_from_upstream"
+
     used = set(by_hash.values()) | set(by_name.values())
     unmatched_upstream = sorted(set(rings) - used)
 
@@ -259,6 +280,7 @@ def main() -> int:
             "slug": slug,
             "name": (space.get("name") or {}).get("plain") or space_id,
             "kind": "finite" if not space.get("infinite_finite_type") else "infinite",
+            "catalogue_source": catalogue_source[space_id],
             "topological_type": sample.get("topological_type"),
             "upstream": {
                 "label": label,
