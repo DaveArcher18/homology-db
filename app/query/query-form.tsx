@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
+import { presentationToHtml } from "@/lib/tex";
 
 type Result = { id: string; name: string; kind: string };
 
@@ -233,7 +234,12 @@ export function QueryForm({ slugs }: { slugs: Record<string, string> }) {
                     <tr key={result.id}>
                       <td>
                         <Link href={`/spaces/${slugFor(result.id, slugs)}/`}>
-                          {result.name}
+                          <span
+                            className="math"
+                            dangerouslySetInnerHTML={{
+                              __html: presentationToHtml(result.name),
+                            }}
+                          />
                         </Link>
                       </td>
                       <td className="muted">{result.kind}</td>
