@@ -1,0 +1,136 @@
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+
+/** The corpus is the display source. D1 is only consulted for structured queries. */
+const ROOT = join(process.cwd(), "corpus", "cohomology-tables-v1");
+
+export type GroupRow = {
+  degree: number;
+  group: string;
+  rank: number;
+  torsion: string[];
+};
+
+export type Theory = {
+  provenance?: string;
+  homology?: { euler_characteristic: number | null; degrees: GroupRow[] };
+  cohomology?: { complete: boolean | null; degrees: { degree: number; classes: string[] }[] };
+  ring?: {
+    presentation: string | null;
+    algebra_generators: { degree: number; label: string; order: string }[];
+    relations: string[];
+    /** [a_degree, a_index, b_degree, b_index, coefficients] */
+    products: [number, number, number, number, string[]][];
+  };
+};
+
+export type Operation = [
+  op: string,
+  k: number | null,
+  source_degree: number,
+  source_index: number,
+  image_degree: number,
+  coefficients: string[],
+];
+
+export type SteenrodRecord = {
+  status: string;
+  closed_manifold: boolean | null;
+  method_sha256: string | null;
+  checks: { pass: number; fail: number; not_applicable: number };
+  slots: {
+    op: string;
+    k: number | null;
+    degree: number;
+    image_degree: number;
+    status: string;
+    reason?: string;
+  }[];
+  operations: Operation[];
+  wu: { degree: number; coefficients: string[] }[] | "not_applicable" | null;
+  stiefel_whitney: { degree: number; coefficients: string[] }[] | "not_applicable" | null;
+  provenance: {
+    date?: string;
+    fpkernel_version?: string;
+    julia_version?: string;
+    git_commit?: string;
+    git_dirty?: boolean;
+  };
+  upstream_hashes: { ring: string | null; homology: string | null };
+};
+
+export type Space = {
+  schema_version: string;
+  id: string;
+  slug: string;
+  name: string;
+  kind: "finite" | "infinite";
+  topological_type: string | null;
+  catalogue_source: string;
+  upstream: {
+    label: string;
+    match: string;
+    complex: { facets_sha256?: string | null; dimension?: number | null; f_vector?: number[] | null };
+    source?: unknown;
+  };
+  coverage: {
+    computed_through_degree?: number;
+    upper_vanishing_starts_at?: number;
+    kind?: string;
+    detail?: string;
+  } | null;
+  citations: {
+    id: string;
+    title: string;
+    authors?: string[];
+    year?: number;
+    url?: string;
+    role?: string;
+    locator?: string;
+  }[];
+  theories: Record<string, Theory>;
+  steenrod: Record<string, SteenrodRecord>;
+};
+
+export type Manifest = {
+  schema_version: string;
+  source: { repository: string; commit: string; license: string; catalogue: string; catalogue_sha256: string };
+  counts: { spaces: number; matched_by_hash: number; matched_by_name: number; theories: number };
+  unmatched_upstream: string[];
+  unmatched_catalogue: string[];
+  methods: Record<string, string>;
+  criteria: Record<string, string>;
+};
+
+let manifestCache: Manifest | null = null;
+let slugCache: string[] | null = null;
+const spaceCache = new Map<string, Space>();
+
+export function manifest(): Manifest {
+  manifestCache ??= JSON.parse(readFileSync(join(ROOT, "manifest.json"), "utf8")) as Manifest;
+  return manifestCache;
+}
+
+export function spaceSlugs(): string[] {
+  slugCache ??= readdirSync(join(ROOT, "spaces"))
+    .filter((name) => name.endsWith(".json"))
+    .map((name) => name.slice(0, -".json".length))
+    .sort();
+  return slugCache;
+}
+
+export function loadSpace(slug: string): Space {
+  const cached = spaceCache.get(slug);
+  if (cached) return cached;
+  const space = JSON.parse(
+    readFileSync(join(ROOT, "spaces", `${slug}.json`), "utf8"),
+  ) as Space;
+  spaceCache.set(slug, space);
+  return space;
+}
+
+export function theoryLabel(theoryId: string): string {
+  if (theoryId === "HZ") return "Z";
+  if (theoryId === "HQ") return "Q";
+  return `F${theoryId.slice(3)}`;
+}

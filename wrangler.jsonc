@@ -1,7 +1,11 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "homology-db",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-11-25",
+  "assets": {
+    "directory": "./out"
+  },
   "d1_databases": [
     {
       "binding": "DB",
