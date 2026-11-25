@@ -105,10 +105,26 @@ Three levels of fidelity:
 6. **Query** — form over the Worker's filter grammar, results as space cards.
 7. **Cleanup** — delete `dist/atlas.html`, `static_atlas/` remnants, `spikes/`.
 
-## Questions
+## Decisions (2026-11-25)
 
-1. Faithful port (1) or restyle (2)?
-2. Restore the 18 browse families, or drop them as old taxonomy?
-3. Keep the unicode math renderer, or add KaTeX at build time?
-4. Coefficient selector as a client-side switch (all seven theories are already in
-   the page), or keep the current "all theories stacked" layout?
+1. **Faithful port**, best effort. Tokens, type scale, shell, hero, coefficient
+   selector, side-by-side tables, collapsibles, family cards, search, theme toggle.
+2. **Families: corpus only (option A).** `family`, `family_label`, `tags` live in the
+   corpus and are rendered statically. They are not in D1, so the query UI cannot
+   filter by family. Revisit (option C, `families` + `space_families`) when a query
+   needs it.
+3. **Unicode math**, as the old page did: `data-tex` in the corpus, converted at
+   build time to unicode and `<sup>`/`<sub>`, with the plain form as `aria-label`.
+   KaTeX is a future option if fractions or big operators appear.
+4. **Coefficient selector**, client-side over data already in the page. No queries.
+
+## What the port cannot recover
+
+The old hero sentence ("ℝP⁴ is the space of real lines through the origin in real
+5-dimensional space") was **generated** by the deleted pipeline from per-family
+templates. It is not in the atlas data and not in the corpus. The page shows the
+atlas `summary` field instead, which is a different sentence. Recovering the old
+text means writing family description templates — new work, not a port.
+
+Families are 19 in the corpus; the browse grid shows 18, excluding the `point`
+singleton, matching the old page.
