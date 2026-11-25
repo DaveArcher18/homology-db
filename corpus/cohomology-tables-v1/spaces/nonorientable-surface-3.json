@@ -1,0 +1,1403 @@
+{
+ "citations": [
+  {
+   "authors": [
+    "Allen Hatcher"
+   ],
+   "id": "hatcher-at",
+   "locator": "Example 2.37, p. 141, the closed nonorientable surface of genus g and its cellular chain complex",
+   "role": "model_and_homology",
+   "source_kind": "author_owned_text",
+   "title": "Algebraic Topology",
+   "url": "https://pi.math.cornell.edu/~hatcher/AT/AT.pdf",
+   "year": 2002
+  }
+ ],
+ "coverage": {
+  "computed_through_degree": 2,
+  "detail": "Complete for this finite CW space; zero above degree 2.",
+  "kind": "complete_finite_cw",
+  "upper_vanishing_starts_at": 3
+ },
+ "id": "nonorientable_surface:3",
+ "kind": "finite",
+ "name": "Genus-3 nonorientable surface",
+ "schema_version": "homology-db.corpus-space/1",
+ "slug": "nonorientable-surface-3",
+ "steenrod": {
+  "11": {
+   "checks": {
+    "fail": 0,
+    "not_applicable": 4,
+    "pass": 1
+   },
+   "closed_manifold": null,
+   "criterion_sha256": null,
+   "method_sha256": "abc8c2e2d0c4c208ce2a9618cf2c94c99baf339a36f5c22c66a381bd8e38068f",
+   "operations": [
+    [
+     "beta",
+     null,
+     0,
+     1,
+     1,
+     [
+      "0",
+      "0"
+     ]
+    ],
+    [
+     "beta",
+     null,
+     1,
+     1,
+     2,
+     []
+    ],
+    [
+     "beta",
+     null,
+     1,
+     2,
+     2,
+     []
+    ]
+   ],
+   "provenance": {
+    "date": "2026-11-19",
+    "fpkernel_version": "1.0.0",
+    "generator": "scripts/export_steenrod.jl",
+    "git_commit": "b82b470c67563b477045e856dbf5d0ca4d91a9bb",
+    "git_dirty": false,
+    "julia_version": "1.12.7"
+   },
+   "slots": [
+    {
+     "degree": 0,
+     "image_degree": 1,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 1,
+     "image_degree": 2,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    }
+   ],
+   "status": "computed",
+   "stiefel_whitney": "not_applicable",
+   "upstream_hashes": {
+    "homology": "baa6b67a4ab93be3c9968d525e287aebfbf1b0e425e6ab9ee92335c9360b6355",
+    "ring": "d8c6e1c6454f730e9bf3bd9dacfe71a651384db1d39efae3ddc6ef869f8c6c5f"
+   },
+   "wu": "not_applicable"
+  },
+  "2": {
+   "checks": {
+    "fail": 0,
+    "not_applicable": 4,
+    "pass": 7
+   },
+   "closed_manifold": true,
+   "criterion_sha256": "e8951a44070c4237851fa8c9f0db70ddd7bf1ffc31b1325e2ef2c6c73f8f02fd",
+   "method_sha256": "6396c3c3e2db60e06914dc496a54c72635e160c7f47803a719f111263f55580e",
+   "operations": [
+    [
+     "Sq",
+     1,
+     1,
+     1,
+     2,
+     [
+      "1"
+     ]
+    ],
+    [
+     "Sq",
+     1,
+     1,
+     2,
+     2,
+     [
+      "1"
+     ]
+    ],
+    [
+     "Sq",
+     1,
+     1,
+     3,
+     2,
+     [
+      "1"
+     ]
+    ]
+   ],
+   "provenance": {
+    "date": "2026-11-19",
+    "fpkernel_version": "1.0.0",
+    "generator": "scripts/export_steenrod.jl",
+    "git_commit": "b82b470c67563b477045e856dbf5d0ca4d91a9bb",
+    "git_dirty": false,
+    "julia_version": "1.12.7"
+   },
+   "slots": [
+    {
+     "degree": 0,
+     "image_degree": 1,
+     "k": 1,
+     "op": "Sq",
+     "reason": "instability: Sq^k x = 0 for k > |x|",
+     "status": "zero_by_degree"
+    },
+    {
+     "degree": 1,
+     "image_degree": 2,
+     "k": 1,
+     "op": "Sq",
+     "status": "computed"
+    },
+    {
+     "degree": 0,
+     "image_degree": 2,
+     "k": 2,
+     "op": "Sq",
+     "reason": "instability: Sq^k x = 0 for k > |x|",
+     "status": "zero_by_degree"
+    }
+   ],
+   "status": "computed",
+   "stiefel_whitney": [
+    {
+     "coefficients": [
+      "1"
+     ],
+     "degree": 0
+    },
+    {
+     "coefficients": [
+      "1",
+      "1",
+      "1"
+     ],
+     "degree": 1
+    },
+    {
+     "coefficients": [
+      "1"
+     ],
+     "degree": 2
+    }
+   ],
+   "upstream_hashes": {
+    "homology": "baa6b67a4ab93be3c9968d525e287aebfbf1b0e425e6ab9ee92335c9360b6355",
+    "ring": "862fab2b7f20612da6578b5b98a6beef96df6f54a18f910a00342aa8a4362965"
+   },
+   "wu": [
+    {
+     "coefficients": [
+      "1"
+     ],
+     "degree": 0
+    },
+    {
+     "coefficients": [
+      "1",
+      "1",
+      "1"
+     ],
+     "degree": 1
+    },
+    {
+     "coefficients": [
+      "0"
+     ],
+     "degree": 2
+    }
+   ]
+  },
+  "3": {
+   "checks": {
+    "fail": 0,
+    "not_applicable": 4,
+    "pass": 1
+   },
+   "closed_manifold": null,
+   "criterion_sha256": null,
+   "method_sha256": "abc8c2e2d0c4c208ce2a9618cf2c94c99baf339a36f5c22c66a381bd8e38068f",
+   "operations": [
+    [
+     "beta",
+     null,
+     0,
+     1,
+     1,
+     [
+      "0",
+      "0"
+     ]
+    ],
+    [
+     "beta",
+     null,
+     1,
+     1,
+     2,
+     []
+    ],
+    [
+     "beta",
+     null,
+     1,
+     2,
+     2,
+     []
+    ]
+   ],
+   "provenance": {
+    "date": "2026-11-19",
+    "fpkernel_version": "1.0.0",
+    "generator": "scripts/export_steenrod.jl",
+    "git_commit": "b82b470c67563b477045e856dbf5d0ca4d91a9bb",
+    "git_dirty": false,
+    "julia_version": "1.12.7"
+   },
+   "slots": [
+    {
+     "degree": 0,
+     "image_degree": 1,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 1,
+     "image_degree": 2,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    }
+   ],
+   "status": "computed",
+   "stiefel_whitney": "not_applicable",
+   "upstream_hashes": {
+    "homology": "baa6b67a4ab93be3c9968d525e287aebfbf1b0e425e6ab9ee92335c9360b6355",
+    "ring": "83b20abf988a07bd2a656148edaf6b6159aabe8785f847d5edf8d8a0f42fbb50"
+   },
+   "wu": "not_applicable"
+  },
+  "5": {
+   "checks": {
+    "fail": 0,
+    "not_applicable": 4,
+    "pass": 1
+   },
+   "closed_manifold": null,
+   "criterion_sha256": null,
+   "method_sha256": "abc8c2e2d0c4c208ce2a9618cf2c94c99baf339a36f5c22c66a381bd8e38068f",
+   "operations": [
+    [
+     "beta",
+     null,
+     0,
+     1,
+     1,
+     [
+      "0",
+      "0"
+     ]
+    ],
+    [
+     "beta",
+     null,
+     1,
+     1,
+     2,
+     []
+    ],
+    [
+     "beta",
+     null,
+     1,
+     2,
+     2,
+     []
+    ]
+   ],
+   "provenance": {
+    "date": "2026-11-19",
+    "fpkernel_version": "1.0.0",
+    "generator": "scripts/export_steenrod.jl",
+    "git_commit": "b82b470c67563b477045e856dbf5d0ca4d91a9bb",
+    "git_dirty": false,
+    "julia_version": "1.12.7"
+   },
+   "slots": [
+    {
+     "degree": 0,
+     "image_degree": 1,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 1,
+     "image_degree": 2,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    }
+   ],
+   "status": "computed",
+   "stiefel_whitney": "not_applicable",
+   "upstream_hashes": {
+    "homology": "baa6b67a4ab93be3c9968d525e287aebfbf1b0e425e6ab9ee92335c9360b6355",
+    "ring": "b27c29800c1f8cc4d6b329b30b39f4c1503d4db2d3e3434011b4f243b9d641b8"
+   },
+   "wu": "not_applicable"
+  },
+  "7": {
+   "checks": {
+    "fail": 0,
+    "not_applicable": 4,
+    "pass": 1
+   },
+   "closed_manifold": null,
+   "criterion_sha256": null,
+   "method_sha256": "abc8c2e2d0c4c208ce2a9618cf2c94c99baf339a36f5c22c66a381bd8e38068f",
+   "operations": [
+    [
+     "beta",
+     null,
+     0,
+     1,
+     1,
+     [
+      "0",
+      "0"
+     ]
+    ],
+    [
+     "beta",
+     null,
+     1,
+     1,
+     2,
+     []
+    ],
+    [
+     "beta",
+     null,
+     1,
+     2,
+     2,
+     []
+    ]
+   ],
+   "provenance": {
+    "date": "2026-11-19",
+    "fpkernel_version": "1.0.0",
+    "generator": "scripts/export_steenrod.jl",
+    "git_commit": "b82b470c67563b477045e856dbf5d0ca4d91a9bb",
+    "git_dirty": false,
+    "julia_version": "1.12.7"
+   },
+   "slots": [
+    {
+     "degree": 0,
+     "image_degree": 1,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 1,
+     "image_degree": 2,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    }
+   ],
+   "status": "computed",
+   "stiefel_whitney": "not_applicable",
+   "upstream_hashes": {
+    "homology": "baa6b67a4ab93be3c9968d525e287aebfbf1b0e425e6ab9ee92335c9360b6355",
+    "ring": "c0785f4a4bcf463db5ef84e9372f803ec3c7a791b5b75c67dfd2bbebfe286444"
+   },
+   "wu": "not_applicable"
+  }
+ },
+ "theories": {
+  "HF_11": {
+   "cohomology": {
+    "complete": true,
+    "degrees": [
+     {
+      "basis_labels": [
+       "1"
+      ],
+      "degree": 0
+     },
+     {
+      "basis_labels": [
+       "x1_1",
+       "x1_2"
+      ],
+      "degree": 1
+     },
+     {
+      "basis_labels": [],
+      "degree": 2
+     }
+    ]
+   },
+   "homology": {
+    "degrees": [
+     {
+      "degree": 0,
+      "group": "F_11",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 1,
+      "group": "F_11^2",
+      "rank": 2,
+      "torsion": []
+     },
+     {
+      "degree": 2,
+      "group": "0",
+      "rank": 0,
+      "torsion": []
+     }
+    ],
+    "euler_characteristic": -1
+   },
+   "provenance": "Sage",
+   "ring": {
+    "generators": [
+     {
+      "degree": 1,
+      "label": "x1_1",
+      "order": "0"
+     },
+     {
+      "degree": 1,
+      "label": "x1_2",
+      "order": "0"
+     }
+    ],
+    "presentation": "F_11[x1_1,x1_2]/(x1_1*x1_2),  |x1_1| = 1, |x1_2| = 1",
+    "products": [
+     [
+      0,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      1,
+      1,
+      [
+       "1",
+       "0"
+      ]
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      [
+       "0",
+       "1"
+      ]
+     ],
+     [
+      1,
+      1,
+      0,
+      1,
+      [
+       "1",
+       "0"
+      ]
+     ],
+     [
+      1,
+      2,
+      0,
+      1,
+      [
+       "0",
+       "1"
+      ]
+     ]
+    ],
+    "relations": [
+     "x1_1*x1_2"
+    ]
+   }
+  },
+  "HF_2": {
+   "cohomology": {
+    "complete": true,
+    "degrees": [
+     {
+      "basis_labels": [
+       "1"
+      ],
+      "degree": 0
+     },
+     {
+      "basis_labels": [
+       "x1_1",
+       "x1_2",
+       "x1_3"
+      ],
+      "degree": 1
+     },
+     {
+      "basis_labels": [
+       "x2"
+      ],
+      "degree": 2
+     }
+    ]
+   },
+   "homology": {
+    "degrees": [
+     {
+      "degree": 0,
+      "group": "F_2",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 1,
+      "group": "F_2^3",
+      "rank": 3,
+      "torsion": []
+     },
+     {
+      "degree": 2,
+      "group": "F_2",
+      "rank": 1,
+      "torsion": []
+     }
+    ],
+    "euler_characteristic": -1
+   },
+   "provenance": "Sage",
+   "ring": {
+    "generators": [
+     {
+      "degree": 1,
+      "label": "x1_1",
+      "order": "0"
+     },
+     {
+      "degree": 1,
+      "label": "x1_2",
+      "order": "0"
+     },
+     {
+      "degree": 1,
+      "label": "x1_3",
+      "order": "0"
+     }
+    ],
+    "presentation": "F_2[x1_1,x1_2,x1_3]/(x1_1*x1_2, x1_1*x1_3, x1_2*x1_3, x1_3^2 + x1_1^2, x1_3^2 + x1_2^2),  |x1_1| = 1, |x1_2| = 1, |x1_3| = 1",
+    "products": [
+     [
+      0,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      1,
+      1,
+      [
+       "1",
+       "0",
+       "0"
+      ]
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      [
+       "0",
+       "1",
+       "0"
+      ]
+     ],
+     [
+      0,
+      1,
+      1,
+      3,
+      [
+       "0",
+       "0",
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      1,
+      1,
+      0,
+      1,
+      [
+       "1",
+       "0",
+       "0"
+      ]
+     ],
+     [
+      1,
+      1,
+      1,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      1,
+      2,
+      0,
+      1,
+      [
+       "0",
+       "1",
+       "0"
+      ]
+     ],
+     [
+      1,
+      2,
+      1,
+      2,
+      [
+       "1"
+      ]
+     ],
+     [
+      1,
+      3,
+      0,
+      1,
+      [
+       "0",
+       "0",
+       "1"
+      ]
+     ],
+     [
+      1,
+      3,
+      1,
+      3,
+      [
+       "1"
+      ]
+     ],
+     [
+      2,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ]
+    ],
+    "relations": [
+     "x1_1*x1_2",
+     "x1_1*x1_3",
+     "x1_2*x1_3",
+     "x1_3^2 + x1_1^2",
+     "x1_3^2 + x1_2^2"
+    ]
+   }
+  },
+  "HF_3": {
+   "cohomology": {
+    "complete": true,
+    "degrees": [
+     {
+      "basis_labels": [
+       "1"
+      ],
+      "degree": 0
+     },
+     {
+      "basis_labels": [
+       "x1_1",
+       "x1_2"
+      ],
+      "degree": 1
+     },
+     {
+      "basis_labels": [],
+      "degree": 2
+     }
+    ]
+   },
+   "homology": {
+    "degrees": [
+     {
+      "degree": 0,
+      "group": "F_3",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 1,
+      "group": "F_3^2",
+      "rank": 2,
+      "torsion": []
+     },
+     {
+      "degree": 2,
+      "group": "0",
+      "rank": 0,
+      "torsion": []
+     }
+    ],
+    "euler_characteristic": -1
+   },
+   "provenance": "Sage",
+   "ring": {
+    "generators": [
+     {
+      "degree": 1,
+      "label": "x1_1",
+      "order": "0"
+     },
+     {
+      "degree": 1,
+      "label": "x1_2",
+      "order": "0"
+     }
+    ],
+    "presentation": "F_3[x1_1,x1_2]/(x1_1*x1_2),  |x1_1| = 1, |x1_2| = 1",
+    "products": [
+     [
+      0,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      1,
+      1,
+      [
+       "1",
+       "0"
+      ]
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      [
+       "0",
+       "1"
+      ]
+     ],
+     [
+      1,
+      1,
+      0,
+      1,
+      [
+       "1",
+       "0"
+      ]
+     ],
+     [
+      1,
+      2,
+      0,
+      1,
+      [
+       "0",
+       "1"
+      ]
+     ]
+    ],
+    "relations": [
+     "x1_1*x1_2"
+    ]
+   }
+  },
+  "HF_5": {
+   "cohomology": {
+    "complete": true,
+    "degrees": [
+     {
+      "basis_labels": [
+       "1"
+      ],
+      "degree": 0
+     },
+     {
+      "basis_labels": [
+       "x1_1",
+       "x1_2"
+      ],
+      "degree": 1
+     },
+     {
+      "basis_labels": [],
+      "degree": 2
+     }
+    ]
+   },
+   "homology": {
+    "degrees": [
+     {
+      "degree": 0,
+      "group": "F_5",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 1,
+      "group": "F_5^2",
+      "rank": 2,
+      "torsion": []
+     },
+     {
+      "degree": 2,
+      "group": "0",
+      "rank": 0,
+      "torsion": []
+     }
+    ],
+    "euler_characteristic": -1
+   },
+   "provenance": "Sage",
+   "ring": {
+    "generators": [
+     {
+      "degree": 1,
+      "label": "x1_1",
+      "order": "0"
+     },
+     {
+      "degree": 1,
+      "label": "x1_2",
+      "order": "0"
+     }
+    ],
+    "presentation": "F_5[x1_1,x1_2]/(x1_1*x1_2),  |x1_1| = 1, |x1_2| = 1",
+    "products": [
+     [
+      0,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      1,
+      1,
+      [
+       "1",
+       "0"
+      ]
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      [
+       "0",
+       "1"
+      ]
+     ],
+     [
+      1,
+      1,
+      0,
+      1,
+      [
+       "1",
+       "0"
+      ]
+     ],
+     [
+      1,
+      2,
+      0,
+      1,
+      [
+       "0",
+       "1"
+      ]
+     ]
+    ],
+    "relations": [
+     "x1_1*x1_2"
+    ]
+   }
+  },
+  "HF_7": {
+   "cohomology": {
+    "complete": true,
+    "degrees": [
+     {
+      "basis_labels": [
+       "1"
+      ],
+      "degree": 0
+     },
+     {
+      "basis_labels": [
+       "x1_1",
+       "x1_2"
+      ],
+      "degree": 1
+     },
+     {
+      "basis_labels": [],
+      "degree": 2
+     }
+    ]
+   },
+   "homology": {
+    "degrees": [
+     {
+      "degree": 0,
+      "group": "F_7",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 1,
+      "group": "F_7^2",
+      "rank": 2,
+      "torsion": []
+     },
+     {
+      "degree": 2,
+      "group": "0",
+      "rank": 0,
+      "torsion": []
+     }
+    ],
+    "euler_characteristic": -1
+   },
+   "provenance": "Sage",
+   "ring": {
+    "generators": [
+     {
+      "degree": 1,
+      "label": "x1_1",
+      "order": "0"
+     },
+     {
+      "degree": 1,
+      "label": "x1_2",
+      "order": "0"
+     }
+    ],
+    "presentation": "F_7[x1_1,x1_2]/(x1_1*x1_2),  |x1_1| = 1, |x1_2| = 1",
+    "products": [
+     [
+      0,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      1,
+      1,
+      [
+       "1",
+       "0"
+      ]
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      [
+       "0",
+       "1"
+      ]
+     ],
+     [
+      1,
+      1,
+      0,
+      1,
+      [
+       "1",
+       "0"
+      ]
+     ],
+     [
+      1,
+      2,
+      0,
+      1,
+      [
+       "0",
+       "1"
+      ]
+     ]
+    ],
+    "relations": [
+     "x1_1*x1_2"
+    ]
+   }
+  },
+  "HQ": {
+   "cohomology": {
+    "complete": true,
+    "degrees": [
+     {
+      "basis_labels": [
+       "1"
+      ],
+      "degree": 0
+     },
+     {
+      "basis_labels": [
+       "x1_1",
+       "x1_2"
+      ],
+      "degree": 1
+     },
+     {
+      "basis_labels": [],
+      "degree": 2
+     }
+    ]
+   },
+   "homology": {
+    "degrees": [
+     {
+      "degree": 0,
+      "group": "Q",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 1,
+      "group": "Q^2",
+      "rank": 2,
+      "torsion": []
+     },
+     {
+      "degree": 2,
+      "group": "0",
+      "rank": 0,
+      "torsion": []
+     }
+    ],
+    "euler_characteristic": -1
+   },
+   "provenance": "Sage",
+   "ring": {
+    "generators": [
+     {
+      "degree": 1,
+      "label": "x1_1",
+      "order": "0"
+     },
+     {
+      "degree": 1,
+      "label": "x1_2",
+      "order": "0"
+     }
+    ],
+    "presentation": "Q[x1_1,x1_2]/(x1_1*x1_2),  |x1_1| = 1, |x1_2| = 1",
+    "products": [
+     [
+      0,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      1,
+      1,
+      [
+       "1",
+       "0"
+      ]
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      [
+       "0",
+       "1"
+      ]
+     ],
+     [
+      1,
+      1,
+      0,
+      1,
+      [
+       "1",
+       "0"
+      ]
+     ],
+     [
+      1,
+      2,
+      0,
+      1,
+      [
+       "0",
+       "1"
+      ]
+     ]
+    ],
+    "relations": [
+     "x1_1*x1_2"
+    ]
+   }
+  },
+  "HZ": {
+   "cohomology": {
+    "complete": true,
+    "degrees": [
+     {
+      "basis_labels": [
+       "1"
+      ],
+      "degree": 0
+     },
+     {
+      "basis_labels": [
+       "x1_1",
+       "x1_2"
+      ],
+      "degree": 1
+     },
+     {
+      "basis_labels": [
+       "x2"
+      ],
+      "degree": 2
+     }
+    ]
+   },
+   "homology": {
+    "degrees": [
+     {
+      "degree": 0,
+      "group": "Z",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 1,
+      "group": "Z^2 + Z/2",
+      "rank": 2,
+      "torsion": [
+       "2"
+      ]
+     },
+     {
+      "degree": 2,
+      "group": "0",
+      "rank": 0,
+      "torsion": []
+     }
+    ],
+    "euler_characteristic": -1
+   },
+   "provenance": "Sage",
+   "ring": {
+    "generators": [
+     {
+      "degree": 1,
+      "label": "x1_1",
+      "order": "0"
+     },
+     {
+      "degree": 1,
+      "label": "x1_2",
+      "order": "0"
+     }
+    ],
+    "presentation": "Z[x1_1,x1_2]/(2*x1_1*x1_2, x1_1^2, x1_2^2),  |x1_1| = 1, |x1_2| = 1",
+    "products": [
+     [
+      0,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      1,
+      1,
+      [
+       "1",
+       "0"
+      ]
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      [
+       "0",
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      1,
+      1,
+      0,
+      1,
+      [
+       "1",
+       "0"
+      ]
+     ],
+     [
+      1,
+      1,
+      1,
+      2,
+      [
+       "1"
+      ]
+     ],
+     [
+      1,
+      2,
+      0,
+      1,
+      [
+       "0",
+       "1"
+      ]
+     ],
+     [
+      1,
+      2,
+      1,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      2,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ]
+    ],
+    "relations": [
+     "2*x1_1*x1_2",
+     "x1_1^2",
+     "x1_2^2"
+    ]
+   }
+  }
+ },
+ "topological_type": "non-orientable surface of genus 3",
+ "upstream": {
+  "complex": {
+   "dimension": 2,
+   "f_vector": [
+    12,
+    39,
+    26
+   ],
+   "facets_sha256": "e1b2a5394380bf1c23b9e853cced12a7298b71e5158e34ce050ade0d7b8ddc4c",
+   "n_facets": 26,
+   "n_vertices": 12
+  },
+  "label": "N_3",
+  "match": "name",
+  "source": {
+   "invocation": "simplicial_complexes.SurfaceOfGenus(3, orientable=False)",
+   "kind": "sage",
+   "note": "regenerate with scripts/regenerate_sage.jl; Sage example definitions and vertex labellings can change between releases, so the version pin is load-bearing",
+   "pinned_labelling": "simplicial_complexes.SurfaceOfGenus(3, orientable=False) does not reproduce its vertex labelling between Sage processes, so this entry is pinned to one stored labelling: pin_nonorientable_surface-3.txt in the local cache, whose canonical form is re-derived and compared on every build. The space is still Sage's; only the labelling is fixed, which is what makes facets_sha256 below identify a model at all.",
+   "reproducible_labelling": true,
+   "sage_version": "SageMath version 10.3, Release Date: 2024-03-19"
+  }
+ }
+}

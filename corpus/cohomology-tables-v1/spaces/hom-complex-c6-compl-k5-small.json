@@ -1,0 +1,4446 @@
+{
+ "citations": [
+  {
+   "authors": [
+    "The OSCAR Team"
+   ],
+   "id": "oscar-system",
+   "locator": "SimplicialCochainComplex and DGAlgCohRing, and Polymake for integral homology",
+   "role": "engine",
+   "source_kind": "official_software_source",
+   "title": "OSCAR: Open Source Computer Algebra Research system",
+   "url": "https://github.com/oscar-system/Oscar.jl",
+   "year": 2026
+  },
+  {
+   "authors": [
+    "Wern Juin Gabriel Ong"
+   ],
+   "id": "cohomology-tables",
+   "locator": "records/, integral and field homology and the cup-product table for each space",
+   "role": "homology_and_cohomology",
+   "source_kind": "official_software_source",
+   "title": "cohomology-tables: cohomology rings and cup product tables for simplicial complexes",
+   "url": "https://github.com/wgabrielong/cohomology-tables",
+   "year": 2026
+  },
+  {
+   "authors": [
+    "Frank H. Lutz"
+   ],
+   "id": "lutz-manifold-page",
+   "locator": "Hom_C6_compl_K5_small.txt: ",
+   "role": "model",
+   "source_kind": "unlicensed_author_catalogue",
+   "title": "The Manifold Page: geometric 3-manifold catalogues",
+   "url": "https://www3.math.tu-berlin.de/IfM/Nachrufe/Frank_Lutz/stellar/",
+   "year": 2017
+  }
+ ],
+ "coverage": {
+  "computed_through_degree": 4,
+  "detail": "Complete for this finite CW space; zero above degree 4.",
+  "kind": "complete_finite_cw",
+  "upper_vanishing_starts_at": 5
+ },
+ "id": "hom_complex:c6-compl-k5-small",
+ "kind": "finite",
+ "name": "Hom complex Hom(C_6, complement of K_5)",
+ "schema_version": "homology-db.corpus-space/1",
+ "slug": "hom-complex-c6-compl-k5-small",
+ "steenrod": {
+  "11": {
+   "checks": {
+    "fail": 0,
+    "not_applicable": 5,
+    "pass": 0
+   },
+   "closed_manifold": null,
+   "criterion_sha256": null,
+   "method_sha256": "d8187b0b30c6972fbbff865a738895136743e8b5fcd77ab7f7f41d1491071e0b",
+   "operations": [
+    [
+     "beta",
+     null,
+     0,
+     1,
+     1,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     1,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     2,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     3,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     4,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     5,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     6,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     7,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     8,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     9,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     10,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     11,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     12,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     13,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     14,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     15,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     16,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     17,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     18,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     19,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     20,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     21,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     22,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     23,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     24,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     25,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     26,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     27,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     28,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     29,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     30,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     31,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     32,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     33,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     34,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     35,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     36,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     37,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     38,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     39,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     40,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     41,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     42,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     43,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     44,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     45,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     46,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     47,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     48,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     49,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     50,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     51,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     52,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     53,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     54,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     55,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     56,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     57,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     58,
+     3,
+     []
+    ]
+   ],
+   "provenance": {
+    "date": "2026-11-19",
+    "fpkernel_version": "1.0.0",
+    "generator": "scripts/export_steenrod.jl",
+    "git_commit": "b82b470c67563b477045e856dbf5d0ca4d91a9bb",
+    "git_dirty": false,
+    "julia_version": "1.12.7"
+   },
+   "slots": [
+    {
+     "degree": 0,
+     "image_degree": 1,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 1,
+     "image_degree": 2,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 2,
+     "image_degree": 3,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 3,
+     "image_degree": 4,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    }
+   ],
+   "status": "computed",
+   "stiefel_whitney": "not_applicable",
+   "upstream_hashes": {
+    "homology": "1d051ebc0f66dd3d251d68b17058431716eb868ceb31d451794833e4d634ea4b",
+    "ring": "f9d13132288c25bda697950afdc5be9574b10115d9864dca7e6f42e2f60de06f"
+   },
+   "wu": "not_applicable"
+  },
+  "2": {
+   "checks": {
+    "fail": 0,
+    "not_applicable": 7,
+    "pass": 4
+   },
+   "closed_manifold": true,
+   "criterion_sha256": "e8951a44070c4237851fa8c9f0db70ddd7bf1ffc31b1325e2ef2c6c73f8f02fd",
+   "method_sha256": "77a320ed0b0456f3dbae835f7c031c4e1d1f37355f7411fb845b53522267b84f",
+   "operations": [
+    [
+     "Sq",
+     1,
+     2,
+     1,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     2,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     3,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     4,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     5,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     6,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     7,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     8,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     9,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     10,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     11,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     12,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     13,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     14,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     15,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     16,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     17,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     18,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     19,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     20,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     21,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     22,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     23,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     24,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     25,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     26,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     27,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     28,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     29,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     30,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     31,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     32,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     33,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     34,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     35,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     36,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     37,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     38,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     39,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     40,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     41,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     42,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     43,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     44,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     45,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     46,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     47,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     48,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     49,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     50,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     51,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     52,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     53,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     54,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     55,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     56,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     57,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     58,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     1,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     2,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     3,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     4,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     5,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     6,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     7,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     8,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     9,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     10,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     11,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     12,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     13,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     14,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     15,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     16,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     17,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     18,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     19,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     20,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     21,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     22,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     23,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     24,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     25,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     26,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     27,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     28,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     29,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     30,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     31,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     32,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     33,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     34,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     35,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     36,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     37,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     38,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     39,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     40,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     41,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     42,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     43,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     44,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     45,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     46,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     47,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     48,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     49,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     50,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     51,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     52,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     53,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     54,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     55,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     56,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     57,
+     4,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     58,
+     4,
+     [
+      "0"
+     ]
+    ]
+   ],
+   "provenance": {
+    "date": "2026-11-19",
+    "fpkernel_version": "1.0.0",
+    "generator": "scripts/export_steenrod.jl",
+    "git_commit": "b82b470c67563b477045e856dbf5d0ca4d91a9bb",
+    "git_dirty": false,
+    "julia_version": "1.12.7"
+   },
+   "slots": [
+    {
+     "degree": 0,
+     "image_degree": 1,
+     "k": 1,
+     "op": "Sq",
+     "reason": "instability: Sq^k x = 0 for k > |x|",
+     "status": "zero_by_degree"
+    },
+    {
+     "degree": 1,
+     "image_degree": 2,
+     "k": 1,
+     "op": "Sq",
+     "status": "computed"
+    },
+    {
+     "degree": 2,
+     "image_degree": 3,
+     "k": 1,
+     "op": "Sq",
+     "status": "computed"
+    },
+    {
+     "degree": 3,
+     "image_degree": 4,
+     "k": 1,
+     "op": "Sq",
+     "status": "computed"
+    },
+    {
+     "degree": 0,
+     "image_degree": 2,
+     "k": 2,
+     "op": "Sq",
+     "reason": "instability: Sq^k x = 0 for k > |x|",
+     "status": "zero_by_degree"
+    },
+    {
+     "degree": 1,
+     "image_degree": 3,
+     "k": 2,
+     "op": "Sq",
+     "reason": "instability: Sq^k x = 0 for k > |x|",
+     "status": "zero_by_degree"
+    },
+    {
+     "degree": 2,
+     "image_degree": 4,
+     "k": 2,
+     "op": "Sq",
+     "status": "computed"
+    },
+    {
+     "degree": 0,
+     "image_degree": 3,
+     "k": 3,
+     "op": "Sq",
+     "reason": "instability: Sq^k x = 0 for k > |x|",
+     "status": "zero_by_degree"
+    },
+    {
+     "degree": 1,
+     "image_degree": 4,
+     "k": 3,
+     "op": "Sq",
+     "reason": "instability: Sq^k x = 0 for k > |x|",
+     "status": "zero_by_degree"
+    },
+    {
+     "degree": 0,
+     "image_degree": 4,
+     "k": 4,
+     "op": "Sq",
+     "reason": "instability: Sq^k x = 0 for k > |x|",
+     "status": "zero_by_degree"
+    }
+   ],
+   "status": "computed",
+   "stiefel_whitney": [
+    {
+     "coefficients": [
+      "1"
+     ],
+     "degree": 0
+    },
+    {
+     "coefficients": [],
+     "degree": 1
+    },
+    {
+     "coefficients": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "degree": 2
+    },
+    {
+     "coefficients": [],
+     "degree": 3
+    },
+    {
+     "coefficients": [
+      "0"
+     ],
+     "degree": 4
+    }
+   ],
+   "upstream_hashes": {
+    "homology": "1d051ebc0f66dd3d251d68b17058431716eb868ceb31d451794833e4d634ea4b",
+    "ring": "79cbff8994d0743559b8dbd02aabce86412058670154398d6825cb991e41b7b9"
+   },
+   "wu": [
+    {
+     "coefficients": [
+      "1"
+     ],
+     "degree": 0
+    },
+    {
+     "coefficients": [],
+     "degree": 1
+    },
+    {
+     "coefficients": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "degree": 2
+    },
+    {
+     "coefficients": [],
+     "degree": 3
+    },
+    {
+     "coefficients": [
+      "0"
+     ],
+     "degree": 4
+    }
+   ]
+  },
+  "3": {
+   "checks": {
+    "fail": 0,
+    "not_applicable": 5,
+    "pass": 0
+   },
+   "closed_manifold": null,
+   "criterion_sha256": null,
+   "method_sha256": "d8187b0b30c6972fbbff865a738895136743e8b5fcd77ab7f7f41d1491071e0b",
+   "operations": [
+    [
+     "beta",
+     null,
+     0,
+     1,
+     1,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     1,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     2,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     3,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     4,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     5,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     6,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     7,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     8,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     9,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     10,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     11,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     12,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     13,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     14,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     15,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     16,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     17,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     18,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     19,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     20,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     21,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     22,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     23,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     24,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     25,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     26,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     27,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     28,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     29,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     30,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     31,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     32,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     33,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     34,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     35,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     36,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     37,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     38,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     39,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     40,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     41,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     42,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     43,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     44,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     45,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     46,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     47,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     48,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     49,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     50,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     51,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     52,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     53,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     54,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     55,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     56,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     57,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     58,
+     3,
+     []
+    ]
+   ],
+   "provenance": {
+    "date": "2026-11-19",
+    "fpkernel_version": "1.0.0",
+    "generator": "scripts/export_steenrod.jl",
+    "git_commit": "b82b470c67563b477045e856dbf5d0ca4d91a9bb",
+    "git_dirty": false,
+    "julia_version": "1.12.7"
+   },
+   "slots": [
+    {
+     "degree": 0,
+     "image_degree": 1,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 1,
+     "image_degree": 2,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 2,
+     "image_degree": 3,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 3,
+     "image_degree": 4,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 0,
+     "image_degree": 4,
+     "k": 1,
+     "op": "P",
+     "reason": "instability: P^k x = 0 for 2k > |x|",
+     "status": "zero_by_degree"
+    }
+   ],
+   "status": "computed",
+   "stiefel_whitney": "not_applicable",
+   "upstream_hashes": {
+    "homology": "1d051ebc0f66dd3d251d68b17058431716eb868ceb31d451794833e4d634ea4b",
+    "ring": "2ab607b1b36cd8776e7b22ae904025f8df94a779bfdb0ff4c622b794dc35085d"
+   },
+   "wu": "not_applicable"
+  },
+  "5": {
+   "checks": {
+    "fail": 0,
+    "not_applicable": 5,
+    "pass": 0
+   },
+   "closed_manifold": null,
+   "criterion_sha256": null,
+   "method_sha256": "d8187b0b30c6972fbbff865a738895136743e8b5fcd77ab7f7f41d1491071e0b",
+   "operations": [
+    [
+     "beta",
+     null,
+     0,
+     1,
+     1,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     1,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     2,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     3,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     4,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     5,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     6,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     7,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     8,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     9,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     10,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     11,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     12,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     13,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     14,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     15,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     16,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     17,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     18,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     19,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     20,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     21,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     22,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     23,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     24,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     25,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     26,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     27,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     28,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     29,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     30,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     31,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     32,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     33,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     34,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     35,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     36,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     37,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     38,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     39,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     40,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     41,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     42,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     43,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     44,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     45,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     46,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     47,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     48,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     49,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     50,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     51,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     52,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     53,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     54,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     55,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     56,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     57,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     58,
+     3,
+     []
+    ]
+   ],
+   "provenance": {
+    "date": "2026-11-19",
+    "fpkernel_version": "1.0.0",
+    "generator": "scripts/export_steenrod.jl",
+    "git_commit": "b82b470c67563b477045e856dbf5d0ca4d91a9bb",
+    "git_dirty": false,
+    "julia_version": "1.12.7"
+   },
+   "slots": [
+    {
+     "degree": 0,
+     "image_degree": 1,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 1,
+     "image_degree": 2,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 2,
+     "image_degree": 3,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 3,
+     "image_degree": 4,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    }
+   ],
+   "status": "computed",
+   "stiefel_whitney": "not_applicable",
+   "upstream_hashes": {
+    "homology": "1d051ebc0f66dd3d251d68b17058431716eb868ceb31d451794833e4d634ea4b",
+    "ring": "fab33257384118fe5de18f852f46de793679671667a3ac4fcd06c6c66266cc2a"
+   },
+   "wu": "not_applicable"
+  },
+  "7": {
+   "checks": {
+    "fail": 0,
+    "not_applicable": 5,
+    "pass": 0
+   },
+   "closed_manifold": null,
+   "criterion_sha256": null,
+   "method_sha256": "d8187b0b30c6972fbbff865a738895136743e8b5fcd77ab7f7f41d1491071e0b",
+   "operations": [
+    [
+     "beta",
+     null,
+     0,
+     1,
+     1,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     1,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     2,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     3,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     4,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     5,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     6,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     7,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     8,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     9,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     10,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     11,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     12,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     13,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     14,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     15,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     16,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     17,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     18,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     19,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     20,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     21,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     22,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     23,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     24,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     25,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     26,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     27,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     28,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     29,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     30,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     31,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     32,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     33,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     34,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     35,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     36,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     37,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     38,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     39,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     40,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     41,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     42,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     43,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     44,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     45,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     46,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     47,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     48,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     49,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     50,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     51,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     52,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     53,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     54,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     55,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     56,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     57,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     58,
+     3,
+     []
+    ]
+   ],
+   "provenance": {
+    "date": "2026-11-19",
+    "fpkernel_version": "1.0.0",
+    "generator": "scripts/export_steenrod.jl",
+    "git_commit": "b82b470c67563b477045e856dbf5d0ca4d91a9bb",
+    "git_dirty": false,
+    "julia_version": "1.12.7"
+   },
+   "slots": [
+    {
+     "degree": 0,
+     "image_degree": 1,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 1,
+     "image_degree": 2,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 2,
+     "image_degree": 3,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 3,
+     "image_degree": 4,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    }
+   ],
+   "status": "computed",
+   "stiefel_whitney": "not_applicable",
+   "upstream_hashes": {
+    "homology": "1d051ebc0f66dd3d251d68b17058431716eb868ceb31d451794833e4d634ea4b",
+    "ring": "16f90f5a93bb9b3153015b7fb8e424ef8948010f11b79985432c1e24686b2dd1"
+   },
+   "wu": "not_applicable"
+  }
+ },
+ "theories": {
+  "HF_11": {
+   "cohomology": {
+    "complete": false,
+    "degrees": [
+     {
+      "basis_labels": [
+       "1"
+      ],
+      "degree": 0
+     },
+     {
+      "basis_labels": [],
+      "degree": 1
+     },
+     {
+      "basis_labels": [
+       "x2_1",
+       "x2_2",
+       "x2_3",
+       "x2_4",
+       "x2_5",
+       "x2_6",
+       "x2_7",
+       "x2_8",
+       "x2_9",
+       "x2_10",
+       "x2_11",
+       "x2_12",
+       "x2_13",
+       "x2_14",
+       "x2_15",
+       "x2_16",
+       "x2_17",
+       "x2_18",
+       "x2_19",
+       "x2_20",
+       "x2_21",
+       "x2_22",
+       "x2_23",
+       "x2_24",
+       "x2_25",
+       "x2_26",
+       "x2_27",
+       "x2_28",
+       "x2_29",
+       "x2_30",
+       "x2_31",
+       "x2_32",
+       "x2_33",
+       "x2_34",
+       "x2_35",
+       "x2_36",
+       "x2_37",
+       "x2_38",
+       "x2_39",
+       "x2_40",
+       "x2_41",
+       "x2_42",
+       "x2_43",
+       "x2_44",
+       "x2_45",
+       "x2_46",
+       "x2_47",
+       "x2_48",
+       "x2_49",
+       "x2_50",
+       "x2_51",
+       "x2_52",
+       "x2_53",
+       "x2_54",
+       "x2_55",
+       "x2_56",
+       "x2_57",
+       "x2_58"
+      ],
+      "degree": 2
+     },
+     {
+      "basis_labels": [],
+      "degree": 3
+     },
+     {
+      "basis_labels": [
+       "x4"
+      ],
+      "degree": 4
+     }
+    ]
+   },
+   "homology": {
+    "degrees": [
+     {
+      "degree": 0,
+      "group": "F_11",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 1,
+      "group": "0",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 2,
+      "group": "F_11^58",
+      "rank": 58,
+      "torsion": []
+     },
+     {
+      "degree": 3,
+      "group": "0",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 4,
+      "group": "F_11",
+      "rank": 1,
+      "torsion": []
+     }
+    ],
+    "euler_characteristic": 60
+   },
+   "provenance": "Lutz/library",
+   "ring": {
+    "generators": [],
+    "presentation": null,
+    "products": [],
+    "relations": []
+   }
+  },
+  "HF_2": {
+   "cohomology": {
+    "complete": false,
+    "degrees": [
+     {
+      "basis_labels": [
+       "1"
+      ],
+      "degree": 0
+     },
+     {
+      "basis_labels": [],
+      "degree": 1
+     },
+     {
+      "basis_labels": [
+       "x2_1",
+       "x2_2",
+       "x2_3",
+       "x2_4",
+       "x2_5",
+       "x2_6",
+       "x2_7",
+       "x2_8",
+       "x2_9",
+       "x2_10",
+       "x2_11",
+       "x2_12",
+       "x2_13",
+       "x2_14",
+       "x2_15",
+       "x2_16",
+       "x2_17",
+       "x2_18",
+       "x2_19",
+       "x2_20",
+       "x2_21",
+       "x2_22",
+       "x2_23",
+       "x2_24",
+       "x2_25",
+       "x2_26",
+       "x2_27",
+       "x2_28",
+       "x2_29",
+       "x2_30",
+       "x2_31",
+       "x2_32",
+       "x2_33",
+       "x2_34",
+       "x2_35",
+       "x2_36",
+       "x2_37",
+       "x2_38",
+       "x2_39",
+       "x2_40",
+       "x2_41",
+       "x2_42",
+       "x2_43",
+       "x2_44",
+       "x2_45",
+       "x2_46",
+       "x2_47",
+       "x2_48",
+       "x2_49",
+       "x2_50",
+       "x2_51",
+       "x2_52",
+       "x2_53",
+       "x2_54",
+       "x2_55",
+       "x2_56",
+       "x2_57",
+       "x2_58"
+      ],
+      "degree": 2
+     },
+     {
+      "basis_labels": [],
+      "degree": 3
+     },
+     {
+      "basis_labels": [
+       "x4"
+      ],
+      "degree": 4
+     }
+    ]
+   },
+   "homology": {
+    "degrees": [
+     {
+      "degree": 0,
+      "group": "F_2",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 1,
+      "group": "0",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 2,
+      "group": "F_2^58",
+      "rank": 58,
+      "torsion": []
+     },
+     {
+      "degree": 3,
+      "group": "0",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 4,
+      "group": "F_2",
+      "rank": 1,
+      "torsion": []
+     }
+    ],
+    "euler_characteristic": 60
+   },
+   "provenance": "Lutz/library",
+   "ring": {
+    "generators": [],
+    "presentation": null,
+    "products": [],
+    "relations": []
+   }
+  },
+  "HF_3": {
+   "cohomology": {
+    "complete": false,
+    "degrees": [
+     {
+      "basis_labels": [
+       "1"
+      ],
+      "degree": 0
+     },
+     {
+      "basis_labels": [],
+      "degree": 1
+     },
+     {
+      "basis_labels": [
+       "x2_1",
+       "x2_2",
+       "x2_3",
+       "x2_4",
+       "x2_5",
+       "x2_6",
+       "x2_7",
+       "x2_8",
+       "x2_9",
+       "x2_10",
+       "x2_11",
+       "x2_12",
+       "x2_13",
+       "x2_14",
+       "x2_15",
+       "x2_16",
+       "x2_17",
+       "x2_18",
+       "x2_19",
+       "x2_20",
+       "x2_21",
+       "x2_22",
+       "x2_23",
+       "x2_24",
+       "x2_25",
+       "x2_26",
+       "x2_27",
+       "x2_28",
+       "x2_29",
+       "x2_30",
+       "x2_31",
+       "x2_32",
+       "x2_33",
+       "x2_34",
+       "x2_35",
+       "x2_36",
+       "x2_37",
+       "x2_38",
+       "x2_39",
+       "x2_40",
+       "x2_41",
+       "x2_42",
+       "x2_43",
+       "x2_44",
+       "x2_45",
+       "x2_46",
+       "x2_47",
+       "x2_48",
+       "x2_49",
+       "x2_50",
+       "x2_51",
+       "x2_52",
+       "x2_53",
+       "x2_54",
+       "x2_55",
+       "x2_56",
+       "x2_57",
+       "x2_58"
+      ],
+      "degree": 2
+     },
+     {
+      "basis_labels": [],
+      "degree": 3
+     },
+     {
+      "basis_labels": [
+       "x4"
+      ],
+      "degree": 4
+     }
+    ]
+   },
+   "homology": {
+    "degrees": [
+     {
+      "degree": 0,
+      "group": "F_3",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 1,
+      "group": "0",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 2,
+      "group": "F_3^58",
+      "rank": 58,
+      "torsion": []
+     },
+     {
+      "degree": 3,
+      "group": "0",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 4,
+      "group": "F_3",
+      "rank": 1,
+      "torsion": []
+     }
+    ],
+    "euler_characteristic": 60
+   },
+   "provenance": "Lutz/library",
+   "ring": {
+    "generators": [],
+    "presentation": null,
+    "products": [],
+    "relations": []
+   }
+  },
+  "HF_5": {
+   "cohomology": {
+    "complete": false,
+    "degrees": [
+     {
+      "basis_labels": [
+       "1"
+      ],
+      "degree": 0
+     },
+     {
+      "basis_labels": [],
+      "degree": 1
+     },
+     {
+      "basis_labels": [
+       "x2_1",
+       "x2_2",
+       "x2_3",
+       "x2_4",
+       "x2_5",
+       "x2_6",
+       "x2_7",
+       "x2_8",
+       "x2_9",
+       "x2_10",
+       "x2_11",
+       "x2_12",
+       "x2_13",
+       "x2_14",
+       "x2_15",
+       "x2_16",
+       "x2_17",
+       "x2_18",
+       "x2_19",
+       "x2_20",
+       "x2_21",
+       "x2_22",
+       "x2_23",
+       "x2_24",
+       "x2_25",
+       "x2_26",
+       "x2_27",
+       "x2_28",
+       "x2_29",
+       "x2_30",
+       "x2_31",
+       "x2_32",
+       "x2_33",
+       "x2_34",
+       "x2_35",
+       "x2_36",
+       "x2_37",
+       "x2_38",
+       "x2_39",
+       "x2_40",
+       "x2_41",
+       "x2_42",
+       "x2_43",
+       "x2_44",
+       "x2_45",
+       "x2_46",
+       "x2_47",
+       "x2_48",
+       "x2_49",
+       "x2_50",
+       "x2_51",
+       "x2_52",
+       "x2_53",
+       "x2_54",
+       "x2_55",
+       "x2_56",
+       "x2_57",
+       "x2_58"
+      ],
+      "degree": 2
+     },
+     {
+      "basis_labels": [],
+      "degree": 3
+     },
+     {
+      "basis_labels": [
+       "x4"
+      ],
+      "degree": 4
+     }
+    ]
+   },
+   "homology": {
+    "degrees": [
+     {
+      "degree": 0,
+      "group": "F_5",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 1,
+      "group": "0",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 2,
+      "group": "F_5^58",
+      "rank": 58,
+      "torsion": []
+     },
+     {
+      "degree": 3,
+      "group": "0",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 4,
+      "group": "F_5",
+      "rank": 1,
+      "torsion": []
+     }
+    ],
+    "euler_characteristic": 60
+   },
+   "provenance": "Lutz/library",
+   "ring": {
+    "generators": [],
+    "presentation": null,
+    "products": [],
+    "relations": []
+   }
+  },
+  "HF_7": {
+   "cohomology": {
+    "complete": false,
+    "degrees": [
+     {
+      "basis_labels": [
+       "1"
+      ],
+      "degree": 0
+     },
+     {
+      "basis_labels": [],
+      "degree": 1
+     },
+     {
+      "basis_labels": [
+       "x2_1",
+       "x2_2",
+       "x2_3",
+       "x2_4",
+       "x2_5",
+       "x2_6",
+       "x2_7",
+       "x2_8",
+       "x2_9",
+       "x2_10",
+       "x2_11",
+       "x2_12",
+       "x2_13",
+       "x2_14",
+       "x2_15",
+       "x2_16",
+       "x2_17",
+       "x2_18",
+       "x2_19",
+       "x2_20",
+       "x2_21",
+       "x2_22",
+       "x2_23",
+       "x2_24",
+       "x2_25",
+       "x2_26",
+       "x2_27",
+       "x2_28",
+       "x2_29",
+       "x2_30",
+       "x2_31",
+       "x2_32",
+       "x2_33",
+       "x2_34",
+       "x2_35",
+       "x2_36",
+       "x2_37",
+       "x2_38",
+       "x2_39",
+       "x2_40",
+       "x2_41",
+       "x2_42",
+       "x2_43",
+       "x2_44",
+       "x2_45",
+       "x2_46",
+       "x2_47",
+       "x2_48",
+       "x2_49",
+       "x2_50",
+       "x2_51",
+       "x2_52",
+       "x2_53",
+       "x2_54",
+       "x2_55",
+       "x2_56",
+       "x2_57",
+       "x2_58"
+      ],
+      "degree": 2
+     },
+     {
+      "basis_labels": [],
+      "degree": 3
+     },
+     {
+      "basis_labels": [
+       "x4"
+      ],
+      "degree": 4
+     }
+    ]
+   },
+   "homology": {
+    "degrees": [
+     {
+      "degree": 0,
+      "group": "F_7",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 1,
+      "group": "0",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 2,
+      "group": "F_7^58",
+      "rank": 58,
+      "torsion": []
+     },
+     {
+      "degree": 3,
+      "group": "0",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 4,
+      "group": "F_7",
+      "rank": 1,
+      "torsion": []
+     }
+    ],
+    "euler_characteristic": 60
+   },
+   "provenance": "Lutz/library",
+   "ring": {
+    "generators": [],
+    "presentation": null,
+    "products": [],
+    "relations": []
+   }
+  },
+  "HQ": {
+   "cohomology": {
+    "complete": false,
+    "degrees": [
+     {
+      "basis_labels": [
+       "1"
+      ],
+      "degree": 0
+     },
+     {
+      "basis_labels": [],
+      "degree": 1
+     },
+     {
+      "basis_labels": [
+       "x2_1",
+       "x2_2",
+       "x2_3",
+       "x2_4",
+       "x2_5",
+       "x2_6",
+       "x2_7",
+       "x2_8",
+       "x2_9",
+       "x2_10",
+       "x2_11",
+       "x2_12",
+       "x2_13",
+       "x2_14",
+       "x2_15",
+       "x2_16",
+       "x2_17",
+       "x2_18",
+       "x2_19",
+       "x2_20",
+       "x2_21",
+       "x2_22",
+       "x2_23",
+       "x2_24",
+       "x2_25",
+       "x2_26",
+       "x2_27",
+       "x2_28",
+       "x2_29",
+       "x2_30",
+       "x2_31",
+       "x2_32",
+       "x2_33",
+       "x2_34",
+       "x2_35",
+       "x2_36",
+       "x2_37",
+       "x2_38",
+       "x2_39",
+       "x2_40",
+       "x2_41",
+       "x2_42",
+       "x2_43",
+       "x2_44",
+       "x2_45",
+       "x2_46",
+       "x2_47",
+       "x2_48",
+       "x2_49",
+       "x2_50",
+       "x2_51",
+       "x2_52",
+       "x2_53",
+       "x2_54",
+       "x2_55",
+       "x2_56",
+       "x2_57",
+       "x2_58"
+      ],
+      "degree": 2
+     },
+     {
+      "basis_labels": [],
+      "degree": 3
+     },
+     {
+      "basis_labels": [
+       "x4"
+      ],
+      "degree": 4
+     }
+    ]
+   },
+   "homology": {
+    "degrees": [
+     {
+      "degree": 0,
+      "group": "Q",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 1,
+      "group": "0",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 2,
+      "group": "Q^58",
+      "rank": 58,
+      "torsion": []
+     },
+     {
+      "degree": 3,
+      "group": "0",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 4,
+      "group": "Q",
+      "rank": 1,
+      "torsion": []
+     }
+    ],
+    "euler_characteristic": 60
+   },
+   "provenance": "Lutz/library",
+   "ring": {
+    "generators": [],
+    "presentation": null,
+    "products": [],
+    "relations": []
+   }
+  },
+  "HZ": {
+   "cohomology": {
+    "complete": false,
+    "degrees": [
+     {
+      "basis_labels": [
+       "1"
+      ],
+      "degree": 0
+     },
+     {
+      "basis_labels": [],
+      "degree": 1
+     },
+     {
+      "basis_labels": [
+       "x2_1",
+       "x2_2",
+       "x2_3",
+       "x2_4",
+       "x2_5",
+       "x2_6",
+       "x2_7",
+       "x2_8",
+       "x2_9",
+       "x2_10",
+       "x2_11",
+       "x2_12",
+       "x2_13",
+       "x2_14",
+       "x2_15",
+       "x2_16",
+       "x2_17",
+       "x2_18",
+       "x2_19",
+       "x2_20",
+       "x2_21",
+       "x2_22",
+       "x2_23",
+       "x2_24",
+       "x2_25",
+       "x2_26",
+       "x2_27",
+       "x2_28",
+       "x2_29",
+       "x2_30",
+       "x2_31",
+       "x2_32",
+       "x2_33",
+       "x2_34",
+       "x2_35",
+       "x2_36",
+       "x2_37",
+       "x2_38",
+       "x2_39",
+       "x2_40",
+       "x2_41",
+       "x2_42",
+       "x2_43",
+       "x2_44",
+       "x2_45",
+       "x2_46",
+       "x2_47",
+       "x2_48",
+       "x2_49",
+       "x2_50",
+       "x2_51",
+       "x2_52",
+       "x2_53",
+       "x2_54",
+       "x2_55",
+       "x2_56",
+       "x2_57",
+       "x2_58"
+      ],
+      "degree": 2
+     },
+     {
+      "basis_labels": [],
+      "degree": 3
+     },
+     {
+      "basis_labels": [
+       "x4"
+      ],
+      "degree": 4
+     }
+    ]
+   },
+   "homology": {
+    "degrees": [
+     {
+      "degree": 0,
+      "group": "Z",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 1,
+      "group": "0",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 2,
+      "group": "Z^58",
+      "rank": 58,
+      "torsion": []
+     },
+     {
+      "degree": 3,
+      "group": "0",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 4,
+      "group": "Z",
+      "rank": 1,
+      "torsion": []
+     }
+    ],
+    "euler_characteristic": 60
+   },
+   "provenance": "Lutz/library",
+   "ring": {
+    "generators": [],
+    "presentation": null,
+    "products": [],
+    "relations": []
+   }
+  }
+ },
+ "topological_type": "Hom complex, 4-dimensional",
+ "upstream": {
+  "complex": {
+   "dimension": 4,
+   "f_vector": [
+    33,
+    379,
+    1786,
+    2300,
+    920
+   ],
+   "facets_sha256": "65a0310a17cbf9bdf18149f793ce1548acf39c56dabdc42860495776439b8272",
+   "n_facets": 920,
+   "n_vertices": 33
+  },
+  "label": "Hom_C6_compl_K5_small",
+  "match": "facets_sha256",
+  "source": {
+   "catalog": "Hom_C6_compl_K5_small",
+   "date_accessed": "2026-09-08",
+   "kind": "lutz",
+   "label": null,
+   "note": "fetch with scripts/fetch_sources.jl; not redistributed here",
+   "url": "https://www3.math.tu-berlin.de/IfM/Nachrufe/Frank_Lutz/stellar/library_of_triangulations/Hom_C6_compl_K5_small.txt"
+  }
+ }
+}

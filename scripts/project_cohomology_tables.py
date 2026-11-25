@@ -1,0 +1,397 @@
+#!/usr/bin/env python3
+"""Project Gabriel Ong's cohomology-tables records into corpus/cohomology-tables-v1.
+
+Two inputs, joined on identity:
+
+* the calculation records, from a pinned checkout of
+  https://github.com/wgabrielong/cohomology-tables (CC0-1.0) — this is where the
+  mathematics comes from;
+* the curated catalogue (ids, names, slugs), from the rendered atlas, used once,
+  and recorded by hash — after this projection the corpus is the import source.
+
+The join key is `complex.facets_sha256`, which the atlas records as
+`models[].artifact_sha256`. 145 of the 194 spaces match that way. The rest are the
+classical spaces, where the atlas holds a CW model and the upstream holds a
+triangulation, so the presentations differ and the hashes must; those 49 are
+matched by the reviewed table below.
+
+What is dropped, and why:
+
+* `cocycle_representatives` — two thirds of the upstream bytes, and presentations
+  are deferred. Their `facets_sha256` and the upstream commit are kept, so the
+  omission is checkable at the source.
+* `method` prose and the `manifold` criterion — identical across records, hoisted
+  into the manifest keyed by SHA-256.
+* per-record `space`, `coefficients`, `topological_type` — implied by the file and
+  its section.
+
+Two lists are stored as positional arrays to keep the corpus readable in size.
+Both are lossless: the labels are recoverable from `basis_labels`, and a product's
+degree is the sum of its factors'.
+
+    products:    [a_degree, a_index, b_degree, b_index, coefficients]
+    operations:  [op, k, a_degree, a_index, image_degree, coefficients]
+
+Run:
+    python3 scripts/project_cohomology_tables.py --gabriel /path/to/checkout
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any
+
+REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
+OUTPUT_DIRECTORY = REPOSITORY_ROOT / "corpus" / "cohomology-tables-v1"
+
+CORPUS_VERSION = "homology-db.corpus-space/1"
+MANIFEST_VERSION = "homology-db.corpus-manifest/1"
+
+THEORIES = {
+    "Z": "HZ",
+    "Q": "HQ",
+    "F_2": "HF_2",
+    "F_3": "HF_3",
+    "F_5": "HF_5",
+    "F_7": "HF_7",
+    "F_11": "HF_11",
+}
+
+PRIMES = {"F_2": 2, "F_3": 3, "F_5": 5, "F_7": 7, "F_11": 11}
+
+# The 49 classical spaces: same space, different presentation, so no hash match.
+# Reviewed entry by entry; each left side is our atlas id.
+NAME_MAP = {
+    "point": "point",
+    "sphere:0": "S^0",
+    "sphere:1": "S^1",
+    "sphere:2": "S^2",
+    "sphere:3": "S^3",
+    "sphere:4": "S^4",
+    "sphere:5": "S^5",
+    "sphere:6": "S^6",
+    "poincare_homology_sphere:3": "Poincare sphere",
+    "torus:2": "T^2",
+    "orientable_surface:2": "Sigma_2",
+    "orientable_surface:3": "Sigma_3",
+    "orientable_surface:4": "Sigma_4",
+    "orientable_surface:5": "Sigma_5",
+    "orientable_surface:6": "Sigma_6",
+    "orientable_surface:15": "Sigma_15",
+    "orientable_surface:26": "Sigma_26",
+    "klein_bottle": "Klein bottle",
+    "nonorientable_surface:3": "N_3",
+    "nonorientable_surface:4": "N_4",
+    "nonorientable_surface:5": "N_5",
+    "nonorientable_surface:6": "N_6",
+    "real_projective_space:2": "RP^2",
+    "real_projective_space:3": "RP^3",
+    "real_projective_space:4": "RP^4",
+    "real_projective_space:5": "RP^5",
+    "complex_projective_space:2": "CP^2",
+    "complex_projective_space:3": "CP^3",
+    "quaternionic_projective_space:2": "HP^2",
+    "moore:3:1": "M(Z/3,1)",
+    "moore:4:1": "M(Z/4,1)",
+    "moore:5:2": "M(Z/5,2)",
+    "moore:7:3": "M(Z/7,3)",
+    "moore:8:4": "M(Z/8,4)",
+    "moore:9:2": "M(Z/9,2)",
+    "moore:11:2": "M(Z/11,2)",
+    "lens:3:3:1-1": "L(3,1)",
+    "lens:4:3:1-1": "L(4,1)",
+    "lens:5:3:1-1": "L(5,1)",
+    "lens:5:3:1-2": "L(5,2)",
+    "lens:6:3:1-1": "L(6,1)",
+    "lens:7:3:1-1": "L(7,1)",
+    "lens:7:3:1-2": "L(7,2)",
+    "lens:8:3:1-1": "L(8,1)",
+    "lens:8:3:1-3": "L(8,3)",
+    "lens:9:3:1-1": "L(9,1)",
+    "lens:9:3:1-2": "L(9,2)",
+    "lens:10:3:1-1": "L(10,1)",
+    "lens:10:3:1-3": "L(10,3)",
+}
+
+
+def digest(value: Any) -> str:
+    return hashlib.sha256(
+        json.dumps(value, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
+
+
+def read_atlas(path: Path) -> dict[str, Any]:
+    html = path.read_text(encoding="utf-8")
+    match = re.search(
+        r'<script id="atlas-data" type="application/json">(.*?)</script>', html, re.S
+    )
+    if not match:
+        raise SystemExit(f"no atlas-data block in {path}")
+    return json.loads(match.group(1))
+
+
+def upstream_commit(directory: Path) -> str:
+    try:
+        return subprocess.run(
+            ["git", "-C", str(directory), "rev-parse", "HEAD"],
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return "unknown"
+
+
+def complex_block(record: dict[str, Any]) -> dict[str, Any]:
+    block = record.get("complex") or {}
+    return {
+        key: block.get(key)
+        for key in ("facets_sha256", "dimension", "f_vector", "n_vertices", "n_facets")
+    }
+
+
+def compact_products(entries: list[dict[str, Any]]) -> list[list[Any]]:
+    rows = []
+    for entry in entries:
+        left, right = entry["a"], entry["b"]
+        if entry.get("product_degree") != left["degree"] + right["degree"]:
+            raise SystemExit(
+                f"product degree is not the sum of its factors: {entry}"
+            )
+        rows.append(
+            [left["degree"], left["index"], right["degree"], right["index"],
+             entry["coefficients"]]
+        )
+    return rows
+
+
+def compact_operations(entries: list[dict[str, Any]]) -> list[list[Any]]:
+    rows = []
+    for entry in entries:
+        source = entry["a"]
+        if entry["image_degree"] <= source["degree"]:
+            raise SystemExit(f"operation does not raise degree: {entry}")
+        rows.append(
+            [entry["op"], entry.get("k"), source["degree"], source["index"],
+             entry["image_degree"], entry["coefficients"]]
+        )
+    return rows
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--gabriel", type=Path, required=True)
+    parser.add_argument("--atlas", type=Path, default=REPOSITORY_ROOT / "dist" / "atlas.html")
+    parser.add_argument("--output", type=Path, default=OUTPUT_DIRECTORY)
+    arguments = parser.parse_args()
+
+    records_directory = arguments.gabriel / "records"
+    catalogue = {
+        space["id"]: space
+        for space in read_atlas(arguments.atlas)["conceptual_spaces"]
+    }
+
+    rings: dict[str, dict[str, Any]] = {}
+    homology: dict[str, dict[str, Any]] = {}
+    steenrod: dict[str, dict[str, Any]] = {}
+    hashes: dict[str, str] = {}
+
+    for path in sorted(records_directory.glob("*.json")):
+        record = json.loads(path.read_text(encoding="utf-8"))
+        label = record["space"]
+        schema = record.get("schema", "")
+        if schema.endswith("steenrod-record/1"):
+            steenrod.setdefault(label, {})[record["coefficients"]] = record
+        elif schema.endswith("homology-record/1"):
+            homology.setdefault(label, {})[record["coefficients"]] = record
+        elif schema.endswith("ring-record/1"):
+            rings.setdefault(label, {})[record["coefficients"]] = record
+            found = (record.get("complex") or {}).get("facets_sha256")
+            if found:
+                hashes[found] = label
+
+    by_hash: dict[str, str] = {}
+    by_name: dict[str, str] = {}
+    for space_id, space in catalogue.items():
+        digests = [
+            model.get("artifact_sha256")
+            for model in space.get("models", [])
+            if model.get("artifact_sha256")
+        ]
+        matched = next((value for value in digests if value in hashes), None)
+        if matched:
+            by_hash[space_id] = hashes[matched]
+        elif space_id in NAME_MAP:
+            by_name[space_id] = NAME_MAP[space_id]
+
+    used = set(by_hash.values()) | set(by_name.values())
+    unmatched_upstream = sorted(set(rings) - used)
+
+    methods: dict[str, str] = {}
+    criteria: dict[str, str] = {}
+    spaces_directory = arguments.output / "spaces"
+    spaces_directory.mkdir(parents=True, exist_ok=True)
+    for stale in spaces_directory.glob("*.json"):
+        stale.unlink()
+
+    emitted = 0
+    missing: list[str] = []
+    for space_id, space in catalogue.items():
+        label = by_hash.get(space_id) or by_name.get(space_id)
+        if label is None:
+            missing.append(space_id)
+            continue
+        slug = space.get("slug") or space_id.replace(":", "_")
+        ring_records = rings.get(label, {})
+        homology_records = homology.get(label, {})
+        steenrod_records = steenrod.get(label, {})
+        sample = next(iter(ring_records.values()), {})
+
+        document: dict[str, Any] = {
+            "schema_version": CORPUS_VERSION,
+            "id": space_id,
+            "slug": slug,
+            "name": (space.get("name") or {}).get("plain") or space_id,
+            "kind": "finite" if not space.get("infinite_finite_type") else "infinite",
+            "topological_type": sample.get("topological_type"),
+            "upstream": {
+                "label": label,
+                "match": "facets_sha256" if space_id in by_hash else "name",
+                "complex": complex_block(sample),
+                "source": sample.get("source"),
+            },
+            "coverage": space.get("homology_coverage"),
+            "citations": space.get("citations", []),
+            "theories": {},
+            "steenrod": {},
+        }
+
+        for upstream_theory, theory_id in THEORIES.items():
+            ring = ring_records.get(upstream_theory)
+            chain = homology_records.get(upstream_theory)
+            if ring is None and chain is None:
+                continue
+            section: dict[str, Any] = {"provenance": (ring or {}).get("provenance")}
+            if chain is not None:
+                section["homology"] = {
+                    "euler_characteristic": chain.get("euler_characteristic"),
+                    "degrees": [
+                        {
+                            "degree": entry.get("degree"),
+                            "group": entry.get("group"),
+                            "rank": entry.get("rank"),
+                            "torsion": entry.get("torsion", []),
+                        }
+                        for entry in chain.get("homology", [])
+                    ],
+                }
+            if ring is not None:
+                section["cohomology"] = {
+                    "complete": ring.get("structure_constants_complete"),
+                    "degrees": [
+                        {
+                            "degree": entry.get("degree"),
+                            "basis_labels": entry.get("basis_labels", []),
+                        }
+                        for entry in ring.get("cohomology", [])
+                    ],
+                }
+                structured = ring.get("ring_presentation_structured") or {}
+                section["ring"] = {
+                    "presentation": ring.get("ring_presentation"),
+                    "generators": structured.get("generators", []),
+                    "relations": structured.get("relations", []),
+                    "products": compact_products(ring.get("structure_constants", [])),
+                }
+            document["theories"][theory_id] = section
+
+        for upstream_prime, prime in PRIMES.items():
+            record = steenrod_records.get(upstream_prime)
+            if record is None:
+                continue
+            method = record.get("method")
+            criterion = (record.get("manifold") or {}).get("criterion")
+            checks = record.get("checks") or {}
+            document["steenrod"][str(prime)] = {
+                "status": record.get("status"),
+                "closed_manifold": (record.get("manifold") or {}).get("closed"),
+                "method_sha256": digest(method) if method else None,
+                "criterion_sha256": digest(criterion) if criterion else None,
+                "checks": {
+                    "pass": sum(1 for value in checks.values() if value == "pass"),
+                    "fail": sum(1 for value in checks.values() if value == "fail"),
+                    "not_applicable": sum(
+                        1 for value in checks.values() if value == "not_applicable"
+                    ),
+                },
+                "slots": record.get("slots", []),
+                "operations": compact_operations(record.get("operations", [])),
+                "wu": record.get("wu", []),
+                "stiefel_whitney": record.get("stiefel_whitney", []),
+                "provenance": {
+                    key: (record.get("provenance") or {}).get(key)
+                    for key in ("date", "fpkernel_version", "julia_version",
+                                "git_commit", "git_dirty", "generator")
+                },
+                "upstream_hashes": {
+                    "ring": (record.get("ring_record") or {}).get("sha256"),
+                    "homology": (record.get("homology_record") or {}).get("sha256"),
+                },
+            }
+            if method:
+                methods[digest(method)] = method
+            if criterion:
+                criteria[digest(criterion)] = criterion
+
+        (spaces_directory / f"{slug}.json").write_text(
+            json.dumps(document, sort_keys=True, indent=1) + "\n", encoding="utf-8"
+        )
+        emitted += 1
+
+    manifest = {
+        "schema_version": MANIFEST_VERSION,
+        "source": {
+            "repository": "https://github.com/wgabrielong/cohomology-tables",
+            "commit": upstream_commit(arguments.gabriel),
+            "license": "CC0-1.0",
+            "catalogue": "dist/atlas.html",
+            "catalogue_sha256": hashlib.sha256(arguments.atlas.read_bytes()).hexdigest(),
+        },
+        "shapes": {
+            "products": ["a_degree", "a_index", "b_degree", "b_index", "coefficients"],
+            "operations": ["op", "k", "a_degree", "a_index", "image_degree",
+                           "coefficients"],
+        },
+        "counts": {
+            "spaces": emitted,
+            "matched_by_hash": len(by_hash),
+            "matched_by_name": len(by_name),
+            "theories": sum(len(item["theories"]) for item in
+                            (json.loads(p.read_text()) for p in spaces_directory.glob("*.json"))),
+        },
+        "unmatched_upstream": unmatched_upstream,
+        "unmatched_catalogue": sorted(missing),
+        "name_map": NAME_MAP,
+        "methods": methods,
+        "criteria": criteria,
+    }
+    (arguments.output / "manifest.json").write_text(
+        json.dumps(manifest, sort_keys=True, indent=1) + "\n", encoding="utf-8"
+    )
+
+    total = sum(path.stat().st_size for path in arguments.output.rglob("*.json"))
+    print(json.dumps(manifest["counts"], indent=2))
+    print("unmatched upstream:", unmatched_upstream)
+    print("unmatched catalogue:", manifest["unmatched_catalogue"])
+    print(f"wrote {emitted} spaces, {total / 1e6:.1f} MB total")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
