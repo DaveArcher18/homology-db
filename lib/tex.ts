@@ -49,3 +49,29 @@ export function plainToHtml(text: string): string {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;");
 }
+
+const SUPERSCRIPTS: Record<string, string> = {
+  "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴",
+  "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹",
+};
+
+/**
+ * Upstream ring presentations are plain strings such as
+ * `Z[x2]/(2*x2, x2^3)` or `F_2[x1_1,x1_2]/(x1_1*x1_2)`.
+ * This only changes how they are displayed; the string itself is untouched.
+ * Escaping happens first, and only the generated <sub> tags are inserted after.
+ */
+export function presentationToHtml(presentation: string): string {
+  let s = presentation
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+
+  // Coefficient rings only: F_2, F_11, Z_2. Identifiers such as x1_1 stay as-is.
+  s = s.replace(/\b([FZ])_(\d+)/g, "$1<sub>$2</sub>");
+  // One digit after ^; leave longer exponents alone rather than mangle them.
+  s = s.replace(/\^([0-9])(?![0-9])/g, (_, digit: string) => SUPERSCRIPTS[digit] ?? digit);
+  s = s.replace(/\*/g, " · ");
+
+  return s;
+}

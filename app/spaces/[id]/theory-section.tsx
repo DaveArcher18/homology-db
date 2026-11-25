@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { theoryLabel } from "@/lib/labels";
+import { presentationToHtml } from "@/lib/tex";
 import type { GroupRow, Theory } from "@/lib/corpus";
 
 const ORDER = ["HZ", "HQ", "HF_2", "HF_3", "HF_5", "HF_7", "HF_11"];
@@ -64,7 +65,18 @@ export function TheorySection({ theories }: { theories: Record<string, Theory> }
 
       <h3>Cohomology ring</h3>
       <p>
-        <code>{theory.ring?.presentation ?? "—"}</code>
+        {theory.ring?.presentation ? (
+          <span
+            className="math"
+            role="math"
+            aria-label={theory.ring.presentation}
+            dangerouslySetInnerHTML={{
+              __html: presentationToHtml(theory.ring.presentation),
+            }}
+          />
+        ) : (
+          "—"
+        )}
       </p>
 
       {theory.ring ? (

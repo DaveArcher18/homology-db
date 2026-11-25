@@ -57,7 +57,7 @@ export function parseFilters(url: URL): Filter {
     has: has === "ring" || has === "steenrod" ? has : undefined,
     sq_power: number("sq_power"),
     sq_degree: number("sq_degree"),
-    limit: Math.min(number("limit") ?? 50, 200),
+    limit: Math.min(Math.max(Math.round(number("limit") ?? 50), 1), 200),
   };
 }
 
