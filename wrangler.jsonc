@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "homology-db",
+  "compatibility_date": "2026-11-25",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "homology-db",
+      "database_id": "afe5e531-46ac-41c1-bcdb-a60230c57692"
+    }
+  ]
+}
