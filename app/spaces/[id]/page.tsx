@@ -37,8 +37,6 @@ export default async function SpacePage({
         {space.topological_type ? ` · ${space.topological_type}` : ""}
       </p>
 
-      {space.summary ? <p className="lede">{space.summary}</p> : null}
-
       {space.coverage ? (
         <p className="small muted">
           Complete through degree {space.coverage.computed_through_degree}; zero
