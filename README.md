@@ -1,119 +1,89 @@
-# Homology Atlas · Homology DB
+# Homology Atlas
 
-A small, source-first reference for the homology and cohomology of spaces.
-Browse familiar examples, compare coefficients, and see what cup products
-tell you beyond the additive groups.
+A read-only reference for the homology, cohomology, cup-product rings and Steenrod
+operations of 198 spaces.
 
-**[Explore the atlas](https://davearcher18.github.io/homology-db/)** ·
-[Textbook trail](https://davearcher18.github.io/homology-db/#textbook) ·
-[Contribute](CONTRIBUTING.md) · [Try the QA walkthrough](docs/QA_WITH_GABRIEL.md)
+**Live: [homology-db.homology-db.workers.dev](https://homology-db.homology-db.workers.dev)**
 
-This is a hobby project in active development. Students, mathematicians,
-developers, and curious readers are welcome. You do not need to write code—or
-review a whole family—to help.
+## What is in it
 
-## What can I explore?
+- **198 spaces**, each with ordinary homology and cohomology over `Z`, `Q` and
+  `F_2 … F_11` — seven coefficient theories, 1,386 theory records.
+- **Cup-product rings** as a presentation plus structure constants on a named set
+  of classes, with an expandable product table.
+- **Steenrod operations** at the primes 2, 3, 5, 7 and 11: `Sq^k`, `P^k` and `β`,
+  as matrices on those classes. A zero image is stored as a zero, never omitted.
+- **Coverage claims** per theory and aspect, so a missing value is only read as
+  zero when the claim says so.
+- **Structured search** over the database: theory, degree, rank, torsion,
+  vanishing bound, ring or module present, and `Sq^k ≠ 0` on a class in a degree.
 
-- **Families:** spheres, real projective spaces, and complex projective spaces
-  for any finite nonnegative dimension parameter.
-- **Coefficients:** ℤ and ℚ, followed by 𝔽₂, 𝔽₃, 𝔽₅, 𝔽₇, and 𝔽₁₁, in the family
-  workbench and across the computed rings. Compare homology and cohomology degree
-  by degree. 𝔽₁₁ is a control: no integral invariant factor in the computed corpus
-  has 11 in it, so every space but M(ℤ/11,2) must agree with ℚ there.
-- **Rings:** generators, degrees, relations, and expandable cup-product tables.
-- **A selected textbook trail:** all 194 Gabriel-computed spaces, sourced
-  introductions, a guided coefficient comparison, and clearly labelled coverage gaps.
-- **Explanations:** a glossary and expandable inline definitions.
-- **Evidence:** citations, derivations, versioned rules, and JSON downloads.
+## How it works
 
-Start with **RP² over ℤ, ℚ, and 𝔽₂** to see how changing coefficients changes
-both groups and cup products.
+```text
+cohomology-tables (upstream, CC0-1.0)
+        │  scripts/project_cohomology_tables.py
+        ▼
+corpus/cohomology-tables-v1/          the import source, git-tracked
+        │  scripts/import_v01.py
+        ▼
+schema/v0.1.sql  ──────────────►  D1 (the canonical store)
 
-The shipped product contains the 194 spaces selected by Gabriel imported
-computational-model provenance. Of these, 187 have 1,309 imported ring records;
-seven retain computed homology while their ring output is explicitly withheld.
-
-A separate [stable-spectrum preview](https://davearcher18.github.io/homology-db/#spectra)
-preserves the existing 49-spectrum collection. It is secondary to the
-ordinary-space atlas.
-
-## What should I trust?
-
-**Human mathematical review is pending.** Automated checks and agent review
-help catch errors; neither is human mathematical acceptance.
-
-- Missing or unrecorded information never means zero.
-- A short display window is different from limited mathematical knowledge.
-- A review applies only to its stated rule version, parameters, coefficients,
-  degrees, and components.
-- Sources and review history stay attached to the results.
-
-Found something questionable? Use **Review this result** on a family page or
-**Correct or improve** on an individual space. A small, precise correction is
-very useful. See [how mathematical review works](docs/reviews/FAMILY_REVIEW_GUIDE.md).
-
-## Run it locally
-
-To browse, download or clone the repository and open
-[`dist/atlas.html`](dist/atlas.html). The atlas is a self-contained static file:
-no account, server, package install, or network is needed to read it. External
-sources and GitHub feedback links need a connection.
-
-For the Python tools, use **Python 3.11 or newer**, from the repository root.
-No third-party Python packages are needed for the core demo and tests.
-
-```sh
-git clone https://github.com/DaveArcher18/homology-db.git
-cd homology-db
-python3 -m homology_db chromatic demo
-python3 -m unittest discover -s tests
+next build reads corpus/  ─────►  out/  ─────►  Workers static assets
+browser query form  ──────────►  /api/query (worker/index.ts)  ─────►  D1
 ```
 
-The full suite takes a few minutes. Some optional external-consumer checks may
-be skipped when their tools are unavailable.
+Pages are rendered from the corpus at build time, so browsing costs no database
+reads. D1 answers only the query form.
 
-See [development and build instructions](docs/DEVELOPMENT.md) for rebuilding the
-atlas, running browser checks, and preserving release provenance. There is no
-`pip install` step or published package to install.
+## Run it
 
-## Help improve it
+```sh
+npm ci
+npm run dev            # http://localhost:3000 (no /api/query in dev)
+npm test               # 13 unit tests: formatting, TeX, query grammar
+npm run build          # static export into out/
+npm run preview:remote # Worker + assets + real D1 on localhost
+npm run deploy         # build, then wrangler deploy
+```
 
-Good first contributions include:
+Data work needs a checkout of the upstream repository:
 
-- explaining where a page or control was confusing;
-- fixing a typo or improving a source locator;
-- reviewing one example over one coefficient ring;
-- adding a focused regression test;
-- proposing a sourced example that is missing.
+```sh
+python3 scripts/project_cohomology_tables.py --gabriel ../cohomology-tables
+python3 scripts/import_v01.py
+python3 -m unittest discover -s tests -p "test_*.py"
+```
 
-[Open an issue](https://github.com/DaveArcher18/homology-db/issues/new/choose)
-or read [CONTRIBUTING.md](CONTRIBUTING.md). Please be kind, patient, and specific.
-This is maintained as a side project, so response times vary.
+The second command writes a local SQLite database at
+`/tmp/homology-db-v01.sqlite3` and runs the four checks an import must pass. D1 is
+updated by delta only; see `docs/architecture/d1-write-budget.md` for why.
 
-## Find your way around
+## Provenance
 
-| Path | What lives here |
+Every value is a computed record. Spaces are matched to the upstream catalogue by
+the SHA-256 of their canonical facet list where the presentations agree — 145 of
+198 — and by a reviewed name table for the classical spaces, where our model is a
+CW complex and theirs is a triangulation. Over `Z`, cohomology groups are derived
+from homology by universal coefficients; the loader says so.
+
+The corpus records the upstream commit, the catalogue hash and, per record, the
+kernel version, Julia version and facets hash.
+
+## Repository
+
+| path | |
 | --- | --- |
-| `homology_db/` | Mathematical records, family rules, validation, and Python tools |
-| `static_atlas/` | Static page templates, JavaScript, and CSS |
-| `corpus/` | Pinned data and provenance |
-| `tests/` | Python regression tests |
-| `scripts/` | Export, validation, and browser checks |
-| `dist/atlas.html` | The built, offline atlas published to GitHub Pages |
-| `docs/` | Contributor references, source research, and review guidance |
+| `app/` | Next.js pages, rendered from the corpus |
+| `lib/` | corpus reader, TeX formatting, shared formatters |
+| `worker/` | the only runtime database access |
+| `schema/` | the v0.1 schema |
+| `corpus/` | the import source |
+| `scripts/` | projection, importer, checks |
+| `tests/` | schema fixture and unit tests |
+| `docs/` | decisions, research, and the UI reference |
 
-The [documentation index](docs/README.md) separates current guides from
-historical design notes. Internal planning files are not prerequisites for
-contributing.
+## Licence
 
-## License and acknowledgements
-
-Original code and accompanying original documentation are **[MIT licensed](LICENSE)**.
-Fork, modify, and use them commercially; keep the copyright and license notice.
-See [licensing and third-party attribution](docs/LICENSING.md) for material with
-separate terms, including imported datasets and upstream reference documents.
-
-The project is inspired by the LMFDB's reference-oriented approach. Mathematical
-sources are credited with individual records. Retained LMFDB reference documents
-and the stable-spectrum data have their own recorded provenance and licensing;
-they are not silently relicensed by this project.
+Code is MIT (`LICENSE`). The upstream records are CC0-1.0. Third-party texts and
+data retain their own licences; see `docs/LICENSING.md`.
