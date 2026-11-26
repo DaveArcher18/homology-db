@@ -117,3 +117,20 @@ Pages workflow.
    `README.md`.
 4. **Deduplicate** — `lib/format.ts`; split `import_v01.py`.
 5. **Delete `dist/atlas.html`** once the hero template decision is made.
+
+## Executed 2026-11-26
+
+- **Deleted**: `.scratch/` (68 files), `spikes/` (62), `.underbite/` (6), `qa/` (2),
+  `homology_db/` (1), the four old corpora (19 files, 15 MB),
+  `scripts/run_unittest_shard.py`, the GitHub Pages workflow, and five issue
+  templates.
+- **CI**: one workflow (`.github/workflows/test.yml`) with two jobs — `npm ci`,
+  `npm test`, `npm run build`; and `python3 -m unittest discover -s tests`.
+- **Code**: `lib/format.ts` (shared `groupText` / `imageText`);
+  `scripts/checks_v01.py` (the four checks, 189 lines); `import_v01.py` down from
+  534 to 359 lines.
+- **Tests**: `tests/format.test.ts`, `tests/tex.test.ts`, `tests/query.test.ts`, 13
+  cases, run with `npm test`. They found a real bug on first run: a space after a
+  LaTeX command was being eaten (`A \oplus B` → `A ⊕B`).
+- **Remaining**: docs triage (needs a keep-list), and `dist/atlas.html` until the
+  hero templates and knowls exist.

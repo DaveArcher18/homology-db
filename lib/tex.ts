@@ -33,7 +33,7 @@ export function texToHtml(tex: string): string {
   s = s.replace(/\^\{([^{}]*)\}/g, "<sup>$1</sup>");
   s = s.replace(/_\{([^{}]*)\}/g, "<sub>$1</sub>");
 
-  s = s.replace(/\\([A-Za-z]+)\s?/g, (_, name: string) => SYMBOLS[name] ?? name);
+  s = s.replace(/\\([A-Za-z]+)/g, (_, name: string) => SYMBOLS[name] ?? name);
   s = s.replace(/\\[,;!]/g, "");
 
   s = s.replace(/\^(\S)/g, "<sup>$1</sup>");

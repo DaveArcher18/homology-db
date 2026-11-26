@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { theoryLabel } from "@/lib/labels";
+import { groupText, imageText } from "@/lib/format";
 import { presentationToHtml } from "@/lib/tex";
 import type { GroupRow, Theory } from "@/lib/corpus";
 
@@ -140,23 +141,7 @@ export function TheorySection({ theories }: { theories: Record<string, Theory> }
   );
 }
 
-function groupText(rank: number, torsion: string[], theoryId: string): string {
-  const base =
-    theoryId === "HZ" ? "Z" : theoryId === "HQ" ? "Q" : `F${theoryId.slice(3)}`;
-  const parts: string[] = [];
-  if (rank > 0) parts.push(rank === 1 ? base : `${base}^${rank}`);
-  for (const order of torsion) parts.push(`Z/${order}`);
-  return parts.length ? parts.join(" ⊕ ") : "0";
-}
 
-function imageText(coefficients: string[], target: string[]): string {
-  const terms = coefficients.flatMap((coefficient, index) => {
-    if (coefficient === "0") return [];
-    const label = target[index] ?? `e${index + 1}`;
-    return [coefficient === "1" ? label : `${coefficient}·${label}`];
-  });
-  return terms.length ? terms.join(" + ") : "0";
-}
 
 function GroupsTable({
   rows,
