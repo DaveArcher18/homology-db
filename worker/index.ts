@@ -10,6 +10,7 @@
 interface D1Statement {
   bind(...values: unknown[]): D1Statement;
   all<T = Record<string, unknown>>(): Promise<{ results: T[] }>;
+  first<T = Record<string, unknown>>(): Promise<T | null>;
 }
 interface D1Database {
   prepare(sql: string): D1Statement;
@@ -179,14 +180,26 @@ export default {
     const url = new URL(request.url);
 
     if (url.pathname === "/api/health") {
-      return Response.json({ ok: true });
+      // The corpus hash is written at import. An older database has no meta
+      // table, which is a state worth reporting rather than an error.
+      try {
+        const row = await env.DB.prepare(
+          "SELECT value FROM meta WHERE key = 'corpus_sha256'",
+        ).first<{ value: string }>();
+        return Response.json({ ok: true, corpus_sha256: row?.value ?? null });
+      } catch {
+        return Response.json({ ok: true, corpus_sha256: null });
+      }
     }
 
     if (url.pathname === "/api/query") {
       const filters = parseFilters(url);
       const { sql, params } = buildQuery(filters);
       const { results } = await env.DB.prepare(sql).bind(...params).all();
-      return Response.json({ filters, results });
+      return Response.json(
+        { filters, results },
+        { headers: { "Cache-Control": "public, max-age=60" } },
+      );
     }
 
     return new Response("Not found", { status: 404 });

@@ -11,9 +11,25 @@
 --   * a missing row is never zero - coverage says what the rows can be trusted to say;
 --   * provenance attaches to a computation, not to each group;
 --   * the chosen classes are rows, because every coordinate vector names one;
---   * a Steenrod image is a row per class, and a zero image still has a row.
+--   * a Steenrod image is a row per class, and a zero image still has a row;
+--   * the store records which corpus it holds, so drift is detectable, not silent.
 
 PRAGMA foreign_keys = ON;
+
+-- ---------------------------------------------------------------- meta
+
+-- What the canonical store is holding, in one row per fact. The database has no
+-- other way to say which corpus it was built from, so a D1 load and a `corpus/`
+-- checkout could drift apart with nothing to compare. `corpus_sha256` is the
+-- identity of the import source; `schema_version`, `loaded_at` and `spaces` say
+-- which build of it this store carries and how much of it arrived.
+--
+-- A value is NOT NULL because an empty string is not a claim: a key that is
+-- present always says something, and a key that is absent is absent.
+CREATE TABLE meta (
+  key   TEXT PRIMARY KEY,
+  value TEXT NOT NULL
+);
 
 -- ---------------------------------------------------------------- theories
 
@@ -310,6 +326,37 @@ SELECT a.space_id, a.theory_id, a.op, a.power,
       AND b.degree    = a.target_degree
       AND b.position  = json_extract(j.value, '$[0]')
  );
+
+-- Ring products carry the same exposure, one level further in. `rings.algebra`
+-- stores products as [[a_degree, a_index, b_degree, b_index, coefficients], ...],
+-- and a coefficient position names a class in degree a_degree + b_degree. A
+-- foreign key cannot see inside that JSON any more than it can see inside
+-- `terms`, so this view is the check, exactly as for Steenrod coordinates.
+-- Positions are 1-based, the convention of `cohomology_generators.position` and
+-- of `terms_from_coefficients`. A zero coefficient names no class and is skipped:
+-- "omitted means zero" is a claim about the product, not a dangling reference.
+-- `product_shape` is deliberately not consulted: it is documentation, and a check
+-- that read its own documentation could be fooled along with it.
+CREATE VIEW ring_dangling_products AS
+SELECT r.space_id,
+       r.theory_id,
+       json_extract(p.value, '$[0]') AS a_degree,
+       json_extract(p.value, '$[1]') AS a_index,
+       json_extract(p.value, '$[2]') AS b_degree,
+       json_extract(p.value, '$[3]') AS b_index,
+       json_extract(p.value, '$[0]') + json_extract(p.value, '$[2]') AS target_degree,
+       c.key + 1 AS target_position
+  FROM rings AS r,
+       json_each(json_extract(r.algebra, '$.products')) AS p,
+       json_each(json_extract(p.value, '$[4]')) AS c
+ WHERE CAST(c.value AS TEXT) NOT IN ('0', '-0', '')
+   AND NOT EXISTS (
+     SELECT 1 FROM cohomology_generators AS g
+      WHERE g.space_id  = r.space_id
+        AND g.theory_id = r.theory_id
+        AND g.degree    = json_extract(p.value, '$[0]') + json_extract(p.value, '$[2]')
+        AND g.position  = c.key + 1
+   );
 
 -- ---------------------------------------------------------------- indexes
 

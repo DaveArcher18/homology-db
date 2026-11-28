@@ -16,6 +16,13 @@ The three checks after the load are the ones ADR 0009 names:
 1. every Steenrod coordinate names a class that exists;
 2. the producer's slot ledger agrees with the instability rule;
 3. every computed slot has exactly one image per source class.
+
+A fourth check joins them: every ring-product coefficient names a class that
+exists (`ring_dangling_products`), because a product's positions are JSON too.
+
+The database records the identity of the corpus it holds (`meta`), so a D1 load
+and a `corpus/` checkout cannot drift apart without `scripts/verify_v01.py`
+noticing. See `corpus_sha256` for the recipe.
 """
 
 from __future__ import annotations
@@ -26,13 +33,20 @@ import json
 import sqlite3
 import sys
 from contextlib import closing
+from datetime import datetime, timezone
 from pathlib import Path
 from collections import defaultdict
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from checks_v01 import check_coverage, check_dangling, check_ledger, check_slots
+from checks_v01 import (
+    check_coverage,
+    check_dangling,
+    check_ledger,
+    check_ring_products,
+    check_slots,
+)
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = REPOSITORY_ROOT / "schema" / "v0.1.sql"
@@ -40,6 +54,9 @@ CORPUS = REPOSITORY_ROOT / "corpus" / "cohomology-tables-v1"
 
 DEFAULT_DB = Path("/tmp/homology-db-v01.sqlite3")
 SLOT_RULE = "steenrod-slots/1"
+# The version of schema/v0.1.sql, recorded in `meta`. Not the manifest's
+# `schema_version`, which names the shape of the corpus files instead.
+SCHEMA_VERSION = "0.1"
 
 THEORIES = {
     "HZ": ("Integral homology and cohomology", None),
@@ -56,6 +73,40 @@ def digest(value: Any) -> str:
     return hashlib.sha256(
         json.dumps(value, sort_keys=True, separators=(",", ":")).encode("utf-8")
     ).hexdigest()
+
+
+def corpus_sha256(corpus: Path) -> str:
+    """The identity of an import source: one hash over every file it ships.
+
+    The database records this so that D1 and `corpus/` cannot drift apart without
+    saying so. The recipe is reproducible without this script: the digest is
+    SHA-256 over these bytes, in this order,
+
+        <slug>\\n<sha256 of that space file>\\n     once per space, sorted by slug
+        <the raw bytes of manifest.json>
+
+    which a shell user reproduces exactly with
+
+        cd corpus/cohomology-tables-v1
+        { for file in $(printf '%s\\n' spaces/*.json | LC_ALL=C sort); do
+            basename "$file" .json
+            shasum -a 256 "$file" | cut -d' ' -f1
+          done
+          cat manifest.json
+        } | shasum -a 256
+
+    (`sha256sum` in place of `shasum -a 256` on GNU systems.) Sorting by file
+    name, not by hash, keeps the order a property of the corpus rather than of
+    its content: a renamed space changes the hash without shuffling the list.
+    Only `spaces/*.json` and `manifest.json` are covered; any other file in the
+    directory is not part of the corpus identity.
+    """
+    hasher = hashlib.sha256()
+    for path in sorted((corpus / "spaces").glob("*.json"), key=lambda entry: entry.name):
+        hasher.update(path.stem.encode("utf-8") + b"\n")
+        hasher.update(hashlib.sha256(path.read_bytes()).hexdigest().encode("ascii") + b"\n")
+    hasher.update((corpus / "manifest.json").read_bytes())
+    return hasher.hexdigest()
 
 
 def torsion_order(value: Any) -> int:
@@ -291,6 +342,43 @@ def load_space(connection: sqlite3.Connection, document: dict[str, Any], stats: 
                 stats["characteristic_classes"] += 1
 
 
+def load_document(
+    connection: sqlite3.Connection,
+    document: dict[str, Any],
+    stats: dict[str, int],
+    failures: list[str],
+) -> None:
+    """Load one space inside a savepoint: all of it, or none of it.
+
+    A failure halfway through a space would otherwise leave the rows it already
+    wrote behind with nothing to attach them to. The counters are rolled back
+    with the rows, so a rejected space is not reported as loaded.
+    """
+    before = dict(stats)
+    connection.execute("SAVEPOINT space")
+    try:
+        load_space(connection, document, stats)
+    except sqlite3.IntegrityError as error:
+        failures.append(f"{document['id']}: {error}")
+        stats.clear()
+        stats.update(before)
+        try:
+            connection.execute("ROLLBACK TO space")
+            connection.execute("RELEASE space")
+        except sqlite3.Error as rollback_error:
+            # A savepoint that will not roll back means the transaction can no
+            # longer be trusted; say it and stop rather than commit a database
+            # that claims to be checked.
+            message = (
+                f"{document['id']}: ROLLBACK FAILED after a failed load; "
+                f"this space may hold partial rows: {rollback_error}"
+            )
+            failures.append(message)
+            print(f"FATAL: {message}", file=sys.stderr)
+            raise
+    else:
+        connection.execute("RELEASE space")
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -321,16 +409,31 @@ def main() -> int:
             json.loads(path.read_text(encoding="utf-8"))
             for path in sorted((arguments.corpus / "spaces").glob("*.json"))
         ]
+        corpus_hash = corpus_sha256(arguments.corpus)
+        loaded_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
         for document in documents:
             stats["slots_checked"] += check_slots(document, failures)
-            try:
-                load_space(connection, document, stats)
-            except sqlite3.IntegrityError as error:
-                failures.append(f"{document['id']}: {error}")
+            # One space is one unit of work: a failure halfway through must not
+            # leave the rows it already wrote behind.
+            load_document(connection, document, stats, failures)
+
+        connection.execute(
+            "INSERT INTO meta VALUES ('schema_version', ?)", (SCHEMA_VERSION,)
+        )
+        connection.execute(
+            "INSERT INTO meta VALUES ('corpus_sha256', ?)", (corpus_hash,)
+        )
+        connection.execute(
+            "INSERT INTO meta VALUES ('loaded_at', ?)", (loaded_at,)
+        )
+        connection.execute(
+            "INSERT INTO meta VALUES ('spaces', ?)", (str(stats["spaces"]),)
+        )
         connection.commit()
 
         check_dangling(connection, failures)
+        check_ring_products(connection, failures)
         check_ledger(connection, failures, stats)
         check_coverage(connection, failures)
 
@@ -346,6 +449,7 @@ def main() -> int:
     report = {
         "database": str(arguments.db),
         "corpus": manifest["counts"],
+        "corpus_sha256": corpus_hash,
         "loaded": stats,
         "failures": failures,
     }

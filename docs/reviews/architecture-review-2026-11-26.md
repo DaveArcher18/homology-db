@@ -140,3 +140,25 @@ correction is corpus → reload → rebuild, in that order.
 Items 3 and 4 need a schema delta. It is small: one table, one column, and a
 reload of `groups` is not required if the column is nullable with `imported` as the
 default and the loader writes `uct` explicitly on the next full load.
+
+## Resolved, 2026-11-28
+
+- **A1** query correlation — fixed in `e7bb849`. Same-group filters now share one
+  `groups` row; `Sq` is explicitly space-level. Proof: `HZ`, `cohomology`,
+  degree 1, 2-torsion returned 92 spaces before and 0 after (RP² has its 2-torsion
+  in degree 2). The audit also found that `vanishes_above` did not require
+  `kind='vanishes_above'`; fixed.
+- **A2** savepoints — every space loads inside `SAVEPOINT space`, rolled back on
+  failure, counters included.
+- **B2 + C1** `meta` table and `scripts/verify_v01.py`. The corpus hash is
+  `ea15630f…6756b`, reproducible by a shell pipeline documented in the importer.
+  Local and remote both report it; `/api/health` returns it.
+- **B3** `ring_dangling_products` view plus `check_ring_products`, which also
+  checks the two multiplicand indices.
+- **D3** `/api/query` sends `Cache-Control: public, max-age=60`.
+- **D4** the dead `useMemo` dependency is gone.
+- **B1** deferred to #38, "Why should you trust our data", where a `derivation`
+  field can be specified with the page that shows it.
+
+**Still open:** A3 (assert facet-hash uniqueness in the projection), D1 (per-page
+metadata), D2 (`torsion_order` should fail rather than strip), D5 (sitemap).

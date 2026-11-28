@@ -1,4 +1,4 @@
-"""The four checks an import must pass (ADR 0009 names three of them).
+"""The five checks an import must pass (ADR 0009 names three of them).
 
 Kept apart from the loader so that "what we write" and "what we verify" can be
 read separately. The checks take either a corpus document or a loaded connection.
@@ -157,6 +157,53 @@ def check_dangling(connection: sqlite3.Connection, failures: list[str]) -> int:
     for row in rows:
         failures.append(f"dangling coordinate: {row}")
     return len(rows)
+
+
+def check_ring_products(connection: sqlite3.Connection, failures: list[str]) -> int:
+    """Every position inside `rings.algebra.products` must name a class.
+
+    Two kinds of position live in a product row:
+    `[a_degree, a_index, b_degree, b_index, coefficients]`. The coefficient list
+    is the one the view covers; the multiplicand indices `a_index` and `b_index`
+    are the same kind of reference, so they are checked here rather than left
+    unguarded. Returns the number of dangling positions found.
+    """
+    rows = connection.execute(
+        "SELECT space_id, theory_id, a_degree, a_index, b_degree, b_index, "
+        "target_degree, target_position FROM ring_dangling_products"
+    ).fetchall()
+    for row in rows:
+        failures.append(f"dangling product coefficient: {row}")
+
+    factors = connection.execute(
+        """
+        SELECT r.space_id, r.theory_id,
+               json_extract(p.value, '$[0]') AS a_degree,
+               json_extract(p.value, '$[1]') AS a_index,
+               json_extract(p.value, '$[2]') AS b_degree,
+               json_extract(p.value, '$[3]') AS b_index
+          FROM rings AS r,
+               json_each(json_extract(r.algebra, '$.products')) AS p
+         WHERE NOT EXISTS (
+                 SELECT 1 FROM cohomology_generators AS g
+                  WHERE g.space_id  = r.space_id
+                    AND g.theory_id = r.theory_id
+                    AND g.degree    = json_extract(p.value, '$[0]')
+                    AND g.position  = json_extract(p.value, '$[1]')
+               )
+            OR NOT EXISTS (
+                 SELECT 1 FROM cohomology_generators AS g
+                  WHERE g.space_id  = r.space_id
+                    AND g.theory_id = r.theory_id
+                    AND g.degree    = json_extract(p.value, '$[2]')
+                    AND g.position  = json_extract(p.value, '$[3]')
+               )
+        """
+    ).fetchall()
+    for row in factors:
+        failures.append(f"dangling product factor: {row}")
+
+    return len(rows) + len(factors)
 
 
 def check_coverage(connection: sqlite3.Connection, failures: list[str]) -> None:

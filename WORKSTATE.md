@@ -14,9 +14,9 @@ Live: <https://homology-db.homology-db.workers.dev>
 
 | | |
 | --- | --- |
-| Schema | v0.1, 14 tables and 2 views (`schema/v0.1.sql`); ADR 0008, 0009 |
+| Schema | v0.1, 15 tables and 3 views (`schema/v0.1.sql`); ADR 0008, 0009 |
 | Corpus | 198 spaces, 1,386 theory records, 11 MB |
-| D1 | loaded: 198 spaces, 8,376 Steenrod actions, 0 dangling coordinates |
+| D1 | loaded: 198 spaces, 8,376 Steenrod actions, 0 dangling coordinates; `meta.corpus_sha256` recorded |
 | Site | static export, 203 pages; live |
 | Query | `/api/query`, ten filters, verified against D1 |
 | Tests | `npm test` (13) and `python3 -m unittest discover -s tests` (15) |

@@ -14,6 +14,7 @@ difference is the whole argument for the row-per-image shape.
 
 from __future__ import annotations
 
+import json
 import sqlite3
 import tempfile
 import unittest
@@ -236,6 +237,54 @@ class V01SchemaTests(unittest.TestCase):
             self.connection.execute(
                 "INSERT INTO rings VALUES ('rp4','HF_2','{}',1,'unknown','human_reviewed')"
             )
+
+    # ------------------------------------------------------------ meta
+
+    def test_meta_holds_key_value_rows(self) -> None:
+        """The store can name the corpus it holds: that is what meta is for."""
+        self.connection.execute(
+            "INSERT INTO meta VALUES ('corpus_sha256', 'abc')"
+        )
+        rows = self.connection.execute("SELECT key, value FROM meta").fetchall()
+        self.assertEqual(rows, [("corpus_sha256", "abc")])
+
+    def test_meta_refuses_a_null_value(self) -> None:
+        """A present key always says something; absent means absent."""
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.connection.execute("INSERT INTO meta VALUES ('spaces', NULL)")
+
+    # ------------------------------------------------- ring products
+
+    def _set_products(self, products: list) -> None:
+        self.connection.execute(
+            "UPDATE rings SET algebra = ? WHERE space_id = 'rp4' AND theory_id = 'HF_2'",
+            (json.dumps({"products": products}),),
+        )
+
+    def test_ring_product_view_accepts_a_valid_product(self) -> None:
+        """x1 * x1 = x2 names position 1 in degree 2, which exists."""
+        self._set_products([[1, 1, 1, 1, ["1"]]])
+        rows = self.connection.execute(
+            "SELECT * FROM ring_dangling_products"
+        ).fetchall()
+        self.assertEqual(rows, [])
+
+    def test_ring_product_view_skips_zero_coefficients(self) -> None:
+        """A zero names no class, so it cannot dangle."""
+        self._set_products([[1, 1, 1, 1, ["0", "0"]]])
+        rows = self.connection.execute(
+            "SELECT * FROM ring_dangling_products"
+        ).fetchall()
+        self.assertEqual(rows, [])
+
+    def test_dangling_ring_product_is_reported_by_the_view(self) -> None:
+        """Position 2 in degree 2 is not a class; no foreign key can see it."""
+        self._set_products([[1, 1, 1, 1, ["1", "1"]]])
+        rows = self.connection.execute(
+            "SELECT space_id, theory_id, target_degree, target_position "
+            "FROM ring_dangling_products"
+        ).fetchall()
+        self.assertEqual(rows, [("rp4", "HF_2", 2, 2)])
 
 
 if __name__ == "__main__":
