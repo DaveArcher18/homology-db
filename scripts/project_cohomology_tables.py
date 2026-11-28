@@ -184,6 +184,47 @@ def compact_operations(entries: list[dict[str, Any]]) -> list[list[Any]]:
     return rows
 
 
+
+def cohomology_from_homology(
+    homology_degrees: list[dict[str, Any]],
+    ring_classes: list[dict[str, Any]],
+    is_integral: bool,
+) -> list[dict[str, Any]]:
+    """H^n from H_n and H_{n-1}, by universal coefficients, once.
+
+    Over Z the free part comes from H_n and the torsion from H_{n-1}; over a field
+    the cohomology is the dual, so the rank is the dimension and there is no
+    torsion. The importer and the page both read this, rather than each deriving it.
+    """
+    homology = {entry.get("degree"): entry for entry in homology_degrees}
+    degrees: list[dict[str, Any]] = []
+    for entry in ring_classes:
+        degree = entry.get("degree")
+        current = homology.get(degree) or {}
+        previous = homology.get((degree if degree is not None else 0) - 1) or {}
+        classes = entry.get("basis_labels", [])
+        if not homology:
+            rank, torsion, derivation = len(classes), [], "classes"
+        else:
+            rank = current.get("rank") or 0
+            torsion = (previous.get("torsion") or []) if is_integral else []
+            derivation = "uct" if is_integral else "dual"
+            if not is_integral and len(classes) != rank:
+                raise SystemExit(
+                    f"degree {degree}: {len(classes)} classes but homology rank {rank}"
+                )
+        degrees.append(
+            {
+                "degree": degree,
+                "classes": classes,
+                "rank": rank,
+                "torsion": torsion,
+                "derivation": derivation,
+            }
+        )
+    return degrees
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--gabriel", type=Path, required=True)
@@ -344,13 +385,11 @@ def main() -> int:
             if ring is not None:
                 section["cohomology"] = {
                     "complete": ring.get("structure_constants_complete"),
-                    "degrees": [
-                        {
-                            "degree": entry.get("degree"),
-                            "classes": entry.get("basis_labels", []),
-                        }
-                        for entry in ring.get("cohomology", [])
-                    ],
+                    "degrees": cohomology_from_homology(
+                        (section.get("homology") or {}).get("degrees", []),
+                        ring.get("cohomology", []),
+                        upstream_theory == "Z",
+                    ),
                 }
                 structured = ring.get("ring_presentation_structured") or {}
                 section["ring"] = {

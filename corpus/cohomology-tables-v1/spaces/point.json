@@ -202,7 +202,10 @@
       "classes": [
        "1"
       ],
-      "degree": 0
+      "degree": 0,
+      "derivation": "dual",
+      "rank": 1,
+      "torsion": []
      }
     ]
    },
@@ -243,7 +246,10 @@
       "classes": [
        "1"
       ],
-      "degree": 0
+      "degree": 0,
+      "derivation": "dual",
+      "rank": 1,
+      "torsion": []
      }
     ]
    },
@@ -284,7 +290,10 @@
       "classes": [
        "1"
       ],
-      "degree": 0
+      "degree": 0,
+      "derivation": "dual",
+      "rank": 1,
+      "torsion": []
      }
     ]
    },
@@ -325,7 +334,10 @@
       "classes": [
        "1"
       ],
-      "degree": 0
+      "degree": 0,
+      "derivation": "dual",
+      "rank": 1,
+      "torsion": []
      }
     ]
    },
@@ -366,7 +378,10 @@
       "classes": [
        "1"
       ],
-      "degree": 0
+      "degree": 0,
+      "derivation": "dual",
+      "rank": 1,
+      "torsion": []
      }
     ]
    },
@@ -407,7 +422,10 @@
       "classes": [
        "1"
       ],
-      "degree": 0
+      "degree": 0,
+      "derivation": "dual",
+      "rank": 1,
+      "torsion": []
      }
     ]
    },
@@ -448,7 +466,10 @@
       "classes": [
        "1"
       ],
-      "degree": 0
+      "degree": 0,
+      "derivation": "uct",
+      "rank": 1,
+      "torsion": []
      }
     ]
    },

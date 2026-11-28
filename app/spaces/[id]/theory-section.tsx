@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { theoryLabel } from "@/lib/labels";
 import { groupText, imageText } from "@/lib/format";
 import { presentationToHtml } from "@/lib/tex";
-import type { GroupRow, Theory } from "@/lib/corpus";
+import type { Theory } from "@/lib/corpus";
 
 const ORDER = ["HZ", "HQ", "HF_2", "HF_3", "HF_5", "HF_7", "HF_11"];
 
@@ -46,20 +46,17 @@ export function TheorySection({ theories }: { theories: Record<string, Theory> }
       <div className="pair">
         <section>
           <h3>Homology</h3>
-          <GroupsTable
-            rows={theory.homology?.degrees ?? []}
-            variant="homology"
-            theoryId={selected}
-            theory={theory}
-          />
+          <GroupsTable rows={theory.homology?.degrees ?? []} theoryId={selected} />
         </section>
         <section>
           <h3>Cohomology</h3>
           <GroupsTable
-            rows={theory.homology?.degrees ?? []}
-            variant="cohomology"
+            rows={(theory.cohomology?.degrees ?? []).map((entry) => ({
+              degree: entry.degree,
+              rank: entry.rank,
+              torsion: entry.torsion,
+            }))}
             theoryId={selected}
-            theory={theory}
           />
         </section>
       </div>
@@ -145,14 +142,10 @@ export function TheorySection({ theories }: { theories: Record<string, Theory> }
 
 function GroupsTable({
   rows,
-  variant,
   theoryId,
-  theory,
 }: {
-  rows: GroupRow[];
-  variant: "homology" | "cohomology";
+  rows: { degree: number; rank: number; torsion: string[] }[];
   theoryId: string;
-  theory: Theory;
 }) {
   if (rows.length === 0) return <p className="empty">No record.</p>;
   return (
@@ -164,19 +157,12 @@ function GroupsTable({
         </tr>
       </thead>
       <tbody>
-        {rows.map((row) => {
-          const previous = rows.find((item) => item.degree === row.degree - 1);
-          const torsion =
-            variant === "cohomology" && theoryId === "HZ"
-              ? previous?.torsion ?? []
-              : [];
-          return (
-            <tr key={row.degree}>
-              <td className="num">{row.degree}</td>
-              <td className="mono">{groupText(row.rank, torsion, theoryId)}</td>
-            </tr>
-          );
-        })}
+        {rows.map((row) => (
+          <tr key={row.degree}>
+            <td className="num">{row.degree}</td>
+            <td className="mono">{groupText(row.rank, row.torsion, theoryId)}</td>
+          </tr>
+        ))}
       </tbody>
     </table>
   );

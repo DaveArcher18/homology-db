@@ -187,7 +187,10 @@
        "x0_1",
        "x0_2"
       ],
-      "degree": 0
+      "degree": 0,
+      "derivation": "dual",
+      "rank": 2,
+      "torsion": []
      }
     ]
    },
@@ -240,7 +243,10 @@
        "x0_1",
        "x0_2"
       ],
-      "degree": 0
+      "degree": 0,
+      "derivation": "dual",
+      "rank": 2,
+      "torsion": []
      }
     ]
    },
@@ -293,7 +299,10 @@
        "x0_1",
        "x0_2"
       ],
-      "degree": 0
+      "degree": 0,
+      "derivation": "dual",
+      "rank": 2,
+      "torsion": []
      }
     ]
    },
@@ -346,7 +355,10 @@
        "x0_1",
        "x0_2"
       ],
-      "degree": 0
+      "degree": 0,
+      "derivation": "dual",
+      "rank": 2,
+      "torsion": []
      }
     ]
    },
@@ -399,7 +411,10 @@
        "x0_1",
        "x0_2"
       ],
-      "degree": 0
+      "degree": 0,
+      "derivation": "dual",
+      "rank": 2,
+      "torsion": []
      }
     ]
    },
@@ -452,7 +467,10 @@
        "x0_1",
        "x0_2"
       ],
-      "degree": 0
+      "degree": 0,
+      "derivation": "dual",
+      "rank": 2,
+      "torsion": []
      }
     ]
    },
@@ -505,7 +523,10 @@
        "x0_1",
        "x0_2"
       ],
-      "degree": 0
+      "degree": 0,
+      "derivation": "uct",
+      "rank": 2,
+      "torsion": []
      }
     ]
    },

@@ -181,7 +181,6 @@ def load_space(connection: sqlite3.Connection, document: dict[str, Any], stats: 
     for theory_id, section in document["theories"].items():
         homology = (section.get("homology") or {}).get("degrees", [])
         cohomology = (section.get("cohomology") or {}).get("degrees", [])
-        is_integral = theory_id == "HZ"
 
         # ---- ring
         ring = section.get("ring")
@@ -217,14 +216,10 @@ def load_space(connection: sqlite3.Connection, document: dict[str, Any], stats: 
             stats["computations"] += 1
 
         # ---- homology groups
-        ranks: dict[int, int] = {}
-        torsions: dict[int, list[int]] = {}
         for entry in homology:
             degree = entry["degree"]
             rank = entry.get("rank") or 0
             orders = [torsion_order(value) for value in entry.get("torsion", [])]
-            ranks[degree] = rank
-            torsions[degree] = orders
             connection.execute(
                 "INSERT INTO groups VALUES (?, ?, 'homology', ?, ?)",
                 (space_id, theory_id, degree, rank),
@@ -236,12 +231,12 @@ def load_space(connection: sqlite3.Connection, document: dict[str, Any], stats: 
                 )
             stats["groups"] += 1
 
-        # ---- cohomology groups, by universal coefficients
+        # ---- cohomology groups, as the projection computed them
         for entry in cohomology:
             degree = entry["degree"]
             labels = entry.get("classes", [])
-            rank = ranks.get(degree, 0)
-            orders = torsions.get(degree - 1, []) if is_integral else []
+            rank = entry.get("rank") or 0
+            orders = [torsion_order(value) for value in entry.get("torsion", [])]
             connection.execute(
                 "INSERT INTO groups VALUES (?, ?, 'cohomology', ?, ?)",
                 (space_id, theory_id, degree, rank),
@@ -252,9 +247,6 @@ def load_space(connection: sqlite3.Connection, document: dict[str, Any], stats: 
                     (space_id, theory_id, degree, position, order),
                 )
             stats["groups"] += 1
-            if not is_integral and len(labels) != rank:
-                stats.setdefault("class_count_mismatch", 0)
-                stats["class_count_mismatch"] += 1
             for position, label in enumerate(labels, start=1):
                 connection.execute(
                     "INSERT INTO cohomology_generators VALUES (?, ?, ?, ?, ?)",

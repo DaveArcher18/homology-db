@@ -2030,7 +2030,10 @@
       "classes": [
        "1"
       ],
-      "degree": 0
+      "degree": 0,
+      "derivation": "dual",
+      "rank": 1,
+      "torsion": []
      },
      {
       "classes": [
@@ -2065,13 +2068,19 @@
        "x1_29",
        "x1_30"
       ],
-      "degree": 1
+      "degree": 1,
+      "derivation": "dual",
+      "rank": 30,
+      "torsion": []
      },
      {
       "classes": [
        "x2"
       ],
-      "degree": 2
+      "degree": 2,
+      "derivation": "dual",
+      "rank": 1,
+      "torsion": []
      }
     ]
    },
@@ -6078,7 +6087,10 @@
       "classes": [
        "1"
       ],
-      "degree": 0
+      "degree": 0,
+      "derivation": "dual",
+      "rank": 1,
+      "torsion": []
      },
      {
       "classes": [
@@ -6113,13 +6125,19 @@
        "x1_29",
        "x1_30"
       ],
-      "degree": 1
+      "degree": 1,
+      "derivation": "dual",
+      "rank": 30,
+      "torsion": []
      },
      {
       "classes": [
        "x2"
       ],
-      "degree": 2
+      "degree": 2,
+      "derivation": "dual",
+      "rank": 1,
+      "torsion": []
      }
     ]
    },
@@ -10126,7 +10144,10 @@
       "classes": [
        "1"
       ],
-      "degree": 0
+      "degree": 0,
+      "derivation": "dual",
+      "rank": 1,
+      "torsion": []
      },
      {
       "classes": [
@@ -10161,13 +10182,19 @@
        "x1_29",
        "x1_30"
       ],
-      "degree": 1
+      "degree": 1,
+      "derivation": "dual",
+      "rank": 30,
+      "torsion": []
      },
      {
       "classes": [
        "x2"
       ],
-      "degree": 2
+      "degree": 2,
+      "derivation": "dual",
+      "rank": 1,
+      "torsion": []
      }
     ]
    },
@@ -14174,7 +14201,10 @@
       "classes": [
        "1"
       ],
-      "degree": 0
+      "degree": 0,
+      "derivation": "dual",
+      "rank": 1,
+      "torsion": []
      },
      {
       "classes": [
@@ -14209,13 +14239,19 @@
        "x1_29",
        "x1_30"
       ],
-      "degree": 1
+      "degree": 1,
+      "derivation": "dual",
+      "rank": 30,
+      "torsion": []
      },
      {
       "classes": [
        "x2"
       ],
-      "degree": 2
+      "degree": 2,
+      "derivation": "dual",
+      "rank": 1,
+      "torsion": []
      }
     ]
    },
@@ -18222,7 +18258,10 @@
       "classes": [
        "1"
       ],
-      "degree": 0
+      "degree": 0,
+      "derivation": "dual",
+      "rank": 1,
+      "torsion": []
      },
      {
       "classes": [
@@ -18257,13 +18296,19 @@
        "x1_29",
        "x1_30"
       ],
-      "degree": 1
+      "degree": 1,
+      "derivation": "dual",
+      "rank": 30,
+      "torsion": []
      },
      {
       "classes": [
        "x2"
       ],
-      "degree": 2
+      "degree": 2,
+      "derivation": "dual",
+      "rank": 1,
+      "torsion": []
      }
     ]
    },
@@ -22270,7 +22315,10 @@
       "classes": [
        "1"
       ],
-      "degree": 0
+      "degree": 0,
+      "derivation": "dual",
+      "rank": 1,
+      "torsion": []
      },
      {
       "classes": [
@@ -22305,13 +22353,19 @@
        "x1_29",
        "x1_30"
       ],
-      "degree": 1
+      "degree": 1,
+      "derivation": "dual",
+      "rank": 30,
+      "torsion": []
      },
      {
       "classes": [
        "x2"
       ],
-      "degree": 2
+      "degree": 2,
+      "derivation": "dual",
+      "rank": 1,
+      "torsion": []
      }
     ]
    },
@@ -26318,7 +26372,10 @@
       "classes": [
        "1"
       ],
-      "degree": 0
+      "degree": 0,
+      "derivation": "uct",
+      "rank": 1,
+      "torsion": []
      },
      {
       "classes": [
@@ -26353,13 +26410,19 @@
        "x1_29",
        "x1_30"
       ],
-      "degree": 1
+      "degree": 1,
+      "derivation": "uct",
+      "rank": 30,
+      "torsion": []
      },
      {
       "classes": [
        "x2"
       ],
-      "degree": 2
+      "degree": 2,
+      "derivation": "uct",
+      "rank": 1,
+      "torsion": []
      }
     ]
    },

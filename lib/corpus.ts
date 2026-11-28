@@ -14,7 +14,16 @@ export type GroupRow = {
 export type Theory = {
   provenance?: string;
   homology?: { euler_characteristic: number | null; degrees: GroupRow[] };
-  cohomology?: { complete: boolean | null; degrees: { degree: number; classes: string[] }[] };
+  cohomology?: {
+    complete: boolean | null;
+    degrees: {
+      degree: number;
+      classes: string[];
+      rank: number;
+      torsion: string[];
+      derivation: string;
+    }[];
+  };
   ring?: {
     presentation: string | null;
     algebra_generators: { degree: number; label: string; order: string }[];
