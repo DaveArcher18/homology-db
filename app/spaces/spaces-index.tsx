@@ -26,7 +26,7 @@ export function SpacesIndex({
         space.aliases.some((alias) => alias.toLowerCase().includes(needle))
       );
     });
-  }, [spaces, families, query, family]);
+  }, [spaces, query, family]);
 
   const active = query.trim().length > 0 || family !== null;
 

@@ -29,6 +29,9 @@ function buildParams(form: FormData): URLSearchParams {
       params.set(field, value.trim());
     }
   }
+  // A source degree with no exponent is not a Steenrod condition; sending it
+  // alone would be silently ignored by the API, so drop it at the form.
+  if (!params.get("sq_power")) params.delete("sq_degree");
   return params;
 }
 
@@ -127,7 +130,9 @@ export function QueryForm({ slugs }: { slugs: Record<string, string> }) {
             <NumberField name="vanishes_above" label="Vanishes above degree" />
           </div>
           <p className="small muted query-note">
-            Degree, rank and coefficient conditions all apply to the same group.
+            Every condition in this section describes one group: one theory, one
+            variant, one degree. Torsion and the vanishing bound are checked for that
+            same group, not merely somewhere in the space.
           </p>
         </fieldset>
 
@@ -143,6 +148,11 @@ export function QueryForm({ slugs }: { slugs: Record<string, string> }) {
               </select>
             </label>
           </div>
+          <p className="small muted query-note">
+            Ring and Steenrod-module records are cohomology records for one theory.
+            This asks about the space, not about the group above; with a theory chosen
+            in the group section, the record must be in that theory.
+          </p>
         </fieldset>
 
         <fieldset className="query-group">
@@ -161,8 +171,13 @@ export function QueryForm({ slugs }: { slugs: Record<string, string> }) {
             />.
           </p>
           <p className="small muted query-note">
-            Leave <span className="math">k</span> blank to ignore this condition; leave
-            the degree blank to allow any source degree.
+            This condition is about the space, not about the group above:{" "}
+            <span className="math">Sq</span> is an operation in mod-2 cohomology, so it
+            applies whatever theory, variant and degree you chose. A homology variant
+            above still matches — it selects the homology group, while{" "}
+            <span className="math">Sq<sup>k</sup></span> is checked in the space&apos;s
+            cohomology. Leave <span className="math">k</span> blank to ignore this
+            condition; leave the degree blank to allow any source degree.
           </p>
         </fieldset>
 

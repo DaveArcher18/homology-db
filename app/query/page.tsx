@@ -24,7 +24,10 @@ export default function QueryPage() {
       <h1>Find a space by its properties</h1>
       <p className="lede">
         Ask for spaces with a given coefficient theory, degree range, rank, torsion,
-        vanishing bound, ring or Steenrod operation. Every space page is rendered
+        vanishing bound, ring or Steenrod operation. Theory, variant, degree, rank,
+        torsion and the vanishing bound all describe one group. Rings, Steenrod
+        modules and <span className="math">Sq<sup>k</sup></span> describe the space,
+        and the form says which conditions are which. Every space page is rendered
         from the corpus at build time, so browsing costs no database reads; this
         page is the only one that queries the database, and only when you submit
         the form.
