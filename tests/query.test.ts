@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { buildQuery, conditionSql } from "../worker/index.ts";
+import { buildQuery, conditionSql, parseLimit } from "../worker/index.ts";
 import type { TorsionCondition } from "../lib/conditions.ts";
 
 const torsion: TorsionCondition = {
@@ -44,4 +44,12 @@ test("an empty query matches nothing rather than everything", () => {
   const { sql, params } = buildQuery([], 50);
   assert.match(sql, /WHERE 0/);
   assert.deepEqual(params, [50]);
+});
+
+test("a missing limit is the default, not one", () => {
+  assert.equal(parseLimit(null), 200);
+  assert.equal(parseLimit(""), 200);
+  assert.equal(parseLimit("0"), 1);
+  assert.equal(parseLimit("9999"), 200);
+  assert.equal(parseLimit("12.6"), 13);
 });

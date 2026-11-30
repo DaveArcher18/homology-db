@@ -25,6 +25,13 @@ export interface Env {
 const MAX_LIMIT = 200;
 const DEFAULT_LIMIT = 200;
 
+export function parseLimit(value: string | null): number {
+  if (value === null || value.trim() === "") return DEFAULT_LIMIT;
+  const parsed = Number(value);
+  if (!Number.isFinite(parsed)) return DEFAULT_LIMIT;
+  return Math.min(Math.max(Math.round(parsed), 1), MAX_LIMIT);
+}
+
 /**
  * "Has an element of order n" is `n` dividing the exponent, not `n` dividing one
  * summand order: for Z/2 ⊕ Z/3 those differ at n = 6.
@@ -89,10 +96,7 @@ export default {
           { status: 400 },
         );
       }
-      const requested = Number(url.searchParams.get("limit"));
-      const limit = Number.isFinite(requested)
-        ? Math.min(Math.max(Math.round(requested), 1), MAX_LIMIT)
-        : DEFAULT_LIMIT;
+      const limit = parseLimit(url.searchParams.get("limit"));
 
       const { sql, params } = buildQuery(conditions, limit);
       const { results } = await env.DB.prepare(sql).bind(...params).all();
