@@ -171,6 +171,11 @@
       "summary": "The four checks: ledger, row counts, dangling, coverage"
     },
     {
+      "path": "scripts/file_map.py",
+      "role": "python",
+      "summary": "Generate this map, and fail when a file is unmapped"
+    },
+    {
       "path": "scripts/import_v01.py",
       "role": "python",
       "summary": "Corpus to SQLite: savepoint per space, corpus hash, meta"
