@@ -86,6 +86,9 @@ CREATE TABLE groups (
   -- element of order n" is exactly "n divides the exponent", which a per-summand
   -- divisibility test gets wrong for composite n.
   exponent   INTEGER NOT NULL DEFAULT 0 CHECK (exponent >= 0),
+  -- The invariant factors, ascending and comma-joined: '2,4'. Empty when there is
+  -- none. Exact group matching is one equality against this.
+  torsion_key TEXT   NOT NULL DEFAULT '',
   PRIMARY KEY (space_id, theory_id, variant, degree)
 );
 
@@ -113,6 +116,7 @@ SELECT
   g.degree,
   g.rank,
   g.exponent,
+  g.torsion_key,
   COALESCE((
     SELECT group_concat(order_value, ',')
     FROM (SELECT order_value

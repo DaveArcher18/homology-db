@@ -40,6 +40,29 @@ test("conditions are ANDed into one statement", () => {
   assert.deepEqual(params.slice(4, 8), ["HZ", "homology", 3, 4]);
 });
 
+test("a group condition compares rank and the invariant factors", () => {
+  const { sql, params } = conditionSql({
+    kind: "group", coefficient: "F2", variant: "cohomology", degree: 2,
+    rank: 1, orders: [],
+  });
+  assert.match(sql, /g\.theory_id = \?/);
+  assert.match(sql, /g\.rank = \?/);
+  assert.match(sql, /g\.torsion_key = \?/);
+  assert.deepEqual(params, ["HF_2", "cohomology", 2, 1, ""]);
+});
+
+test("a Steenrod condition asks for a non-zero image", () => {
+  const { sql, params } = conditionSql({
+    kind: "steenrod", prime: 2, op: "Sq", power: 2, degree: 2,
+  });
+  assert.match(sql, /FROM steenrod_actions a/);
+  assert.match(sql, /a\.op = \?/);
+  assert.match(sql, /a\.power = \?/);
+  assert.match(sql, /a\.source_degree = \?/);
+  assert.match(sql, /json_array_length\(a\.terms\) > 0/);
+  assert.deepEqual(params, ["HF_2", "Sq", 2, 2]);
+});
+
 test("an empty query matches nothing rather than everything", () => {
   const { sql, params } = buildQuery([], 50);
   assert.match(sql, /WHERE 0/);

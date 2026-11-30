@@ -10,9 +10,11 @@ import {
   paramsFromConditions,
   removeCondition,
   type Condition,
-  type Variant,
 } from "@/lib/conditions";
 import { presentationToHtml } from "@/lib/tex";
+import { GroupEditor } from "./group-editor";
+import { SteenrodEditor } from "./steenrod-editor";
+import { TorsionEditor } from "./torsion-editor";
 
 type Result = { id: string; name: string; kind: string };
 
@@ -22,13 +24,31 @@ type State =
   | { status: "error"; message: string }
   | { status: "done"; results: Result[] };
 
-const EXAMPLES: Condition[] = [
-  { kind: "torsion", coefficient: "Z", variant: "homology", degree: 1, n: 2 },
-  { kind: "torsion", coefficient: "Z", variant: "cohomology", degree: 2, n: 2 },
-  { kind: "torsion", coefficient: "Z", variant: "homology", degree: null, n: 3 },
+const EXAMPLES: { label: string; condition: Condition }[] = [
+  {
+    label: "2-torsion in H₁",
+    condition: {
+      kind: "torsion", coefficient: "Z", variant: "homology", degree: 1, n: 2,
+    },
+  },
+  {
+    label: "2-torsion in H²",
+    condition: {
+      kind: "torsion", coefficient: "Z", variant: "cohomology", degree: 2, n: 2,
+    },
+  },
+  {
+    label: "Z ⊕ Z/2 in H₁",
+    condition: {
+      kind: "group", coefficient: "Z", variant: "homology", degree: 1,
+      rank: 1, orders: [2],
+    },
+  },
+  {
+    label: "Sq² ≠ 0 in degree 2",
+    condition: { kind: "steenrod", prime: 2, op: "Sq", power: 2, degree: 2 },
+  },
 ];
-
-const EXAMPLE_LABELS = ["2-torsion in H₁", "2-torsion in H²", "3-torsion anywhere"];
 
 function slugFor(id: string, slugs: Record<string, string>): string {
   return slugs[id] ?? id.replace(/[_:.]/g, "-").toLowerCase();
@@ -37,11 +57,6 @@ function slugFor(id: string, slugs: Record<string, string>): string {
 export function QueryForm({ slugs }: { slugs: Record<string, string> }) {
   const [conditions, setConditions] = useState<Condition[]>([]);
   const [state, setState] = useState<State>({ status: "idle" });
-
-  const [variant, setVariant] = useState<Variant>("cohomology");
-  const [degree, setDegree] = useState("");
-  const [order, setOrder] = useState("2");
-
   const started = useRef(false);
 
   useEffect(() => {
@@ -81,24 +96,12 @@ export function QueryForm({ slugs }: { slugs: Record<string, string> }) {
     }
   }
 
-  const parsedOrder = Number(order);
-  const orderValid = Number.isInteger(parsedOrder) && parsedOrder >= 2;
-  const parsedDegree = degree.trim() === "" ? null : Number(degree);
-  const degreeValid =
-    parsedDegree === null ||
-    (Number.isInteger(parsedDegree) && parsedDegree >= 0);
-
-  function add() {
-    if (!orderValid || !degreeValid) return;
-    setConditions((current) =>
-      addCondition(current, {
-        kind: "torsion",
-        coefficient: "Z",
-        variant,
-        degree: parsedDegree,
-        n: parsedOrder,
-      }),
-    );
+  function add(condition: Condition) {
+    setConditions((current) => addCondition(current, condition));
+    document.getElementById("query-list")?.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest",
+    });
   }
 
   function clearAll() {
@@ -111,77 +114,24 @@ export function QueryForm({ slugs }: { slugs: Record<string, string> }) {
 
   return (
     <>
-      <section className="query-editor" aria-label="Add a condition">
-        <h2>Torsion</h2>
-        <p className="small muted">
-          Torsion is a phenomenon over <span className="math">Z</span>; the
-          coefficient is fixed.
-        </p>
-        <div className="query-fields">
-          <label className="query-field">
-            <span>Variant</span>
-            <select
-              value={variant}
-              onChange={(event) => setVariant(event.target.value as Variant)}
-            >
-              <option value="cohomology">cohomology</option>
-              <option value="homology">homology</option>
-            </select>
-          </label>
-          <label className="query-field">
-            <span>Degree</span>
-            <input
-              value={degree}
-              onChange={(event) => setDegree(event.target.value)}
-              inputMode="numeric"
-              placeholder="any"
-              aria-label="Degree, or blank for any degree"
-            />
-          </label>
-          <label className="query-field">
-            <span>Of order divisible by</span>
-            <input
-              value={order}
-              onChange={(event) => setOrder(event.target.value)}
-              inputMode="numeric"
-              placeholder="2"
-              aria-invalid={!orderValid}
-              aria-label="n, the order of the element"
-            />
-          </label>
-        </div>
-        <div className="query-editor-actions">
-          <button
-            className="btn-small"
-            type="button"
-            onClick={add}
-            disabled={!orderValid || !degreeValid}
-          >
-            Add condition
-          </button>
-          {!orderValid ? (
-            <span className="small muted">n must be a whole number, at least 2.</span>
-          ) : null}
-          {!degreeValid ? (
-            <span className="small muted">Degree must be a whole number, or blank.</span>
-          ) : null}
-        </div>
-      </section>
+      <TorsionEditor onAdd={add} />
+      <GroupEditor onAdd={add} />
+      <SteenrodEditor onAdd={add} />
 
       <div className="query-examples">
         <span>Try</span>
-        {EXAMPLES.map((example, index) => (
+        {EXAMPLES.map((example) => (
           <button
-            key={EXAMPLE_LABELS[index]}
+            key={example.label}
             type="button"
-            onClick={() => setConditions((current) => addCondition(current, example))}
+            onClick={() => add(example.condition)}
           >
-            {EXAMPLE_LABELS[index]}
+            {example.label}
           </button>
         ))}
       </div>
 
-      <section className="query-conditions" aria-label="Conditions">
+      <section className="query-conditions" id="query-list" aria-label="Conditions">
         {conditions.length === 0 ? (
           <p className="empty">
             No conditions yet. Add one above, or start from an example.

@@ -6,7 +6,12 @@
  * in `lib/conditions.ts`, shared with the form.
  */
 
-import { conditionsFromParams, type Condition } from "../lib/conditions.ts";
+import {
+  conditionsFromParams,
+  theoryForCoefficient,
+  theoryForPrime,
+  type Condition,
+} from "../lib/conditions.ts";
 
 /** Minimal D1 surface, so the worker typechecks without the Workers types package. */
 interface D1Statement {
@@ -37,15 +42,54 @@ export function parseLimit(value: string | null): number {
  * summand order: for Z/2 ⊕ Z/3 those differ at n = 6.
  */
 export function conditionSql(condition: Condition): { sql: string; params: unknown[] } {
-  const params: unknown[] = ["HZ", condition.variant, condition.n];
+  if (condition.kind === "torsion") {
+    // "Has an element of order n" is `n` dividing the exponent, not `n` dividing
+    // one summand order: for Z/2 ⊕ Z/3 those differ at n = 6.
+    const params: unknown[] = ["HZ", condition.variant, condition.n];
+    let sql =
+      "EXISTS (SELECT 1 FROM groups g WHERE g.space_id = s.id " +
+      "AND g.theory_id = ? AND g.variant = ? " +
+      "AND g.exponent > 0 AND g.exponent % ? = 0";
+    if (condition.degree !== null) {
+      sql += " AND g.degree = ?";
+      params.push(condition.degree);
+    }
+    return { sql: sql + ")", params };
+  }
+
+  if (condition.kind === "group") {
+    // A group is its rank plus its invariant factors; `torsion_key` is those
+    // factors ascending and joined, so one equality is exact up to isomorphism.
+    const params: unknown[] = [
+      theoryForCoefficient(condition.coefficient),
+      condition.variant,
+    ];
+    let sql =
+      "EXISTS (SELECT 1 FROM groups g WHERE g.space_id = s.id " +
+      "AND g.theory_id = ? AND g.variant = ?";
+    if (condition.degree !== null) {
+      sql += " AND g.degree = ?";
+      params.push(condition.degree);
+    }
+    sql += " AND g.rank = ? AND g.torsion_key = ?";
+    params.push(condition.rank, condition.orders.join(","));
+    return { sql: sql + ")", params };
+  }
+
+  // "There is a class in H^i whose image under this operation is non-zero."
+  const params: unknown[] = [
+    theoryForPrime(condition.prime),
+    condition.op,
+    condition.power,
+  ];
   let sql =
-    "EXISTS (SELECT 1 FROM groups g WHERE g.space_id = s.id " +
-    "AND g.theory_id = ? AND g.variant = ? " +
-    "AND g.exponent > 0 AND g.exponent % ? = 0";
+    "EXISTS (SELECT 1 FROM steenrod_actions a WHERE a.space_id = s.id " +
+    "AND a.theory_id = ? AND a.op = ? AND a.power = ?";
   if (condition.degree !== null) {
-    sql += " AND g.degree = ?";
+    sql += " AND a.source_degree = ?";
     params.push(condition.degree);
   }
+  sql += " AND json_array_length(a.terms) > 0";
   return { sql: sql + ")", params };
 }
 

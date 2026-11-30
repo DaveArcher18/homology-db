@@ -91,6 +91,11 @@
       "summary": "Home: counts, examples, browse link"
     },
     {
+      "path": "app/query/group-editor.tsx",
+      "role": "client",
+      "summary": "Group condition: coefficient, rank, torsion orders, preview"
+    },
+    {
       "path": "app/query/page.tsx",
       "role": "server",
       "summary": "Query shell and the build-time id to slug map"
@@ -98,7 +103,17 @@
     {
       "path": "app/query/query-form.tsx",
       "role": "client",
-      "summary": "Condition editor, list, URL state and results"
+      "summary": "Condition list, URL state, and results"
+    },
+    {
+      "path": "app/query/steenrod-editor.tsx",
+      "role": "client",
+      "summary": "Steenrod condition: prime, operation, exponent, degree"
+    },
+    {
+      "path": "app/query/torsion-editor.tsx",
+      "role": "client",
+      "summary": "Torsion condition: variant, degree, order n"
     },
     {
       "path": "app/spaces/[id]/page.tsx",
