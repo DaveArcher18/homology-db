@@ -22,7 +22,7 @@ CHECKS = {
     "spaces/real-projective-space-4/index.html": [
         "Bockstein only", "x2³", "Cup-product table",
     ],
-    "query/index.html": ["Find a space by its properties", "sq_power"],
+    "query/index.html": ["Find spaces", "Add condition", "Run query"],
     "about/index.html": ["Where the numbers come from"],
 }
 

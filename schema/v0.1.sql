@@ -82,6 +82,10 @@ CREATE TABLE groups (
   variant    TEXT    NOT NULL CHECK (variant IN ('homology', 'cohomology')),
   degree     INTEGER NOT NULL,
   rank       INTEGER NOT NULL CHECK (rank >= 0),
+  -- The lcm of this group's torsion orders, or 0 when it has none. "Has an
+  -- element of order n" is exactly "n divides the exponent", which a per-summand
+  -- divisibility test gets wrong for composite n.
+  exponent   INTEGER NOT NULL DEFAULT 0 CHECK (exponent >= 0),
   PRIMARY KEY (space_id, theory_id, variant, degree)
 );
 
@@ -108,6 +112,7 @@ SELECT
   g.variant,
   g.degree,
   g.rank,
+  g.exponent,
   COALESCE((
     SELECT group_concat(order_value, ',')
     FROM (SELECT order_value

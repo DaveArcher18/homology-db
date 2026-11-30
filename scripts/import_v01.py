@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import math
 import json
 import sqlite3
 import sys
@@ -221,8 +222,8 @@ def load_space(connection: sqlite3.Connection, document: dict[str, Any], stats: 
             rank = entry.get("rank") or 0
             orders = [torsion_order(value) for value in entry.get("torsion", [])]
             connection.execute(
-                "INSERT INTO groups VALUES (?, ?, 'homology', ?, ?)",
-                (space_id, theory_id, degree, rank),
+                "INSERT INTO groups VALUES (?, ?, 'homology', ?, ?, ?)",
+                (space_id, theory_id, degree, rank, math.lcm(*orders) if orders else 0),
             )
             for position, order in enumerate(orders, start=1):
                 connection.execute(
@@ -238,8 +239,8 @@ def load_space(connection: sqlite3.Connection, document: dict[str, Any], stats: 
             rank = entry.get("rank") or 0
             orders = [torsion_order(value) for value in entry.get("torsion", [])]
             connection.execute(
-                "INSERT INTO groups VALUES (?, ?, 'cohomology', ?, ?)",
-                (space_id, theory_id, degree, rank),
+                "INSERT INTO groups VALUES (?, ?, 'cohomology', ?, ?, ?)",
+                (space_id, theory_id, degree, rank, math.lcm(*orders) if orders else 0),
             )
             for position, order in enumerate(orders, start=1):
                 connection.execute(

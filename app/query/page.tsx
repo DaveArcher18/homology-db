@@ -21,11 +21,10 @@ export default function QueryPage() {
       </nav>
 
       <p className="kicker">Structured search</p>
-      <h1>Find a space by its properties</h1>
+      <h1>Find spaces</h1>
       <p className="lede">
-        Ask for spaces with a given group, ring or Steenrod operation. This is the
-        only page that queries the database; every other page is rendered from the
-        corpus.
+        Add conditions. Every one must hold. The query lives in the URL, so a
+        search can be sent to someone else.
       </p>
 
       <QueryForm slugs={slugs} />
