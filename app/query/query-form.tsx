@@ -58,7 +58,7 @@ export function QueryForm({ slugs }: { slugs: Record<string, string> }) {
 
   async function run(list: Condition[]) {
     if (list.length === 0) return;
-    const query = paramsFromConditions(list).toString();
+    const query = paramsFromConditions(list).toString().replace(/%2C/g, ",");
     window.history.replaceState(null, "", `${window.location.pathname}?${query}`);
     setState({ status: "loading" });
     try {

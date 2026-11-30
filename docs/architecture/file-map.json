@@ -98,7 +98,7 @@
     {
       "path": "app/query/query-form.tsx",
       "role": "client",
-      "summary": "Filter form, fetch, loading, empty and error states"
+      "summary": "Condition editor, list, URL state and results"
     },
     {
       "path": "app/spaces/[id]/page.tsx",
@@ -124,6 +124,11 @@
       "path": "app/spaces/spaces-index.tsx",
       "role": "client",
       "summary": "Search by name or alias, filter by family"
+    },
+    {
+      "path": "lib/conditions.ts",
+      "role": "shared",
+      "summary": "A query condition: URL spelling, parsing, text, dedupe"
     },
     {
       "path": "lib/corpus.ts",
@@ -201,6 +206,11 @@
       "summary": "Which agent skills are installed, and from where"
     },
     {
+      "path": "tests/conditions.test.ts",
+      "role": "test",
+      "summary": "Condition round-trip, rejection and dedupe"
+    },
+    {
       "path": "tests/format.test.ts",
       "role": "test",
       "summary": "groupText and imageText"
@@ -208,7 +218,7 @@
     {
       "path": "tests/query.test.ts",
       "role": "test",
-      "summary": "parseFilters and buildQuery, including the correlation cases"
+      "summary": "buildQuery, conditionSql and parseLimit"
     },
     {
       "path": "tests/test_import_checks.py",

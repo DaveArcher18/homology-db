@@ -46,11 +46,11 @@ class V01SchemaTests(unittest.TestCase):
             INSERT INTO spaces VALUES ('rp4', 'RP^4', 'finite');
 
             INSERT INTO groups VALUES
-              ('rp4','HF_2','cohomology',0,1),
-              ('rp4','HF_2','cohomology',1,1),
-              ('rp4','HF_2','cohomology',2,1),
-              ('rp4','HF_2','cohomology',3,1),
-              ('rp4','HF_2','cohomology',4,1);
+              ('rp4','HF_2','cohomology',0,1,0),
+              ('rp4','HF_2','cohomology',1,1,0),
+              ('rp4','HF_2','cohomology',2,1,0),
+              ('rp4','HF_2','cohomology',3,1,0),
+              ('rp4','HF_2','cohomology',4,1,0);
 
             INSERT INTO rings VALUES ('rp4','HF_2','{"unit":"1"}',1,'zero',
                                       'human_reviewed');
