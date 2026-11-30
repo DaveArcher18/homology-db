@@ -12,6 +12,9 @@ htmlcov/
 .david-software-learnings/
 learnings/
 
+# Local, uncommitted working material (transcripts, drafts)
+.local/
+
 .wrangler/
 node_modules/
 .next/
