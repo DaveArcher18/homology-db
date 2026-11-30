@@ -29,6 +29,9 @@ jobs:
       - name: Install
         run: npm ci
 
+      - name: Load the corpus for the integration tests
+        run: python3 scripts/import_v01.py
+
       - name: Unit tests
         run: npm test
 

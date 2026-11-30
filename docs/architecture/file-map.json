@@ -103,7 +103,7 @@
     {
       "path": "app/query/query-form.tsx",
       "role": "client",
-      "summary": "Condition list, URL state, and results"
+      "summary": "Condition list, URL state, examples and results"
     },
     {
       "path": "app/query/steenrod-editor.tsx",
@@ -149,6 +149,11 @@
       "path": "lib/corpus.ts",
       "role": "server",
       "summary": "Build-time corpus reader and the corpus types"
+    },
+    {
+      "path": "lib/examples.ts",
+      "role": "shared",
+      "summary": "Named multi-part example queries, checked against the corpus"
     },
     {
       "path": "lib/format.ts",
@@ -224,6 +229,11 @@
       "path": "tests/conditions.test.ts",
       "role": "test",
       "summary": "Condition round-trip, rejection and dedupe"
+    },
+    {
+      "path": "tests/examples.test.ts",
+      "role": "test",
+      "summary": "Every example is multi-part and finds spaces"
     },
     {
       "path": "tests/format.test.ts",

@@ -11,6 +11,7 @@ import {
   removeCondition,
   type Condition,
 } from "@/lib/conditions";
+import { EXAMPLE_QUERIES } from "@/lib/examples";
 import { presentationToHtml } from "@/lib/tex";
 import { GroupEditor } from "./group-editor";
 import { SteenrodEditor } from "./steenrod-editor";
@@ -24,31 +25,6 @@ type State =
   | { status: "error"; message: string }
   | { status: "done"; results: Result[] };
 
-const EXAMPLES: { label: string; condition: Condition }[] = [
-  {
-    label: "2-torsion in H₁",
-    condition: {
-      kind: "torsion", coefficient: "Z", variant: "homology", degree: 1, n: 2,
-    },
-  },
-  {
-    label: "2-torsion in H²",
-    condition: {
-      kind: "torsion", coefficient: "Z", variant: "cohomology", degree: 2, n: 2,
-    },
-  },
-  {
-    label: "Z ⊕ Z/2 in H₁",
-    condition: {
-      kind: "group", coefficient: "Z", variant: "homology", degree: 1,
-      rank: 1, orders: [2],
-    },
-  },
-  {
-    label: "Sq² ≠ 0 in degree 2",
-    condition: { kind: "steenrod", prime: 2, op: "Sq", power: 2, degree: 2 },
-  },
-];
 
 function slugFor(id: string, slugs: Record<string, string>): string {
   return slugs[id] ?? id.replace(/[_:.]/g, "-").toLowerCase();
@@ -98,6 +74,15 @@ export function QueryForm({ slugs }: { slugs: Record<string, string> }) {
 
   function add(condition: Condition) {
     setConditions((current) => addCondition(current, condition));
+    scrollToList();
+  }
+
+  function addAll(conditions: Condition[]) {
+    setConditions((current) => conditions.reduce(addCondition, current));
+    scrollToList();
+  }
+
+  function scrollToList() {
     document.getElementById("query-list")?.scrollIntoView({
       behavior: "smooth",
       block: "nearest",
@@ -120,11 +105,11 @@ export function QueryForm({ slugs }: { slugs: Record<string, string> }) {
 
       <div className="query-examples">
         <span>Try</span>
-        {EXAMPLES.map((example) => (
+        {EXAMPLE_QUERIES.map((example) => (
           <button
             key={example.label}
             type="button"
-            onClick={() => add(example.condition)}
+            onClick={() => addAll(example.conditions)}
           >
             {example.label}
           </button>
@@ -170,7 +155,7 @@ export function QueryForm({ slugs }: { slugs: Record<string, string> }) {
             {state.status === "loading" ? "Searching…" : "Run query"}
           </button>
           {conditions.length > 0 ? (
-            <button className="query-reset" type="button" onClick={clearAll}>
+            <button className="button" type="button" onClick={clearAll}>
               Clear all
             </button>
           ) : null}
