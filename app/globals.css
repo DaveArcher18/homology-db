@@ -268,6 +268,21 @@ footer.site-footer a { color: var(--text-muted); text-decoration: none; }
 .query-field { display: flex; flex-direction: column; gap: 0.28rem; }
 .query-field > span { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); }
 .query-field input, .query-field select { width: 100%; }
+.query-field input,
+.query-field select {
+  font: inherit;
+  font-size: 0.9rem;
+  height: 2.1rem;
+  padding: 0 0.5rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius);
+}
+.query-field input:disabled {
+  background: var(--muted-surface);
+  color: var(--text-muted);
+}
 
 .query-editor-actions {
   display: flex; align-items: center; flex-wrap: wrap; gap: .7rem;
