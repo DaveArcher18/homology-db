@@ -276,8 +276,8 @@ not a data migration — D1 was the record from the start.</p>
     <td>Coverage can say “periodic”; no such subject is in the corpus yet (#35).</td></tr>
   <tr><td><b>Groups over Z and Q beyond rank</b></td><td><span class="pill next">partial</span></td>
     <td>Integral torsion is stored; the free part is a rank, not a queryable structure (#36).</td></tr>
-  <tr><td><b>Odd-primary Steenrod operations</b></td><td><span class="pill next">partial</span></td>
-    <td>Only two non-zero <code>P</code> images exist in the corpus, both <code>P¹</code> at p = 3 (CP³, HP²); every other odd-prime record is Bockstein. The producer writes a <code>P</code> slot but omits zero images, so “P¹ = 0” is not yet representable.</td></tr>
+  <tr><td><b>Odd-primary Steenrod operations</b></td><td><span class="pill next">dimension-limited</span></td>
+    <td>Only two non-zero <code>P</code> images exist, both <code>P¹</code> at p = 3 (CP³, HP²). The kernel computes <code>P^k</code> at every odd prime and stores zero images; a non-zero <code>P¹</code> needs <code>n + 2(p−1) ≤ D</code>, so the shallow corpus leaves only Bockstein in range.</td></tr>
   <tr><td><b>Inline glossary (knowls)</b></td><td><span class="pill next">not built</span></td>
     <td>Every term currently links to nothing; the glossary exists as a file (#37).</td></tr>
   <tr><td><b>A trust page</b></td><td><span class="pill next">not built</span></td>
