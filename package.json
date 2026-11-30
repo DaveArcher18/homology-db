@@ -11,7 +11,9 @@
     "import": "python3 scripts/project_cohomology_tables.py --gabriel ../cohomology-tables && python3 scripts/import_v01.py",
     "preview:remote": "wrangler dev --remote",
     "test": "node --test tests/*.test.ts",
-    "smoke": "python3 scripts/smoke_build.py"
+    "smoke": "python3 scripts/smoke_build.py",
+    "filemap": "python3 scripts/file_map.py --write",
+    "filemap:check": "python3 scripts/file_map.py --check"
   },
   "dependencies": {
     "next": "^16.4.6",

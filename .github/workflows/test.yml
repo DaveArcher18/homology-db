@@ -53,3 +53,9 @@ jobs:
 
       - name: Run the schema tests
         run: python3 -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: File map is complete and current
+        run: |
+          python3 scripts/file_map.py --check
+          python3 scripts/file_map.py --write
+          git diff --exit-code -- docs/architecture/file-map.html
