@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { manifest } from "@/lib/corpus";
+
+export const metadata = { title: "Homology Atlas" };
 import { Math } from "./components/math";
 
 const EXAMPLES = [

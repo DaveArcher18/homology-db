@@ -1,5 +1,7 @@
 import { manifest } from "@/lib/corpus";
 
+export const metadata = { title: "About · Homology Atlas" };
+
 export default function AboutPage() {
   const data = manifest();
   return (

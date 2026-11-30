@@ -5,6 +5,16 @@ import { Math } from "../../components/math";
 import { TheorySection } from "./theory-section";
 import { SteenrodSection } from "./steenrod-section";
 
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  if (!spaceSlugs().includes(id)) return {};
+  return { title: `${loadSpace(id).name} · Homology Atlas` };
+}
+
 export function generateStaticParams() {
   return spaceSlugs().map((slug) => ({ id: slug }));
 }

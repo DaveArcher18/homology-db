@@ -262,6 +262,12 @@ def main() -> int:
             rings.setdefault(label, {})[record["coefficients"]] = record
             found = (record.get("complex") or {}).get("facets_sha256")
             if found:
+                known = hashes.get(found)
+                if known is not None and known != label:
+                    raise SystemExit(
+                        f"two upstream spaces share facets_sha256 {found}: "
+                        f"{known} and {label}; a hash match would be ambiguous"
+                    )
                 hashes[found] = label
 
     by_hash: dict[str, str] = {}

@@ -35,6 +35,9 @@ jobs:
       - name: Static build
         run: npm run build
 
+      - name: Build smoke test
+        run: npm run smoke
+
   schema:
     name: Schema fixture
     runs-on: ubuntu-latest

@@ -10,7 +10,8 @@
     "deploy": "npm run build && npx wrangler deploy",
     "import": "python3 scripts/project_cohomology_tables.py --gabriel ../cohomology-tables && python3 scripts/import_v01.py",
     "preview:remote": "wrangler dev --remote",
-    "test": "node --test tests/*.test.ts"
+    "test": "node --test tests/*.test.ts",
+    "smoke": "python3 scripts/smoke_build.py"
   },
   "dependencies": {
     "next": "^16.4.6",
