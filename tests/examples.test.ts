@@ -48,7 +48,7 @@ test(
 );
 
 test(
-  "the Sq² example has exactly the expected two spaces",
+  "the Sq² example finds the whole real projective family",
   { skip: HAVE_DATABASE ? false : "no /tmp/homology-db-v01.sqlite3; run the importer" },
   () => {
     const example = EXAMPLE_QUERIES.find((entry) =>
@@ -56,6 +56,15 @@ test(
     );
     assert.ok(example, "example missing");
     const ids = rowsFor(example.conditions).map((row) => row.id).sort();
-    assert.deepEqual(ids, ["real_projective_space:4", "real_projective_space:5"]);
+    assert.deepEqual(ids, [
+      "real_projective_space:10",
+      "real_projective_space:4",
+      "real_projective_space:5",
+      "real_projective_space:6",
+      "real_projective_space:7",
+      "real_projective_space:8",
+      "real_projective_space:9",
+      "real_projective_space:infinity",
+    ]);
   },
 );

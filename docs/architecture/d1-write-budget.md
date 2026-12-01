@@ -71,3 +71,23 @@ corrections are small deltas by nature.
 
 Writes resume at **2026-11-26 00:00:00 UTC**. Until then any `INSERT`, `UPDATE`,
 `DELETE`, `CREATE INDEX` or migration will fail; `SELECT` works normally.
+
+## The projective delta, 2026-12-01
+
+The fourteen derived projective spaces were loaded as a delta of **12,670
+writes** in one batch: 14 spaces, 2,548 groups, 602 classes, 712 Steenrod
+actions, 300 characteristic classes, and the coverage and provenance rows. No
+existing row was rewritten. The SQL is under `.wrangler/d1-delta/`; the ledger is
+`.wrangler/d1-delta-ledger.json`.
+
+`scripts/d1_delta.py` is now the rule, not a convention:
+
+- it diffs two local SQLite databases by primary key;
+- it costs every row as one write plus one per secondary index;
+- it packs statements in foreign-key order under a batch cap;
+- it refuses a run whose writes would exceed the daily cap already recorded for
+  the day;
+- it applies each batch through Wrangler and records what was applied.
+
+The ledger is local and gitignored. A failed batch is not recorded and stops the
+run; the next attempt should diff again rather than replay the file.

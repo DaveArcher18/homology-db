@@ -15,3 +15,26 @@
   semantics.
 - **Trust**: `meta.corpus_sha256`, `verify_v01.py`, and `/api/health` let anyone
   check that the database and the corpus are the same build.
+
+## v0.1.1 — 2026-12-01
+
+- **Space page**: one coefficient picker governs groups, ring, cup products,
+  Steenrod operations and characteristic classes. The cup-product table is now a
+  basis × basis square, unit included, with the sparse list above twelve
+  classes. Steenrod and characteristic classes do not appear over theories where
+  they are not defined.
+- **Characteristic-class query**: a fourth condition block for Wu and
+  Stiefel–Whitney classes, zero or non-zero, over `F_2`. Absence stays unknown,
+  never zero. The empty result now reads “Nothing recorded satisfies every
+  condition.”
+- **Corpus**: 212 spaces and 1,484 theory records. Fourteen derived projective
+  spaces — RP⁶…RP¹⁰, CP⁴…CP¹⁰, RP^∞ and CP^∞ — marked as derived, validated
+  against the six computed projective records, and covered by ADR 0010. RP¹/CP¹
+  are aliases on the spheres.
+- **Periodic coverage**: RP^∞ and CP^∞ store a window (0–10, 0–20) and a
+  `periodic` claim with period 2. Queries remain windowed; periodic-aware search
+  is deferred.
+- **D1**: a 12,670-write delta, applied in one batch. `scripts/d1_delta.py`
+  estimates writes, caps the day, and records what was applied.
+- **Tests**: 35 TypeScript, 32 Python, including the projective rule against the
+  six computed records; the smoke test checks eight pages.

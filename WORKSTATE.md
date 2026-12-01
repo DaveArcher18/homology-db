@@ -1,12 +1,14 @@
 # Work state
 
-_Last updated 2026-11-26._
+_Last updated 2026-12-01._
 
 ## What this is
 
-A read-only atlas of 198 spaces: homology, cohomology, cup-product rings and
-Steenrod operations, computed by Gabriel Ong's `cohomology-tables` (CC0-1.0) and
-published as a static site with a D1-backed query form.
+A read-only atlas of 212 spaces: homology, cohomology, cup-product rings,
+Steenrod operations and characteristic classes, computed by Gabriel Ong's
+`cohomology-tables` (CC0-1.0) and published as a static site with a D1-backed
+query form. Fourteen spaces are derived projective spaces, marked as derived on
+the page and in the corpus.
 
 Live: <https://homology-db.homology-db.workers.dev>
 
@@ -14,19 +16,20 @@ Live: <https://homology-db.homology-db.workers.dev>
 
 | | |
 | --- | --- |
-| Schema | v0.1, 15 tables and 3 views (`schema/v0.1.sql`); ADR 0008, 0009 |
-| Corpus | 198 spaces, 1,386 theory records, 11 MB |
-| D1 | loaded: 198 spaces, 8,376 Steenrod actions, 0 dangling coordinates; `meta.corpus_sha256` recorded |
-| Site | static export, 203 pages; live |
-| Query | `/api/query`, ten filters, verified against D1 |
-| Tests | `npm test` (13) and `python3 -m unittest discover -s tests` (15) |
-| Write budget | 100,000 rows/day; D1 receives deltas only |
+| Schema | v0.1, 15 tables and 3 views (`schema/v0.1.sql`); ADR 0008, 0009, 0010 |
+| Corpus | 212 spaces, 1,484 theory records, 13 MB; 14 derived |
+| D1 | 212 spaces, 9,088 Steenrod actions, 1,754 characteristic classes, 0 dangling; hash `6b734bf8…` |
+| Site | static export, 218 pages; live |
+| Query | `/api/query`; torsion, group, Steenrod, characteristic class; AND only |
+| Tests | `npm test` (35), `python3 -m unittest` (32), smoke (8 pages) |
+| Write budget | 100,000 rows/day; the projective delta was 12,670 writes; `d1_delta.py` gates |
 
 ## Layout
 
-`app/` pages · `lib/` corpus reader and formatters · `worker/` query API ·
-`schema/` DDL · `corpus/cohomology-tables-v1/` import source ·
-`scripts/` projection, importer, checks · `tests/` · `docs/`.
+`app/` pages · `lib/` corpus reader, formatters, product square · `worker/` query
+API · `schema/` DDL · `corpus/cohomology-tables-v1/` import source ·
+`scripts/` projection, derivation, importer, checks, delta guard · `tests/` ·
+`docs/`.
 
 ## Decisions
 
@@ -34,31 +37,39 @@ Live: <https://homology-db.homology-db.workers.dev>
 - ADR 0007: D1 is the canonical store; `corpus/` is the import source.
 - ADR 0008: the v0.1 relational schema.
 - ADR 0009: Steenrod storage — class rows, derived ledger, one row per image.
-- Families are corpus-only (browse metadata, not in D1).
-- Math is rendered as unicode at build time, not KaTeX.
-- The old pipeline and its migrations were deleted; `dist/atlas.html` is frozen
-  until the hero templates and knowls exist.
+- ADR 0010: derived projective spaces and periodic coverage — a marked rule,
+  validated against the six computed projective records; a stored window plus a
+  period claim, not periodic-aware queries.
+- A space page has one coefficient picker; the ring, product square, Steenrod
+  and characteristic classes all follow it. Steenrod and characteristic classes
+  do not appear over theories where they are not defined.
+- The cup-product square is over the homogeneous basis, unit included, capped at
+  twelve classes; the sparse list is the fallback.
+- Families are browse metadata, not data. Math is rendered as unicode at build
+  time, not KaTeX.
+- D1 receives deltas only; `scripts/d1_delta.py` estimates writes and refuses to
+  exceed the daily cap.
 
 ## Open work
 
 | issue | what |
 | --- | --- |
-| #21 | corpus load — done locally and in D1; close after the next delta |
-| #35 | infinite and periodic subjects |
-| #36 | infinite coefficient rings `Z` and `Q` |
+| #35 | infinite and periodic subjects — RP^∞/CP^∞ are in with a window; periodic-aware queries are deferred |
 | #37 | glossary as inline knowls |
+| #38 | trust page; every space is still `imported_unreviewed` |
+| — | choose the matrix header treatment and remove the temporary toggle |
+| — | maximum stored degree (roughly 100?) — deferred with periodic search |
 | #25 | repo layout |
 | #27, #28, #29 | practitioner research, filter set, JS budget |
 
 Stale and ready to close: #12, #13 (old family reviews), #22 (`export_static_atlas`
 is deleted), #23 (query mechanism is built), #34 (Steenrod storage is ADR 0009).
+#36 is re-scoped: rings over Z and Q are finitely presented and are not a blocker.
 
 ## Next
 
-1. Family description templates — restores the old per-space hero sentence that
-   the deleted pipeline generated (`docs/architecture/ui-reconstruction.md`).
-2. Knowls (#37).
-3. Close the stale tickets.
-4. Follow-ups from the 30 November review — space-page views, projective
-   families, and the correctness/formalisation thread
-   (`docs/meetings/2026-11-30-gabriel.md`).
+1. Choose the matrix header treatment; remove the temporary toggle.
+2. Knowls (#37) and the trust page (#38).
+3. Review the six computed projective records by hand and decide what "reviewed"
+   means; the derived ones are rule-checked, not human-reviewed.
+4. Close the stale tickets.

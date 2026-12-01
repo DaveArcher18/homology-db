@@ -1,22 +1,25 @@
 # Homology Atlas
 
 A read-only reference for the homology, cohomology, cup-product rings and Steenrod
-operations of 198 spaces.
+operations of 212 spaces.
 
 **Live: [homology-db.homology-db.workers.dev](https://homology-db.homology-db.workers.dev)**
 
 ## What is in it
 
-- **198 spaces**, each with ordinary homology and cohomology over `Z`, `Q` and
-  `F_2 … F_11` — seven coefficient theories, 1,386 theory records.
-- **Cup-product rings** as a presentation plus structure constants on a named set
-  of classes, with an expandable product table.
+- **212 spaces**, each with ordinary homology and cohomology over `Z`, `Q` and
+  `F_2 … F_11` — seven coefficient theories, 1,484 theory records. Fourteen are
+  derived projective spaces (RP^n and CP^n to n = 10, and RP^∞ and CP^∞), marked
+  as derived and validated against the six computed projective records.
+- **Cup-product rings** as a presentation plus a basis × basis square, with the
+  sparse product list as the fallback above twelve classes.
 - **Steenrod operations** at the primes 2, 3, 5, 7 and 11: `Sq^k`, `P^k` and `β`,
   as matrices on those classes. A zero image is stored as a zero, never omitted.
 - **Coverage claims** per theory and aspect, so a missing value is only read as
   zero when the claim says so.
-- **Structured search** over the database: theory, degree, rank, torsion,
-  vanishing bound, ring or module present, and `Sq^k ≠ 0` on a class in a degree.
+- **Structured search** over the database: torsion, an exact group, a Steenrod
+  image, and a vanishing or non-vanishing characteristic class. Every condition
+  must hold, and the query is the URL.
 
 ## How it works
 
@@ -61,7 +64,7 @@ updated by delta only; see `docs/architecture/d1-write-budget.md` for why.
 
 ## Provenance
 
-Every value is a computed record. Spaces are matched to the upstream catalogue by
+Every value is a computed record, except the fourteen derived projective spaces, whose pages say so. The computed spaces are matched to the upstream catalogue by
 the SHA-256 of their canonical facet list where the presentations agree — 145 of
 198 — and by a reviewed name table for the classical spaces, where our model is a
 CW complex and theirs is a triangulation. Over `Z`, cohomology groups are derived

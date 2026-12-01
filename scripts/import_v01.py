@@ -171,7 +171,17 @@ def load_space(connection: sqlite3.Connection, document: dict[str, Any], stats: 
             above = through + 1
 
     def claim(theory_id: str, variant: str, aspect: str) -> None:
-        if through is None or above is None:
+        if through is None:
+            return
+        if coverage.get("kind") == "periodic" and coverage.get("period") is not None:
+            connection.execute(
+                "INSERT INTO coverage VALUES (?, ?, ?, ?, 'periodic', ?, NULL, ?, ?)",
+                (space_id, theory_id, variant, aspect, through,
+                 coverage["period"], coverage.get("detail")),
+            )
+            stats["coverage"] += 1
+            return
+        if above is None:
             return
         connection.execute(
             "INSERT INTO coverage VALUES (?, ?, ?, ?, 'vanishes_above', ?, ?, NULL, ?)",
@@ -203,15 +213,17 @@ def load_space(connection: sqlite3.Connection, document: dict[str, Any], stats: 
             claim(theory_id, "cohomology", "ring")
 
             computation_id = f"cohomology-tables:{space_id}:{theory_id}"
+            detail = ring.get("provenance") or section.get("provenance")
+            derived = isinstance(detail, str) and detail.startswith("derived:")
             connection.execute(
                 "INSERT INTO computations VALUES (?, ?, ?, ?, ?, NULL, ?)",
                 (
                     computation_id,
                     space_id,
-                    "alexander-whitney-cup/1",
-                    "FpKernel",
+                    "projective-rule/1" if derived else "alexander-whitney-cup/1",
+                    "derived:projective" if derived else "FpKernel",
                     None,
-                    ring.get("provenance") or section.get("provenance"),
+                    detail,
                 ),
             )
             stats["computations"] += 1
@@ -265,13 +277,20 @@ def load_space(connection: sqlite3.Connection, document: dict[str, Any], stats: 
         theory_id = f"HF_{prime}"
         computation_id = f"cohomology-tables:{space_id}:F{prime}"
         provenance = record.get("provenance") or {}
+        derived = bool(provenance.get("generator")) and not provenance.get("fpkernel_version")
+        tools = {
+            "fpkernel": provenance.get("fpkernel_version"),
+            "julia": provenance.get("julia_version"),
+        }
+        if derived and provenance.get("generator"):
+            tools["generator"] = provenance["generator"]
         connection.execute(
             "INSERT INTO computations VALUES (?, ?, ?, ?, ?, NULL, ?)",
             (
                 computation_id,
                 space_id,
-                "cup-i/medina-mardones-def-7",
-                "FpKernel",
+                "projective-rule/1" if derived else "cup-i/medina-mardones-def-7",
+                "derived:projective" if derived else "FpKernel",
                 provenance.get("fpkernel_version"),
                 provenance.get("generator"),
             ),
@@ -285,13 +304,7 @@ def load_space(connection: sqlite3.Connection, document: dict[str, Any], stats: 
                 None if provenance.get("git_dirty") is None
                 else (1 if provenance["git_dirty"] else 0),
                 provenance.get("date"),
-                json.dumps(
-                    {
-                        "fpkernel": provenance.get("fpkernel_version"),
-                        "julia": provenance.get("julia_version"),
-                    },
-                    sort_keys=True,
-                ),
+                json.dumps(tools, sort_keys=True),
             ),
         )
         stats["computations"] += 1

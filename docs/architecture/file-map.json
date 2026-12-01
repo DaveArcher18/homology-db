@@ -83,7 +83,7 @@
     {
       "path": "app/layout.tsx",
       "role": "server",
-      "summary": "Shell: header, tab nav, theme script, footer"
+      "summary": "Root layout and metadata; the description reads the manifest"
     },
     {
       "path": "app/page.tsx",
@@ -128,7 +128,7 @@
     {
       "path": "app/spaces/[id]/page.tsx",
       "role": "server",
-      "summary": "Space page: hero, sections, sources; static params and title"
+      "summary": "Space page: coverage, derived marker and the invariants view"
     },
     {
       "path": "app/spaces/[id]/space-view.tsx",
@@ -162,8 +162,8 @@
     },
     {
       "path": "lib/corpus.ts",
-      "role": "server",
-      "summary": "Build-time corpus reader and the corpus types"
+      "role": "shared",
+      "summary": "Corpus reader and types: spaces, theories, coverage, Steenrod"
     },
     {
       "path": "lib/cup-products.ts",
@@ -213,7 +213,17 @@
     {
       "path": "scripts/checks_v01.py",
       "role": "python",
-      "summary": "The four checks: ledger, row counts, dangling, coverage"
+      "summary": "The import checks: slots, ledger, coverage, dangling coordinates"
+    },
+    {
+      "path": "scripts/d1_delta.py",
+      "role": "python",
+      "summary": "Plans and applies a D1 delta under the daily write cap"
+    },
+    {
+      "path": "scripts/derive_projective.py",
+      "role": "python",
+      "summary": "Writes the 14 derived projective spaces and updates the manifest"
     },
     {
       "path": "scripts/file_map.py",
@@ -223,12 +233,17 @@
     {
       "path": "scripts/import_v01.py",
       "role": "python",
-      "summary": "Corpus to SQLite: savepoint per space, corpus hash, meta"
+      "summary": "Loads the corpus with savepoints, periodic coverage and derived provenance"
     },
     {
       "path": "scripts/project_cohomology_tables.py",
       "role": "python",
       "summary": "Upstream to corpus: matching, trimming, UCT once, families"
+    },
+    {
+      "path": "scripts/projective_rule.py",
+      "role": "python",
+      "summary": "The standard cell structure for RP^n and CP^n; validated against six computed records"
     },
     {
       "path": "scripts/smoke_build.py",
@@ -284,6 +299,11 @@
       "path": "tests/test_projection.py",
       "role": "python",
       "summary": "The UCT rule: torsion moves up one degree"
+    },
+    {
+      "path": "tests/test_projective.py",
+      "role": "python",
+      "summary": "The rule reproduces the six computed projective records"
     },
     {
       "path": "tests/test_v01_schema.py",

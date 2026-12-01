@@ -3,11 +3,11 @@ import Link from "next/link";
 import "./globals.css";
 import { Tabs } from "./components/tabs";
 import { ThemeToggle } from "./components/theme-toggle";
+import { manifest } from "@/lib/corpus";
 
 export const metadata: Metadata = {
   title: "Homology Atlas",
-  description:
-    "Homology, cohomology, cup products and Steenrod operations of 198 spaces.",
+  description: `Homology, cohomology, cup products and Steenrod operations of ${manifest().counts.spaces} spaces.`,
 };
 
 const themeScript = `try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}`;

@@ -215,7 +215,7 @@ def check_coverage(connection: sqlite3.Connection, failures: list[str]) -> None:
           LEFT JOIN groups AS g
             ON g.space_id = c.space_id AND g.theory_id = c.theory_id
            AND g.variant = c.variant
-         WHERE c.aspect = 'groups' AND c.kind = 'vanishes_above'
+         WHERE c.aspect = 'groups' AND c.kind IN ('vanishes_above', 'periodic')
          GROUP BY c.space_id, c.theory_id, c.variant
         """
     ).fetchall()

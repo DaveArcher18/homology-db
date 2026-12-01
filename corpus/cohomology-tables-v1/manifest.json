@@ -1,9 +1,10 @@
 {
  "counts": {
+  "derived": 14,
   "matched_by_hash": 145,
   "matched_by_name": 53,
-  "spaces": 198,
-  "theories": 1386
+  "spaces": 212,
+  "theories": 1484
  },
  "criteria": {
   "e8951a44070c4237851fa8c9f0db70ddd7bf1ffc31b1325e2ef2c6c73f8f02fd": "connected closed F_2-homology manifold, decided combinatorially from the facets (the topological type label is not consulted). With n = dim K, the conditions are checked in this order and the first that fails is reported with a witness: (1) pure: every facet has dimension n; (2) connected: the 1-skeleton is connected (in dimension 0: exactly one vertex); (3) every (n-1)-face lies in exactly two facets; (4) for every face of dimension d <= n-2, its link has the reduced F_2-homology of the sphere S^(n-1-d) (Betti numbers over F_2 of the link built as a simplicial complex). Faces are visited by dimension, then in lexicographic order. In dimension 0 conditions (3) and (4) concern no non-empty face, so the one-point space is the only connected closed 0-manifold."
@@ -75,7 +76,7 @@
    "label": "Nil 3-manifolds"
   },
   {
-   "count": 4,
+   "count": 10,
    "id": "real_projective_space",
    "label": "Real projective spaces"
   },
@@ -90,7 +91,7 @@
    "label": "Closed 5-manifolds"
   },
   {
-   "count": 2,
+   "count": 10,
    "id": "complex_projective_space",
    "label": "Complex projective spaces"
   },

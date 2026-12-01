@@ -14,7 +14,7 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parents[1] / "out"
 
 CHECKS = {
-    "index.html": ["Homology Atlas", "198 spaces", "Examples"],
+    "index.html": ["Homology Atlas", "212 spaces", "Examples"],
     "spaces/index.html": ["Search spaces", "Hyperbolic 3-manifolds"],
     "spaces/real-projective-space-2/index.html": [
         "Cohomology ring", "Cup products", "Ring generators", "Z/2",
@@ -22,7 +22,15 @@ CHECKS = {
     "spaces/real-projective-space-4/index.html": [
         "Cup products", "Basis classes", "x2³",
     ],
-    "query/index.html": ["Find spaces", "Torsion", "Group", "Steenrod", "Run query"],
+    "spaces/real-projective-space-7/index.html": [
+        "Derived", "Cup products", "Real projective spaces",
+    ],
+    "spaces/real-projective-space-infinity/index.html": [
+        "Derived", "repeats with period 2", "Cup products",
+    ],
+    "query/index.html": [
+        "Find spaces", "Torsion", "Group", "Steenrod", "Characteristic class", "Run query",
+    ],
     "about/index.html": ["Where the numbers come from"],
 }
 
