@@ -44,7 +44,7 @@ API · `schema/` DDL · `corpus/cohomology-tables-v1/` import source ·
   and characteristic classes all follow it. Steenrod and characteristic classes
   do not appear over theories where they are not defined.
 - The cup-product square is over the homogeneous basis, unit included, capped at
-  twelve classes; the sparse list is the fallback.
+  twelve classes; headers carry the degree; the sparse list is the fallback.
 - Families are browse metadata, not data. Math is rendered as unicode at build
   time, not KaTeX.
 - D1 receives deltas only; `scripts/d1_delta.py` estimates writes and refuses to
@@ -57,7 +57,6 @@ API · `schema/` DDL · `corpus/cohomology-tables-v1/` import source ·
 | #35 | infinite and periodic subjects — RP^∞/CP^∞ are in with a window; periodic-aware queries are deferred |
 | #37 | glossary as inline knowls |
 | #38 | trust page; every space is still `imported_unreviewed` |
-| — | choose the matrix header treatment and remove the temporary toggle |
 | — | maximum stored degree (roughly 100?) — deferred with periodic search |
 | #25 | repo layout |
 | #27, #28, #29 | practitioner research, filter set, JS budget |
@@ -68,8 +67,7 @@ is deleted), #23 (query mechanism is built), #34 (Steenrod storage is ADR 0009).
 
 ## Next
 
-1. Choose the matrix header treatment; remove the temporary toggle.
-2. Knowls (#37) and the trust page (#38).
-3. Review the six computed projective records by hand and decide what "reviewed"
+1. Knowls (#37) and the trust page (#38).
+2. Review the six computed projective records by hand and decide what "reviewed"
    means; the derived ones are rule-checked, not human-reviewed.
-4. Close the stale tickets.
+3. Close the stale tickets.

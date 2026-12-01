@@ -204,15 +204,6 @@ details summary::before { content: "▶"; font-size: 0.6rem; margin-right: 0.55r
 details[open] summary::before { content: "▼"; }
 details .details-body { padding: 0 0 0.9rem 1.15rem; }
 
-.segmented { display: inline-flex; gap: 0.25rem; flex-wrap: wrap; margin: 0.4rem 0 1.2rem; }
-.segmented button {
-  font: inherit; font-size: 0.82rem; padding: 0.28rem 0.65rem; cursor: pointer;
-  background: var(--surface); color: var(--text); border: 1px solid var(--border);
-  border-radius: var(--radius);
-}
-.segmented button[aria-pressed="true"] {
-  background: var(--accent-soft); color: var(--accent-strong); border-color: var(--accent);
-}
 
 select {
   font: inherit; font-size: 0.9rem; padding: 0.38rem 0.5rem;
@@ -349,7 +340,6 @@ h4 {
 }
 .theory-picker { display: flex; align-items: center; gap: 0.7rem; margin: 0 0 1rem; }
 .theory-picker select { min-width: 12rem; }
-.matrix-tools { display: flex; align-items: center; gap: 0.6rem; margin: 0.2rem 0 0.4rem; }
 .matrix-wrap { overflow-x: auto; margin: 0.3rem 0 0.7rem; }
 .cup-matrix { border-collapse: collapse; font-size: 0.82rem; }
 .cup-matrix th,

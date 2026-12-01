@@ -123,7 +123,7 @@
     {
       "path": "app/spaces/[id]/cup-product-matrix.tsx",
       "role": "client",
-      "summary": "Basis \u00d7 basis cup-product square; header treatment under review"
+      "summary": "Basis \u00d7 basis cup-product square with degree labels"
     },
     {
       "path": "app/spaces/[id]/page.tsx",
