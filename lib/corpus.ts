@@ -64,6 +64,7 @@ export type SteenrodRecord = {
     julia_version?: string;
     git_commit?: string;
     git_dirty?: boolean;
+    generator?: string;
   };
   upstream_hashes: { ring: string | null; homology: string | null };
 };
@@ -80,19 +81,21 @@ export type Space = {
   aliases: string[];
   family: string | null;
   family_label: string | null;
+  family_parameter?: number | null;
   tags: string[];
   dimension: number | null;
   catalogue_source: string;
   upstream: {
     label: string;
     match: string;
-    complex: { facets_sha256?: string | null; dimension?: number | null; f_vector?: number[] | null };
+    complex?: { facets_sha256?: string | null; dimension?: number | null; f_vector?: number[] | null };
     source?: unknown;
   };
   coverage: {
     computed_through_degree?: number;
     upper_vanishing_starts_at?: number;
     kind?: string;
+    period?: number;
     detail?: string;
   } | null;
   citations: {

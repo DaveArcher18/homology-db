@@ -17,10 +17,10 @@ CHECKS = {
     "index.html": ["Homology Atlas", "198 spaces", "Examples"],
     "spaces/index.html": ["Search spaces", "Hyperbolic 3-manifolds"],
     "spaces/real-projective-space-2/index.html": [
-        "Cohomology ring", "Z/2", "Sq<sup>1</sup>", "fpkernel",
+        "Cohomology ring", "Cup products", "Ring generators", "Z/2",
     ],
     "spaces/real-projective-space-4/index.html": [
-        "Bockstein only", "x2³", "Cup-product table",
+        "Cup products", "Basis classes", "x2³",
     ],
     "query/index.html": ["Find spaces", "Torsion", "Group", "Steenrod", "Run query"],
     "about/index.html": ["Where the numbers come from"],

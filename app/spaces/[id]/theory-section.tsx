@@ -1,62 +1,42 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { theoryLabel } from "@/lib/labels";
 import { groupText, imageText } from "@/lib/format";
 import { presentationToHtml } from "@/lib/tex";
 import type { Theory } from "@/lib/corpus";
+import { basisClasses, hasMatrix, MATRIX_LIMIT } from "@/lib/cup-products";
+import { CupProductMatrix } from "./cup-product-matrix";
 
-const ORDER = ["HZ", "HQ", "HF_2", "HF_3", "HF_5", "HF_7", "HF_11"];
-
-export function TheorySection({ theories }: { theories: Record<string, Theory> }) {
-  const available = ORDER.filter((id) => theories[id]);
-  const [selected, setSelected] = useState<string>(
-    available.includes("HZ") ? "HZ" : (available[0] ?? "HZ"),
+export function TheorySection({
+  theoryId,
+  theory,
+}: {
+  theoryId: string;
+  theory: Theory;
+}) {
+  const classesByDegree = new Map(
+    (theory.cohomology?.degrees ?? []).map((entry) => [
+      entry.degree,
+      entry.classes,
+    ]),
   );
-  const theory = theories[selected];
-
-  const classesByDegree = useMemo(() => {
-    const map = new Map<number, string[]>();
-    for (const entry of theory?.cohomology?.degrees ?? []) {
-      map.set(entry.degree, entry.classes);
-    }
-    return map;
-  }, [theory]);
-
-  if (!theory) return <p className="empty">No ordinary cohomology record.</p>;
 
   return (
     <>
-      <label className="small muted" htmlFor="theory" style={{ marginRight: "0.6rem" }}>
-        Coefficients
-      </label>
-      <select
-        id="theory"
-        value={selected}
-        onChange={(event) => setSelected(event.target.value)}
-        style={{ marginBottom: "1.2rem" }}
-      >
-        {available.map((id) => (
-          <option key={id} value={id}>
-            {theoryLabel(id)}
-          </option>
-        ))}
-      </select>
-
+      <h3>Groups</h3>
       <div className="pair">
         <section>
-          <h3>Homology</h3>
-          <GroupsTable rows={theory.homology?.degrees ?? []} theoryId={selected} />
+          <h4>Homology</h4>
+          <GroupsTable rows={theory.homology?.degrees ?? []} theoryId={theoryId} />
         </section>
         <section>
-          <h3>Cohomology</h3>
+          <h4>Cohomology</h4>
           <GroupsTable
             rows={(theory.cohomology?.degrees ?? []).map((entry) => ({
               degree: entry.degree,
               rank: entry.rank,
               torsion: entry.torsion,
             }))}
-            theoryId={selected}
+            theoryId={theoryId}
           />
         </section>
       </div>
@@ -78,67 +58,99 @@ export function TheorySection({ theories }: { theories: Record<string, Theory> }
       </p>
 
       {theory.ring ? (
-        <details>
-          <summary>
-            Cup-product table{" "}
-            <span className="muted small">({theory.ring.products.length} products)</span>
-          </summary>
-          <div className="details-body">
-            {theory.ring.products.length === 0 ? (
-              <p className="empty">All products of positive-degree classes are zero.</p>
-            ) : (
-              <table>
-                <thead>
-                  <tr>
-                    <th>product</th>
-                    <th>result</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {theory.ring.products.slice(0, 400).map((product, index) => {
-                    const [aDegree, aIndex, bDegree, bIndex, coefficients] = product;
-                    const left = classesByDegree.get(aDegree)?.[aIndex - 1] ?? `e${aIndex}`;
-                    const right = classesByDegree.get(bDegree)?.[bIndex - 1] ?? `e${bIndex}`;
-                    const targetDegree = aDegree + bDegree;
-                    const target = classesByDegree.get(targetDegree) ?? [];
-                    return (
-                      <tr key={index}>
-                        <td className="mono">
-                          {left} · {right}
-                        </td>
-                        <td className="mono">
-                          {imageText(coefficients, target)}
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            )}
-            {theory.ring.products.length > 400 ? (
-              <p className="small muted">
-                Showing the first 400 of {theory.ring.products.length}.
-              </p>
-            ) : null}
-            {theory.ring.algebra_generators.length > 0 ? (
-              <p className="small muted">
-                Generators:{" "}
-                {theory.ring.algebra_generators
-                  .map((generator) => `${generator.label} (deg ${generator.degree})`)
-                  .join(", ")}
-                {theory.ring.relations.length > 0
-                  ? ` · relations: ${theory.ring.relations.join(", ")}`
-                  : ""}
-              </p>
-            ) : null}
-          </div>
-        </details>
+        <>
+          <h3>Cup products</h3>
+          {hasMatrix(theory) ? (
+            <CupProductMatrix theory={theory} />
+          ) : (
+            <ProductList theory={theory} classesByDegree={classesByDegree} />
+          )}
+          <RingGenerators theory={theory} />
+        </>
       ) : null}
     </>
   );
 }
 
+function RingGenerators({ theory }: { theory: Theory }) {
+  const ring = theory.ring;
+  if (!ring || ring.algebra_generators.length === 0) return null;
+  return (
+    <p className="small muted">
+      Ring generators:{" "}
+      {ring.algebra_generators
+        .map((generator) => `${generator.label} (deg ${generator.degree})`)
+        .join(", ")}
+      {ring.relations.length > 0
+        ? ` · relations: ${ring.relations.join(", ")}`
+        : ""}
+      . The table above is indexed by the whole homogeneous basis, which can
+      include classes that are not generators.
+    </p>
+  );
+}
 
+function ProductList({
+  theory,
+  classesByDegree,
+}: {
+  theory: Theory;
+  classesByDegree: Map<number, string[]>;
+}) {
+  const products = theory.ring?.products ?? [];
+  const count = basisClasses(theory).length;
+  return (
+    <>
+      <p className="small muted">
+        This ring has {count} basis classes; the square is capped at {MATRIX_LIMIT}.
+        The stored products are listed instead.
+      </p>
+      {products.length === 0 ? (
+        <p className="empty">All products of positive-degree classes are zero.</p>
+      ) : (
+        <details open>
+          <summary>
+            Cup-product table{" "}
+            <span className="muted small">({products.length} products)</span>
+          </summary>
+          <div className="details-body">
+            <table>
+              <thead>
+                <tr>
+                  <th>product</th>
+                  <th>result</th>
+                </tr>
+              </thead>
+              <tbody>
+                {products.slice(0, 400).map((product, index) => {
+                  const [aDegree, aIndex, bDegree, bIndex, coefficients] = product;
+                  const left = classesByDegree.get(aDegree)?.[aIndex - 1] ?? `e${aIndex}`;
+                  const right = classesByDegree.get(bDegree)?.[bIndex - 1] ?? `e${bIndex}`;
+                  const target = classesByDegree.get(aDegree + bDegree) ?? [];
+                  return (
+                    <tr key={index}>
+                      <td className="mono">
+                        {left} · {right}
+                      </td>
+                      <td className="mono">
+                        {imageText(coefficients, target)}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+            {products.length > 400 ? (
+              <p className="small muted">
+                Showing the first 400 of {products.length}.
+              </p>
+            ) : null}
+          </div>
+        </details>
+      )}
+    </>
+  );
+}
 
 function GroupsTable({
   rows,

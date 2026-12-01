@@ -76,3 +76,20 @@ test("a missing limit is the default, not one", () => {
   assert.equal(parseLimit("9999"), 200);
   assert.equal(parseLimit("12.6"), 13);
 });
+
+test("a characteristic class condition tests a stored zero or non-zero row", () => {
+  const zero = conditionSql({
+    kind: "characteristic", field: "w", degree: 2, state: "zero",
+  });
+  assert.match(zero.sql, /FROM characteristic_classes c/);
+  assert.match(zero.sql, /c\.kind = \?/);
+  assert.match(zero.sql, /c\.degree = \?/);
+  assert.match(zero.sql, /c\.terms = '\[\]'/);
+  assert.deepEqual(zero.params, ["stiefel_whitney", 2]);
+
+  const nonzero = conditionSql({
+    kind: "characteristic", field: "v", degree: 3, state: "nonzero",
+  });
+  assert.match(nonzero.sql, /c\.terms <> '\[\]'/);
+  assert.deepEqual(nonzero.params, ["wu", 3]);
+});

@@ -76,6 +76,19 @@ export function conditionSql(condition: Condition): { sql: string; params: unkno
     return { sql: sql + ")", params };
   }
 
+  if (condition.kind === "characteristic") {
+    // Only closed manifolds over F_2 carry these rows; absence stays unknown.
+    const kind = condition.field === "w" ? "stiefel_whitney" : "wu";
+    const test = condition.state === "zero" ? "= '[]'" : "<> '[]'";
+    return {
+      sql:
+        "EXISTS (SELECT 1 FROM characteristic_classes c WHERE c.space_id = s.id " +
+        "AND c.theory_id = 'HF_2' AND c.kind = ? AND c.degree = ? " +
+        `AND c.terms ${test})`,
+      params: [kind, condition.degree],
+    };
+  }
+
   // "There is a class in H^i whose image under this operation is non-zero."
   const params: unknown[] = [
     theoryForPrime(condition.prime),

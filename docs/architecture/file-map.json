@@ -91,6 +91,11 @@
       "summary": "Home: counts, examples, browse link"
     },
     {
+      "path": "app/query/characteristic-editor.tsx",
+      "role": "client",
+      "summary": "Characteristic-class condition: w or v, degree, zero or non-zero"
+    },
+    {
       "path": "app/query/group-editor.tsx",
       "role": "client",
       "summary": "Group condition: coefficient, rank, torsion orders, preview"
@@ -103,7 +108,7 @@
     {
       "path": "app/query/query-form.tsx",
       "role": "client",
-      "summary": "Condition list, URL state, examples and results"
+      "summary": "Four condition blocks, URL state, examples and results"
     },
     {
       "path": "app/query/steenrod-editor.tsx",
@@ -116,19 +121,29 @@
       "summary": "Torsion condition: variant, degree, order n"
     },
     {
+      "path": "app/spaces/[id]/cup-product-matrix.tsx",
+      "role": "client",
+      "summary": "Basis \u00d7 basis cup-product square; header treatment under review"
+    },
+    {
       "path": "app/spaces/[id]/page.tsx",
       "role": "server",
       "summary": "Space page: hero, sections, sources; static params and title"
     },
     {
+      "path": "app/spaces/[id]/space-view.tsx",
+      "role": "client",
+      "summary": "The one coefficient picker; renders the selected theory's invariants"
+    },
+    {
       "path": "app/spaces/[id]/steenrod-section.tsx",
-      "role": "server",
-      "summary": "Per-prime operations; empty primes collapse to one line"
+      "role": "client",
+      "summary": "Steenrod operations and characteristic classes for one prime"
     },
     {
       "path": "app/spaces/[id]/theory-section.tsx",
       "role": "client",
-      "summary": "Coefficient selector, group tables, ring and cup products"
+      "summary": "Groups, ring presentation, cup products and ring generators"
     },
     {
       "path": "app/spaces/page.tsx",
@@ -143,12 +158,17 @@
     {
       "path": "lib/conditions.ts",
       "role": "shared",
-      "summary": "A query condition: URL spelling, parsing, text, dedupe"
+      "summary": "Condition union, URL spelling, text and dedupe for four kinds"
     },
     {
       "path": "lib/corpus.ts",
       "role": "server",
       "summary": "Build-time corpus reader and the corpus types"
+    },
+    {
+      "path": "lib/cup-products.ts",
+      "role": "shared",
+      "summary": "Basis classes and the product square from a theory"
     },
     {
       "path": "lib/examples.ts",
@@ -213,7 +233,7 @@
     {
       "path": "scripts/smoke_build.py",
       "role": "python",
-      "summary": "Assert six built pages still contain known values"
+      "summary": "Static pages still contain their headings and values"
     },
     {
       "path": "scripts/verify_v01.py",
@@ -226,9 +246,19 @@
       "summary": "Which agent skills are installed, and from where"
     },
     {
+      "path": "tests/characteristic.test.ts",
+      "role": "test",
+      "summary": "w2 zero and non-zero partition the recorded spaces"
+    },
+    {
       "path": "tests/conditions.test.ts",
       "role": "test",
       "summary": "Condition round-trip, rejection and dedupe"
+    },
+    {
+      "path": "tests/cup-products.test.ts",
+      "role": "test",
+      "summary": "The square matches the stored products; the cap falls back"
     },
     {
       "path": "tests/examples.test.ts",
@@ -272,8 +302,8 @@
     },
     {
       "path": "worker/index.ts",
-      "role": "server",
-      "summary": "The only runtime database access: filters, SQL, health"
+      "role": "worker",
+      "summary": "Condition SQL for four kinds; /api/query and /api/health"
     },
     {
       "path": "wrangler.jsonc",

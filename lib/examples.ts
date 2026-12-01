@@ -32,6 +32,13 @@ export const EXAMPLE_QUERIES: ExampleQuery[] = [
     ],
   },
   {
+    label: "w₂ ≠ 0 with Sq² ≠ 0",
+    conditions: [
+      { kind: "characteristic", field: "w", degree: 2, state: "nonzero" },
+      { kind: "steenrod", prime: 2, op: "Sq", power: 2, degree: null },
+    ],
+  },
+  {
     label: "2-torsion in H₁ and H²",
     conditions: [
       { kind: "torsion", coefficient: "Z", variant: "homology", degree: 1, n: 2 },

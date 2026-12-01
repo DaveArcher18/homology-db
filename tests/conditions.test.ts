@@ -114,3 +114,34 @@ test("the sentence says what each kind of condition asks", () => {
     "β ≠ 0 in cohomology, in any degree",
   );
 });
+
+test("a characteristic class condition round-trips", () => {
+  const condition = {
+    kind: "characteristic" as const,
+    field: "w" as const,
+    degree: 2,
+    state: "nonzero" as const,
+  };
+  assert.equal(encodeCondition(condition), "char,w,2,nonzero");
+  assert.deepEqual(parseCondition("char,w,2,nonzero"), condition);
+  assert.deepEqual(parseCondition("char,v,3,zero"), {
+    kind: "characteristic",
+    field: "v",
+    degree: 3,
+    state: "zero",
+  });
+  assert.equal(conditionText(condition), "w₂ ≠ 0");
+  assert.equal(conditionText({ ...condition, state: "zero" }), "w₂ = 0");
+});
+
+test("a characteristic class condition rejects nonsense", () => {
+  for (const raw of [
+    "char,w,0,zero",
+    "char,w,2,",
+    "char,x,2,zero",
+    "char,w,2,maybe",
+    "char,w,2",
+  ]) {
+    assert.equal(parseCondition(raw), null, raw);
+  }
+});

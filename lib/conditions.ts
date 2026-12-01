@@ -40,7 +40,18 @@ export type SteenrodCondition = {
   degree: number | null;
 };
 
-export type Condition = TorsionCondition | GroupCondition | SteenrodCondition;
+export type CharacteristicCondition = {
+  kind: "characteristic";
+  field: "w" | "v";
+  degree: number;
+  state: "zero" | "nonzero";
+};
+
+export type Condition =
+  | TorsionCondition
+  | GroupCondition
+  | SteenrodCondition
+  | CharacteristicCondition;
 
 const COEFFICIENTS: Record<Coefficient, string> = {
   Z: "HZ",
@@ -64,6 +75,7 @@ const COEFFICIENT_LABELS: Record<Coefficient, string> = {
 
 const PRIMES: Prime[] = [2, 3, 5, 7, 11];
 const SUPERSCRIPT = ["⁰", "¹", "²", "³", "⁴", "⁵", "⁶", "⁷", "⁸", "⁹"];
+const SUBSCRIPT = ["₀", "₁", "₂", "₃", "₄", "₅", "₆", "₇", "₈", "₉"];
 
 export function theoryForCoefficient(coefficient: Coefficient): string {
   return COEFFICIENTS[coefficient];
@@ -83,6 +95,10 @@ export function isCoefficient(value: string): value is Coefficient {
 
 function superscript(value: number): string {
   return String(value).replace(/\d/g, (digit) => SUPERSCRIPT[Number(digit)] ?? digit);
+}
+
+function subscript(value: number): string {
+  return String(value).replace(/\d/g, (digit) => SUBSCRIPT[Number(digit)] ?? digit);
 }
 
 function parseInteger(text: string, minimum: number): number | null {
@@ -109,6 +125,11 @@ export function encodeCondition(condition: Condition): string {
       "group", condition.coefficient, condition.variant,
       condition.degree === null ? "" : String(condition.degree),
       String(condition.rank), condition.orders.join("+"),
+    ].join(",");
+  }
+  if (condition.kind === "characteristic") {
+    return [
+      "char", condition.field, String(condition.degree), condition.state,
     ].join(",");
   }
   return [
@@ -148,6 +169,16 @@ export function parseCondition(raw: string): Condition | null {
     if (coefficient !== "Z" && orders.length > 0) return null;
     orders.sort((a, b) => a - b);
     return { kind: "group", coefficient, variant, degree: degree.degree, rank, orders };
+  }
+
+  if (kind === "char" && parts.length === 4) {
+    const [, field, degreeText, state] = parts;
+    if (field !== "w" && field !== "v") return null;
+    if (state !== "zero" && state !== "nonzero") return null;
+    // Degree 0 is the unit for w and v; it is not a useful query.
+    const degree = parseInteger(degreeText, 1);
+    if (degree === null) return null;
+    return { kind: "characteristic", field, degree, state };
   }
 
   if (kind === "steenrod" && parts.length === 5) {
@@ -203,6 +234,13 @@ export function conditionText(condition: Condition): string {
 
   if (condition.kind === "group") {
     return `${groupDisplay(condition)} in ${condition.variant}, ${where}`;
+  }
+
+  if (condition.kind === "characteristic") {
+    const symbol = condition.field === "w" ? "w" : "v";
+    return `${symbol}${subscript(condition.degree)} ${
+      condition.state === "zero" ? "=" : "≠"
+    } 0`;
   }
 
   const operation =

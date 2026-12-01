@@ -13,6 +13,7 @@ import {
 } from "@/lib/conditions";
 import { EXAMPLE_QUERIES } from "@/lib/examples";
 import { presentationToHtml } from "@/lib/tex";
+import { CharacteristicEditor } from "./characteristic-editor";
 import { GroupEditor } from "./group-editor";
 import { SteenrodEditor } from "./steenrod-editor";
 import { TorsionEditor } from "./torsion-editor";
@@ -102,6 +103,7 @@ export function QueryForm({ slugs }: { slugs: Record<string, string> }) {
       <TorsionEditor onAdd={add} />
       <GroupEditor onAdd={add} />
       <SteenrodEditor onAdd={add} />
+      <CharacteristicEditor onAdd={add} />
 
       <div className="query-examples">
         <span>Try</span>
@@ -176,7 +178,7 @@ export function QueryForm({ slugs }: { slugs: Record<string, string> }) {
 
         {state.status === "done" ? (
           state.results.length === 0 ? (
-            <p className="empty">No space satisfies every condition.</p>
+            <p className="empty">Nothing recorded satisfies every condition.</p>
           ) : (
             <>
               <h2>
