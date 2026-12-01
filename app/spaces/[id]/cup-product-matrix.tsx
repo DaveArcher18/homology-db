@@ -16,8 +16,8 @@ export function CupProductMatrix({ theory }: { theory: Theory }) {
         <table className="cup-matrix">
           <thead>
             <tr>
-              <th className="corner" scope="col" aria-label="Product">
-                ·
+              <th className="corner" scope="col" aria-label="row times column">
+                ×
               </th>
               {classes.map((entry) => (
                 <th

@@ -363,3 +363,9 @@ h4 {
   border-left: 3px solid var(--accent);
   padding: 0.1rem 0 0.1rem 0.7rem;
 }
+
+/* The global table rule removes the last row's bottom border; the matrix is a
+   grid and needs all four sides of every cell. */
+.cup-matrix tr:last-child td,
+.cup-matrix tr:last-child th { border-bottom: 1px solid var(--border); }
+.cup-matrix th.corner { font-size: 0.95rem; }
