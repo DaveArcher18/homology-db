@@ -64,19 +64,23 @@ deleted.
 | #38 | trust page; every space is still `imported_unreviewed` |
 | — | review the six computed projective records by hand and decide what "reviewed" means; the derived ones are rule-checked, not human-reviewed |
 | — | periodic-aware search and a maximum stored degree (roughly 100) — deferred together |
-| #27, #28, #29 | practitioner research, filter set (blocked by #27), shipped-JS budget |
+| #28 | filter set — unblocked and unscheduled; the four shipped conditions are the provisional set |
 
 Closed with ADR 0010 and 0011: #25 (layout and landing) and #35 (periodic
-subjects), and map #17 itself. The tree lands as PR #40. #36 is re-scoped: rings
-over Z and Q are finitely presented and are not a blocker. #12 and #13 are stale
-family reviews, still open.
+subjects), and map #17 itself. The tree landed as PR #40 (squash `5a739c8`).
+
+Cleanup, 2026-12-01: #12 and #13 (old family reviews), #27 (practitioner
+research — dropped, not needed now), #29 (JS budget — no framework change
+planned) and #36 (Z/Q rings — self-resolving, note in ADR 0008) are closed;
+#28 is unblocked but unscheduled. PRs #15 and #7 are closed as superseded — both
+patched files that no longer exist. The four spike worktrees and every
+superseded local and remote branch are removed; `spike/session-1` remains as
+history. CI now also runs on push to `main`.
 
 ## Next
 
-1. Get PR #40 reviewed and merged; no auto-merge, and the current deploy stays
-   until it is approved.
-2. Decide the next Wayfinder destination — the trust layer is the recommendation —
-   and chart it before any further feature work. It carries #27 and #29, with #28
-   still blocked by #27.
-3. First trust artifact: a review sheet for the six computed projective records;
-   then knowls (#37) and the trust page (#38).
+1. Decide the next Wayfinder destination — the trust layer is the recommendation —
+   and chart it before any further feature work.
+2. First trust artifact: a review sheet for the six computed projective records,
+   which must also define what "reviewed" means; then knowls (#37) and the trust
+   page (#38).
