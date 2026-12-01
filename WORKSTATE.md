@@ -59,3 +59,6 @@ is deleted), #23 (query mechanism is built), #34 (Steenrod storage is ADR 0009).
    the deleted pipeline generated (`docs/architecture/ui-reconstruction.md`).
 2. Knowls (#37).
 3. Close the stale tickets.
+4. Follow-ups from the 30 November review — space-page views, projective
+   families, and the correctness/formalisation thread
+   (`docs/meetings/2026-11-30-gabriel.md`).
