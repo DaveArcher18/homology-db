@@ -1,0 +1,3046 @@
+{
+ "aliases": [
+  "CP4"
+ ],
+ "catalogue_source": "derived:projective",
+ "citations": [
+  {
+   "authors": [
+    "Allen Hatcher"
+   ],
+   "id": "hatcher-at",
+   "locator": "Example 0.4; Section 4.2",
+   "role": "model_and_homology",
+   "source_kind": "author_owned_text",
+   "title": "Algebraic Topology",
+   "url": "https://pi.math.cornell.edu/~hatcher/AT/AT.pdf",
+   "year": 2002
+  }
+ ],
+ "coverage": {
+  "computed_through_degree": 8,
+  "detail": "Derived from the standard cell structure; complete through degree 8.",
+  "kind": "complete_finite_cw",
+  "upper_vanishing_starts_at": 9
+ },
+ "dimension": 8,
+ "family": "complex_projective_space",
+ "family_label": "Complex projective spaces",
+ "family_parameter": 4,
+ "id": "complex_projective_space:4",
+ "kind": "finite",
+ "name": "Complex projective space CP^4",
+ "name_tex": "\\mathbb{C}P^{4}",
+ "schema_version": "homology-db.corpus-space/1",
+ "slug": "complex-projective-space-4",
+ "steenrod": {
+  "11": {
+   "checks": {
+    "fail": 0,
+    "not_applicable": 0,
+    "pass": 0
+   },
+   "closed_manifold": true,
+   "criterion_sha256": null,
+   "method_sha256": null,
+   "operations": [
+    [
+     "beta",
+     null,
+     0,
+     1,
+     1,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     1,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     4,
+     1,
+     5,
+     []
+    ],
+    [
+     "beta",
+     null,
+     6,
+     1,
+     7,
+     []
+    ]
+   ],
+   "provenance": {
+    "date": "2026-12-01",
+    "generator": "scripts/derive_projective.py"
+   },
+   "slots": [
+    {
+     "degree": 0,
+     "image_degree": 1,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 1,
+     "image_degree": 2,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 2,
+     "image_degree": 3,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 3,
+     "image_degree": 4,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 4,
+     "image_degree": 5,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 5,
+     "image_degree": 6,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 6,
+     "image_degree": 7,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 7,
+     "image_degree": 8,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    }
+   ],
+   "status": "derived",
+   "stiefel_whitney": "not_applicable",
+   "wu": "not_applicable"
+  },
+  "2": {
+   "checks": {
+    "fail": 0,
+    "not_applicable": 0,
+    "pass": 0
+   },
+   "closed_manifold": true,
+   "criterion_sha256": null,
+   "method_sha256": null,
+   "operations": [
+    [
+     "Sq",
+     1,
+     2,
+     1,
+     3,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     4,
+     1,
+     5,
+     []
+    ],
+    [
+     "Sq",
+     1,
+     6,
+     1,
+     7,
+     []
+    ],
+    [
+     "Sq",
+     2,
+     2,
+     1,
+     4,
+     [
+      "1"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     4,
+     1,
+     6,
+     [
+      "0"
+     ]
+    ],
+    [
+     "Sq",
+     2,
+     6,
+     1,
+     8,
+     [
+      "1"
+     ]
+    ],
+    [
+     "Sq",
+     3,
+     4,
+     1,
+     7,
+     []
+    ],
+    [
+     "Sq",
+     4,
+     4,
+     1,
+     8,
+     [
+      "1"
+     ]
+    ]
+   ],
+   "provenance": {
+    "date": "2026-12-01",
+    "generator": "scripts/derive_projective.py"
+   },
+   "slots": [
+    {
+     "degree": 0,
+     "image_degree": 1,
+     "k": 1,
+     "op": "Sq",
+     "reason": "instability: Sq^k x = 0 for k > |x|",
+     "status": "zero_by_degree"
+    },
+    {
+     "degree": 1,
+     "image_degree": 2,
+     "k": 1,
+     "op": "Sq",
+     "status": "computed"
+    },
+    {
+     "degree": 2,
+     "image_degree": 3,
+     "k": 1,
+     "op": "Sq",
+     "status": "computed"
+    },
+    {
+     "degree": 3,
+     "image_degree": 4,
+     "k": 1,
+     "op": "Sq",
+     "status": "computed"
+    },
+    {
+     "degree": 4,
+     "image_degree": 5,
+     "k": 1,
+     "op": "Sq",
+     "status": "computed"
+    },
+    {
+     "degree": 5,
+     "image_degree": 6,
+     "k": 1,
+     "op": "Sq",
+     "status": "computed"
+    },
+    {
+     "degree": 6,
+     "image_degree": 7,
+     "k": 1,
+     "op": "Sq",
+     "status": "computed"
+    },
+    {
+     "degree": 7,
+     "image_degree": 8,
+     "k": 1,
+     "op": "Sq",
+     "status": "computed"
+    },
+    {
+     "degree": 0,
+     "image_degree": 2,
+     "k": 2,
+     "op": "Sq",
+     "reason": "instability: Sq^k x = 0 for k > |x|",
+     "status": "zero_by_degree"
+    },
+    {
+     "degree": 1,
+     "image_degree": 3,
+     "k": 2,
+     "op": "Sq",
+     "reason": "instability: Sq^k x = 0 for k > |x|",
+     "status": "zero_by_degree"
+    },
+    {
+     "degree": 2,
+     "image_degree": 4,
+     "k": 2,
+     "op": "Sq",
+     "status": "computed"
+    },
+    {
+     "degree": 3,
+     "image_degree": 5,
+     "k": 2,
+     "op": "Sq",
+     "status": "computed"
+    },
+    {
+     "degree": 4,
+     "image_degree": 6,
+     "k": 2,
+     "op": "Sq",
+     "status": "computed"
+    },
+    {
+     "degree": 5,
+     "image_degree": 7,
+     "k": 2,
+     "op": "Sq",
+     "status": "computed"
+    },
+    {
+     "degree": 6,
+     "image_degree": 8,
+     "k": 2,
+     "op": "Sq",
+     "status": "computed"
+    },
+    {
+     "degree": 0,
+     "image_degree": 3,
+     "k": 3,
+     "op": "Sq",
+     "reason": "instability: Sq^k x = 0 for k > |x|",
+     "status": "zero_by_degree"
+    },
+    {
+     "degree": 1,
+     "image_degree": 4,
+     "k": 3,
+     "op": "Sq",
+     "reason": "instability: Sq^k x = 0 for k > |x|",
+     "status": "zero_by_degree"
+    },
+    {
+     "degree": 2,
+     "image_degree": 5,
+     "k": 3,
+     "op": "Sq",
+     "reason": "instability: Sq^k x = 0 for k > |x|",
+     "status": "zero_by_degree"
+    },
+    {
+     "degree": 3,
+     "image_degree": 6,
+     "k": 3,
+     "op": "Sq",
+     "status": "computed"
+    },
+    {
+     "degree": 4,
+     "image_degree": 7,
+     "k": 3,
+     "op": "Sq",
+     "status": "computed"
+    },
+    {
+     "degree": 5,
+     "image_degree": 8,
+     "k": 3,
+     "op": "Sq",
+     "status": "computed"
+    },
+    {
+     "degree": 0,
+     "image_degree": 4,
+     "k": 4,
+     "op": "Sq",
+     "reason": "instability: Sq^k x = 0 for k > |x|",
+     "status": "zero_by_degree"
+    },
+    {
+     "degree": 1,
+     "image_degree": 5,
+     "k": 4,
+     "op": "Sq",
+     "reason": "instability: Sq^k x = 0 for k > |x|",
+     "status": "zero_by_degree"
+    },
+    {
+     "degree": 2,
+     "image_degree": 6,
+     "k": 4,
+     "op": "Sq",
+     "reason": "instability: Sq^k x = 0 for k > |x|",
+     "status": "zero_by_degree"
+    },
+    {
+     "degree": 3,
+     "image_degree": 7,
+     "k": 4,
+     "op": "Sq",
+     "reason": "instability: Sq^k x = 0 for k > |x|",
+     "status": "zero_by_degree"
+    },
+    {
+     "degree": 4,
+     "image_degree": 8,
+     "k": 4,
+     "op": "Sq",
+     "status": "computed"
+    },
+    {
+     "degree": 0,
+     "image_degree": 5,
+     "k": 5,
+     "op": "Sq",
+     "reason": "instability: Sq^k x = 0 for k > |x|",
+     "status": "zero_by_degree"
+    },
+    {
+     "degree": 1,
+     "image_degree": 6,
+     "k": 5,
+     "op": "Sq",
+     "reason": "instability: Sq^k x = 0 for k > |x|",
+     "status": "zero_by_degree"
+    },
+    {
+     "degree": 2,
+     "image_degree": 7,
+     "k": 5,
+     "op": "Sq",
+     "reason": "instability: Sq^k x = 0 for k > |x|",
+     "status": "zero_by_degree"
+    },
+    {
+     "degree": 3,
+     "image_degree": 8,
+     "k": 5,
+     "op": "Sq",
+     "reason": "instability: Sq^k x = 0 for k > |x|",
+     "status": "zero_by_degree"
+    },
+    {
+     "degree": 0,
+     "image_degree": 6,
+     "k": 6,
+     "op": "Sq",
+     "reason": "instability: Sq^k x = 0 for k > |x|",
+     "status": "zero_by_degree"
+    },
+    {
+     "degree": 1,
+     "image_degree": 7,
+     "k": 6,
+     "op": "Sq",
+     "reason": "instability: Sq^k x = 0 for k > |x|",
+     "status": "zero_by_degree"
+    },
+    {
+     "degree": 2,
+     "image_degree": 8,
+     "k": 6,
+     "op": "Sq",
+     "reason": "instability: Sq^k x = 0 for k > |x|",
+     "status": "zero_by_degree"
+    },
+    {
+     "degree": 0,
+     "image_degree": 7,
+     "k": 7,
+     "op": "Sq",
+     "reason": "instability: Sq^k x = 0 for k > |x|",
+     "status": "zero_by_degree"
+    },
+    {
+     "degree": 1,
+     "image_degree": 8,
+     "k": 7,
+     "op": "Sq",
+     "reason": "instability: Sq^k x = 0 for k > |x|",
+     "status": "zero_by_degree"
+    },
+    {
+     "degree": 0,
+     "image_degree": 8,
+     "k": 8,
+     "op": "Sq",
+     "reason": "instability: Sq^k x = 0 for k > |x|",
+     "status": "zero_by_degree"
+    }
+   ],
+   "status": "derived",
+   "stiefel_whitney": [
+    {
+     "coefficients": [
+      "1"
+     ],
+     "degree": 0
+    },
+    {
+     "coefficients": [],
+     "degree": 1
+    },
+    {
+     "coefficients": [
+      "1"
+     ],
+     "degree": 2
+    },
+    {
+     "coefficients": [],
+     "degree": 3
+    },
+    {
+     "coefficients": [
+      "0"
+     ],
+     "degree": 4
+    },
+    {
+     "coefficients": [],
+     "degree": 5
+    },
+    {
+     "coefficients": [
+      "0"
+     ],
+     "degree": 6
+    },
+    {
+     "coefficients": [],
+     "degree": 7
+    },
+    {
+     "coefficients": [
+      "1"
+     ],
+     "degree": 8
+    }
+   ],
+   "wu": [
+    {
+     "coefficients": [
+      "1"
+     ],
+     "degree": 0
+    },
+    {
+     "coefficients": [],
+     "degree": 1
+    },
+    {
+     "coefficients": [
+      "1"
+     ],
+     "degree": 2
+    },
+    {
+     "coefficients": [],
+     "degree": 3
+    },
+    {
+     "coefficients": [
+      "1"
+     ],
+     "degree": 4
+    },
+    {
+     "coefficients": [],
+     "degree": 5
+    },
+    {
+     "coefficients": [
+      "0"
+     ],
+     "degree": 6
+    },
+    {
+     "coefficients": [],
+     "degree": 7
+    },
+    {
+     "coefficients": [
+      "0"
+     ],
+     "degree": 8
+    }
+   ]
+  },
+  "3": {
+   "checks": {
+    "fail": 0,
+    "not_applicable": 0,
+    "pass": 0
+   },
+   "closed_manifold": true,
+   "criterion_sha256": null,
+   "method_sha256": null,
+   "operations": [
+    [
+     "P",
+     1,
+     2,
+     1,
+     6,
+     [
+      "1"
+     ]
+    ],
+    [
+     "P",
+     1,
+     4,
+     1,
+     8,
+     [
+      "2"
+     ]
+    ],
+    [
+     "beta",
+     null,
+     0,
+     1,
+     1,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     1,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     4,
+     1,
+     5,
+     []
+    ],
+    [
+     "beta",
+     null,
+     6,
+     1,
+     7,
+     []
+    ]
+   ],
+   "provenance": {
+    "date": "2026-12-01",
+    "generator": "scripts/derive_projective.py"
+   },
+   "slots": [
+    {
+     "degree": 0,
+     "image_degree": 4,
+     "k": 1,
+     "op": "P",
+     "reason": "instability: P^k x = 0 for 2k > |x|",
+     "status": "zero_by_degree"
+    },
+    {
+     "degree": 1,
+     "image_degree": 5,
+     "k": 1,
+     "op": "P",
+     "reason": "instability: P^k x = 0 for 2k > |x|",
+     "status": "zero_by_degree"
+    },
+    {
+     "degree": 2,
+     "image_degree": 6,
+     "k": 1,
+     "op": "P",
+     "status": "computed"
+    },
+    {
+     "degree": 3,
+     "image_degree": 7,
+     "k": 1,
+     "op": "P",
+     "status": "computed"
+    },
+    {
+     "degree": 4,
+     "image_degree": 8,
+     "k": 1,
+     "op": "P",
+     "status": "computed"
+    },
+    {
+     "degree": 0,
+     "image_degree": 8,
+     "k": 2,
+     "op": "P",
+     "reason": "instability: P^k x = 0 for 2k > |x|",
+     "status": "zero_by_degree"
+    },
+    {
+     "degree": 0,
+     "image_degree": 1,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 1,
+     "image_degree": 2,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 2,
+     "image_degree": 3,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 3,
+     "image_degree": 4,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 4,
+     "image_degree": 5,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 5,
+     "image_degree": 6,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 6,
+     "image_degree": 7,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 7,
+     "image_degree": 8,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    }
+   ],
+   "status": "derived",
+   "stiefel_whitney": "not_applicable",
+   "wu": "not_applicable"
+  },
+  "5": {
+   "checks": {
+    "fail": 0,
+    "not_applicable": 0,
+    "pass": 0
+   },
+   "closed_manifold": true,
+   "criterion_sha256": null,
+   "method_sha256": null,
+   "operations": [
+    [
+     "beta",
+     null,
+     0,
+     1,
+     1,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     1,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     4,
+     1,
+     5,
+     []
+    ],
+    [
+     "beta",
+     null,
+     6,
+     1,
+     7,
+     []
+    ]
+   ],
+   "provenance": {
+    "date": "2026-12-01",
+    "generator": "scripts/derive_projective.py"
+   },
+   "slots": [
+    {
+     "degree": 0,
+     "image_degree": 8,
+     "k": 1,
+     "op": "P",
+     "reason": "instability: P^k x = 0 for 2k > |x|",
+     "status": "zero_by_degree"
+    },
+    {
+     "degree": 0,
+     "image_degree": 1,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 1,
+     "image_degree": 2,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 2,
+     "image_degree": 3,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 3,
+     "image_degree": 4,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 4,
+     "image_degree": 5,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 5,
+     "image_degree": 6,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 6,
+     "image_degree": 7,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 7,
+     "image_degree": 8,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    }
+   ],
+   "status": "derived",
+   "stiefel_whitney": "not_applicable",
+   "wu": "not_applicable"
+  },
+  "7": {
+   "checks": {
+    "fail": 0,
+    "not_applicable": 0,
+    "pass": 0
+   },
+   "closed_manifold": true,
+   "criterion_sha256": null,
+   "method_sha256": null,
+   "operations": [
+    [
+     "beta",
+     null,
+     0,
+     1,
+     1,
+     []
+    ],
+    [
+     "beta",
+     null,
+     2,
+     1,
+     3,
+     []
+    ],
+    [
+     "beta",
+     null,
+     4,
+     1,
+     5,
+     []
+    ],
+    [
+     "beta",
+     null,
+     6,
+     1,
+     7,
+     []
+    ]
+   ],
+   "provenance": {
+    "date": "2026-12-01",
+    "generator": "scripts/derive_projective.py"
+   },
+   "slots": [
+    {
+     "degree": 0,
+     "image_degree": 1,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 1,
+     "image_degree": 2,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 2,
+     "image_degree": 3,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 3,
+     "image_degree": 4,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 4,
+     "image_degree": 5,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 5,
+     "image_degree": 6,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 6,
+     "image_degree": 7,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 7,
+     "image_degree": 8,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    }
+   ],
+   "status": "derived",
+   "stiefel_whitney": "not_applicable",
+   "wu": "not_applicable"
+  }
+ },
+ "summary": "Derived from the standard cell structure; one cell in every even degree.",
+ "tags": [
+  "derived",
+  "complex",
+  "finite_cw",
+  "projective",
+  "torsion_free"
+ ],
+ "theories": {
+  "HF_11": {
+   "cohomology": {
+    "complete": true,
+    "degrees": [
+     {
+      "classes": [
+       "1"
+      ],
+      "degree": 0,
+      "derivation": "derived_rule",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "classes": [],
+      "degree": 1,
+      "derivation": "derived_rule",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "classes": [
+       "x2"
+      ],
+      "degree": 2,
+      "derivation": "derived_rule",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "classes": [],
+      "degree": 3,
+      "derivation": "derived_rule",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "classes": [
+       "x4"
+      ],
+      "degree": 4,
+      "derivation": "derived_rule",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "classes": [],
+      "degree": 5,
+      "derivation": "derived_rule",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "classes": [
+       "x6"
+      ],
+      "degree": 6,
+      "derivation": "derived_rule",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "classes": [],
+      "degree": 7,
+      "derivation": "derived_rule",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "classes": [
+       "x8"
+      ],
+      "degree": 8,
+      "derivation": "derived_rule",
+      "rank": 1,
+      "torsion": []
+     }
+    ]
+   },
+   "homology": {
+    "degrees": [
+     {
+      "degree": 0,
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 1,
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 2,
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 3,
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 4,
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 5,
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 6,
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 7,
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 8,
+      "rank": 1,
+      "torsion": []
+     }
+    ],
+    "euler_characteristic": 5
+   },
+   "provenance": "derived:projective",
+   "ring": {
+    "algebra_generators": [
+     {
+      "degree": 2,
+      "label": "x2",
+      "order": "0"
+     }
+    ],
+    "presentation": "F_11[x2]/(x2^5),  |x2| = 2",
+    "product_shape": [
+     "a_degree",
+     "a_index",
+     "b_degree",
+     "b_index",
+     "coefficients"
+    ],
+    "products": [
+     [
+      0,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      4,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      6,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      8,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      2,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      2,
+      1,
+      2,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      2,
+      1,
+      4,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      2,
+      1,
+      6,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      4,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      4,
+      1,
+      2,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      4,
+      1,
+      4,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      6,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      6,
+      1,
+      2,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      8,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ]
+    ],
+    "relations": [
+     "x2^5"
+    ]
+   }
+  },
+  "HF_2": {
+   "cohomology": {
+    "complete": true,
+    "degrees": [
+     {
+      "classes": [
+       "1"
+      ],
+      "degree": 0,
+      "derivation": "derived_rule",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "classes": [],
+      "degree": 1,
+      "derivation": "derived_rule",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "classes": [
+       "x2"
+      ],
+      "degree": 2,
+      "derivation": "derived_rule",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "classes": [],
+      "degree": 3,
+      "derivation": "derived_rule",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "classes": [
+       "x4"
+      ],
+      "degree": 4,
+      "derivation": "derived_rule",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "classes": [],
+      "degree": 5,
+      "derivation": "derived_rule",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "classes": [
+       "x6"
+      ],
+      "degree": 6,
+      "derivation": "derived_rule",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "classes": [],
+      "degree": 7,
+      "derivation": "derived_rule",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "classes": [
+       "x8"
+      ],
+      "degree": 8,
+      "derivation": "derived_rule",
+      "rank": 1,
+      "torsion": []
+     }
+    ]
+   },
+   "homology": {
+    "degrees": [
+     {
+      "degree": 0,
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 1,
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 2,
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 3,
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 4,
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 5,
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 6,
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 7,
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 8,
+      "rank": 1,
+      "torsion": []
+     }
+    ],
+    "euler_characteristic": 5
+   },
+   "provenance": "derived:projective",
+   "ring": {
+    "algebra_generators": [
+     {
+      "degree": 2,
+      "label": "x2",
+      "order": "0"
+     }
+    ],
+    "presentation": "F_2[x2]/(x2^5),  |x2| = 2",
+    "product_shape": [
+     "a_degree",
+     "a_index",
+     "b_degree",
+     "b_index",
+     "coefficients"
+    ],
+    "products": [
+     [
+      0,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      4,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      6,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      8,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      2,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      2,
+      1,
+      2,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      2,
+      1,
+      4,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      2,
+      1,
+      6,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      4,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      4,
+      1,
+      2,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      4,
+      1,
+      4,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      6,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      6,
+      1,
+      2,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      8,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ]
+    ],
+    "relations": [
+     "x2^5"
+    ]
+   }
+  },
+  "HF_3": {
+   "cohomology": {
+    "complete": true,
+    "degrees": [
+     {
+      "classes": [
+       "1"
+      ],
+      "degree": 0,
+      "derivation": "derived_rule",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "classes": [],
+      "degree": 1,
+      "derivation": "derived_rule",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "classes": [
+       "x2"
+      ],
+      "degree": 2,
+      "derivation": "derived_rule",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "classes": [],
+      "degree": 3,
+      "derivation": "derived_rule",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "classes": [
+       "x4"
+      ],
+      "degree": 4,
+      "derivation": "derived_rule",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "classes": [],
+      "degree": 5,
+      "derivation": "derived_rule",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "classes": [
+       "x6"
+      ],
+      "degree": 6,
+      "derivation": "derived_rule",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "classes": [],
+      "degree": 7,
+      "derivation": "derived_rule",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "classes": [
+       "x8"
+      ],
+      "degree": 8,
+      "derivation": "derived_rule",
+      "rank": 1,
+      "torsion": []
+     }
+    ]
+   },
+   "homology": {
+    "degrees": [
+     {
+      "degree": 0,
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 1,
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 2,
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 3,
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 4,
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 5,
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 6,
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 7,
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 8,
+      "rank": 1,
+      "torsion": []
+     }
+    ],
+    "euler_characteristic": 5
+   },
+   "provenance": "derived:projective",
+   "ring": {
+    "algebra_generators": [
+     {
+      "degree": 2,
+      "label": "x2",
+      "order": "0"
+     }
+    ],
+    "presentation": "F_3[x2]/(x2^5),  |x2| = 2",
+    "product_shape": [
+     "a_degree",
+     "a_index",
+     "b_degree",
+     "b_index",
+     "coefficients"
+    ],
+    "products": [
+     [
+      0,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      4,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      6,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      8,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      2,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      2,
+      1,
+      2,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      2,
+      1,
+      4,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      2,
+      1,
+      6,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      4,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      4,
+      1,
+      2,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      4,
+      1,
+      4,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      6,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      6,
+      1,
+      2,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      8,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ]
+    ],
+    "relations": [
+     "x2^5"
+    ]
+   }
+  },
+  "HF_5": {
+   "cohomology": {
+    "complete": true,
+    "degrees": [
+     {
+      "classes": [
+       "1"
+      ],
+      "degree": 0,
+      "derivation": "derived_rule",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "classes": [],
+      "degree": 1,
+      "derivation": "derived_rule",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "classes": [
+       "x2"
+      ],
+      "degree": 2,
+      "derivation": "derived_rule",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "classes": [],
+      "degree": 3,
+      "derivation": "derived_rule",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "classes": [
+       "x4"
+      ],
+      "degree": 4,
+      "derivation": "derived_rule",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "classes": [],
+      "degree": 5,
+      "derivation": "derived_rule",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "classes": [
+       "x6"
+      ],
+      "degree": 6,
+      "derivation": "derived_rule",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "classes": [],
+      "degree": 7,
+      "derivation": "derived_rule",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "classes": [
+       "x8"
+      ],
+      "degree": 8,
+      "derivation": "derived_rule",
+      "rank": 1,
+      "torsion": []
+     }
+    ]
+   },
+   "homology": {
+    "degrees": [
+     {
+      "degree": 0,
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 1,
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 2,
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 3,
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 4,
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 5,
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 6,
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 7,
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 8,
+      "rank": 1,
+      "torsion": []
+     }
+    ],
+    "euler_characteristic": 5
+   },
+   "provenance": "derived:projective",
+   "ring": {
+    "algebra_generators": [
+     {
+      "degree": 2,
+      "label": "x2",
+      "order": "0"
+     }
+    ],
+    "presentation": "F_5[x2]/(x2^5),  |x2| = 2",
+    "product_shape": [
+     "a_degree",
+     "a_index",
+     "b_degree",
+     "b_index",
+     "coefficients"
+    ],
+    "products": [
+     [
+      0,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      4,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      6,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      8,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      2,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      2,
+      1,
+      2,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      2,
+      1,
+      4,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      2,
+      1,
+      6,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      4,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      4,
+      1,
+      2,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      4,
+      1,
+      4,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      6,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      6,
+      1,
+      2,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      8,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ]
+    ],
+    "relations": [
+     "x2^5"
+    ]
+   }
+  },
+  "HF_7": {
+   "cohomology": {
+    "complete": true,
+    "degrees": [
+     {
+      "classes": [
+       "1"
+      ],
+      "degree": 0,
+      "derivation": "derived_rule",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "classes": [],
+      "degree": 1,
+      "derivation": "derived_rule",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "classes": [
+       "x2"
+      ],
+      "degree": 2,
+      "derivation": "derived_rule",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "classes": [],
+      "degree": 3,
+      "derivation": "derived_rule",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "classes": [
+       "x4"
+      ],
+      "degree": 4,
+      "derivation": "derived_rule",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "classes": [],
+      "degree": 5,
+      "derivation": "derived_rule",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "classes": [
+       "x6"
+      ],
+      "degree": 6,
+      "derivation": "derived_rule",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "classes": [],
+      "degree": 7,
+      "derivation": "derived_rule",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "classes": [
+       "x8"
+      ],
+      "degree": 8,
+      "derivation": "derived_rule",
+      "rank": 1,
+      "torsion": []
+     }
+    ]
+   },
+   "homology": {
+    "degrees": [
+     {
+      "degree": 0,
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 1,
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 2,
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 3,
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 4,
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 5,
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 6,
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 7,
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 8,
+      "rank": 1,
+      "torsion": []
+     }
+    ],
+    "euler_characteristic": 5
+   },
+   "provenance": "derived:projective",
+   "ring": {
+    "algebra_generators": [
+     {
+      "degree": 2,
+      "label": "x2",
+      "order": "0"
+     }
+    ],
+    "presentation": "F_7[x2]/(x2^5),  |x2| = 2",
+    "product_shape": [
+     "a_degree",
+     "a_index",
+     "b_degree",
+     "b_index",
+     "coefficients"
+    ],
+    "products": [
+     [
+      0,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      4,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      6,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      8,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      2,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      2,
+      1,
+      2,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      2,
+      1,
+      4,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      2,
+      1,
+      6,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      4,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      4,
+      1,
+      2,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      4,
+      1,
+      4,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      6,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      6,
+      1,
+      2,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      8,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ]
+    ],
+    "relations": [
+     "x2^5"
+    ]
+   }
+  },
+  "HQ": {
+   "cohomology": {
+    "complete": true,
+    "degrees": [
+     {
+      "classes": [
+       "1"
+      ],
+      "degree": 0,
+      "derivation": "derived_rule",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "classes": [],
+      "degree": 1,
+      "derivation": "derived_rule",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "classes": [
+       "x2"
+      ],
+      "degree": 2,
+      "derivation": "derived_rule",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "classes": [],
+      "degree": 3,
+      "derivation": "derived_rule",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "classes": [
+       "x4"
+      ],
+      "degree": 4,
+      "derivation": "derived_rule",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "classes": [],
+      "degree": 5,
+      "derivation": "derived_rule",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "classes": [
+       "x6"
+      ],
+      "degree": 6,
+      "derivation": "derived_rule",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "classes": [],
+      "degree": 7,
+      "derivation": "derived_rule",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "classes": [
+       "x8"
+      ],
+      "degree": 8,
+      "derivation": "derived_rule",
+      "rank": 1,
+      "torsion": []
+     }
+    ]
+   },
+   "homology": {
+    "degrees": [
+     {
+      "degree": 0,
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 1,
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 2,
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 3,
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 4,
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 5,
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 6,
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 7,
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 8,
+      "rank": 1,
+      "torsion": []
+     }
+    ],
+    "euler_characteristic": 5
+   },
+   "provenance": "derived:projective",
+   "ring": {
+    "algebra_generators": [
+     {
+      "degree": 2,
+      "label": "x2",
+      "order": "0"
+     }
+    ],
+    "presentation": "Q[x2]/(x2^5),  |x2| = 2",
+    "product_shape": [
+     "a_degree",
+     "a_index",
+     "b_degree",
+     "b_index",
+     "coefficients"
+    ],
+    "products": [
+     [
+      0,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      4,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      6,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      8,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      2,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      2,
+      1,
+      2,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      2,
+      1,
+      4,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      2,
+      1,
+      6,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      4,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      4,
+      1,
+      2,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      4,
+      1,
+      4,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      6,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      6,
+      1,
+      2,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      8,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ]
+    ],
+    "relations": [
+     "x2^5"
+    ]
+   }
+  },
+  "HZ": {
+   "cohomology": {
+    "complete": true,
+    "degrees": [
+     {
+      "classes": [
+       "1"
+      ],
+      "degree": 0,
+      "derivation": "derived_rule",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "classes": [],
+      "degree": 1,
+      "derivation": "derived_rule",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "classes": [
+       "x2"
+      ],
+      "degree": 2,
+      "derivation": "derived_rule",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "classes": [],
+      "degree": 3,
+      "derivation": "derived_rule",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "classes": [
+       "x4"
+      ],
+      "degree": 4,
+      "derivation": "derived_rule",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "classes": [],
+      "degree": 5,
+      "derivation": "derived_rule",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "classes": [
+       "x6"
+      ],
+      "degree": 6,
+      "derivation": "derived_rule",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "classes": [],
+      "degree": 7,
+      "derivation": "derived_rule",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "classes": [
+       "x8"
+      ],
+      "degree": 8,
+      "derivation": "derived_rule",
+      "rank": 1,
+      "torsion": []
+     }
+    ]
+   },
+   "homology": {
+    "degrees": [
+     {
+      "degree": 0,
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 1,
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 2,
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 3,
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 4,
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 5,
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 6,
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 7,
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 8,
+      "rank": 1,
+      "torsion": []
+     }
+    ],
+    "euler_characteristic": 5
+   },
+   "provenance": "derived:projective",
+   "ring": {
+    "algebra_generators": [
+     {
+      "degree": 2,
+      "label": "x2",
+      "order": "0"
+     }
+    ],
+    "presentation": "Z[x2]/(x2^5),  |x2| = 2",
+    "product_shape": [
+     "a_degree",
+     "a_index",
+     "b_degree",
+     "b_index",
+     "coefficients"
+    ],
+    "products": [
+     [
+      0,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      4,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      6,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      8,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      2,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      2,
+      1,
+      2,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      2,
+      1,
+      4,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      2,
+      1,
+      6,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      4,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      4,
+      1,
+      2,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      4,
+      1,
+      4,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      6,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      6,
+      1,
+      2,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      8,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ]
+    ],
+    "relations": [
+     "x2^5"
+    ]
+   }
+  }
+ },
+ "topological_type": "complex projective 4-space",
+ "upstream": {
+  "complex": {
+   "dimension": 8,
+   "facets_sha256": null
+  },
+  "label": "derived:CP4",
+  "match": "rule",
+  "source": {
+   "citation": "hatcher-at",
+   "kind": "derived",
+   "rule": "standard cell structure"
+  }
+ }
+}

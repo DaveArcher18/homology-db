@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Query — one simple form</title>
+<style>
+  :root {
+    --page:#f4f7fa; --surface:#fff; --muted-surface:#edf2f6; --text:#1b2733;
+    --muted:#576574; --border:#d5dfe8; --strong:#8493a2; --accent:#285b84;
+    --soft:#e4eff7; --serif: Charter, "Iowan Old Style", Palatino, Georgia, serif;
+    --sans: Inter, ui-sans-serif, -apple-system, "Segoe UI", sans-serif;
+    --mono: "SFMono-Regular", Consolas, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0 auto; max-width:44rem; padding:3rem 1.5rem 6rem; background:var(--page);
+    color:var(--text); font:16px/1.6 var(--sans); }
+  h1 { font-family:var(--serif); font-size:2.2rem; margin:0 0 .3rem; }
+  h2 { font-size:.72rem; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--muted); font-weight:600; margin:2rem 0 .5rem;
+    border-bottom:1px solid var(--border); padding-bottom:.35rem; }
+  .kicker { font-size:.7rem; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--accent); font-weight:600; margin:0 0 .5rem; }
+  .lede { color:#333; margin:0 0 .5rem; }
+  form { margin-top:1.5rem; }
+  .row { display:grid; grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));
+    gap:.9rem 1rem; margin-bottom:.9rem; }
+  label { display:flex; flex-direction:column; gap:.25rem; font-size:.82rem;
+    font-weight:600; color:var(--muted); }
+  input, select { font:inherit; font-size:.9rem; padding:.4rem .5rem;
+    background:var(--surface); color:var(--text); border:1px solid var(--strong);
+    border-radius:.35rem; width:100%; }
+  input:disabled { background:var(--muted-surface); color:var(--muted); }
+  .check { display:flex; align-items:center; gap:.45rem; font-size:.9rem;
+    font-weight:400; color:var(--text); margin:.2rem 0 .9rem; }
+  .check input { width:auto; }
+  .hint { font-size:.78rem; color:var(--muted); margin:-.5rem 0 .9rem; }
+  .actions { display:flex; align-items:center; gap:.7rem; margin-top:1.4rem; }
+  .btn { font:inherit; font-size:.9rem; font-weight:600; padding:.5rem 1.1rem;
+    border-radius:.35rem; border:1px solid transparent; background:var(--soft);
+    color:var(--accent); cursor:pointer; }
+  .ghost { background:none; border:none; color:var(--accent); font-size:.85rem;
+    text-decoration:underline; text-underline-offset:2px; cursor:pointer; }
+  .summary { margin-top:2rem; padding-top:1rem; border-top:1px solid var(--border);
+    font-family:var(--serif); font-size:1.05rem; color:#333; }
+  .summary span { color:var(--muted); font-family:var(--sans); font-size:.75rem;
+    letter-spacing:.08em; text-transform:uppercase; display:block; margin-bottom:.2rem; }
+  .math { font-family:var(--serif); }
+  footer { margin-top:2.5rem; font-size:.78rem; color:var(--muted); }
+</style>
+</head>
+<body>
+
+<p class="kicker">One form · 2026-11-30</p>
+<h1>Find spaces</h1>
+<p class="lede">Two questions, each with its own words. Nothing is a range unless you
+ask for one.</p>
+
+<form>
+  <h2>Group</h2>
+  <div class="row">
+    <label>Coefficient
+      <select><option>Z</option><option>Q</option><option>F₂</option><option>F₃</option></select>
+    </label>
+    <label>Variant
+      <select><option>cohomology</option><option>homology</option></select>
+    </label>
+    <label>Degree
+      <input placeholder="any">
+    </label>
+  </div>
+
+  <label class="check"><input type="checkbox" checked> Has torsion</label>
+  <div class="row">
+    <label>Of order divisible by
+      <input value="2">
+    </label>
+  </div>
+  <p class="hint">Torsion is a phenomenon over <span class="math">Z</span>. Checking this fixes the coefficient to <span class="math">Z</span>; over a field every group is a vector space.</p>
+
+  <h2>Steenrod</h2>
+  <div class="row">
+    <label>Prime
+      <select><option>2</option><option>3</option><option>5</option><option>7</option><option>11</option></select>
+    </label>
+    <label>Operation
+      <select><option>Sq<sup>i</sup></option><option>β</option></select>
+    </label>
+    <label>i
+      <input value="2">
+    </label>
+  </div>
+  <div class="row">
+    <label>On a class in degree
+      <input value="2">
+    </label>
+    <label>At position
+      <input placeholder="any">
+    </label>
+  </div>
+  <p class="hint">At <span class="math">p = 2</span> the operations are <span class="math">Sq<sup>i</sup></span>; at odd <span class="math">p</span> they are <span class="math">P<sup>i</sup></span> and <span class="math">β</span>. Position counts from 1 in the canonical basis; leave it blank for any class.</p>
+
+  <div class="actions">
+    <button class="btn" type="button">Search</button>
+    <button class="ghost" type="button">Clear</button>
+  </div>
+</form>
+
+<p class="summary"><span>This asks</span>
+Spaces whose cohomology over <span class="math">Z</span> in degree 2 has
+2-torsion, and where <span class="math">Sq²</span> is non-zero on a class in
+degree 2.</p>
+
+<footer>Static mockup. Nothing is wired.</footer>
+
+</body>
+</html>

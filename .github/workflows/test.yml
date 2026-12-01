@@ -1,0 +1,67 @@
+name: Test
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site:
+    name: Site and query Worker
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Load the corpus for the integration tests
+        run: python3 scripts/import_v01.py
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Static build
+        run: npm run build
+
+      - name: Build smoke test
+        run: npm run smoke
+
+  schema:
+    name: Schema fixture
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Run the schema tests
+        run: python3 -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Line budget
+        run: python3 scripts/line_budget.py
+
+      - name: File map is complete and current
+        run: |
+          python3 scripts/file_map.py --check
+          python3 scripts/file_map.py --write
+          git diff --exit-code -- docs/architecture/file-map.html

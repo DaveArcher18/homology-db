@@ -1,76 +1,47 @@
 # Contributing
 
-Thank you for helping make the atlas clearer and more trustworthy. Small
-contributions are welcome, including questions, reading feedback, citations,
-and mathematical corrections. You do not need to understand the entire project.
+Issues and pull requests are welcome. This is a small project; a clear issue is as
+useful as a patch.
 
-## Pick a starting point
+## Before you start
 
-- **Confusing page or bug:** open a website bug report with the page link,
-  what you expected, what happened, and reproduction steps.
-- **Mathematical correction:** use the feedback link on the affected space.
-  Include coefficients, degrees, conventions, and a source or argument.
-- **Human family review:** choose **Review this result** on the workbench.
-  Reviewing just one instance or coefficient is useful.
-- **New example:** use the request-a-space form. A good citation is a great start.
-- **Code or documentation:** a focused pull request is welcome; discuss larger
-  changes in an issue first so we can agree on scope.
+- [GLOSSARY.md](GLOSSARY.md) fixes the vocabulary. A term means one thing.
+- [WORKSTATE.md](WORKSTATE.md) is the current state and the open work.
+- Decisions live in [docs/adr/](docs/adr/). A change to the schema needs an ADR,
+  not a comment in the DDL.
 
-The [issue chooser](https://github.com/DaveArcher18/homology-db/issues/new/choose)
-has the available forms. GitHub submissions are public: omit credentials,
-private correspondence, and other people's personal information.
+## Checks
 
-## A small pull request
+```sh
+npm ci
+npm test          # formatting, TeX, query grammar
+npm run build     # static export; fails on type errors
 
-1. Fork the repository and create a branch for one change.
-2. Follow the [development guide](docs/DEVELOPMENT.md).
-3. Explain the problem and the smallest useful change.
-4. Run the relevant tests and include their results. Say when a check could
-   not run; a skipped test is not a passing test.
-5. For a visual change, include a narrow-screen screenshot and check keyboard
-   use. For a mathematical change, include the exact source and scope.
+python3 -m unittest discover -s tests -p "test_*.py"   # schema fixture
+python3 scripts/line_budget.py                          # 500 lines per file
+```
 
-Edit source files rather than hand-editing the generated `dist/atlas.html`.
-For ordinary source PRs, leave rebuilding the release artifact to the maintainer
-unless agreed otherwise. The artifact binds an exact source commit, so it must
-be rebuilt after any merge that changes that identity.
+Hand-written source stays under 500 lines per file and 10,000 lines in total; ADR
+0011 says what the budget covers.
 
-## Mathematical care
+## Data changes
 
-- Never replace “not recorded” with zero.
-- Keep sources, derivations, parameter ranges, and reduced/unreduced conventions
-  explicit. Distinguish a proposed computation from one actually performed.
-- Preserve stable links and existing records. Corrections should retain history.
-- Do not mark a result human-reviewed because tests passed or an agent checked it.
-- Cite a book's theorem/example and page, or a paper's precise location.
-  Link to sources rather than copying material you do not have permission to
-  redistribute.
+`corpus/` is generated, never hand-edited. Change the projection or the importer,
+then regenerate:
 
-The [human-review guide](docs/reviews/FAMILY_REVIEW_GUIDE.md) explains scoped
-verdicts and maintainer validation. Its detailed schema is for recording reviews;
-you do not need to edit JSON just to report a problem.
+```sh
+python3 scripts/project_cohomology_tables.py --gabriel ../cohomology-tables
+python3 scripts/import_v01.py
+```
 
-## Working together
+D1 is updated by delta only — a full reload exceeds the free tier's daily write
+budget. See [docs/architecture/d1-write-budget.md](docs/architecture/d1-write-budget.md).
 
-Be welcoming to beginners, assume good intent, and critique claims rather than
-people. Explain unfamiliar notation, give credit, and avoid hostile or
-discriminatory language. Disagreement about mathematics is welcome when it is
-specific and supported.
+## Provenance
 
-AI-assisted contributions are welcome. Explain which checks were actually run
-and identify any uncertainty. You remain responsible for understanding the
-change; generated text is not a human mathematical review.
+Every stored value is a computed record with a source. Do not add a value without
+one, and do not let a missing value read as zero: that is what `coverage` is for.
 
-This is a side project, with no promised response time. A reproducible small
-issue is usually easier to act on than a broad rewrite.
+## Licence
 
-## Licensing and security
-
-Original code and accompanying original documentation use the [MIT License](LICENSE).
-Submit original contributions under those same terms, and only contribute
-material you have the right to share. For third-party code, text, or datasets,
-identify the source and license and retain all upstream notices. See
-[licensing and attribution](docs/LICENSING.md) for the existing exceptions.
-
-For sensitive vulnerabilities, follow [SECURITY.md](SECURITY.md), not a public
-issue containing exploit details or private data.
+Code is MIT. Upstream records are CC0-1.0. See [docs/LICENSING.md](docs/LICENSING.md).

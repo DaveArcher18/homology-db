@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The schema, one page — Homology DB</title>
+<style>
+  :root {
+    --page:#f4f7fa; --surface:#fff; --muted-surface:#edf2f6; --text:#1b2733;
+    --muted:#576574; --border:#d5dfe8; --strong:#9eacb9; --accent:#285b84;
+    --soft:#e4eff7; --ok:#247044; --warn:#8a5a0a;
+    --serif: Charter, "Bitstream Charter", "Iowan Old Style", Palatino, Georgia, serif;
+    --sans: Inter, ui-sans-serif, -apple-system, "Segoe UI", sans-serif;
+    --mono: "SFMono-Regular", Consolas, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; max-width: 72rem; padding: 3rem 1.5rem 6rem;
+    background: var(--page); color: var(--text); font: 16px/1.6 var(--sans); }
+  .kicker { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--accent); font-weight: 600; margin: 0 0 .5rem; }
+  h1 { font-family: var(--serif); font-size: 2.4rem; margin: 0 0 .3rem; letter-spacing: -.01em; }
+  .lede { font-size: 1.08rem; color: #333; margin: 0 0 1.6rem; max-width: 66ch; }
+  h2 { font-family: var(--serif); font-size: 1.35rem; margin: 2.8rem 0 .5rem;
+    border-bottom: 1px solid var(--border); padding-bottom: .4rem; }
+  h3 { font-size: .95rem; margin: 1.4rem 0 .35rem; color: var(--accent); }
+  p { margin: 0 0 .8rem; max-width: 74ch; }
+  .small { font-size: .84rem; color: var(--muted); }
+  code { font-family: var(--mono); font-size: .85em; background: var(--muted-surface);
+    padding: .08em .3em; border-radius: 2px; }
+  a { color: var(--accent); }
+
+  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: .6rem; margin: 1.2rem 0 0; }
+  .metric { background: var(--surface); border: 1px solid var(--border);
+    border-radius: .42rem; padding: .6rem .75rem; }
+  .metric b { display: block; font-family: var(--serif); font-size: 1.4rem; line-height: 1.1; }
+  .metric span { font-size: .72rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: .9rem; }
+  .card { background: var(--surface); border: 1px solid var(--border);
+    border-radius: .42rem; padding: .8rem 1rem; }
+  .card h3 { margin: 0 0 .35rem; color: var(--text); font-family: var(--serif); font-size: 1rem; }
+  .card p, .card li { font-size: .86rem; }
+  .card ul { margin: .2rem 0 0; padding-left: 1.1rem; }
+
+  .erd { background: var(--surface); border: 1px solid var(--border);
+    border-radius: .5rem; padding: 1rem .9rem .6rem; margin: .8rem 0 .4rem; }
+  .erd svg { width: 100%; height: auto; display: block; }
+  .erd figcaption { font-size: .8rem; color: var(--muted); margin: .6rem .2rem 0; }
+  svg .box { fill: #fff; stroke: #c8d4df; stroke-width: 1.2; }
+  svg .box.root { fill: var(--soft); stroke: #a9c3d8; }
+  svg .box.stub { fill: none; stroke-dasharray: 4 3; }
+  svg .t { font: 600 12px var(--mono); fill: var(--text); }
+  svg .n { font: 10px var(--mono); fill: var(--muted); }
+  svg .k { font: 9px var(--mono); fill: var(--muted); }
+  svg .edge { fill: none; stroke: #7d8fa1; stroke-width: 1.2; }
+  svg .lab { font: 9px var(--mono); fill: var(--muted); }
+
+  table { width: 100%; border-collapse: collapse; font-size: .84rem; margin: .6rem 0 1rem; }
+  th { text-align: left; font-size: .68rem; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--muted); border-bottom: 1px solid var(--border); padding: .4rem .5rem; }
+  td { border-bottom: 1px solid var(--border); padding: .38rem .5rem; vertical-align: top; }
+  td.mono, .mono { font-family: var(--mono); font-size: .78rem; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.hi td { background: var(--soft); }
+  .pill { display: inline-block; border-radius: 999px; padding: 0 .45rem; font-size: .66rem;
+    letter-spacing: .04em; text-transform: uppercase; border: 1px solid var(--border); color: var(--muted); }
+  .pill.real { color: var(--ok); border-color: var(--ok); }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); gap: 0 2rem; }
+  ul.tight { margin: .3rem 0 1rem; padding-left: 1.15rem; font-size: .86rem; }
+  ul.tight li { margin: .25rem 0; }
+  .foot { margin-top: 3rem; padding-top: .8rem; border-top: 1px solid var(--border);
+    font-size: .8rem; color: var(--muted); }
+  @media print { body { background: #fff; padding: 0; max-width: none; }
+    .card, .metric, .erd, tr { break-inside: avoid; } }
+</style>
+</head>
+<body>
+
+<p class="kicker">Homology DB · schema v0.1 · 30 November 2026</p>
+<h1>The schema, one page</h1>
+<p class="lede">Fifteen tables and three views. One row in <code>spaces</code> is one
+homotopy type; every other row is a statement about one, at one degree, under one
+coefficient theory. This page is the whole shape, then one space traced through it.</p>
+
+<div class="metrics">
+  <div class="metric"><b>198</b><span>spaces</span></div>
+  <div class="metric"><b>7</b><span>coefficient theories</span></div>
+  <div class="metric"><b>49,535</b><span>rows</span></div>
+  <div class="metric"><b>15 + 3</b><span>tables + views</span></div>
+  <div class="metric"><b>0</b><span>dangling coordinates</span></div>
+</div>
+
+<h2>1 · Three decisions shape everything</h2>
+
+<div class="grid2">
+  <div class="card">
+    <h3>A space is a homotopy type</h3>
+    <p>Not a triangulation, not a CW structure, not a model. Two presentations of the
+    same type are one row. Everything stored — groups, rings, operations — is
+    homotopy invariant, so the type is the only honest unit.</p>
+    <p class="small">Consequence: there is no <code>dimension</code> column. CW dimension
+    is a property of a model, not of the type.</p>
+  </div>
+  <div class="card">
+    <h3>Degrees are rows</h3>
+    <p><code>groups</code> has one row per degree, not a column per degree. D1 allows
+    100 columns per table; rows have no ceiling, so the schema imposes no depth limit.</p>
+    <p class="small">Consequence: “one group” is a row plus its torsion children, not a cell.</p>
+  </div>
+  <div class="card">
+    <h3>Every value names its theory</h3>
+    <p><code>HZ</code>, <code>HQ</code>, <code>HF_2</code>, <code>HF_3</code>,
+    <code>HF_5</code>, <code>HF_7</code>, <code>HF_11</code>. The theory fixes the ring
+    the group is over, and therefore what <code>rank</code> means: dimension over a
+    field, free rank over <code>Z</code>.</p>
+    <p class="small">Consequence: adding a prime is a row insert, not a migration.</p>
+  </div>
+  <div class="card">
+    <h3>Absence is a claim, never a zero</h3>
+    <p>A missing degree says nothing. <code>coverage</code> is the only thing allowed to
+    say “and above here it vanishes”. Every answer path must read it before concluding
+    anything from a gap.</p>
+    <p class="small">That is the schema's version of the project rule: never turn absent
+    data into a mathematical zero.</p>
+  </div>
+</div>
+
+<h2>2 · The spine</h2>
+
+<figure class="erd">
+<svg viewBox="0 0 1000 400" role="img" aria-label="Entity relationship diagram: spaces and theories key groups, rings, coverage and Steenrod modules; groups own torsion summands, rings own generators and characteristic classes, modules own actions.">
+  <defs>
+    <marker id="many" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1,1 L9,5 L1,9 M1,5 L9,5" fill="none" stroke="#7d8fa1" stroke-width="1.1"/>
+    </marker>
+  </defs>
+
+  <!-- roots -->
+  <g><rect class="box root" x="25" y="16" width="160" height="48" rx="6"/>
+     <text class="t" x="35" y="36">spaces</text><text class="n" x="175" y="36" text-anchor="end">198</text>
+     <text class="k" x="35" y="52">homotopy type</text></g>
+  <g><rect class="box root" x="215" y="16" width="160" height="48" rx="6"/>
+     <text class="t" x="225" y="36">theories</text><text class="n" x="365" y="36" text-anchor="end">7</text>
+     <text class="k" x="225" y="52">HZ · HQ · HF_p</text></g>
+  <g><rect class="box stub" x="790" y="16" width="185" height="48" rx="6"/>
+     <text class="t" x="800" y="36">meta</text><text class="n" x="965" y="36" text-anchor="end">4</text>
+     <text class="k" x="800" y="52">schema · corpus hash</text></g>
+
+  <!-- parent bus -->
+  <path class="edge" d="M105,64 L105,96 M295,64 L295,96 M105,96 L295,96 M200,96 L200,124"/>
+  <path class="edge" d="M132.5,124 L867.5,124"/>
+  <path class="edge" d="M132.5,124 L132.5,162" marker-end="url(#many)"/>
+  <path class="edge" d="M377.5,124 L377.5,162" marker-end="url(#many)"/>
+  <path class="edge" d="M622.5,124 L622.5,162" marker-end="url(#many)"/>
+  <path class="edge" d="M867.5,124 L867.5,162" marker-end="url(#many)"/>
+  <text class="lab" x="975" y="150" text-anchor="end">each box below is keyed by (space, theory)</text>
+
+  <!-- row 1 -->
+  <g><rect class="box" x="25" y="168" width="215" height="50" rx="6"/>
+     <text class="t" x="35" y="188">groups</text><text class="n" x="230" y="188" text-anchor="end">11,158</text>
+     <text class="k" x="35" y="205">+ variant · degree</text></g>
+  <g><rect class="box" x="270" y="168" width="215" height="50" rx="6"/>
+     <text class="t" x="280" y="188">rings</text><text class="n" x="475" y="188" text-anchor="end">1,386</text>
+     <text class="k" x="280" y="205">algebra as JSON</text></g>
+  <g><rect class="box" x="515" y="168" width="215" height="50" rx="6"/>
+     <text class="t" x="525" y="188">coverage</text><text class="n" x="720" y="188" text-anchor="end">5,148</text>
+     <text class="k" x="525" y="205">+ variant · aspect</text></g>
+  <g><rect class="box" x="760" y="168" width="215" height="50" rx="6"/>
+     <text class="t" x="770" y="188">steenrod_modules</text><text class="n" x="965" y="188" text-anchor="end">990</text>
+     <text class="k" x="770" y="205">one per space and prime</text></g>
+
+  <!-- row 2 -->
+  <g><rect class="box" x="25" y="300" width="215" height="50" rx="6"/>
+     <text class="t" x="35" y="320">group_torsion</text><text class="n" x="230" y="320" text-anchor="end">438</text>
+     <text class="k" x="35" y="337">+ position (ordinal)</text></g>
+  <g><rect class="box" x="270" y="300" width="215" height="50" rx="6"/>
+     <text class="t" x="280" y="320">cohomology_generators</text><text class="n" x="475" y="320" text-anchor="end">16,390</text>
+     <text class="k" x="280" y="337">+ degree · position</text></g>
+  <g><rect class="box" x="515" y="300" width="215" height="50" rx="6"/>
+     <text class="t" x="525" y="320">characteristic_classes</text><text class="n" x="720" y="320" text-anchor="end">1,454</text>
+     <text class="k" x="525" y="337">+ kind · degree</text></g>
+  <g><rect class="box" x="760" y="300" width="215" height="50" rx="6"/>
+     <text class="t" x="770" y="320">steenrod_actions</text><text class="n" x="965" y="320" text-anchor="end">8,376</text>
+     <text class="k" x="770" y="337">+ op · power · class</text></g>
+
+  <!-- row 1 -> row 2 -->
+  <path class="edge" d="M132.5,218 L132.5,296" marker-end="url(#many)"/>
+  <path class="edge" d="M377.5,218 L377.5,296" marker-end="url(#many)"/>
+  <path class="edge" d="M485,218 L485,272 L622.5,272 L622.5,296" marker-end="url(#many)"/>
+  <path class="edge" d="M867.5,218 L867.5,296" marker-end="url(#many)"/>
+  <path class="edge" d="M420,300 L420,252 L867.5,252 L867.5,296" marker-end="url(#many)"/>
+  <text class="lab" x="424" y="246">the source class of an action is a generator</text>
+</svg>
+<figcaption>Parents above, children below; the arrowhead is “many”. <code>rings</code>
+is also the header of the class set, which is why both <code>cohomology_generators</code>
+and <code>characteristic_classes</code> hang off it. <code>computations</code>,
+<code>citations</code> and their satellites are omitted here — they record where a
+value came from, not what it is (section 3).</figcaption>
+</figure>
+
+<h2>3 · Every table</h2>
+
+<h3>Values and shapes</h3>
+<table>
+  <tr><th>table</th><th class="num">rows</th><th>one row is</th><th>key</th></tr>
+  <tr><td class="mono">spaces</td><td class="num">198</td><td>one homotopy type, with <code>finite</code> / <code>infinite</code></td><td class="mono">id</td></tr>
+  <tr><td class="mono">theories</td><td class="num">7</td><td>one coefficient theory and its parameters</td><td class="mono">id</td></tr>
+  <tr><td class="mono">groups</td><td class="num">11,158</td><td>one group at one degree: free <code>rank</code>, plus derived <code>exponent</code> and <code>torsion_key</code></td><td class="mono">space · theory · variant · degree</td></tr>
+  <tr><td class="mono">group_torsion</td><td class="num">438</td><td>one torsion summand, as an order</td><td class="mono">group + position</td></tr>
+  <tr><td class="mono">rings</td><td class="num">1,386</td><td>one cohomology ring record: presentation, products, relations</td><td class="mono">space · theory</td></tr>
+  <tr><td class="mono">cohomology_generators</td><td class="num">16,390</td><td>one chosen homogeneous class</td><td class="mono">ring + degree · position</td></tr>
+  <tr><td class="mono">coverage</td><td class="num">5,148</td><td>one claim about how much of one aspect is known</td><td class="mono">space · theory · variant · aspect</td></tr>
+  <tr><td class="mono">steenrod_modules</td><td class="num">990</td><td>one module per space and prime, with its slot rule</td><td class="mono">space · theory</td></tr>
+  <tr><td class="mono">steenrod_actions</td><td class="num">8,376</td><td>one operation on one source class, as a coordinate vector</td><td class="mono">module + op · power · source</td></tr>
+  <tr><td class="mono">characteristic_classes</td><td class="num">1,454</td><td>one Wu or Stiefel–Whitney class in one degree</td><td class="mono">ring + kind · degree</td></tr>
+</table>
+
+<h3>Provenance and store identity</h3>
+<table>
+  <tr><th>table</th><th class="num">rows</th><th>one row is</th><th>key</th></tr>
+  <tr><td class="mono">meta</td><td class="num">4</td><td>one fact about this store: schema version, corpus hash, load time, space count</td><td class="mono">key</td></tr>
+  <tr><td class="mono">computations</td><td class="num">2,376</td><td>one offline run: algorithm, software, version, citation</td><td class="mono">id</td></tr>
+  <tr><td class="mono">computation_provenance</td><td class="num">990</td><td>what a run consumed: input hash, commit, dirty flag, tool versions</td><td class="mono">computation_id</td></tr>
+  <tr><td class="mono">citations</td><td class="num">8</td><td>one source</td><td class="mono">id</td></tr>
+  <tr><td class="mono">space_citations</td><td class="num">612</td><td>one citation attached to a space, with its role</td><td class="mono">space · citation · role</td></tr>
+</table>
+
+<h3>Views</h3>
+<table>
+  <tr><th>view</th><th>what it is for</th></tr>
+  <tr><td class="mono">group_values</td><td>The reading shape: one row per group, torsion rendered as an ordered list. Display uses it; queries use the tables.</td></tr>
+  <tr><td class="mono">steenrod_dangling_coordinates</td><td>A check. Every coordinate inside <code>terms</code> must name a real class; must be empty.</td></tr>
+  <tr><td class="mono">ring_dangling_products</td><td>A check. Every non-zero product coefficient must name a real class; must be empty.</td></tr>
+</table>
+
+<h2>4 · One space, row by row: RP⁴</h2>
+
+<p>Everything above is abstract until one space is traced through it. RP⁴ is a good
+example because it has torsion in both variants, a non-trivial ring, and a
+non-trivial Steenrod operation.</p>
+
+<table>
+  <tr><th>table</th><th>the rows for <code>real_projective_space:4</code></th><th>what it shows</th></tr>
+  <tr><td class="mono">spaces</td><td class="mono">RP⁴ · finite</td><td>one row, whatever triangulation produced it</td></tr>
+  <tr><td class="mono">groups</td><td class="mono">HZ cohomology: 0 → Z, 1 → 0, 2 → Z/2,<br>3 → 0, 4 → Z/2<br>HZ homology: 0 → Z, 1 → Z/2, 2 → 0, 3 → Z/2, 4 → 0</td><td>ten rows for two variants; five per variant. Six other theories add their own rows</td></tr>
+  <tr class="hi"><td class="mono">groups</td><td class="mono">HZ cohomology, degree 2: rank 0, exponent 2, torsion_key '2'</td><td>rank and torsion are two facts about one row; the derived columns make “has an element of order 2” an equality</td></tr>
+  <tr><td class="mono">group_torsion</td><td class="mono">(cohomology, 2, pos 1, order 2) &nbsp; (cohomology, 4, pos 1, order 2)<br>(homology, 1, pos 1, order 2) &nbsp; (homology, 3, pos 1, order 2)</td><td>the summands, as rows; <code>position</code> is an ordinal, not a fact</td></tr>
+  <tr><td class="mono">cohomology_generators</td><td class="mono">HZ: 1 @ 0, x2 @ 2, x4 @ 4<br>HF_2: x1 @ 1 … x4 @ 4</td><td>over Z this is a <em>generating set</em>: x2 generates a Z/2. Over F₂ it is a basis</td></tr>
+  <tr><td class="mono">rings</td><td class="mono">Z[x2] / (2·x2, x2³), complete, omitted = zero</td><td>one record; a product that is absent is zero only because the record says so</td></tr>
+  <tr><td class="mono">steenrod_modules</td><td class="mono">HF_2, slot rule <code>steenrod-slots/1</code>, imported_unreviewed</td><td>the module exists even when nothing was computed; review state is separate from machine checks</td></tr>
+  <tr class="hi"><td class="mono">steenrod_actions</td><td class="mono">Sq¹ x1 = x2 &nbsp;→ [[1,"1"]]<br>Sq² x2 = x4 &nbsp;→ [[1,"1"]]<br>Sq¹ x2 = 0 &nbsp;&nbsp;→ []<br>Sq¹ x3 = x4 &nbsp;→ [[1,"1"]]</td><td>one row per computed image; <code>[]</code> is a computed zero, and the row exists to say so</td></tr>
+  <tr><td class="mono">characteristic_classes</td><td class="mono">w = 1 + x + x⁴<br>v = 1 + x + x²</td><td>elements of the ring, so they hang off <code>rings</code>, not the module</td></tr>
+  <tr><td class="mono">coverage</td><td class="mono">HZ cohomology groups: through 4, vanishes above 5</td><td>why the absent rows above degree 4 mean “zero”, and a missing row elsewhere does not</td></tr>
+</table>
+
+<h2>5 · What the database itself refuses</h2>
+
+<div class="cols">
+  <div>
+    <p class="small"><b>Constraints that reject a write</b></p>
+    <ul class="tight">
+      <li>a torsion order ≤ 1 — <code>order_value &gt; 1</code></li>
+      <li><code>β</code> with an exponent, or <code>Sq</code>/<code>P</code> with exponent 0</li>
+      <li>an operation whose target is not above its source</li>
+      <li><code>terms</code> that is not a JSON array</li>
+      <li>“omitted means zero” on a record that is not complete</li>
+      <li>a coverage window with no <code>through_degree</code></li>
+      <li>a ring or Steenrod claim recorded as homology</li>
+      <li>a source class that is not in the generator set</li>
+      <li>a torsion row whose group does not exist</li>
+    </ul>
+  </div>
+  <div>
+    <p class="small"><b>Checks a foreign key cannot make</b></p>
+    <ul class="tight">
+      <li><b>target coordinates</b> live inside JSON, so a view expands them with <code>json_each</code>; the importer and the tests require it empty</li>
+      <li><b>product coefficients</b> live inside JSON too; a second view does the same job</li>
+      <li><b>corpus drift</b> is caught by <code>meta.corpus_sha256</code>, compared locally and against deployed D1 by <code>verify_v01.py</code></li>
+    </ul>
+  </div>
+</div>
+
+<h2>6 · Deliberately not stored</h2>
+
+<table>
+  <tr><th>not stored</th><th>why</th></tr>
+  <tr><td>models and triangulations</td><td>the subject is the homotopy type; a presentation is an input to computation, not a fact about the type</td></tr>
+  <tr><td>CW dimension</td><td>not a homotopy invariant. “Nothing above degree n” is a coverage claim instead</td></tr>
+  <tr><td>reduced homology</td><td>derivable from unreduced: <code>H̃_k = H_k</code> for <code>k &gt; 0</code>, <code>H̃_0 = ker(H_0 → Z)</code>. The source stores both; the loader keeps one</td></tr>
+  <tr><td>an explicit zero row per degree</td><td>unbounded for infinite subjects; coverage carries the same information honestly</td></tr>
+  <tr><td>per-group provenance</td><td>every group of a space comes from the same run today; provenance attaches to the computation</td></tr>
+  <tr><td>the Steenrod slot ledger</td><td>two of its three states are theorems (in range; <code>k &gt; n</code> vanishes). Storing them would store arithmetic, i.e. a second place to be wrong</td></tr>
+</table>
+
+<h2>7 · The four reads the site makes</h2>
+
+<table>
+  <tr><th>read</th><th>path through the schema</th></tr>
+  <tr><td>a space page</td><td class="mono">spaces → groups (+ group_torsion) → rings → generators → actions, all by space_id</td></tr>
+  <tr><td>“Z/2 in H², with Sq² ≠ 0”</td><td class="mono">groups (rank 0, torsion_key '2') AND steenrod_actions (Sq, 2, source 2, terms ≠ '[]')</td></tr>
+  <tr><td>“3- and 2-torsion”</td><td class="mono">two EXISTS on groups, each requiring n | exponent</td></tr>
+  <tr><td>the build</td><td class="mono">the corpus, not D1; D1 is the canonical store and the corpus hash is the contract between them</td></tr>
+</table>
+
+<p class="foot">Full DDL: <code>schema/v0.1.sql</code> · rationale: <code>docs/adr/0008-v0.1-relational-schema.md</code>
+and <code>0009-steenrod-storage.md</code> · the architecture story:
+<a href="2026-11-30-architecture.html">one page, for the product view</a>.</p>
+
+</body>
+</html>

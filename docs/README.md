@@ -1,39 +1,33 @@
 # Documentation
 
-You do not need to read the design archive to contribute.
+Decisions first, then the evidence behind them. The current state of the project
+is in [WORKSTATE.md](../WORKSTATE.md); the vocabulary is [GLOSSARY.md](../GLOSSARY.md).
 
-## Start here
+## Decisions
 
-- [Project overview and live atlas](../README.md)
-- [Contributing](../CONTRIBUTING.md)
-- [Development, tests, and builds](DEVELOPMENT.md)
-- [A short human QA walkthrough](QA_WITH_GABRIEL.md)
-- [Licensing status and attribution](LICENSING.md)
+- [ADRs](adr/) — 0006 framework and hosting, 0007 canonical store, 0008 the schema,
+  0009 Steenrod storage. 0001–0005 are history.
+- [architecture/](architecture/) — computability premises, the D1 write budget, the
+  data audit, the frontend plan, the UI reconstruction record, the
+  [architecture explainer](architecture/architecture-explainer.html), and the
+  generated [file map](architecture/file-map.html).
 
-## Mathematics and review
+## Evidence
 
-- [Selected textbook coverage and source qualification](research/textbook-coverage.md)
-- [Publishing a scoped human family review](reviews/FAMILY_REVIEW_GUIDE.md)
-- [Stable-spectrum preview and review records](reviews/README.md)
-- [Static atlas read-model](static-atlas-read-model.md)
-- [Accepted static data bundle design](architecture/static-data-bundle-v1.md)
-- [Domain vocabulary](../CONTEXT.md)
+- [research/](research/) — five notes that fed v0.1: computing homology and Steenrod
+  operations, Gabriel's record format, D1 limits, GPU acceleration, and knowls.
+- [meetings/](meetings/) — dated notes from the collaborator meetings.
+- [ui-reference/](ui-reference/) — screenshots of the old atlas and the new pages.
 
-The current focus is a static reference for ordinary homology and cohomology.
-Mathematical completeness, automated checks, agent review, and human acceptance
-are separate claims.
+## Working notes
 
-## Design and research archive
+- [agents/](agents/) — issue tracking, triage labels, domain docs, resume protocol.
+- [reviews/](reviews/) — the code inventory and pruning record.
+- [glossary-draft.md](glossary-draft.md) — the audit that produced the glossary.
+- [archive/](archive/) — the superseded glossary, kept for provenance.
 
-[Planning](planning/), [research](research/), [contracts](contracts/), and
-[architecture decisions](adr/) retain the project's reasoning and earlier
-directions. Their dates and scopes matter: older release counts, proposed
-roadmaps, and review pauses are not descriptions of the current live atlas.
+## Historical
 
-[TEST_DRIVE.md](TEST_DRIVE.md) and [EXTERNAL_REVIEW.md](EXTERNAL_REVIEW.md) include
-historical fixture workflows; the latter's frozen review handoff is distinct
-from the current family-review invitation.
-
-The repository also retains internal work logs under `.scratch/`, `.underbite/`,
-and `WORKSTATE.md`. These are implementation history, not a required contributor
-process or a substitute for the current public guides.
+`dist/atlas.html` (at the repository root) is the frozen rendering of the previous
+pipeline. It is kept until the last two things it alone preserves — the generated
+per-space descriptions and the old glossary page — are reimplemented.
