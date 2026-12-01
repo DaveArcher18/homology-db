@@ -1,0 +1,396 @@
+{
+  "files": [
+    {
+      "path": ".gitattributes",
+      "role": "config",
+      "summary": "Line-ending rules"
+    },
+    {
+      "path": ".github/workflows/test.yml",
+      "role": "config",
+      "summary": "CI: install, unit tests, build and smoke; schema tests, line budget, file map"
+    },
+    {
+      "path": ".gitignore",
+      "role": "config",
+      "summary": "Build output, node_modules, local notes"
+    },
+    {
+      "path": "AGENTS.md",
+      "role": "docs",
+      "summary": "Instructions for agents working in this repository"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "role": "docs",
+      "summary": "What v0.1 contains"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "role": "docs",
+      "summary": "Checks, data rules, the write budget"
+    },
+    {
+      "path": "GLOSSARY.md",
+      "role": "docs",
+      "summary": "40 terms, one meaning each"
+    },
+    {
+      "path": "LICENSE",
+      "role": "docs",
+      "summary": "MIT"
+    },
+    {
+      "path": "README.md",
+      "role": "docs",
+      "summary": "What it is, how it works, how to run it"
+    },
+    {
+      "path": "SECURITY.md",
+      "role": "docs",
+      "summary": "How to report a vulnerability"
+    },
+    {
+      "path": "WORKSTATE.md",
+      "role": "docs",
+      "summary": "Current state, decisions, open work"
+    },
+    {
+      "path": "app/about/page.tsx",
+      "role": "server",
+      "summary": "Where the numbers come from, in three paragraphs"
+    },
+    {
+      "path": "app/components/math.tsx",
+      "role": "shared",
+      "summary": "Math: TeX to unicode inline, with an accessible label"
+    },
+    {
+      "path": "app/components/tabs.tsx",
+      "role": "client",
+      "summary": "Section nav with the active tab"
+    },
+    {
+      "path": "app/components/theme-toggle.tsx",
+      "role": "client",
+      "summary": "Cycles system, light and dark, saved in localStorage"
+    },
+    {
+      "path": "app/globals.css",
+      "role": "config",
+      "summary": "Design tokens, light and dark, every component style"
+    },
+    {
+      "path": "app/layout.tsx",
+      "role": "server",
+      "summary": "Root layout and metadata; the description reads the manifest"
+    },
+    {
+      "path": "app/page.tsx",
+      "role": "server",
+      "summary": "Home: counts, examples, browse link"
+    },
+    {
+      "path": "app/query/characteristic-editor.tsx",
+      "role": "client",
+      "summary": "Characteristic-class condition: w or v, degree, zero or non-zero"
+    },
+    {
+      "path": "app/query/group-editor.tsx",
+      "role": "client",
+      "summary": "Group condition: coefficient, rank, torsion orders, preview"
+    },
+    {
+      "path": "app/query/page.tsx",
+      "role": "server",
+      "summary": "Query shell and the build-time id to slug map"
+    },
+    {
+      "path": "app/query/query-form.tsx",
+      "role": "client",
+      "summary": "Four condition blocks, URL state, examples and results"
+    },
+    {
+      "path": "app/query/steenrod-editor.tsx",
+      "role": "client",
+      "summary": "Steenrod condition: prime, operation, exponent, degree"
+    },
+    {
+      "path": "app/query/torsion-editor.tsx",
+      "role": "client",
+      "summary": "Torsion condition: variant, degree, order n"
+    },
+    {
+      "path": "app/spaces/[id]/cup-product-matrix.tsx",
+      "role": "client",
+      "summary": "Basis \u00d7 basis cup-product square with degree labels"
+    },
+    {
+      "path": "app/spaces/[id]/page.tsx",
+      "role": "server",
+      "summary": "Space page: coverage, derived marker and the invariants view"
+    },
+    {
+      "path": "app/spaces/[id]/space-view.tsx",
+      "role": "client",
+      "summary": "The one coefficient picker; renders the selected theory's invariants"
+    },
+    {
+      "path": "app/spaces/[id]/steenrod-section.tsx",
+      "role": "client",
+      "summary": "Steenrod operations and characteristic classes for one prime"
+    },
+    {
+      "path": "app/spaces/[id]/theory-section.tsx",
+      "role": "client",
+      "summary": "Groups, ring presentation, cup products and ring generators"
+    },
+    {
+      "path": "app/spaces/page.tsx",
+      "role": "server",
+      "summary": "Spaces index shell: counts, breadcrumb, search"
+    },
+    {
+      "path": "app/spaces/spaces-index.tsx",
+      "role": "client",
+      "summary": "Search by name or alias, filter by family"
+    },
+    {
+      "path": "lib/conditions.ts",
+      "role": "shared",
+      "summary": "Condition union, URL spelling, text and dedupe for four kinds"
+    },
+    {
+      "path": "lib/corpus.ts",
+      "role": "shared",
+      "summary": "Corpus reader and types: spaces, theories, coverage, Steenrod"
+    },
+    {
+      "path": "lib/cup-products.ts",
+      "role": "shared",
+      "summary": "Basis classes and the product square from a theory"
+    },
+    {
+      "path": "lib/examples.ts",
+      "role": "shared",
+      "summary": "Named multi-part example queries, checked against the corpus"
+    },
+    {
+      "path": "lib/format.ts",
+      "role": "shared",
+      "summary": "groupText and imageText, the only group formatting"
+    },
+    {
+      "path": "lib/labels.ts",
+      "role": "shared",
+      "summary": "theoryLabel; split out so clients avoid node:fs"
+    },
+    {
+      "path": "lib/tex.ts",
+      "role": "shared",
+      "summary": "texToHtml and presentationToHtml; escaping first"
+    },
+    {
+      "path": "next.config.ts",
+      "role": "config",
+      "summary": "Static export, trailing slashes, no image optimisation"
+    },
+    {
+      "path": "package-lock.json",
+      "role": "config",
+      "summary": "Exact dependency versions; generated, never edited"
+    },
+    {
+      "path": "package.json",
+      "role": "config",
+      "summary": "Scripts and dependencies"
+    },
+    {
+      "path": "schema/v0.1.sql",
+      "role": "schema",
+      "summary": "15 tables, 3 views, and every rule they enforce"
+    },
+    {
+      "path": "scripts/checks_v01.py",
+      "role": "python",
+      "summary": "The import checks: slots, ledger, coverage, dangling coordinates"
+    },
+    {
+      "path": "scripts/classical_name_map.py",
+      "role": "python",
+      "summary": "The reviewed name table joining the 49 classical spaces to the producer"
+    },
+    {
+      "path": "scripts/d1_delta.py",
+      "role": "python",
+      "summary": "Plans and applies a D1 delta under the daily write cap"
+    },
+    {
+      "path": "scripts/derive_projective.py",
+      "role": "python",
+      "summary": "Writes the 14 derived projective spaces and updates the manifest"
+    },
+    {
+      "path": "scripts/file_map.py",
+      "role": "python",
+      "summary": "Generate this map, and fail when a file is unmapped"
+    },
+    {
+      "path": "scripts/import_v01.py",
+      "role": "python",
+      "summary": "Loads the corpus with savepoints, periodic coverage and derived provenance"
+    },
+    {
+      "path": "scripts/line_budget.py",
+      "role": "python",
+      "summary": "The 500-line file and 10,000-line total budget check"
+    },
+    {
+      "path": "scripts/project_cohomology_tables.py",
+      "role": "python",
+      "summary": "Upstream to corpus: matching, trimming, UCT once, families"
+    },
+    {
+      "path": "scripts/projective_rule.py",
+      "role": "python",
+      "summary": "Assembles the derived projective document; validated against six computed records"
+    },
+    {
+      "path": "scripts/projective_steenrod.py",
+      "role": "python",
+      "summary": "Steenrod operations and Wu and Stiefel-Whitney classes for the projective rule"
+    },
+    {
+      "path": "scripts/projective_topology.py",
+      "role": "python",
+      "summary": "Groups and rings of the projective cell structure"
+    },
+    {
+      "path": "scripts/smoke_build.py",
+      "role": "python",
+      "summary": "Static pages still contain their headings and values"
+    },
+    {
+      "path": "scripts/verify_v01.py",
+      "role": "python",
+      "summary": "Recompute the corpus hash; compare local and remote"
+    },
+    {
+      "path": "skills-lock.json",
+      "role": "config",
+      "summary": "Which agent skills are installed, and from where"
+    },
+    {
+      "path": "tests/characteristic.test.ts",
+      "role": "test",
+      "summary": "w2 zero and non-zero partition the recorded spaces"
+    },
+    {
+      "path": "tests/conditions.test.ts",
+      "role": "test",
+      "summary": "Condition round-trip, rejection and dedupe"
+    },
+    {
+      "path": "tests/cup-products.test.ts",
+      "role": "test",
+      "summary": "The square matches the stored products; the cap falls back"
+    },
+    {
+      "path": "tests/examples.test.ts",
+      "role": "test",
+      "summary": "Every example is multi-part and finds spaces"
+    },
+    {
+      "path": "tests/format.test.ts",
+      "role": "test",
+      "summary": "groupText and imageText"
+    },
+    {
+      "path": "tests/query.test.ts",
+      "role": "test",
+      "summary": "buildQuery, conditionSql and parseLimit"
+    },
+    {
+      "path": "tests/test_import_checks.py",
+      "role": "python",
+      "summary": "Savepoints roll back; the corpus hash is stable"
+    },
+    {
+      "path": "tests/test_projection.py",
+      "role": "python",
+      "summary": "The UCT rule: torsion moves up one degree"
+    },
+    {
+      "path": "tests/test_projective.py",
+      "role": "python",
+      "summary": "The rule reproduces the six computed projective records"
+    },
+    {
+      "path": "tests/test_v01_schema.py",
+      "role": "python",
+      "summary": "What the schema accepts and refuses, on an RP4 fixture"
+    },
+    {
+      "path": "tests/tex.test.ts",
+      "role": "test",
+      "summary": "TeX rendering, presentation formatting, escaping"
+    },
+    {
+      "path": "tsconfig.json",
+      "role": "config",
+      "summary": "TypeScript settings for the site and the Worker"
+    },
+    {
+      "path": "worker/index.ts",
+      "role": "worker",
+      "summary": "Condition SQL for four kinds; /api/query and /api/health"
+    },
+    {
+      "path": "wrangler.jsonc",
+      "role": "config",
+      "summary": "Worker entry, assets directory, D1 binding"
+    }
+  ],
+  "areas": [
+    {
+      "path": "corpus/cohomology-tables-v1/",
+      "summary": "199 files: the import source. Spaces are data, not code."
+    },
+    {
+      "path": "docs/adr/",
+      "summary": "Nine decisions. 0006 hosting, 0007 store, 0008 schema, 0009 Steenrod."
+    },
+    {
+      "path": "docs/architecture/",
+      "summary": "Premises, D1 write budget, data audit, frontend plan, UI record, explainers."
+    },
+    {
+      "path": "docs/research/",
+      "summary": "Five notes that fed v0.1, plus the knowl review."
+    },
+    {
+      "path": "docs/meetings/",
+      "summary": "Dated notes from the collaborator meetings."
+    },
+    {
+      "path": "docs/agents/",
+      "summary": "Issue tracking, triage labels, domain docs, resume protocol."
+    },
+    {
+      "path": "docs/reviews/",
+      "summary": "Code inventory, architecture review, reading guide."
+    },
+    {
+      "path": "docs/ui-reference/",
+      "summary": "Screenshots of the old atlas and the new pages."
+    },
+    {
+      "path": "learnings/teach/",
+      "summary": "Personal teaching workspace, gitignored."
+    },
+    {
+      "path": ".agents/skills/",
+      "summary": "Installed agent skills. Tooling, not product code."
+    }
+  ]
+}

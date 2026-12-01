@@ -1,0 +1,1351 @@
+{
+ "aliases": [],
+ "catalogue_source": "dist/atlas.html",
+ "citations": [
+  {
+   "authors": [
+    "The OSCAR Team"
+   ],
+   "id": "oscar-system",
+   "locator": "SimplicialCochainComplex and DGAlgCohRing, and Polymake for integral homology",
+   "role": "engine",
+   "source_kind": "official_software_source",
+   "title": "OSCAR: Open Source Computer Algebra Research system",
+   "url": "https://github.com/oscar-system/Oscar.jl",
+   "year": 2026
+  },
+  {
+   "authors": [
+    "Wern Juin Gabriel Ong"
+   ],
+   "id": "cohomology-tables",
+   "locator": "records/, integral and field homology and the cup-product table for each space",
+   "role": "homology_and_cohomology",
+   "source_kind": "official_software_source",
+   "title": "cohomology-tables: cohomology rings and cup product tables for simplicial complexes",
+   "url": "https://github.com/wgabrielong/cohomology-tables",
+   "year": 2026
+  },
+  {
+   "authors": [
+    "Frank H. Lutz"
+   ],
+   "id": "lutz-manifold-page",
+   "locator": "spherical_3manifolds.txt: truncated_cube_space",
+   "role": "model",
+   "source_kind": "unlicensed_author_catalogue",
+   "title": "The Manifold Page: geometric 3-manifold catalogues",
+   "url": "https://www3.math.tu-berlin.de/IfM/Nachrufe/Frank_Lutz/stellar/",
+   "year": 2017
+  },
+  {
+   "authors": [
+    "Frank H. Lutz",
+    "Thom Sulanke",
+    "Ed Swartz"
+   ],
+   "id": "lutz-sulanke-swartz-3manifolds",
+   "locator": "Section 4, geometric 3-manifold catalogues and their vertex-minimal triangulations",
+   "role": "model_identity",
+   "source_kind": "peer_reviewed_article",
+   "title": "f-vectors of 3-manifolds",
+   "url": "https://doi.org/10.37236/68",
+   "year": 2009
+  }
+ ],
+ "coverage": {
+  "computed_through_degree": 3,
+  "detail": "Complete for this finite CW space; zero above degree 3.",
+  "kind": "complete_finite_cw",
+  "upper_vanishing_starts_at": 4
+ },
+ "dimension": 3,
+ "family": "prism_polyhedral_3manifold",
+ "family_label": "Prism and polyhedral 3-manifolds",
+ "id": "polyhedral:truncated-cube-space",
+ "kind": "finite",
+ "name": "Truncated cube space",
+ "name_tex": "\\mathrm{truncated\\ cube\\ space}",
+ "schema_version": "homology-db.corpus-space/1",
+ "slug": "polyhedral-truncated-cube-space",
+ "steenrod": {
+  "11": {
+   "checks": {
+    "fail": 0,
+    "not_applicable": 5,
+    "pass": 0
+   },
+   "closed_manifold": null,
+   "criterion_sha256": null,
+   "method_sha256": "abc8c2e2d0c4c208ce2a9618cf2c94c99baf339a36f5c22c66a381bd8e38068f",
+   "operations": [
+    [
+     "beta",
+     null,
+     0,
+     1,
+     1,
+     []
+    ]
+   ],
+   "provenance": {
+    "date": "2026-11-19",
+    "fpkernel_version": "1.0.0",
+    "generator": "scripts/export_steenrod.jl",
+    "git_commit": "b82b470c67563b477045e856dbf5d0ca4d91a9bb",
+    "git_dirty": false,
+    "julia_version": "1.12.7"
+   },
+   "slots": [
+    {
+     "degree": 0,
+     "image_degree": 1,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 1,
+     "image_degree": 2,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 2,
+     "image_degree": 3,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    }
+   ],
+   "status": "computed",
+   "stiefel_whitney": "not_applicable",
+   "upstream_hashes": {
+    "homology": "00511d35e8bfd068a09a1f8c04ceae4fb29c38f9487256cf6cfb4dd248da1642",
+    "ring": "3535f237067fedf3e6b3888fdfa7cca076e80c2b69659b417255c6c93e51ebe9"
+   },
+   "wu": "not_applicable"
+  },
+  "2": {
+   "checks": {
+    "fail": 0,
+    "not_applicable": 2,
+    "pass": 9
+   },
+   "closed_manifold": true,
+   "criterion_sha256": "e8951a44070c4237851fa8c9f0db70ddd7bf1ffc31b1325e2ef2c6c73f8f02fd",
+   "method_sha256": "6396c3c3e2db60e06914dc496a54c72635e160c7f47803a719f111263f55580e",
+   "operations": [
+    [
+     "Sq",
+     1,
+     1,
+     1,
+     2,
+     [
+      "1"
+     ]
+    ],
+    [
+     "Sq",
+     1,
+     2,
+     1,
+     3,
+     [
+      "0"
+     ]
+    ]
+   ],
+   "provenance": {
+    "date": "2026-11-19",
+    "fpkernel_version": "1.0.0",
+    "generator": "scripts/export_steenrod.jl",
+    "git_commit": "b82b470c67563b477045e856dbf5d0ca4d91a9bb",
+    "git_dirty": false,
+    "julia_version": "1.12.7"
+   },
+   "slots": [
+    {
+     "degree": 0,
+     "image_degree": 1,
+     "k": 1,
+     "op": "Sq",
+     "reason": "instability: Sq^k x = 0 for k > |x|",
+     "status": "zero_by_degree"
+    },
+    {
+     "degree": 1,
+     "image_degree": 2,
+     "k": 1,
+     "op": "Sq",
+     "status": "computed"
+    },
+    {
+     "degree": 2,
+     "image_degree": 3,
+     "k": 1,
+     "op": "Sq",
+     "status": "computed"
+    },
+    {
+     "degree": 0,
+     "image_degree": 2,
+     "k": 2,
+     "op": "Sq",
+     "reason": "instability: Sq^k x = 0 for k > |x|",
+     "status": "zero_by_degree"
+    },
+    {
+     "degree": 1,
+     "image_degree": 3,
+     "k": 2,
+     "op": "Sq",
+     "reason": "instability: Sq^k x = 0 for k > |x|",
+     "status": "zero_by_degree"
+    },
+    {
+     "degree": 0,
+     "image_degree": 3,
+     "k": 3,
+     "op": "Sq",
+     "reason": "instability: Sq^k x = 0 for k > |x|",
+     "status": "zero_by_degree"
+    }
+   ],
+   "status": "computed",
+   "stiefel_whitney": [
+    {
+     "coefficients": [
+      "1"
+     ],
+     "degree": 0
+    },
+    {
+     "coefficients": [
+      "0"
+     ],
+     "degree": 1
+    },
+    {
+     "coefficients": [
+      "0"
+     ],
+     "degree": 2
+    },
+    {
+     "coefficients": [
+      "0"
+     ],
+     "degree": 3
+    }
+   ],
+   "upstream_hashes": {
+    "homology": "00511d35e8bfd068a09a1f8c04ceae4fb29c38f9487256cf6cfb4dd248da1642",
+    "ring": "6cf87c197a90a9bd165fbc243c529662ddd26cc13618c76c8e72c7b60ddcada0"
+   },
+   "wu": [
+    {
+     "coefficients": [
+      "1"
+     ],
+     "degree": 0
+    },
+    {
+     "coefficients": [
+      "0"
+     ],
+     "degree": 1
+    },
+    {
+     "coefficients": [
+      "0"
+     ],
+     "degree": 2
+    },
+    {
+     "coefficients": [
+      "0"
+     ],
+     "degree": 3
+    }
+   ]
+  },
+  "3": {
+   "checks": {
+    "fail": 0,
+    "not_applicable": 5,
+    "pass": 0
+   },
+   "closed_manifold": null,
+   "criterion_sha256": null,
+   "method_sha256": "abc8c2e2d0c4c208ce2a9618cf2c94c99baf339a36f5c22c66a381bd8e38068f",
+   "operations": [
+    [
+     "beta",
+     null,
+     0,
+     1,
+     1,
+     []
+    ]
+   ],
+   "provenance": {
+    "date": "2026-11-19",
+    "fpkernel_version": "1.0.0",
+    "generator": "scripts/export_steenrod.jl",
+    "git_commit": "b82b470c67563b477045e856dbf5d0ca4d91a9bb",
+    "git_dirty": false,
+    "julia_version": "1.12.7"
+   },
+   "slots": [
+    {
+     "degree": 0,
+     "image_degree": 1,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 1,
+     "image_degree": 2,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 2,
+     "image_degree": 3,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    }
+   ],
+   "status": "computed",
+   "stiefel_whitney": "not_applicable",
+   "upstream_hashes": {
+    "homology": "00511d35e8bfd068a09a1f8c04ceae4fb29c38f9487256cf6cfb4dd248da1642",
+    "ring": "ddca3b6384f85f762743b97c899cf30ff29e0bd6d8390101ef78ac5eebb537f0"
+   },
+   "wu": "not_applicable"
+  },
+  "5": {
+   "checks": {
+    "fail": 0,
+    "not_applicable": 5,
+    "pass": 0
+   },
+   "closed_manifold": null,
+   "criterion_sha256": null,
+   "method_sha256": "abc8c2e2d0c4c208ce2a9618cf2c94c99baf339a36f5c22c66a381bd8e38068f",
+   "operations": [
+    [
+     "beta",
+     null,
+     0,
+     1,
+     1,
+     []
+    ]
+   ],
+   "provenance": {
+    "date": "2026-11-19",
+    "fpkernel_version": "1.0.0",
+    "generator": "scripts/export_steenrod.jl",
+    "git_commit": "b82b470c67563b477045e856dbf5d0ca4d91a9bb",
+    "git_dirty": false,
+    "julia_version": "1.12.7"
+   },
+   "slots": [
+    {
+     "degree": 0,
+     "image_degree": 1,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 1,
+     "image_degree": 2,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 2,
+     "image_degree": 3,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    }
+   ],
+   "status": "computed",
+   "stiefel_whitney": "not_applicable",
+   "upstream_hashes": {
+    "homology": "00511d35e8bfd068a09a1f8c04ceae4fb29c38f9487256cf6cfb4dd248da1642",
+    "ring": "53368bc58439328ab7b1cb9639dd492f330e6ce3752263330339748ee2170b4c"
+   },
+   "wu": "not_applicable"
+  },
+  "7": {
+   "checks": {
+    "fail": 0,
+    "not_applicable": 5,
+    "pass": 0
+   },
+   "closed_manifold": null,
+   "criterion_sha256": null,
+   "method_sha256": "abc8c2e2d0c4c208ce2a9618cf2c94c99baf339a36f5c22c66a381bd8e38068f",
+   "operations": [
+    [
+     "beta",
+     null,
+     0,
+     1,
+     1,
+     []
+    ]
+   ],
+   "provenance": {
+    "date": "2026-11-19",
+    "fpkernel_version": "1.0.0",
+    "generator": "scripts/export_steenrod.jl",
+    "git_commit": "b82b470c67563b477045e856dbf5d0ca4d91a9bb",
+    "git_dirty": false,
+    "julia_version": "1.12.7"
+   },
+   "slots": [
+    {
+     "degree": 0,
+     "image_degree": 1,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 1,
+     "image_degree": 2,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    },
+    {
+     "degree": 2,
+     "image_degree": 3,
+     "k": null,
+     "op": "beta",
+     "status": "computed"
+    }
+   ],
+   "status": "computed",
+   "stiefel_whitney": "not_applicable",
+   "upstream_hashes": {
+    "homology": "00511d35e8bfd068a09a1f8c04ceae4fb29c38f9487256cf6cfb4dd248da1642",
+    "ring": "9647384f80d7486e7c0f9714968f5d71dddb0e4ae4e5950977da72e05c45010e"
+   },
+   "wu": "not_applicable"
+  }
+ },
+ "summary": "Spherical 3-manifolds other than the lens spaces: quotients of the 3-sphere by binary dihedral and binary polyhedral groups. The lens spaces, RP^3, S^3 and the Poincare sphere are the spherical quotients recorded elsewhere.",
+ "tags": [
+  "chromatic_gateway",
+  "closed_3manifold",
+  "finite_cw",
+  "spherical_geometry",
+  "torsion"
+ ],
+ "theories": {
+  "HF_11": {
+   "cohomology": {
+    "complete": true,
+    "degrees": [
+     {
+      "classes": [
+       "1"
+      ],
+      "degree": 0,
+      "derivation": "dual",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "classes": [],
+      "degree": 1,
+      "derivation": "dual",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "classes": [],
+      "degree": 2,
+      "derivation": "dual",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "classes": [
+       "x3"
+      ],
+      "degree": 3,
+      "derivation": "dual",
+      "rank": 1,
+      "torsion": []
+     }
+    ]
+   },
+   "homology": {
+    "degrees": [
+     {
+      "degree": 0,
+      "group": "F_11",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 1,
+      "group": "0",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 2,
+      "group": "0",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 3,
+      "group": "F_11",
+      "rank": 1,
+      "torsion": []
+     }
+    ],
+    "euler_characteristic": 0
+   },
+   "provenance": "Lutz/3-manifolds",
+   "ring": {
+    "algebra_generators": [
+     {
+      "degree": 3,
+      "label": "x3",
+      "order": "0"
+     }
+    ],
+    "presentation": "F_11[x3]/(x3^2),  |x3| = 3",
+    "products": [
+     [
+      0,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      3,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      3,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ]
+    ],
+    "relations": []
+   }
+  },
+  "HF_2": {
+   "cohomology": {
+    "complete": true,
+    "degrees": [
+     {
+      "classes": [
+       "1"
+      ],
+      "degree": 0,
+      "derivation": "dual",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "classes": [
+       "x1"
+      ],
+      "degree": 1,
+      "derivation": "dual",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "classes": [
+       "x2"
+      ],
+      "degree": 2,
+      "derivation": "dual",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "classes": [
+       "x3"
+      ],
+      "degree": 3,
+      "derivation": "dual",
+      "rank": 1,
+      "torsion": []
+     }
+    ]
+   },
+   "homology": {
+    "degrees": [
+     {
+      "degree": 0,
+      "group": "F_2",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 1,
+      "group": "F_2",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 2,
+      "group": "F_2",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 3,
+      "group": "F_2",
+      "rank": 1,
+      "torsion": []
+     }
+    ],
+    "euler_characteristic": 0
+   },
+   "provenance": "Lutz/3-manifolds",
+   "ring": {
+    "algebra_generators": [
+     {
+      "degree": 1,
+      "label": "x1",
+      "order": "0"
+     }
+    ],
+    "presentation": "F_2[x1]/(x1^4),  |x1| = 1",
+    "products": [
+     [
+      0,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      1,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      3,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      1,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      1,
+      1,
+      1,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      1,
+      1,
+      2,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      2,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      2,
+      1,
+      1,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      3,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ]
+    ],
+    "relations": [
+     "x1^4"
+    ]
+   }
+  },
+  "HF_3": {
+   "cohomology": {
+    "complete": true,
+    "degrees": [
+     {
+      "classes": [
+       "1"
+      ],
+      "degree": 0,
+      "derivation": "dual",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "classes": [],
+      "degree": 1,
+      "derivation": "dual",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "classes": [],
+      "degree": 2,
+      "derivation": "dual",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "classes": [
+       "x3"
+      ],
+      "degree": 3,
+      "derivation": "dual",
+      "rank": 1,
+      "torsion": []
+     }
+    ]
+   },
+   "homology": {
+    "degrees": [
+     {
+      "degree": 0,
+      "group": "F_3",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 1,
+      "group": "0",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 2,
+      "group": "0",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 3,
+      "group": "F_3",
+      "rank": 1,
+      "torsion": []
+     }
+    ],
+    "euler_characteristic": 0
+   },
+   "provenance": "Lutz/3-manifolds",
+   "ring": {
+    "algebra_generators": [
+     {
+      "degree": 3,
+      "label": "x3",
+      "order": "0"
+     }
+    ],
+    "presentation": "F_3[x3]/(x3^2),  |x3| = 3",
+    "products": [
+     [
+      0,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      3,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      3,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ]
+    ],
+    "relations": []
+   }
+  },
+  "HF_5": {
+   "cohomology": {
+    "complete": true,
+    "degrees": [
+     {
+      "classes": [
+       "1"
+      ],
+      "degree": 0,
+      "derivation": "dual",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "classes": [],
+      "degree": 1,
+      "derivation": "dual",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "classes": [],
+      "degree": 2,
+      "derivation": "dual",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "classes": [
+       "x3"
+      ],
+      "degree": 3,
+      "derivation": "dual",
+      "rank": 1,
+      "torsion": []
+     }
+    ]
+   },
+   "homology": {
+    "degrees": [
+     {
+      "degree": 0,
+      "group": "F_5",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 1,
+      "group": "0",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 2,
+      "group": "0",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 3,
+      "group": "F_5",
+      "rank": 1,
+      "torsion": []
+     }
+    ],
+    "euler_characteristic": 0
+   },
+   "provenance": "Lutz/3-manifolds",
+   "ring": {
+    "algebra_generators": [
+     {
+      "degree": 3,
+      "label": "x3",
+      "order": "0"
+     }
+    ],
+    "presentation": "F_5[x3]/(x3^2),  |x3| = 3",
+    "products": [
+     [
+      0,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      3,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      3,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ]
+    ],
+    "relations": []
+   }
+  },
+  "HF_7": {
+   "cohomology": {
+    "complete": true,
+    "degrees": [
+     {
+      "classes": [
+       "1"
+      ],
+      "degree": 0,
+      "derivation": "dual",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "classes": [],
+      "degree": 1,
+      "derivation": "dual",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "classes": [],
+      "degree": 2,
+      "derivation": "dual",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "classes": [
+       "x3"
+      ],
+      "degree": 3,
+      "derivation": "dual",
+      "rank": 1,
+      "torsion": []
+     }
+    ]
+   },
+   "homology": {
+    "degrees": [
+     {
+      "degree": 0,
+      "group": "F_7",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 1,
+      "group": "0",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 2,
+      "group": "0",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 3,
+      "group": "F_7",
+      "rank": 1,
+      "torsion": []
+     }
+    ],
+    "euler_characteristic": 0
+   },
+   "provenance": "Lutz/3-manifolds",
+   "ring": {
+    "algebra_generators": [
+     {
+      "degree": 3,
+      "label": "x3",
+      "order": "0"
+     }
+    ],
+    "presentation": "F_7[x3]/(x3^2),  |x3| = 3",
+    "products": [
+     [
+      0,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      3,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      3,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ]
+    ],
+    "relations": []
+   }
+  },
+  "HQ": {
+   "cohomology": {
+    "complete": true,
+    "degrees": [
+     {
+      "classes": [
+       "1"
+      ],
+      "degree": 0,
+      "derivation": "dual",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "classes": [],
+      "degree": 1,
+      "derivation": "dual",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "classes": [],
+      "degree": 2,
+      "derivation": "dual",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "classes": [
+       "x3"
+      ],
+      "degree": 3,
+      "derivation": "dual",
+      "rank": 1,
+      "torsion": []
+     }
+    ]
+   },
+   "homology": {
+    "degrees": [
+     {
+      "degree": 0,
+      "group": "Q",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 1,
+      "group": "0",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 2,
+      "group": "0",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 3,
+      "group": "Q",
+      "rank": 1,
+      "torsion": []
+     }
+    ],
+    "euler_characteristic": 0
+   },
+   "provenance": "Lutz/3-manifolds",
+   "ring": {
+    "algebra_generators": [
+     {
+      "degree": 3,
+      "label": "x3",
+      "order": "0"
+     }
+    ],
+    "presentation": "Q[x3]/(x3^2),  |x3| = 3",
+    "products": [
+     [
+      0,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      3,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      3,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ]
+    ],
+    "relations": []
+   }
+  },
+  "HZ": {
+   "cohomology": {
+    "complete": true,
+    "degrees": [
+     {
+      "classes": [
+       "1"
+      ],
+      "degree": 0,
+      "derivation": "uct",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "classes": [],
+      "degree": 1,
+      "derivation": "uct",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "classes": [
+       "x2"
+      ],
+      "degree": 2,
+      "derivation": "uct",
+      "rank": 0,
+      "torsion": [
+       "2"
+      ]
+     },
+     {
+      "classes": [
+       "x3"
+      ],
+      "degree": 3,
+      "derivation": "uct",
+      "rank": 1,
+      "torsion": []
+     }
+    ]
+   },
+   "homology": {
+    "degrees": [
+     {
+      "degree": 0,
+      "group": "Z",
+      "rank": 1,
+      "torsion": []
+     },
+     {
+      "degree": 1,
+      "group": "Z/2",
+      "rank": 0,
+      "torsion": [
+       "2"
+      ]
+     },
+     {
+      "degree": 2,
+      "group": "0",
+      "rank": 0,
+      "torsion": []
+     },
+     {
+      "degree": 3,
+      "group": "Z",
+      "rank": 1,
+      "torsion": []
+     }
+    ],
+    "euler_characteristic": 0
+   },
+   "provenance": "Lutz/3-manifolds",
+   "ring": {
+    "algebra_generators": [
+     {
+      "degree": 2,
+      "label": "x2",
+      "order": "2"
+     },
+     {
+      "degree": 3,
+      "label": "x3",
+      "order": "0"
+     }
+    ],
+    "presentation": "Z[x2,x3]/(2*x2, x2^2, x2*x3, x3^2),  |x2| = 2, |x3| = 3",
+    "products": [
+     [
+      0,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      2,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      0,
+      1,
+      3,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      2,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ],
+     [
+      3,
+      1,
+      0,
+      1,
+      [
+       "1"
+      ]
+     ]
+    ],
+    "relations": [
+     "2*x2",
+     "x2^2",
+     "x2*x3",
+     "x3^2"
+    ]
+   }
+  }
+ },
+ "topological_type": "spherical 3-manifold",
+ "upstream": {
+  "complex": {
+   "dimension": 3,
+   "f_vector": [
+    16,
+    109,
+    186,
+    93
+   ],
+   "facets_sha256": "698509692816e595841e4807c60a277ae4ac350bf515a544d1ddeb8a505c756d",
+   "n_facets": 93,
+   "n_vertices": 16
+  },
+  "label": "truncated_cube_space",
+  "match": "facets_sha256",
+  "source": {
+   "catalog": "spherical_3manifolds",
+   "date_accessed": "2026-09-08",
+   "kind": "lutz",
+   "label": "truncated_cube_space",
+   "note": "fetch with scripts/fetch_sources.jl; not redistributed here",
+   "url": "https://www3.math.tu-berlin.de/IfM/Nachrufe/Frank_Lutz/stellar/library_of_triangulations/spherical_3manifolds.txt"
+  }
+ }
+}

@@ -1,0 +1,33 @@
+import Link from "next/link";
+import { spaceIndex } from "@/lib/corpus";
+import { QueryForm } from "./query-form";
+
+export const metadata = { title: "Query · Homology Atlas" };
+
+export default function QueryPage() {
+  // The API returns database ids, while pages are addressed by corpus slug.
+  // Build the exact map at build time rather than re-deriving slugs at runtime.
+  const slugs: Record<string, string> = {};
+  for (const space of spaceIndex()) {
+    slugs[space.id] = space.slug;
+  }
+
+  return (
+    <main className="wrap page">
+      <nav className="breadcrumb" aria-label="Breadcrumb">
+        <Link href="/">Home</Link>
+        <span>/</span>
+        <Link href="/query/">Query</Link>
+      </nav>
+
+      <p className="kicker">Structured search</p>
+      <h1>Find spaces</h1>
+      <p className="lede">
+        Add conditions. Every one must hold. The query lives in the URL, so a
+        search can be sent to someone else.
+      </p>
+
+      <QueryForm slugs={slugs} />
+    </main>
+  );
+}

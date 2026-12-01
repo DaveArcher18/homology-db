@@ -1,0 +1,307 @@
+{
+ "counts": {
+  "derived": 14,
+  "matched_by_hash": 145,
+  "matched_by_name": 53,
+  "spaces": 212,
+  "theories": 1484
+ },
+ "criteria": {
+  "e8951a44070c4237851fa8c9f0db70ddd7bf1ffc31b1325e2ef2c6c73f8f02fd": "connected closed F_2-homology manifold, decided combinatorially from the facets (the topological type label is not consulted). With n = dim K, the conditions are checked in this order and the first that fails is reported with a witness: (1) pure: every facet has dimension n; (2) connected: the 1-skeleton is connected (in dimension 0: exactly one vertex); (3) every (n-1)-face lies in exactly two facets; (4) for every face of dimension d <= n-2, its link has the reduced F_2-homology of the sphere S^(n-1-d) (Betti numbers over F_2 of the link built as a simplicial complex). Faces are visited by dimension, then in lexicographic order. In dimension 0 conditions (3) and (4) concern no non-empty face, so the one-point space is the only connected closed 0-manifold."
+ },
+ "families": [
+  {
+   "count": 54,
+   "id": "connected_sum_3manifold",
+   "label": "Connected sums of 3-manifolds"
+  },
+  {
+   "count": 21,
+   "id": "hyperbolic_3manifold",
+   "label": "Hyperbolic 3-manifolds"
+  },
+  {
+   "count": 14,
+   "id": "four_manifold",
+   "label": "Closed 4-manifolds"
+  },
+  {
+   "count": 13,
+   "id": "surface",
+   "label": "Surfaces"
+  },
+  {
+   "count": 13,
+   "id": "lens_space",
+   "label": "Lens spaces"
+  },
+  {
+   "count": 13,
+   "id": "combinatorial_complex",
+   "label": "Combinatorial complexes"
+  },
+  {
+   "count": 11,
+   "id": "prism_polyhedral_3manifold",
+   "label": "Prism and polyhedral 3-manifolds"
+  },
+  {
+   "count": 10,
+   "id": "flat_3manifold",
+   "label": "Flat 3-manifolds"
+  },
+  {
+   "count": 8,
+   "id": "h2xr_3manifold",
+   "label": "H\u00b2 \u00d7 R 3-manifolds"
+  },
+  {
+   "count": 7,
+   "id": "sphere",
+   "label": "Spheres"
+  },
+  {
+   "count": 7,
+   "id": "homology_sphere",
+   "label": "Homology spheres"
+  },
+  {
+   "count": 7,
+   "id": "moore_space",
+   "label": "Moore spaces"
+  },
+  {
+   "count": 5,
+   "id": "nil_3manifold",
+   "label": "Nil 3-manifolds"
+  },
+  {
+   "count": 10,
+   "id": "real_projective_space",
+   "label": "Real projective spaces"
+  },
+  {
+   "count": 4,
+   "id": "s2xr_3manifold",
+   "label": "S\u00b2 \u00d7 R 3-manifolds"
+  },
+  {
+   "count": 3,
+   "id": "five_manifold",
+   "label": "Closed 5-manifolds"
+  },
+  {
+   "count": 10,
+   "id": "complex_projective_space",
+   "label": "Complex projective spaces"
+  },
+  {
+   "count": 1,
+   "id": "point",
+   "label": "Point"
+  },
+  {
+   "count": 1,
+   "id": "hopf_projective_plane",
+   "label": "Quaternionic and octonionic projective planes"
+  }
+ ],
+ "methods": {
+  "6396c3c3e2db60e06914dc496a54c72635e160c7f47803a719f111263f55580e": {
+   "Sq": "Sq^k x = x cup_(n-k) x for x in H^n(K; F_2), with the cup-i coproduct of Medina-Mardones (arXiv:2105.08025, Def. 7): for U = {u_1 < ... < u_(N-i)} in {0..N}, U^0 = {u_j : u_j = j mod 2} (j counted from 1) and U^1 = U \\ U^0, (a cup_i b)(s) = sum over U of a(d_(U^0) s) b(d_(U^1) s), where d_V deletes the vertices at the positions V. It is evaluated pairwise over the support of the stored representative: an ordered pair (t, t') of support faces contributes to the (n+k)-face s = t u t' when the positions of s \\ t and s \\ t' are (U^0, U^1). The image is checked to be a cocycle, and its coordinates are taken in the stored basis of H^(n+k).",
+   "checks": {
+    "definitions": "docs/STEENROD.md, section Checks",
+    "homology": "invariant factors and orientability are read from the homology record (homology_record)",
+    "products": "cup products are read from the ring record's structure_constants (complete; a pair it omits has product 0); the gate's check 4 has verified every pair against FpKernel's own Alexander-Whitney products",
+    "statuses": "pass: at least one substantive instance was compared and none failed; fail: some instance failed; not_applicable: no instance failed and none was substantive (none could be made to fail by the record's own operations, wu or stiefel_whitney), or the check's precondition does not hold"
+   },
+   "stiefel_whitney": "w = Sq(v), Wu's formula: w_m = sum over i + j = m, j <= i, of Sq^j v_i, with Sq^0 = id. Computed only when the manifold criterion holds (manifold.closed); coordinates in the stored basis.",
+   "wu": "The Wu classes v_k in H^k(K; F_2), k = 0..n, n = dim K, defined by <v_k cup y, [K]> = <Sq^k y, [K]> for every y in H^(n-k), where <z, [K]> is the coordinate of z in H^n = F_2; solved through the cup pairing H^k x H^(n-k) -> H^n, which is checked to be non-degenerate, with Sq^k as in Sq, and each solution re-checked by cup products. Computed only when the manifold criterion holds (manifold.closed); coordinates in the stored basis."
+  },
+  "70523f9229c694d57c398b4058165c9aea7abc7eb46fce235e2be918748853c5": {
+   "P": {
+    "chains": [
+     {
+      "N": 8,
+      "k": 1,
+      "n": 4,
+      "terms": 177,
+      "terms_sha256": "4f8b89bd317a2d1a835b38f35a77315d3121e6d62278c7c52e79b6847df83970"
+     }
+    ],
+    "construction": "built natively by FpKernel (src/maysteenrod.jl); equal term for term to ComCH's reference tables in data/steenrod_chains/ (ComCH commit e38bb8a63e75eb6f41381d8a49d614148d117cdb), which nothing reads at run time",
+    "formula": "(P^k x)(s) = eps * sum over the terms (c; F_1, ..., F_p) of the chain of c * x(s|F_1) * ... * x(s|F_p), on every N-face s = [v_0 < ... < v_N] of K, N = n + 2k(p-1), s|F = (v_i for i in F). The chain is the homogeneous part of the Kaufmann-Medina-Mardones May-Steenrod representative of P^k on degree-n cochains (surjection degree (n - 2k)(p-1), no Bockstein) acting on the standard N-simplex through the surjection operad with McClure-Smith signs, including ComCH's normalising coefficient (-1)^(floor(q/2) + s) * (((p-1)/2)!)^[q odd], q = -n, s = -k. The image is checked to be a cocycle, and its coordinates are taken in the stored basis of H^N.",
+    "independence": "At odd p there is no second evaluation route: the chains are FpKernel's own construction, and ComCH's tables only cross-check it in the tests. So the correctness of P^k rests on the tests in FpKernel/test/test_powers.jl (P^1 y = y^3 on CP^3; P^1 an isomorphism H^4 -> H^8 on HP^2; the suspensions of CP^3 and HP^2 and the double suspension of CP^3, which fixed the sign) and, where one applies, on the mathematical checks (the checks field).",
+    "koszul_sign": "(-1)^(n p (p-1)/2) (FpKernel.KOSZUL_DEFAULT = true), decided by the suspension tests (FpKernel/test/test_powers.jl): with it, [P^1 sz] = s[P^1 z] on the suspensions of CP^3 (sz of degree 3) and HP^2 (sz of degree 5) at p = 3, even exactly on cochains, and P^0 = id; with no sign both fail for every class (P^1(sz) = -s(P^1 z) on cochains). The double suspension of CP^3 (degree 4) pins the n = 4 chain that HP^2 uses. The sign is 1 on even-degree classes, the only ones the catalogue applies P^k to.",
+    "references": [
+     "R. M. Kaufmann and A. M. Medina-Mardones, Cochain level May-Steenrod operations, Forum Math. 33 (2021) 1507-1526",
+     "A. M. Medina-Mardones, arXiv:2105.08025"
+    ]
+   },
+   "beta": "beta: H^n(K; F_p) -> H^(n+1)(K; F_p), the Bockstein of 0 -> Z/p -> Z/p^2 -> Z/p -> 0, by the integral lift: the residues 0..p-1 of the stored representative are lifted to an integer cochain A, the integral coboundary (delta A)(s) = sum_i (-1)^i A(d_i s) is taken, p is checked to divide every entry, and (delta A)/p is reduced mod p, with no further sign. The image is checked to be a cocycle, and its coordinates are taken in the stored basis of H^(n+1).",
+   "checks": {
+    "definitions": "docs/STEENROD.md, section Checks",
+    "homology": "invariant factors and orientability are read from the homology record (homology_record)",
+    "products": "cup products are read from the ring record's structure_constants (complete; a pair it omits has product 0); the gate's check 4 has verified every pair against FpKernel's own Alexander-Whitney products",
+    "statuses": "pass: at least one substantive instance was compared and none failed; fail: some instance failed; not_applicable: no instance failed and none was substantive (none could be made to fail by the record's own operations, wu or stiefel_whitney), or the check's precondition does not hold"
+   }
+  },
+  "77a320ed0b0456f3dbae835f7c031c4e1d1f37355f7411fb845b53522267b84f": {
+   "Sq": "Sq^k x = x cup_(n-k) x for x in H^n(K; F_2), with the cup-i coproduct of Medina-Mardones (arXiv:2105.08025, Def. 7): for U = {u_1 < ... < u_(N-i)} in {0..N}, U^0 = {u_j : u_j = j mod 2} (j counted from 1) and U^1 = U \\ U^0, (a cup_i b)(s) = sum over U of a(d_(U^0) s) b(d_(U^1) s), where d_V deletes the vertices at the positions V. It is evaluated pairwise over the support of the stored representative: an ordered pair (t, t') of support faces contributes to the (n+k)-face s = t u t' when the positions of s \\ t and s \\ t' are (U^0, U^1). The image is checked to be a cocycle, and its coordinates are taken in the stored basis of H^(n+k).",
+   "checks": {
+    "definitions": "docs/STEENROD.md, section Checks",
+    "homology": "invariant factors and orientability are read from the homology record (homology_record)",
+    "products": "the ring record stores no structure constants (structure_constants_complete is false), so the cup products the checks need are computed by FpKernel: the Alexander-Whitney product of the stored representatives, in stored-basis coordinates",
+    "statuses": "pass: at least one substantive instance was compared and none failed; fail: some instance failed; not_applicable: no instance failed and none was substantive (none could be made to fail by the record's own operations, wu or stiefel_whitney), or the check's precondition does not hold"
+   },
+   "stiefel_whitney": "w = Sq(v), Wu's formula: w_m = sum over i + j = m, j <= i, of Sq^j v_i, with Sq^0 = id. Computed only when the manifold criterion holds (manifold.closed); coordinates in the stored basis.",
+   "wu": "The Wu classes v_k in H^k(K; F_2), k = 0..n, n = dim K, defined by <v_k cup y, [K]> = <Sq^k y, [K]> for every y in H^(n-k), where <z, [K]> is the coordinate of z in H^n = F_2; solved through the cup pairing H^k x H^(n-k) -> H^n, which is checked to be non-degenerate, with Sq^k as in Sq, and each solution re-checked by cup products. Computed only when the manifold criterion holds (manifold.closed); coordinates in the stored basis."
+  },
+  "abc8c2e2d0c4c208ce2a9618cf2c94c99baf339a36f5c22c66a381bd8e38068f": {
+   "P": {
+    "chains": [],
+    "construction": "built natively by FpKernel (src/maysteenrod.jl); equal term for term to ComCH's reference tables in data/steenrod_chains/ (ComCH commit e38bb8a63e75eb6f41381d8a49d614148d117cdb), which nothing reads at run time",
+    "formula": "(P^k x)(s) = eps * sum over the terms (c; F_1, ..., F_p) of the chain of c * x(s|F_1) * ... * x(s|F_p), on every N-face s = [v_0 < ... < v_N] of K, N = n + 2k(p-1), s|F = (v_i for i in F). The chain is the homogeneous part of the Kaufmann-Medina-Mardones May-Steenrod representative of P^k on degree-n cochains (surjection degree (n - 2k)(p-1), no Bockstein) acting on the standard N-simplex through the surjection operad with McClure-Smith signs, including ComCH's normalising coefficient (-1)^(floor(q/2) + s) * (((p-1)/2)!)^[q odd], q = -n, s = -k. The image is checked to be a cocycle, and its coordinates are taken in the stored basis of H^N.",
+    "independence": "At odd p there is no second evaluation route: the chains are FpKernel's own construction, and ComCH's tables only cross-check it in the tests. So the correctness of P^k rests on the tests in FpKernel/test/test_powers.jl (P^1 y = y^3 on CP^3; P^1 an isomorphism H^4 -> H^8 on HP^2; the suspensions of CP^3 and HP^2 and the double suspension of CP^3, which fixed the sign) and, where one applies, on the mathematical checks (the checks field).",
+    "koszul_sign": "(-1)^(n p (p-1)/2) (FpKernel.KOSZUL_DEFAULT = true), decided by the suspension tests (FpKernel/test/test_powers.jl): with it, [P^1 sz] = s[P^1 z] on the suspensions of CP^3 (sz of degree 3) and HP^2 (sz of degree 5) at p = 3, even exactly on cochains, and P^0 = id; with no sign both fail for every class (P^1(sz) = -s(P^1 z) on cochains). The double suspension of CP^3 (degree 4) pins the n = 4 chain that HP^2 uses. The sign is 1 on even-degree classes, the only ones the catalogue applies P^k to.",
+    "references": [
+     "R. M. Kaufmann and A. M. Medina-Mardones, Cochain level May-Steenrod operations, Forum Math. 33 (2021) 1507-1526",
+     "A. M. Medina-Mardones, arXiv:2105.08025"
+    ]
+   },
+   "beta": "beta: H^n(K; F_p) -> H^(n+1)(K; F_p), the Bockstein of 0 -> Z/p -> Z/p^2 -> Z/p -> 0, by the integral lift: the residues 0..p-1 of the stored representative are lifted to an integer cochain A, the integral coboundary (delta A)(s) = sum_i (-1)^i A(d_i s) is taken, p is checked to divide every entry, and (delta A)/p is reduced mod p, with no further sign. The image is checked to be a cocycle, and its coordinates are taken in the stored basis of H^(n+1).",
+   "checks": {
+    "definitions": "docs/STEENROD.md, section Checks",
+    "homology": "invariant factors and orientability are read from the homology record (homology_record)",
+    "products": "cup products are read from the ring record's structure_constants (complete; a pair it omits has product 0); the gate's check 4 has verified every pair against FpKernel's own Alexander-Whitney products",
+    "statuses": "pass: at least one substantive instance was compared and none failed; fail: some instance failed; not_applicable: no instance failed and none was substantive (none could be made to fail by the record's own operations, wu or stiefel_whitney), or the check's precondition does not hold"
+   }
+  },
+  "c5757e2e7e2eed79e4b36b884fea52946dacf1e1c760cc6e09ceb5d74184b535": {
+   "P": {
+    "chains": [
+     {
+      "N": 6,
+      "k": 1,
+      "n": 2,
+      "terms": 1,
+      "terms_sha256": "29907dde4d61bc88a1cdce30cdb61637d1837c9a56d9094be6341dce9f5c43dc"
+     }
+    ],
+    "construction": "built natively by FpKernel (src/maysteenrod.jl); equal term for term to ComCH's reference tables in data/steenrod_chains/ (ComCH commit e38bb8a63e75eb6f41381d8a49d614148d117cdb), which nothing reads at run time",
+    "formula": "(P^k x)(s) = eps * sum over the terms (c; F_1, ..., F_p) of the chain of c * x(s|F_1) * ... * x(s|F_p), on every N-face s = [v_0 < ... < v_N] of K, N = n + 2k(p-1), s|F = (v_i for i in F). The chain is the homogeneous part of the Kaufmann-Medina-Mardones May-Steenrod representative of P^k on degree-n cochains (surjection degree (n - 2k)(p-1), no Bockstein) acting on the standard N-simplex through the surjection operad with McClure-Smith signs, including ComCH's normalising coefficient (-1)^(floor(q/2) + s) * (((p-1)/2)!)^[q odd], q = -n, s = -k. The image is checked to be a cocycle, and its coordinates are taken in the stored basis of H^N.",
+    "independence": "At odd p there is no second evaluation route: the chains are FpKernel's own construction, and ComCH's tables only cross-check it in the tests. So the correctness of P^k rests on the tests in FpKernel/test/test_powers.jl (P^1 y = y^3 on CP^3; P^1 an isomorphism H^4 -> H^8 on HP^2; the suspensions of CP^3 and HP^2 and the double suspension of CP^3, which fixed the sign) and, where one applies, on the mathematical checks (the checks field).",
+    "koszul_sign": "(-1)^(n p (p-1)/2) (FpKernel.KOSZUL_DEFAULT = true), decided by the suspension tests (FpKernel/test/test_powers.jl): with it, [P^1 sz] = s[P^1 z] on the suspensions of CP^3 (sz of degree 3) and HP^2 (sz of degree 5) at p = 3, even exactly on cochains, and P^0 = id; with no sign both fail for every class (P^1(sz) = -s(P^1 z) on cochains). The double suspension of CP^3 (degree 4) pins the n = 4 chain that HP^2 uses. The sign is 1 on even-degree classes, the only ones the catalogue applies P^k to.",
+    "references": [
+     "R. M. Kaufmann and A. M. Medina-Mardones, Cochain level May-Steenrod operations, Forum Math. 33 (2021) 1507-1526",
+     "A. M. Medina-Mardones, arXiv:2105.08025"
+    ]
+   },
+   "beta": "beta: H^n(K; F_p) -> H^(n+1)(K; F_p), the Bockstein of 0 -> Z/p -> Z/p^2 -> Z/p -> 0, by the integral lift: the residues 0..p-1 of the stored representative are lifted to an integer cochain A, the integral coboundary (delta A)(s) = sum_i (-1)^i A(d_i s) is taken, p is checked to divide every entry, and (delta A)/p is reduced mod p, with no further sign. The image is checked to be a cocycle, and its coordinates are taken in the stored basis of H^(n+1).",
+   "checks": {
+    "definitions": "docs/STEENROD.md, section Checks",
+    "homology": "invariant factors and orientability are read from the homology record (homology_record)",
+    "products": "cup products are read from the ring record's structure_constants (complete; a pair it omits has product 0); the gate's check 4 has verified every pair against FpKernel's own Alexander-Whitney products",
+    "statuses": "pass: at least one substantive instance was compared and none failed; fail: some instance failed; not_applicable: no instance failed and none was substantive (none could be made to fail by the record's own operations, wu or stiefel_whitney), or the check's precondition does not hold"
+   }
+  },
+  "d8187b0b30c6972fbbff865a738895136743e8b5fcd77ab7f7f41d1491071e0b": {
+   "P": {
+    "chains": [],
+    "construction": "built natively by FpKernel (src/maysteenrod.jl); equal term for term to ComCH's reference tables in data/steenrod_chains/ (ComCH commit e38bb8a63e75eb6f41381d8a49d614148d117cdb), which nothing reads at run time",
+    "formula": "(P^k x)(s) = eps * sum over the terms (c; F_1, ..., F_p) of the chain of c * x(s|F_1) * ... * x(s|F_p), on every N-face s = [v_0 < ... < v_N] of K, N = n + 2k(p-1), s|F = (v_i for i in F). The chain is the homogeneous part of the Kaufmann-Medina-Mardones May-Steenrod representative of P^k on degree-n cochains (surjection degree (n - 2k)(p-1), no Bockstein) acting on the standard N-simplex through the surjection operad with McClure-Smith signs, including ComCH's normalising coefficient (-1)^(floor(q/2) + s) * (((p-1)/2)!)^[q odd], q = -n, s = -k. The image is checked to be a cocycle, and its coordinates are taken in the stored basis of H^N.",
+    "independence": "At odd p there is no second evaluation route: the chains are FpKernel's own construction, and ComCH's tables only cross-check it in the tests. So the correctness of P^k rests on the tests in FpKernel/test/test_powers.jl (P^1 y = y^3 on CP^3; P^1 an isomorphism H^4 -> H^8 on HP^2; the suspensions of CP^3 and HP^2 and the double suspension of CP^3, which fixed the sign) and, where one applies, on the mathematical checks (the checks field).",
+    "koszul_sign": "(-1)^(n p (p-1)/2) (FpKernel.KOSZUL_DEFAULT = true), decided by the suspension tests (FpKernel/test/test_powers.jl): with it, [P^1 sz] = s[P^1 z] on the suspensions of CP^3 (sz of degree 3) and HP^2 (sz of degree 5) at p = 3, even exactly on cochains, and P^0 = id; with no sign both fail for every class (P^1(sz) = -s(P^1 z) on cochains). The double suspension of CP^3 (degree 4) pins the n = 4 chain that HP^2 uses. The sign is 1 on even-degree classes, the only ones the catalogue applies P^k to.",
+    "references": [
+     "R. M. Kaufmann and A. M. Medina-Mardones, Cochain level May-Steenrod operations, Forum Math. 33 (2021) 1507-1526",
+     "A. M. Medina-Mardones, arXiv:2105.08025"
+    ]
+   },
+   "beta": "beta: H^n(K; F_p) -> H^(n+1)(K; F_p), the Bockstein of 0 -> Z/p -> Z/p^2 -> Z/p -> 0, by the integral lift: the residues 0..p-1 of the stored representative are lifted to an integer cochain A, the integral coboundary (delta A)(s) = sum_i (-1)^i A(d_i s) is taken, p is checked to divide every entry, and (delta A)/p is reduced mod p, with no further sign. The image is checked to be a cocycle, and its coordinates are taken in the stored basis of H^(n+1).",
+   "checks": {
+    "definitions": "docs/STEENROD.md, section Checks",
+    "homology": "invariant factors and orientability are read from the homology record (homology_record)",
+    "products": "the ring record stores no structure constants (structure_constants_complete is false), so the cup products the checks need are computed by FpKernel: the Alexander-Whitney product of the stored representatives, in stored-basis coordinates",
+    "statuses": "pass: at least one substantive instance was compared and none failed; fail: some instance failed; not_applicable: no instance failed and none was substantive (none could be made to fail by the record's own operations, wu or stiefel_whitney), or the check's precondition does not hold"
+   }
+  }
+ },
+ "name_map": {
+  "complex_projective_space:2": "CP^2",
+  "complex_projective_space:3": "CP^3",
+  "klein_bottle": "Klein bottle",
+  "lens:10:3:1-1": "L(10,1)",
+  "lens:10:3:1-3": "L(10,3)",
+  "lens:3:3:1-1": "L(3,1)",
+  "lens:4:3:1-1": "L(4,1)",
+  "lens:5:3:1-1": "L(5,1)",
+  "lens:5:3:1-2": "L(5,2)",
+  "lens:6:3:1-1": "L(6,1)",
+  "lens:7:3:1-1": "L(7,1)",
+  "lens:7:3:1-2": "L(7,2)",
+  "lens:8:3:1-1": "L(8,1)",
+  "lens:8:3:1-3": "L(8,3)",
+  "lens:9:3:1-1": "L(9,1)",
+  "lens:9:3:1-2": "L(9,2)",
+  "moore:11:2": "M(Z/11,2)",
+  "moore:3:1": "M(Z/3,1)",
+  "moore:4:1": "M(Z/4,1)",
+  "moore:5:2": "M(Z/5,2)",
+  "moore:7:3": "M(Z/7,3)",
+  "moore:8:4": "M(Z/8,4)",
+  "moore:9:2": "M(Z/9,2)",
+  "nonorientable_surface:3": "N_3",
+  "nonorientable_surface:4": "N_4",
+  "nonorientable_surface:5": "N_5",
+  "nonorientable_surface:6": "N_6",
+  "orientable_surface:15": "Sigma_15",
+  "orientable_surface:2": "Sigma_2",
+  "orientable_surface:26": "Sigma_26",
+  "orientable_surface:3": "Sigma_3",
+  "orientable_surface:4": "Sigma_4",
+  "orientable_surface:5": "Sigma_5",
+  "orientable_surface:6": "Sigma_6",
+  "poincare_homology_sphere:3": "Poincare sphere",
+  "point": "point",
+  "quaternionic_projective_space:2": "HP^2",
+  "real_projective_space:2": "RP^2",
+  "real_projective_space:3": "RP^3",
+  "real_projective_space:4": "RP^4",
+  "real_projective_space:5": "RP^5",
+  "sphere:0": "S^0",
+  "sphere:1": "S^1",
+  "sphere:2": "S^2",
+  "sphere:3": "S^3",
+  "sphere:4": "S^4",
+  "sphere:5": "S^5",
+  "sphere:6": "S^6",
+  "torus:2": "T^2"
+ },
+ "schema_version": "homology-db.corpus-manifest/1",
+ "shapes": {
+  "operations": [
+   "op",
+   "k",
+   "a_degree",
+   "a_index",
+   "image_degree",
+   "coefficients"
+  ],
+  "products": [
+   "a_degree",
+   "a_index",
+   "b_degree",
+   "b_index",
+   "coefficients"
+  ]
+ },
+ "source": {
+  "catalogue": "dist/atlas.html",
+  "catalogue_sha256": "12455986a12a616826e39f34e390729312812fbf09a844aec8ccedfceee11a53",
+  "commit": "4b3f8074ea03681627e048f43a5bcd3f6478ba51",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/wgabrielong/cohomology-tables"
+ },
+ "unmatched_catalogue": [],
+ "unmatched_upstream": []
+}

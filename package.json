@@ -1,0 +1,30 @@
+{
+  "name": "homology-db",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "preview": "npx wrangler dev",
+    "deploy": "npm run build && npx wrangler deploy",
+    "import": "python3 scripts/project_cohomology_tables.py --gabriel ../cohomology-tables && python3 scripts/import_v01.py",
+    "preview:remote": "wrangler dev --remote",
+    "test": "node --test tests/*.test.ts",
+    "smoke": "python3 scripts/smoke_build.py",
+    "filemap": "python3 scripts/file_map.py --write",
+    "filemap:check": "python3 scripts/file_map.py --check",
+    "budget": "python3 scripts/line_budget.py"
+  },
+  "dependencies": {
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "^5.9.0"
+  }
+}

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Homology DB works</title>
+<style>
+  :root {
+    --page:#f4f7fa; --surface:#fff; --muted-surface:#edf2f6; --text:#1b2733;
+    --muted:#576574; --border:#d5dfe8; --strong:#9eacb9; --accent:#285b84;
+    --soft:#e4eff7; --ok:#247044; --warn:#8a5a0a; --bad:#9c3737;
+    --serif: Charter, "Bitstream Charter", "Iowan Old Style", Palatino, Georgia, serif;
+    --sans: Inter, ui-sans-serif, -apple-system, "Segoe UI", sans-serif;
+    --mono: "SFMono-Regular", Consolas, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; max-width: 66rem; padding: 3rem 1.5rem 6rem;
+    background: var(--page); color: var(--text); font: 16px/1.6 var(--sans); }
+  h1 { font-family: var(--serif); font-size: 2.4rem; margin: 0 0 .3rem; letter-spacing: -.01em; }
+  .kicker { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 .5rem; }
+  .lede { font-size: 1.1rem; color: #333; margin: 0 0 2.5rem; max-width: 60ch; }
+  h2 { font-family: var(--serif); font-size: 1.35rem; margin: 3rem 0 .4rem; border-bottom: 1px solid var(--border); padding-bottom: .4rem; }
+  h3 { font-size: .95rem; margin: 1.6rem 0 .4rem; color: var(--accent); }
+  p { margin: 0 0 .8rem; max-width: 70ch; }
+  .small { font-size: .85rem; color: var(--muted); }
+  code { font-family: var(--mono); font-size: .86em; background: var(--muted-surface); padding: .08em .3em; border-radius: 2px; }
+
+  /* diagram primitives */
+  .lane { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; align-items: stretch; margin: 1rem 0 2rem; }
+  .lane-label { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+    writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+  .node { background: var(--surface); border: 1px solid var(--border); border-radius: .42rem;
+    padding: .45rem .6rem; font-size: .82rem; line-height: 1.25; }
+  .node b { display: block; font-weight: 600; }
+  .node span { color: var(--muted); font-size: .72rem; }
+  .node.store { border-color: var(--accent); background: var(--soft); }
+  .node.check { border-style: dashed; }
+  .arrow { color: var(--strong); font-size: 1.1rem; }
+  .arrow span { display: block; font-size: .6rem; color: var(--muted); text-align: center; }
+
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 1rem; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: .42rem; padding: .9rem 1rem; }
+  .card h3 { margin: 0 0 .5rem; color: var(--text); font-family: var(--serif); font-size: 1rem; }
+  .card ul { margin: 0; padding-left: 1.1rem; font-size: .86rem; }
+  .card li { margin: .15rem 0; }
+  .card .fk { color: var(--muted); font-size: .76rem; }
+
+  .rel { display: grid; grid-template-columns: 1fr 2.2rem 1fr; align-items: center; gap: .4rem; margin: .35rem 0; font-size: .84rem; }
+  .rel .box { background: var(--surface); border: 1px solid var(--border); border-radius: .3rem; padding: .3rem .5rem; font-family: var(--mono); font-size: .8rem; }
+  .rel .link { text-align: center; color: var(--muted); font-family: var(--mono); font-size: .78rem; }
+
+  table { width: 100%; border-collapse: collapse; font-size: .86rem; margin: .6rem 0 1.2rem; }
+  th { text-align: left; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+    border-bottom: 1px solid var(--border); padding: .4rem .5rem; }
+  td { border-bottom: 1px solid var(--border); padding: .42rem .5rem; vertical-align: top; }
+  .pill { display: inline-block; border-radius: 999px; padding: .02rem .5rem; font-size: .7rem; letter-spacing: .04em; text-transform: uppercase; border: 1px solid var(--border); }
+  .fixed { color: var(--ok); border-color: var(--ok); }
+  .open { color: var(--warn); border-color: var(--warn); }
+  .defer { color: var(--muted); }
+
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .6rem; margin: 1rem 0 1.5rem; }
+  .step { background: var(--surface); border: 1px solid var(--border); border-radius: .42rem; padding: .7rem .8rem; font-size: .82rem; }
+  .step b { display: block; font-family: var(--mono); font-size: .74rem; color: var(--accent); margin-bottom: .2rem; }
+
+  @media print { body { background: #fff; padding: 0; } .node, .card, .step { break-inside: avoid; } }
+</style>
+</head>
+<body>
+
+<p class="kicker">Architecture · 2026-11-30</p>
+<h1>How Homology DB works</h1>
+<p class="lede">Two paths, one contract. Everything below is in the repository; nothing is a plan.</p>
+
+<h2>1. The two paths</h2>
+
+<div class="lane">
+  <div class="lane-label">Build</div>
+  <div class="flow">
+    <div class="node"><b>cohomology-tables</b><span>upstream, CC0, pinned commit</span></div>
+    <div class="arrow">→<span>projection</span></div>
+    <div class="node store"><b>corpus/</b><span>198 JSON + manifest</span></div>
+    <div class="arrow">→<span>next build</span></div>
+    <div class="node store"><b>out/</b><span>203 static pages</span></div>
+    <div class="arrow">→<span>deploy</span></div>
+    <div class="node"><b>Workers assets</b><span>served before the Worker</span></div>
+  </div>
+</div>
+
+<div class="lane">
+  <div class="lane-label">Data</div>
+  <div class="flow">
+    <div class="node store"><b>corpus/</b><span>same bytes</span></div>
+    <div class="arrow">→<span>import</span></div>
+    <div class="node store"><b>SQLite</b><span>local, checked</span></div>
+    <div class="arrow">→<span>delta only</span></div>
+    <div class="node store"><b>D1</b><span>15 tables, 3 views</span></div>
+    <div class="arrow">⇄<span>verify</span></div>
+    <div class="node check"><b>corpus_sha256</b><span>in <code>meta</code></span></div>
+  </div>
+</div>
+
+<div class="lane">
+  <div class="lane-label">Query</div>
+  <div class="flow">
+    <div class="node"><b>browser</b><span>form submit</span></div>
+    <div class="arrow">→<span>fetch</span></div>
+    <div class="node"><b>/api/query</b><span>worker/index.ts</span></div>
+    <div class="arrow">→<span>SQL</span></div>
+    <div class="node store"><b>D1</b><span>one prepared statement</span></div>
+    <div class="arrow">→<span>JSON</span></div>
+    <div class="node"><b>results table</b><span>links to pages</span></div>
+  </div>
+</div>
+
+<p class="small">Browsing never reaches the Worker: assets are served first and only <code>/api/*</code> has no asset to match. That is the whole reason pages render from the corpus.</p>
+
+<h2>2. One request</h2>
+
+<div class="steps">
+  <div class="step"><b>1 · GET /spaces/…/</b>asset hit. No JavaScript needed for the page body; HTML is pre-rendered.</div>
+  <div class="step"><b>2 · hydrate</b>only the coefficient selector and the query form are client components.</div>
+  <div class="step"><b>3 · GET /api/query</b>no asset, so the Worker runs. Params parsed against a fixed list.</div>
+  <div class="step"><b>4 · SQL</b>one statement, values bound, same-group filters correlated to one <code>groups</code> row.</div>
+</div>
+
+<h2>3. The schema, by job</h2>
+
+<div class="grid2">
+  <div class="card">
+    <h3>Identity</h3>
+    <ul>
+      <li><code>spaces</code> — a homotopy type</li>
+      <li><code>theories</code> — <code>HZ</code>, <code>HQ</code>, <code>HF_p</code></li>
+      <li><code>meta</code> — schema version, corpus hash, loaded_at</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Values</h3>
+    <ul>
+      <li><code>groups</code> — one group at one degree: free rank</li>
+      <li><code>group_torsion</code> — its torsion summands</li>
+      <li><code>cohomology_generators</code> — the classes coordinates name</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Structures</h3>
+    <ul>
+      <li><code>rings</code> — presentation, products, relations</li>
+      <li><code>steenrod_modules</code> — one per space and prime</li>
+      <li><code>steenrod_actions</code> — one image per class</li>
+      <li><code>characteristic_classes</code> — Wu, Stiefel–Whitney</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Trust and provenance</h3>
+    <ul>
+      <li><code>coverage</code> — what each aspect can be trusted to say</li>
+      <li><code>computations</code> — one run</li>
+      <li><code>computation_provenance</code> — input hash, commit, tools</li>
+      <li><code>citations</code>, <code>space_citations</code></li>
+    </ul>
+  </div>
+</div>
+
+<h3>Foreign keys (parent ──&lt; child)</h3>
+
+<div class="rel"><div class="box">spaces</div><div class="link">──&lt;</div><div class="box">groups · steenrod_modules · coverage · computations</div></div>
+<div class="rel"><div class="box">theories</div><div class="link">──&lt;</div><div class="box">groups · rings · coverage · steenrod_modules</div></div>
+<div class="rel"><div class="box">groups</div><div class="link">──&lt;</div><div class="box">group_torsion &nbsp;(space, theory, variant, degree)</div></div>
+<div class="rel"><div class="box">rings</div><div class="link">──&lt;</div><div class="box">cohomology_generators · characteristic_classes</div></div>
+<div class="rel"><div class="box">steenrod_modules</div><div class="link">──&lt;</div><div class="box">steenrod_actions</div></div>
+<div class="rel"><div class="box">cohomology_generators</div><div class="link">──&lt;</div><div class="box">steenrod_actions &nbsp;(the source class)</div></div>
+<div class="rel"><div class="box">computations</div><div class="link">──&lt;</div><div class="box">computation_provenance · steenrod_modules</div></div>
+
+<p class="small">The exceptions are deliberate: a Steenrod <em>target</em> position lives inside a JSON vector, so it is guarded by a view (<code>steenrod_dangling_coordinates</code>) rather than a foreign key. Ring products have the same guard (<code>ring_dangling_products</code>).</p>
+
+<h2>4. Stored or derived?</h2>
+
+<table>
+  <tr><th>Value</th><th>Origin</th><th>How you can tell</th></tr>
+  <tr><td>Homology groups</td><td>imported</td><td>from the upstream homology record</td></tr>
+  <tr><td>Cohomology groups</td><td><b>derived</b></td><td>universal coefficients, computed once in the projection; corpus marks <code>"derivation": "uct"</code></td></tr>
+  <tr><td>Ring products</td><td>imported</td><td>upstream structure constants, by class position</td></tr>
+  <tr><td>Steenrod matrices</td><td>imported</td><td>upstream operations, zero images stored</td></tr>
+  <tr><td>Coverage</td><td>imported claim</td><td>one row per aspect; absence is only zero if it says so</td></tr>
+  <tr><td>Dangling references</td><td><b>checked</b></td><td>two views that must be empty</td></tr>
+</table>
+
+<h2>5. Review scoreboard</h2>
+
+<table>
+  <tr><th>Finding</th><th>Severity</th><th>Status</th></tr>
+  <tr><td>Query filters did not share one group row</td><td>high</td><td><span class="pill fixed">fixed</span> e7bb849</td></tr>
+  <tr><td>Failed space left partial rows</td><td>high</td><td><span class="pill fixed">fixed</span> savepoint per space</td></tr>
+  <tr><td>D1 could not prove which corpus it held</td><td>high</td><td><span class="pill fixed">fixed</span> meta + verify</td></tr>
+  <tr><td>Ring products unguarded</td><td>medium</td><td><span class="pill fixed">fixed</span> view + check</td></tr>
+  <tr><td>Universal coefficients implemented twice</td><td>high</td><td><span class="pill fixed">fixed</span> 3e54164</td></tr>
+  <tr><td>Duplicate facet hash silently wins</td><td>medium</td><td><span class="pill open">open</span> latent: 198 distinct today</td></tr>
+  <tr><td>Derived values not distinguishable in the database</td><td>high</td><td><span class="pill defer">deferred</span> #38</td></tr>
+  <tr><td>No per-page metadata</td><td>low</td><td><span class="pill open">open</span></td></tr>
+  <tr><td><code>torsion_order</code> strips non-digits</td><td>low</td><td><span class="pill open">open</span></td></tr>
+</table>
+
+<h2>6. What is structurally sound</h2>
+
+<div class="grid2">
+  <div class="card"><h3>One writer, one reader</h3><p class="small">Only <code>worker/index.ts</code> touches D1 at runtime. Pages cannot issue queries, so a page cannot be slow because of the database.</p></div>
+  <div class="card"><h3>One build input</h3><p class="small">The corpus is the only thing <code>next build</code> reads. A build is reproducible and needs no credentials.</p></div>
+  <div class="card"><h3>Two copies, one hash</h3><p class="small">Corpus and D1 are reconciled by <code>meta.corpus_sha256</code>, recomputed by <code>verify_v01.py</code> and reported by <code>/api/health</code>.</p></div>
+  <div class="card"><h3>Derivation is named</h3><p class="small">The only computed values are the cohomology groups, computed once in the projection and marked in the corpus.</p></div>
+</div>
+
+<h2>7. What I would do next</h2>
+
+<ol>
+  <li><b>Assert facet-hash uniqueness</b> in the projection — ten lines, prevents a space silently wearing another's numbers.</li>
+  <li><b>Per-page titles</b> — every page currently says “Homology Atlas”.</li>
+  <li><b>One smoke test per route</b> — render each page type and assert a known string; today a broken page would ship.</li>
+</ol>
+
+<p class="small">Full written review: <code>docs/reviews/architecture-review-2026-11-26.md</code>. Decisions: <code>docs/adr/</code>.</p>
+
+</body>
+</html>

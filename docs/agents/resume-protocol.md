@@ -4,7 +4,7 @@ The repository, not conversation memory, is the authority for long-running work.
 
 ## Entry sequence
 
-1. Read `AGENTS.md`, `CONTEXT.md`, and `WORKSTATE.md`.
+1. Read `AGENTS.md`, `GLOSSARY.md`, and `WORKSTATE.md`.
 2. Read only the active Wayfinder map and current ticket named by `WORKSTATE.md`.
 3. Inspect `git status --short --branch` and recent scoped commits before editing.
 4. If the current ticket is claimed and `WORKSTATE.md` identifies it, resume that ticket from its checkpoint.

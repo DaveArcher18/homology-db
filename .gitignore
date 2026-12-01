@@ -9,3 +9,15 @@ build/
 dist/*
 !dist/atlas.html
 htmlcov/
+.david-software-learnings/
+learnings/
+
+# Local, uncommitted working material (transcripts, drafts)
+.local/
+
+.wrangler/
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
