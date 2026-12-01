@@ -66,16 +66,17 @@ deleted.
 | — | periodic-aware search and a maximum stored degree (roughly 100) — deferred together |
 | #27, #28, #29 | practitioner research, filter set (blocked by #27), shipped-JS budget |
 
-Resolving now with ADR 0010 and 0011: #25 (layout and landing) and #35
-(periodic subjects). Map #17 closes once #25 is resolved. Stale and ready to
-close: #12, #13 (old family reviews), #22 (`export_static_atlas` is deleted), #23
-(query mechanism is built), #34 (Steenrod storage is ADR 0009). #36 is
-re-scoped: rings over Z and Q are finitely presented and are not a blocker.
+Closed with ADR 0010 and 0011: #25 (layout and landing) and #35 (periodic
+subjects), and map #17 itself. The tree lands as PR #40. #36 is re-scoped: rings
+over Z and Q are finitely presented and are not a blocker. #12 and #13 are stale
+family reviews, still open.
 
 ## Next
 
-1. Land `v0.1`: one PR to `main`, no auto-merge; the current deploy stays until
-   it is approved.
-2. Close #25 and #35, append their resolutions to map #17, close #17.
-3. Decide the next map — the trust layer is the recommendation — and chart it
-   before any further feature work.
+1. Get PR #40 reviewed and merged; no auto-merge, and the current deploy stays
+   until it is approved.
+2. Decide the next Wayfinder destination — the trust layer is the recommendation —
+   and chart it before any further feature work. It carries #27 and #29, with #28
+   still blocked by #27.
+3. First trust artifact: a review sheet for the six computed projective records;
+   then knowls (#37) and the trust page (#38).
