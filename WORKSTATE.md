@@ -87,8 +87,8 @@ history. CI now also runs on push to `main`.
 
 ## Next
 
-1. Work through map #41: claim and resolve the first frontier ticket,
-   "Decide what the trust page must state, and in what order" (#42).
+1. Work through map #41: #42 is closed; next is
+   "Decide how per-space provenance reaches the trust page" (#43).
 2. Tell Gabriel the corrected odd-primary `P` finding, and ask the Lean question —
    does a certificate cover outputs or the algorithm, and roughly when?
 3. After the decisions close, deliver the page through #38 and deploy.
