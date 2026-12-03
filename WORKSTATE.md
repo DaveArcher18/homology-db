@@ -72,6 +72,7 @@ is fog pending Gabriel's Lean findings.
 | — | review contract — what "reviewed" means, whether Lean certificates count, who signs — fog in #41, awaiting Gabriel |
 | — | report the corrected odd-primary `P` finding to Gabriel |
 | — | periodic-aware search and a maximum stored degree (roughly 100) — deferred together |
+| — | request-time D1 page reads — measured, not decided: median 186 rows read per page, ~27k pages/day at the read cap; `docs/architecture/request-time-reads.md` |
 | #28 | filter set — unblocked and unscheduled; the four shipped conditions are the provisional set |
 
 Closed with ADR 0010 and 0011: #25 (layout and landing) and #35 (periodic
