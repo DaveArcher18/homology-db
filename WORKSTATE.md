@@ -56,13 +56,21 @@ deleted.
 - D1 receives deltas only; `scripts/d1_delta.py` estimates writes and refuses to
   exceed the daily cap.
 
+## Active map
+
+[#41 wayfinder: the trust layer of the v0.1 atlas](https://github.com/DaveArcher18/homology-db/issues/41).
+Destination: a live `/trust` page that explains origin, derivation, coverage and
+how to check the site, and never claims a human review that has not happened.
+Six decision tickets (#42–#47) and the delivery ticket (#38). The review contract
+is fog pending Gabriel's Lean findings.
+
 ## Open work
 
 | issue | what |
 | --- | --- |
-| #37 | glossary as inline knowls |
-| #38 | trust page; every space is still `imported_unreviewed` |
-| — | review the six computed projective records by hand and decide what "reviewed" means; the derived ones are rule-checked, not human-reviewed |
+| #41 | trust layer map; start with #42, and #38 delivers once #42–#47 close |
+| — | review contract — what "reviewed" means, whether Lean certificates count, who signs — fog in #41, awaiting Gabriel |
+| — | report the corrected odd-primary `P` finding to Gabriel |
 | — | periodic-aware search and a maximum stored degree (roughly 100) — deferred together |
 | #28 | filter set — unblocked and unscheduled; the four shipped conditions are the provisional set |
 
@@ -79,8 +87,8 @@ history. CI now also runs on push to `main`.
 
 ## Next
 
-1. Decide the next Wayfinder destination — the trust layer is the recommendation —
-   and chart it before any further feature work.
-2. First trust artifact: a review sheet for the six computed projective records,
-   which must also define what "reviewed" means; then knowls (#37) and the trust
-   page (#38).
+1. Work through map #41: claim and resolve the first frontier ticket,
+   "Decide what the trust page must state, and in what order" (#42).
+2. Tell Gabriel the corrected odd-primary `P` finding, and ask the Lean question —
+   does a certificate cover outputs or the algorithm, and roughly when?
+3. After the decisions close, deliver the page through #38 and deploy.
