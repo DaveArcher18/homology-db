@@ -69,6 +69,7 @@ is fog pending Gabriel's Lean findings.
 | issue | what |
 | --- | --- |
 | #41 | trust layer map; decisions closed and #48 done; next is the page delivery (#38) |
+| — | homotopy-v1.1 upstream branch (Gabriel, 2026-12-06): 204 additive π₂–π₁₆ records, 198 matching spaces; plan at `docs/architecture/homotopy-v1.1-schema-plan.md`; eight questions for Gabriel |
 | — | review contract — what "reviewed" means, whether Lean certificates count, who signs — fog in #41, awaiting Gabriel |
 | — | report the corrected odd-primary `P` finding to Gabriel |
 | — | periodic-aware search and a maximum stored degree (roughly 100) — deferred together |
@@ -93,4 +94,6 @@ history. CI now also runs on push to `main`.
    states that no human review is recorded" (#47), in one round.
 2. Tell Gabriel the corrected odd-primary `P` finding, and ask the Lean question —
    does a certificate cover outputs or the algorithm, and roughly when?
-3. After the decisions close, deliver the page through #38 and deploy.
+3. Deliver the page through #38 and deploy.
+4. Send Gabriel the homotopy-v1.1 questions; then decide whether a v0.2 map is the
+   next destination.
