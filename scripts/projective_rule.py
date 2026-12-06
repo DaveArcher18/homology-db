@@ -36,6 +36,14 @@ def build_space(
     for theory in theory_ids:
         theories[theory] = {
             "provenance": "derived:projective",
+            "computation": {
+                "engine": "derived:projective",
+                "algorithm_id": "projective-rule/1",
+                "model_source": "standard cell structure",
+                "citation": "hatcher-at",
+                "date": "2026-12-01",
+                "version": None,
+            },
             "homology": {
                 "euler_characteristic": (
                     (n + 1) if family == "cp" else (1 if n is not None and n % 2 == 0 else 0)

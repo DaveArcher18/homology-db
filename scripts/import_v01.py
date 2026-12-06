@@ -213,17 +213,19 @@ def load_space(connection: sqlite3.Connection, document: dict[str, Any], stats: 
             claim(theory_id, "cohomology", "ring")
 
             computation_id = f"cohomology-tables:{space_id}:{theory_id}"
-            detail = ring.get("provenance") or section.get("provenance")
-            derived = isinstance(detail, str) and detail.startswith("derived:")
+            computation = section.get("computation")
+            if not computation:
+                raise SystemExit(f"{space_id}/{theory_id}: no computation record")
             connection.execute(
-                "INSERT INTO computations VALUES (?, ?, ?, ?, ?, NULL, ?)",
+                "INSERT INTO computations VALUES (?, ?, ?, ?, ?, ?, ?)",
                 (
                     computation_id,
                     space_id,
-                    "projective-rule/1" if derived else "alexander-whitney-cup/1",
-                    "derived:projective" if derived else "FpKernel",
-                    None,
-                    detail,
+                    computation["algorithm_id"],
+                    computation["engine"],
+                    computation.get("version"),
+                    computation.get("citation"),
+                    computation.get("model_source"),
                 ),
             )
             stats["computations"] += 1
@@ -276,34 +278,33 @@ def load_space(connection: sqlite3.Connection, document: dict[str, Any], stats: 
     for prime, record in document.get("steenrod", {}).items():
         theory_id = f"HF_{prime}"
         computation_id = f"cohomology-tables:{space_id}:F{prime}"
-        provenance = record.get("provenance") or {}
-        derived = bool(provenance.get("generator")) and not provenance.get("fpkernel_version")
-        tools = {
-            "fpkernel": provenance.get("fpkernel_version"),
-            "julia": provenance.get("julia_version"),
-        }
-        if derived and provenance.get("generator"):
-            tools["generator"] = provenance["generator"]
+        computation = record.get("computation")
+        if not computation:
+            raise SystemExit(f"{space_id}/F{prime}: no computation record")
+        tools = dict(computation.get("tools") or {})
+        if not computation.get("version") and computation.get("generator"):
+            tools["generator"] = computation["generator"]
         connection.execute(
-            "INSERT INTO computations VALUES (?, ?, ?, ?, ?, NULL, ?)",
+            "INSERT INTO computations VALUES (?, ?, ?, ?, ?, ?, ?)",
             (
                 computation_id,
                 space_id,
-                "projective-rule/1" if derived else "cup-i/medina-mardones-def-7",
-                "derived:projective" if derived else "FpKernel",
-                provenance.get("fpkernel_version"),
-                provenance.get("generator"),
+                computation["algorithm_id"],
+                computation["engine"],
+                computation.get("version"),
+                computation.get("citation"),
+                computation.get("generator"),
             ),
         )
+        dirty = computation.get("git_dirty")
         connection.execute(
             "INSERT INTO computation_provenance VALUES (?, ?, ?, ?, ?, ?)",
             (
                 computation_id,
                 (document.get("upstream", {}).get("complex") or {}).get("facets_sha256"),
-                provenance.get("git_commit"),
-                None if provenance.get("git_dirty") is None
-                else (1 if provenance["git_dirty"] else 0),
-                provenance.get("date"),
+                computation.get("git_commit"),
+                None if dirty is None else (1 if dirty else 0),
+                computation.get("date"),
                 json.dumps(tools, sort_keys=True),
             ),
         )

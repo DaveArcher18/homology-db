@@ -34,6 +34,14 @@ def document(space_id: str) -> dict:
         "citations": [{"id": f"citation:{space_id}", "title": "a source"}],
         "theories": {
             "HF_2": {
+                "computation": {
+                    "engine": "test",
+                    "algorithm_id": "test/1",
+                    "model_source": None,
+                    "citation": None,
+                    "date": None,
+                    "version": None,
+                },
                 "ring": {"presentation": None, "products": []},
                 "homology": {
                     "degrees": [{"degree": 0, "rank": 1}, {"degree": 1, "rank": 1}]

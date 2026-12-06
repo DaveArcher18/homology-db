@@ -321,7 +321,17 @@ def main() -> int:
             chain = homology_records.get(upstream_theory)
             if ring is None and chain is None:
                 continue
-            section: dict[str, Any] = {"provenance": (ring or {}).get("provenance")}
+            section: dict[str, Any] = {
+                "provenance": (ring or {}).get("provenance"),
+                "computation": {
+                    "engine": "FpKernel",
+                    "algorithm_id": "alexander-whitney-cup/1",
+                    "model_source": (ring or {}).get("provenance"),
+                    "citation": None,
+                    "date": None,
+                    "version": None,
+                },
+            }
             if chain is not None:
                 section["homology"] = {
                     "euler_characteristic": chain.get("euler_characteristic"),
@@ -360,6 +370,12 @@ def main() -> int:
             method = record.get("method")
             criterion = (record.get("manifold") or {}).get("criterion")
             checks = record.get("checks") or {}
+            upstream_provenance = record.get("provenance") or {}
+            tools = {}
+            if upstream_provenance.get("fpkernel_version"):
+                tools["fpkernel"] = upstream_provenance["fpkernel_version"]
+            if upstream_provenance.get("julia_version"):
+                tools["julia"] = upstream_provenance["julia_version"]
             document["steenrod"][str(prime)] = {
                 "status": record.get("status"),
                 "closed_manifold": (record.get("manifold") or {}).get("closed"),
@@ -377,9 +393,21 @@ def main() -> int:
                 "wu": record.get("wu", []),
                 "stiefel_whitney": record.get("stiefel_whitney", []),
                 "provenance": {
-                    key: (record.get("provenance") or {}).get(key)
+                    key: upstream_provenance.get(key)
                     for key in ("date", "fpkernel_version", "julia_version",
                                 "git_commit", "git_dirty", "generator")
+                },
+                "computation": {
+                    "engine": "FpKernel",
+                    "algorithm_id": "cup-i/medina-mardones-def-7",
+                    "model_source": None,
+                    "citation": None,
+                    "date": upstream_provenance.get("date"),
+                    "version": upstream_provenance.get("fpkernel_version"),
+                    "git_commit": upstream_provenance.get("git_commit"),
+                    "git_dirty": upstream_provenance.get("git_dirty"),
+                    "generator": upstream_provenance.get("generator"),
+                    "tools": tools or None,
                 },
                 "upstream_hashes": {
                     "ring": (record.get("ring_record") or {}).get("sha256"),

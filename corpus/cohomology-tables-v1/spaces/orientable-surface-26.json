@@ -42,6 +42,21 @@
     "pass": 1
    },
    "closed_manifold": null,
+   "computation": {
+    "algorithm_id": "cup-i/medina-mardones-def-7",
+    "citation": null,
+    "date": "2026-11-19",
+    "engine": "FpKernel",
+    "generator": "scripts/export_steenrod.jl",
+    "git_commit": "b82b470c67563b477045e856dbf5d0ca4d91a9bb",
+    "git_dirty": false,
+    "model_source": null,
+    "tools": {
+     "fpkernel": "1.0.0",
+     "julia": "1.12.7"
+    },
+    "version": "1.0.0"
+   },
    "criterion_sha256": null,
    "method_sha256": "d8187b0b30c6972fbbff865a738895136743e8b5fcd77ab7f7f41d1491071e0b",
    "operations": [
@@ -666,6 +681,21 @@
     "pass": 7
    },
    "closed_manifold": true,
+   "computation": {
+    "algorithm_id": "cup-i/medina-mardones-def-7",
+    "citation": null,
+    "date": "2026-11-19",
+    "engine": "FpKernel",
+    "generator": "scripts/export_steenrod.jl",
+    "git_commit": "b82b470c67563b477045e856dbf5d0ca4d91a9bb",
+    "git_dirty": false,
+    "model_source": null,
+    "tools": {
+     "fpkernel": "1.0.0",
+     "julia": "1.12.7"
+    },
+    "version": "1.0.0"
+   },
    "criterion_sha256": "e8951a44070c4237851fa8c9f0db70ddd7bf1ffc31b1325e2ef2c6c73f8f02fd",
    "method_sha256": "77a320ed0b0456f3dbae835f7c031c4e1d1f37355f7411fb845b53522267b84f",
    "operations": [
@@ -1378,6 +1408,21 @@
     "pass": 1
    },
    "closed_manifold": null,
+   "computation": {
+    "algorithm_id": "cup-i/medina-mardones-def-7",
+    "citation": null,
+    "date": "2026-11-19",
+    "engine": "FpKernel",
+    "generator": "scripts/export_steenrod.jl",
+    "git_commit": "b82b470c67563b477045e856dbf5d0ca4d91a9bb",
+    "git_dirty": false,
+    "model_source": null,
+    "tools": {
+     "fpkernel": "1.0.0",
+     "julia": "1.12.7"
+    },
+    "version": "1.0.0"
+   },
    "criterion_sha256": null,
    "method_sha256": "d8187b0b30c6972fbbff865a738895136743e8b5fcd77ab7f7f41d1491071e0b",
    "operations": [
@@ -2002,6 +2047,21 @@
     "pass": 1
    },
    "closed_manifold": null,
+   "computation": {
+    "algorithm_id": "cup-i/medina-mardones-def-7",
+    "citation": null,
+    "date": "2026-11-19",
+    "engine": "FpKernel",
+    "generator": "scripts/export_steenrod.jl",
+    "git_commit": "b82b470c67563b477045e856dbf5d0ca4d91a9bb",
+    "git_dirty": false,
+    "model_source": null,
+    "tools": {
+     "fpkernel": "1.0.0",
+     "julia": "1.12.7"
+    },
+    "version": "1.0.0"
+   },
    "criterion_sha256": null,
    "method_sha256": "d8187b0b30c6972fbbff865a738895136743e8b5fcd77ab7f7f41d1491071e0b",
    "operations": [
@@ -2626,6 +2686,21 @@
     "pass": 1
    },
    "closed_manifold": null,
+   "computation": {
+    "algorithm_id": "cup-i/medina-mardones-def-7",
+    "citation": null,
+    "date": "2026-11-19",
+    "engine": "FpKernel",
+    "generator": "scripts/export_steenrod.jl",
+    "git_commit": "b82b470c67563b477045e856dbf5d0ca4d91a9bb",
+    "git_dirty": false,
+    "model_source": null,
+    "tools": {
+     "fpkernel": "1.0.0",
+     "julia": "1.12.7"
+    },
+    "version": "1.0.0"
+   },
    "criterion_sha256": null,
    "method_sha256": "d8187b0b30c6972fbbff865a738895136743e8b5fcd77ab7f7f41d1491071e0b",
    "operations": [
@@ -3338,6 +3413,14 @@
      }
     ]
    },
+   "computation": {
+    "algorithm_id": "alexander-whitney-cup/1",
+    "citation": null,
+    "date": null,
+    "engine": "FpKernel",
+    "model_source": "Sage",
+    "version": null
+   },
    "homology": {
     "degrees": [
      {
@@ -3452,6 +3535,14 @@
       "torsion": []
      }
     ]
+   },
+   "computation": {
+    "algorithm_id": "alexander-whitney-cup/1",
+    "citation": null,
+    "date": null,
+    "engine": "FpKernel",
+    "model_source": "Sage",
+    "version": null
    },
    "homology": {
     "degrees": [
@@ -3568,6 +3659,14 @@
      }
     ]
    },
+   "computation": {
+    "algorithm_id": "alexander-whitney-cup/1",
+    "citation": null,
+    "date": null,
+    "engine": "FpKernel",
+    "model_source": "Sage",
+    "version": null
+   },
    "homology": {
     "degrees": [
      {
@@ -3682,6 +3781,14 @@
       "torsion": []
      }
     ]
+   },
+   "computation": {
+    "algorithm_id": "alexander-whitney-cup/1",
+    "citation": null,
+    "date": null,
+    "engine": "FpKernel",
+    "model_source": "Sage",
+    "version": null
    },
    "homology": {
     "degrees": [
@@ -3798,6 +3905,14 @@
      }
     ]
    },
+   "computation": {
+    "algorithm_id": "alexander-whitney-cup/1",
+    "citation": null,
+    "date": null,
+    "engine": "FpKernel",
+    "model_source": "Sage",
+    "version": null
+   },
    "homology": {
     "degrees": [
      {
@@ -3913,6 +4028,14 @@
      }
     ]
    },
+   "computation": {
+    "algorithm_id": "alexander-whitney-cup/1",
+    "citation": null,
+    "date": null,
+    "engine": "FpKernel",
+    "model_source": "Sage",
+    "version": null
+   },
    "homology": {
     "degrees": [
      {
@@ -4027,6 +4150,14 @@
       "torsion": []
      }
     ]
+   },
+   "computation": {
+    "algorithm_id": "alexander-whitney-cup/1",
+    "citation": null,
+    "date": null,
+    "engine": "FpKernel",
+    "model_source": "Sage",
+    "version": null
    },
    "homology": {
     "degrees": [

@@ -78,6 +78,21 @@
     "pass": 3
    },
    "closed_manifold": null,
+   "computation": {
+    "algorithm_id": "cup-i/medina-mardones-def-7",
+    "citation": null,
+    "date": "2026-11-19",
+    "engine": "FpKernel",
+    "generator": "scripts/export_steenrod.jl",
+    "git_commit": "b82b470c67563b477045e856dbf5d0ca4d91a9bb",
+    "git_dirty": false,
+    "model_source": null,
+    "tools": {
+     "fpkernel": "1.0.0",
+     "julia": "1.12.7"
+    },
+    "version": "1.0.0"
+   },
    "criterion_sha256": null,
    "method_sha256": "abc8c2e2d0c4c208ce2a9618cf2c94c99baf339a36f5c22c66a381bd8e38068f",
    "operations": [
@@ -293,6 +308,21 @@
     "pass": 9
    },
    "closed_manifold": true,
+   "computation": {
+    "algorithm_id": "cup-i/medina-mardones-def-7",
+    "citation": null,
+    "date": "2026-11-19",
+    "engine": "FpKernel",
+    "generator": "scripts/export_steenrod.jl",
+    "git_commit": "b82b470c67563b477045e856dbf5d0ca4d91a9bb",
+    "git_dirty": false,
+    "model_source": null,
+    "tools": {
+     "fpkernel": "1.0.0",
+     "julia": "1.12.7"
+    },
+    "version": "1.0.0"
+   },
    "criterion_sha256": "e8951a44070c4237851fa8c9f0db70ddd7bf1ffc31b1325e2ef2c6c73f8f02fd",
    "method_sha256": "6396c3c3e2db60e06914dc496a54c72635e160c7f47803a719f111263f55580e",
    "operations": [
@@ -588,6 +618,21 @@
     "pass": 3
    },
    "closed_manifold": null,
+   "computation": {
+    "algorithm_id": "cup-i/medina-mardones-def-7",
+    "citation": null,
+    "date": "2026-11-19",
+    "engine": "FpKernel",
+    "generator": "scripts/export_steenrod.jl",
+    "git_commit": "b82b470c67563b477045e856dbf5d0ca4d91a9bb",
+    "git_dirty": false,
+    "model_source": null,
+    "tools": {
+     "fpkernel": "1.0.0",
+     "julia": "1.12.7"
+    },
+    "version": "1.0.0"
+   },
    "criterion_sha256": null,
    "method_sha256": "abc8c2e2d0c4c208ce2a9618cf2c94c99baf339a36f5c22c66a381bd8e38068f",
    "operations": [
@@ -803,6 +848,21 @@
     "pass": 3
    },
    "closed_manifold": null,
+   "computation": {
+    "algorithm_id": "cup-i/medina-mardones-def-7",
+    "citation": null,
+    "date": "2026-11-19",
+    "engine": "FpKernel",
+    "generator": "scripts/export_steenrod.jl",
+    "git_commit": "b82b470c67563b477045e856dbf5d0ca4d91a9bb",
+    "git_dirty": false,
+    "model_source": null,
+    "tools": {
+     "fpkernel": "1.0.0",
+     "julia": "1.12.7"
+    },
+    "version": "1.0.0"
+   },
    "criterion_sha256": null,
    "method_sha256": "abc8c2e2d0c4c208ce2a9618cf2c94c99baf339a36f5c22c66a381bd8e38068f",
    "operations": [
@@ -1018,6 +1078,21 @@
     "pass": 3
    },
    "closed_manifold": null,
+   "computation": {
+    "algorithm_id": "cup-i/medina-mardones-def-7",
+    "citation": null,
+    "date": "2026-11-19",
+    "engine": "FpKernel",
+    "generator": "scripts/export_steenrod.jl",
+    "git_commit": "b82b470c67563b477045e856dbf5d0ca4d91a9bb",
+    "git_dirty": false,
+    "model_source": null,
+    "tools": {
+     "fpkernel": "1.0.0",
+     "julia": "1.12.7"
+    },
+    "version": "1.0.0"
+   },
    "criterion_sha256": null,
    "method_sha256": "abc8c2e2d0c4c208ce2a9618cf2c94c99baf339a36f5c22c66a381bd8e38068f",
    "operations": [
@@ -1287,6 +1362,14 @@
       "torsion": []
      }
     ]
+   },
+   "computation": {
+    "algorithm_id": "alexander-whitney-cup/1",
+    "citation": null,
+    "date": null,
+    "engine": "FpKernel",
+    "model_source": "Lutz/3-manifolds",
+    "version": null
    },
    "homology": {
     "degrees": [
@@ -2216,6 +2299,14 @@
      }
     ]
    },
+   "computation": {
+    "algorithm_id": "alexander-whitney-cup/1",
+    "citation": null,
+    "date": null,
+    "engine": "FpKernel",
+    "model_source": "Lutz/3-manifolds",
+    "version": null
+   },
    "homology": {
     "degrees": [
      {
@@ -3131,6 +3222,14 @@
       "torsion": []
      }
     ]
+   },
+   "computation": {
+    "algorithm_id": "alexander-whitney-cup/1",
+    "citation": null,
+    "date": null,
+    "engine": "FpKernel",
+    "model_source": "Lutz/3-manifolds",
+    "version": null
    },
    "homology": {
     "degrees": [
@@ -4060,6 +4159,14 @@
      }
     ]
    },
+   "computation": {
+    "algorithm_id": "alexander-whitney-cup/1",
+    "citation": null,
+    "date": null,
+    "engine": "FpKernel",
+    "model_source": "Lutz/3-manifolds",
+    "version": null
+   },
    "homology": {
     "degrees": [
      {
@@ -4987,6 +5094,14 @@
       "torsion": []
      }
     ]
+   },
+   "computation": {
+    "algorithm_id": "alexander-whitney-cup/1",
+    "citation": null,
+    "date": null,
+    "engine": "FpKernel",
+    "model_source": "Lutz/3-manifolds",
+    "version": null
    },
    "homology": {
     "degrees": [
@@ -5916,6 +6031,14 @@
      }
     ]
    },
+   "computation": {
+    "algorithm_id": "alexander-whitney-cup/1",
+    "citation": null,
+    "date": null,
+    "engine": "FpKernel",
+    "model_source": "Lutz/3-manifolds",
+    "version": null
+   },
    "homology": {
     "degrees": [
      {
@@ -6843,6 +6966,14 @@
       "torsion": []
      }
     ]
+   },
+   "computation": {
+    "algorithm_id": "alexander-whitney-cup/1",
+    "citation": null,
+    "date": null,
+    "engine": "FpKernel",
+    "model_source": "Lutz/3-manifolds",
+    "version": null
    },
    "homology": {
     "degrees": [

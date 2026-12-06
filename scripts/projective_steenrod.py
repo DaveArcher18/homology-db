@@ -109,6 +109,15 @@ def steenrod_record(
         "slots": slots,
         "operations": operations,
         "provenance": {"generator": "scripts/derive_projective.py", "date": "2026-12-01"},
+        "computation": {
+            "engine": "derived:projective",
+            "algorithm_id": "projective-rule/1",
+            "model_source": "standard cell structure",
+            "citation": "hatcher-at",
+            "date": "2026-12-01",
+            "version": None,
+            "generator": "scripts/derive_projective.py",
+        },
     }
     if prime == 2 and finite:
         record["wu"], record["stiefel_whitney"] = characteristic_classes(family, n)

@@ -41,6 +41,15 @@
     "pass": 0
    },
    "closed_manifold": true,
+   "computation": {
+    "algorithm_id": "projective-rule/1",
+    "citation": "hatcher-at",
+    "date": "2026-12-01",
+    "engine": "derived:projective",
+    "generator": "scripts/derive_projective.py",
+    "model_source": "standard cell structure",
+    "version": null
+   },
    "criterion_sha256": null,
    "method_sha256": null,
    "operations": [
@@ -126,6 +135,15 @@
     "pass": 0
    },
    "closed_manifold": true,
+   "computation": {
+    "algorithm_id": "projective-rule/1",
+    "citation": "hatcher-at",
+    "date": "2026-12-01",
+    "engine": "derived:projective",
+    "generator": "scripts/derive_projective.py",
+    "model_source": "standard cell structure",
+    "version": null
+   },
    "criterion_sha256": null,
    "method_sha256": null,
    "operations": [
@@ -689,6 +707,15 @@
     "pass": 0
    },
    "closed_manifold": true,
+   "computation": {
+    "algorithm_id": "projective-rule/1",
+    "citation": "hatcher-at",
+    "date": "2026-12-01",
+    "engine": "derived:projective",
+    "generator": "scripts/derive_projective.py",
+    "model_source": "standard cell structure",
+    "version": null
+   },
    "criterion_sha256": null,
    "method_sha256": null,
    "operations": [
@@ -819,6 +846,15 @@
     "pass": 0
    },
    "closed_manifold": true,
+   "computation": {
+    "algorithm_id": "projective-rule/1",
+    "citation": "hatcher-at",
+    "date": "2026-12-01",
+    "engine": "derived:projective",
+    "generator": "scripts/derive_projective.py",
+    "model_source": "standard cell structure",
+    "version": null
+   },
    "criterion_sha256": null,
    "method_sha256": null,
    "operations": [
@@ -912,6 +948,15 @@
     "pass": 0
    },
    "closed_manifold": true,
+   "computation": {
+    "algorithm_id": "projective-rule/1",
+    "citation": "hatcher-at",
+    "date": "2026-12-01",
+    "engine": "derived:projective",
+    "generator": "scripts/derive_projective.py",
+    "model_source": "standard cell structure",
+    "version": null
+   },
    "criterion_sha256": null,
    "method_sha256": null,
    "operations": [
@@ -1069,6 +1114,14 @@
       "torsion": []
      }
     ]
+   },
+   "computation": {
+    "algorithm_id": "projective-rule/1",
+    "citation": "hatcher-at",
+    "date": "2026-12-01",
+    "engine": "derived:projective",
+    "model_source": "standard cell structure",
+    "version": null
    },
    "homology": {
     "degrees": [
@@ -1231,6 +1284,14 @@
       "torsion": []
      }
     ]
+   },
+   "computation": {
+    "algorithm_id": "projective-rule/1",
+    "citation": "hatcher-at",
+    "date": "2026-12-01",
+    "engine": "derived:projective",
+    "model_source": "standard cell structure",
+    "version": null
    },
    "homology": {
     "degrees": [
@@ -1782,6 +1843,14 @@
      }
     ]
    },
+   "computation": {
+    "algorithm_id": "projective-rule/1",
+    "citation": "hatcher-at",
+    "date": "2026-12-01",
+    "engine": "derived:projective",
+    "model_source": "standard cell structure",
+    "version": null
+   },
    "homology": {
     "degrees": [
      {
@@ -1927,6 +1996,14 @@
       "torsion": []
      }
     ]
+   },
+   "computation": {
+    "algorithm_id": "projective-rule/1",
+    "citation": "hatcher-at",
+    "date": "2026-12-01",
+    "engine": "derived:projective",
+    "model_source": "standard cell structure",
+    "version": null
    },
    "homology": {
     "degrees": [
@@ -2074,6 +2151,14 @@
      }
     ]
    },
+   "computation": {
+    "algorithm_id": "projective-rule/1",
+    "citation": "hatcher-at",
+    "date": "2026-12-01",
+    "engine": "derived:projective",
+    "model_source": "standard cell structure",
+    "version": null
+   },
    "homology": {
     "degrees": [
      {
@@ -2219,6 +2304,14 @@
       "torsion": []
      }
     ]
+   },
+   "computation": {
+    "algorithm_id": "projective-rule/1",
+    "citation": "hatcher-at",
+    "date": "2026-12-01",
+    "engine": "derived:projective",
+    "model_source": "standard cell structure",
+    "version": null
    },
    "homology": {
     "degrees": [
@@ -2381,6 +2474,14 @@
       ]
      }
     ]
+   },
+   "computation": {
+    "algorithm_id": "projective-rule/1",
+    "citation": "hatcher-at",
+    "date": "2026-12-01",
+    "engine": "derived:projective",
+    "model_source": "standard cell structure",
+    "version": null
    },
    "homology": {
     "degrees": [

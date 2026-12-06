@@ -27,8 +27,8 @@ per-degree machine checks, the route theorem/citation, and the Teocalli run
 provenance (commit `4e67d5a…`, Julia 1.12.7, package versions, budget, machine).
 
 The branch adds no new mathematical subjects: the upstream catalogue is still
-204 entries, and all 3,793 pre-existing records are byte-identical. Only
-`records/MANIFEST.tsv` changes among existing files, by two added columns,
+204 entries, and all 3,792 pre-existing JSON records are byte-identical. The only
+existing file that changes is `records/MANIFEST.tsv`, by two added columns,
 `homotopy_route` and `homotopy`. The atlas's 212 spaces are 198 upstream
 computable entries plus 14 locally derived projective spaces; the six upstream
 `heavy` entries have no ring or homology records and are not atlas spaces. Of
@@ -87,108 +87,60 @@ Route counts for the 198 atlas records: 26 `computed`, 36 `carry`, 3 `model`,
 
 ### Representative shapes
 
-A computed degree and a later unreached degree, from `CP^2`:
+The six degree statuses, in one place:
 
 ```json
-"2": {
-  "status": "computed",
-  "group": {"free_rank": 1, "torsion": []},
-  "group_text": "Z",
-  "method": "Whitehead tower, Teocalli.jl homotopy_groups ...",
-  "stage": 1,
-  "stage_homology": [{"free_rank": 0, "torsion": []},
-                     {"free_rank": 1, "torsion": []}],
-  "cost": {"seconds": 0.21, "cumulative_seconds": 0.46,
-           "peak_heap_bytes": 30580672, "peak_rss_bytes": 810369024},
-  "checks": {"hurewicz": {"result": "pass", "...": "..."},
-             "kenzo_golden": {"result": "pass", "...": "..."}}
-}
-```
+{"status": "computed", "group": {"free_rank": 1, "torsion": []}, "group_text": "Z",
+ "method": "Whitehead tower, Teocalli.jl homotopy_groups ...", "stage": 1,
+ "stage_homology": [{"free_rank": 0, "torsion": []},
+                    {"free_rank": 1, "torsion": []}],
+ "cost": {"seconds": 0.21, "cumulative_seconds": 0.46,
+          "peak_rss_bytes": 810369024},
+ "checks": {"hurewicz": {"result": "pass", "...": "..."}}}
 
-```json
-"10": {
-  "status": "not_computed",
-  "reason": "not reached: degree 9 is over budget",
-  "cost": {"seconds": 0, "cumulative_seconds": 0,
-           "peak_rss_bytes": 18360041472}
-}
-```
+{"status": "known_by_theorem", "group": {"free_rank": 1, "torsion": []},
+ "sources": [{"source_degree": 3, "source_record": "S_3_1e95f725.homotopy.json",
+              "source_status": "computed"}],
+ "origin": [{"degree": 3, "record": "S_3_1e95f725.homotopy.json"}]}
 
-A carried degree, and a carried degree whose source itself ran out of budget, from
-`L(3,1)`:
-
-```json
-"3": {
-  "status": "known_by_theorem",
-  "group": {"free_rank": 1, "torsion": []},
-  "group_text": "Z",
-  "sources": [{"source_degree": 3, "source_record": "S_3_1e95f725.homotopy.json",
-               "source_status": "computed"}],
-  "origin": [{"degree": 3, "record": "S_3_1e95f725.homotopy.json"}]
-}
-```
-
-```json
-"8": {
-  "status": "over_budget",
-  "limit": "memory",
-  "sources": [{"source_degree": 8, "source_record": "S_3_1e95f725.homotopy.json",
-               "source_status": "over_budget"}],
-  "reason": "carried over from π_8 of S^3, which is over_budget: ..."
-}
-```
-
-The three ways a degree can have no group or a zero group:
-
-```json
 {"status": "vanishing_by_theorem", "group": {"free_rank": 0, "torsion": []},
- "group_text": "0"}                         // T^2; this is a claimed zero
+ "group_text": "0"}                         // T^2: a claimed zero
 
-{"status": "not_finitely_generated"}         // (S^2xS^1)#2; not zero
+{"status": "not_finitely_generated"}         // (S^2xS^1)#2: not zero
 
-{"status": "not_computed"}                   // HMT_4; not zero
+{"status": "over_budget", "limit": "memory",
+ "sources": [{"source_degree": 8, "source_record": "S_3_1e95f725.homotopy.json",
+              "source_status": "over_budget"}],
+ "reason": "carried over from π_8 of S^3, which is over_budget: ..."}
+
+{"status": "not_computed", "reason": "not reached: degree 9 is over budget"}
 ```
 
 The `π_1` block and the model route:
 
 ```json
-"pi1": {
-  "outcome": "trivial",
-  "method": "...",
-  "certificate_sha256": "...",
-  "certificate": {"components": [{"abelianization": {"free_rank": 0, "torsion": []},
-                                  "outcome": "trivial", "...": "..."}], "...": "..."},
-  "stage1a_comparison": {"verdict": "match", "stage1a_teocalli_commit": "95cd68e",
-                         "compared": "..."}
-}
-```
+"pi1": {"outcome": "trivial", "method": "...", "certificate_sha256": "...",
+        "certificate": {"components": [{"abelianization": {"free_rank": 0,
+                        "torsion": []}, "outcome": "trivial", "...": "..."}]},
+        "stage1a_comparison": {"verdict": "match",
+                               "stage1a_teocalli_commit": "95cd68e"}}
 
-```json
-"route": {
-  "kind": "model",
-  "name": "universal cover ∨_2 S^2",
-  "theorem": "π_1 = Z/3 ...",
-  "citation": "Whitehead's theorem ...",
-  "carry_over": {"degree_shift": 0, "degrees": [2, 16],
-                 "sources": ["model"], "theorem": "...", "citation": "..."}
-},
-"model": {
-  "description": "∨_2 S^2: 2 copies of the boundary of the 3-simplex ...",
-  "r": 2, "q": 3,
-  "facets_sha256": "db5b628e...",
-  "facets": [[0,1,2], [0,1,3], "..."]                // upstream only
-}
+"route": {"kind": "model", "name": "universal cover ∨_2 S^2",
+          "theorem": "π_1 = Z/3 ...", "citation": "Whitehead's theorem ...",
+          "carry_over": {"degree_shift": 0, "degrees": [2, 16],
+                         "sources": ["model"], "theorem": "...", "citation": "..."}},
+"model": {"description": "∨_2 S^2: 2 copies of the boundary of the 3-simplex ...",
+          "r": 2, "q": 3, "facets_sha256": "db5b628e...",
+          "facets": [[0,1,2], [0,1,3], "..."]}      // upstream only
 ```
 
 The three model records store model facets (8, 12 and 248 facets); their
 `facets_sha256` all verify. These are facets of a synthetic wedge model, not the
 input triangulation. `facets_text` is a one-line description, not facet data.
 `group_text` and `summary.statuses` are derived display values; 30 zero degrees
-on `S^0` omit `group_text`, which is not a data gap.
-
-Every one of the 198 atlas records has a `complex.facets_sha256` equal to the
-space's upstream homology complex hash. That is a strong join and should be a
-hard import check.
+on `S^0` omit `group_text`, which is not a data gap. Every one of the 198 atlas
+records has a `complex.facets_sha256` equal to the space's upstream homology
+complex hash; that should be a hard import check.
 
 ## 2. Why this is not a `groups` insert
 
@@ -248,7 +200,8 @@ CREATE TABLE homotopy_records (
   -- degrees, applies). Kept verbatim: the producer's provenance is load-bearing.
   route_detail          TEXT NOT NULL CHECK (json_valid(route_detail)),
   route_citation_id     TEXT REFERENCES citations(id),
-  pi1_outcome           TEXT NOT NULL CHECK (pi1_outcome IN
+  -- NULL only for a `heavy` stub, which has no π_1 gate.
+  pi1_outcome           TEXT CHECK (pi1_outcome IS NULL OR pi1_outcome IN
                           ('trivial', 'nontrivial', 'unknown')),
   pi1_method            TEXT,
   pi1_certificate_sha256 TEXT,
@@ -338,7 +291,8 @@ CREATE TABLE homotopy_groups (
   CHECK (status <> 'vanishing_by_theorem'
          OR (rank = 0 AND exponent = 0 AND torsion_key = '')),
   CHECK (status <> 'over_budget'   OR limit_kind IS NOT NULL),
-  CHECK (status <> 'not_computed'  OR reason IS NOT NULL),
+  -- `not_computed` may carry its reason per degree, or the whole-entry route
+  -- reason; both are preserved, so the column is nullable.
   CHECK (status <> 'known_by_theorem' OR origin IS NOT NULL),
   CHECK (computation_id IS NULL OR status = 'computed')
 );
@@ -489,7 +443,8 @@ degree 2; `computed`, `carry`, `model`, `not_computed` and `over_budget` stay
 ### Projection (`scripts/project_cohomology_tables.py`)
 
 1. Read `records/*.homotopy.json` alongside the ring/homology/Steenrod records;
-   index by `record["space"]`.
+   index by `record["space"]`. The two `MANIFEST.tsv` summary columns are not
+   read; the JSON record is authoritative and the manifest is a cross-check.
 2. Join by the same label used for ring/homology. Verify
    `complex.facets_sha256` equals the space's `upstream.complex.facets_sha256`
    (all 198 do). A mismatch is a hard failure, not a fallback.
@@ -539,7 +494,8 @@ adds `load_homotopy`. Before insert, validate:
 - status/group invariant: group present iff status is one of the three; a
   vanishing group is exactly rank 0; an nfg/over_budget/not_computed row has
   NULL rank and torsion; `over_budget` has a `limit`; `not_computed` has a
-  `reason`;
+  reason either on the degree or on the whole-entry route (the four HMT records
+  and the two 4-manifolds state it only on the route);
 - `known_by_theorem` has at least one source; each source record resolves to an
   imported space (or `model`); `source_degree = degree + carry_degree_shift`
   (shifts in this release are `0` and `-1`); the source status is one of the six;
@@ -756,9 +712,9 @@ above.
    into structured `citations` rows (and if so, which locators), or preserve the
    producer's string verbatim as route provenance?
 8. **Pin and release scope.** Is `5c0da405…` the release commit to pin, or will
-   `homotopy-v1.1` move / acquire a tag? Are the six heavy entries and the
-   three non-computable 4-manifold cases expected to stay `not_computed` in
-   1.1, or is a later run planned?
+   `homotopy-v1.1` move / acquire a tag? Are the six `heavy` entries and the six
+   `not_computed` entries expected to stay `not_computed` in 1.1, or is a later
+   run planned?
 
 ## 8. Recommendation
 
