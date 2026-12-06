@@ -68,7 +68,7 @@ is fog pending Gabriel's Lean findings.
 
 | issue | what |
 | --- | --- |
-| #41 | trust layer map; #42–#44 closed, next #45; #48 is unblocked and prepares the corpus, #38 delivers afterwards |
+| #41 | trust layer map; #42–#45 closed, next #46 and #47 in one round; #48 prepares the corpus, #38 delivers afterwards |
 | — | review contract — what "reviewed" means, whether Lean certificates count, who signs — fog in #41, awaiting Gabriel |
 | — | report the corrected odd-primary `P` finding to Gabriel |
 | — | periodic-aware search and a maximum stored degree (roughly 100) — deferred together |
@@ -88,8 +88,9 @@ history. CI now also runs on push to `main`.
 
 ## Next
 
-1. Work through map #41: #42–#44 are closed; next is
-   "Decide how coverage is explained to a sceptical reader" (#45).
+1. Work through map #41: #42–#45 are closed; next are "Decide what 'check us'
+   means for a reader without a checkout" (#46) and "Decide how the page
+   states that no human review is recorded" (#47), in one round.
 2. Tell Gabriel the corrected odd-primary `P` finding, and ask the Lean question —
    does a certificate cover outputs or the algorithm, and roughly when?
 3. After the decisions close, deliver the page through #38 and deploy.
