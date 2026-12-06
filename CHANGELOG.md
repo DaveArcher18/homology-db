@@ -38,3 +38,16 @@
   estimates writes, caps the day, and records what was applied.
 - **Tests**: 35 TypeScript, 32 Python, including the projective rule against the
   six computed records; the smoke test checks eight pages.
+
+## v0.1.2 — 2026-12-06
+
+- **Trust page** at `/trust/`: what the atlas is, then "Why can we trust the
+  results?" — provenance, the difference between computed and derived, what a
+  coverage claim licenses, what is absent, how to check the build, and the fact
+  that no human review is recorded. `/about/` redirects; the nav says Trust.
+- **Per-space provenance line**: computed, derived or catalogue-derived, with the
+  engine or rule, the coverage, and the review status, generated from the corpus.
+- **Per-computation provenance** (ADR 0011 follow-up): every theory and Steenrod
+  record carries engine, algorithm id, model source, citation, date and version
+  where recorded; the importer reads it instead of inferring `FpKernel`. A
+  408-write D1 delta; corpus hash `4a4f3b33…`.

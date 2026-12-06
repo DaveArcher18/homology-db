@@ -20,18 +20,22 @@ CHECKS = {
         "Cohomology ring", "Cup products", "Ring generators", "Z/2",
     ],
     "spaces/real-projective-space-4/index.html": [
-        "Cup products", "Basis classes", "x2³",
+        "Cup products", "Basis classes", "x2³", "no human review recorded",
     ],
     "spaces/real-projective-space-7/index.html": [
         "Derived", "Cup products", "Real projective spaces",
     ],
     "spaces/real-projective-space-infinity/index.html": [
-        "Derived", "repeats with period 2", "Cup products",
+        "Derived", "period 2", "Cup products",
     ],
     "query/index.html": [
         "Find spaces", "Torsion", "Group", "Steenrod", "Characteristic class", "Run query",
     ],
-    "about/index.html": ["Where the numbers come from"],
+    "trust/index.html": [
+        "Why can we trust the results?", "No human review yet",
+        "How to check us", "periodic",
+    ],
+    "about/index.html": ["has moved", "Trust"],
 }
 
 

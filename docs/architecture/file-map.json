@@ -57,8 +57,8 @@
     },
     {
       "path": "app/about/page.tsx",
-      "role": "server",
-      "summary": "Where the numbers come from, in three paragraphs"
+      "role": "client",
+      "summary": "Redirects to the trust page"
     },
     {
       "path": "app/components/math.tsx",
@@ -128,7 +128,7 @@
     {
       "path": "app/spaces/[id]/page.tsx",
       "role": "server",
-      "summary": "Space page: coverage, derived marker and the invariants view"
+      "summary": "Space page: provenance line, coverage and the invariants view"
     },
     {
       "path": "app/spaces/[id]/space-view.tsx",
@@ -156,6 +156,11 @@
       "summary": "Search by name or alias, filter by family"
     },
     {
+      "path": "app/trust/page.tsx",
+      "role": "server",
+      "summary": "The trust page: provenance, derivation, coverage, checks and the review status"
+    },
+    {
       "path": "lib/conditions.ts",
       "role": "shared",
       "summary": "Condition union, URL spelling, text and dedupe for four kinds"
@@ -169,6 +174,11 @@
       "path": "lib/cup-products.ts",
       "role": "shared",
       "summary": "Basis classes and the product square from a theory"
+    },
+    {
+      "path": "lib/derivation.ts",
+      "role": "shared",
+      "summary": "Origin and derivation sentences, shared by the page and space pages"
     },
     {
       "path": "lib/examples.ts",
@@ -268,7 +278,7 @@
     {
       "path": "scripts/smoke_build.py",
       "role": "python",
-      "summary": "Static pages still contain their headings and values"
+      "summary": "Static pages still contain their headings, values and provenance line"
     },
     {
       "path": "scripts/verify_v01.py",
@@ -294,6 +304,11 @@
       "path": "tests/cup-products.test.ts",
       "role": "test",
       "summary": "The square matches the stored products; the cap falls back"
+    },
+    {
+      "path": "tests/derivation.test.ts",
+      "role": "test",
+      "summary": "Origin sentences, derivation kinds and coverage labels"
     },
     {
       "path": "tests/examples.test.ts",

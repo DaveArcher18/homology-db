@@ -19,7 +19,7 @@ Live: <https://homology-db.homology-db.workers.dev>
 | Schema | v0.1, 15 tables and 3 views (`schema/v0.1.sql`); ADR 0008, 0009, 0010 |
 | Corpus | 212 spaces, 1,484 theory records, 13 MB; 14 derived |
 | D1 | 212 spaces, 2,544 computations, 9,088 Steenrod actions, 1,754 characteristic classes, 0 dangling; hash `4a4f3b33…` |
-| Site | static export, 218 pages; live |
+| Site | static export, 219 pages; `/trust/` live |
 | Query | `/api/query`; torsion, group, Steenrod, characteristic class; AND only |
 | Tests | `npm test` (35), `python3 -m unittest` (32), smoke (8 pages) |
 | Write budget | 100,000 rows/day; the projective delta was 12,670 writes; `d1_delta.py` gates |
@@ -42,6 +42,9 @@ deleted.
 - ADR 0010: derived projective spaces and periodic coverage — a marked rule,
   validated against the six computed projective records; a stored window plus a
   period claim, not periodic-aware queries.
+- The trust page states where every value comes from, what is derived, what
+  coverage licenses, how to check the build, and that no human review exists.
+  Space pages carry one generated provenance line; nothing claims review.
 - ADR 0011: the culled layout and the landing — a fresh `v0.1` branch from
   `main` with the final tree as one commit and one PR; the spikes deleted;
   `dist/atlas.html` kept because the corpus records it as `catalogue_source`;
@@ -68,7 +71,6 @@ is fog pending Gabriel's Lean findings.
 
 | issue | what |
 | --- | --- |
-| #41 | trust layer map; decisions closed and #48 done; next is the page delivery (#38) |
 | — | homotopy-v1.1 upstream branch (Gabriel, 2026-12-06): 204 additive π₂–π₁₆ records, 198 matching spaces; plan at `docs/architecture/homotopy-v1.1-schema-plan.md`; eight questions for Gabriel |
 | — | review contract — what "reviewed" means, whether Lean certificates count, who signs — fog in #41, awaiting Gabriel |
 | — | report the corrected odd-primary `P` finding to Gabriel |
@@ -92,8 +94,6 @@ history. CI now also runs on push to `main`.
 1. Work through map #41: #42–#45 are closed; next are "Decide what 'check us'
    means for a reader without a checkout" (#46) and "Decide how the page
    states that no human review is recorded" (#47), in one round.
-2. Tell Gabriel the corrected odd-primary `P` finding, and ask the Lean question —
-   does a certificate cover outputs or the algorithm, and roughly when?
-3. Deliver the page through #38 and deploy.
-4. Send Gabriel the homotopy-v1.1 questions; then decide whether a v0.2 map is the
-   next destination.
+2. Decide whether the homotopy-v1.1 schema plan becomes the next map — it needs
+   Gabriel's answers first, especially coverage beyond 16 and what π₁ is.
+3. #28 stays unscheduled.

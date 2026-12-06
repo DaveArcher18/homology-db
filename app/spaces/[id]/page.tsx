@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { loadSpace, spaceSlugs } from "@/lib/corpus";
+import { NO_REVIEW, coverageLabel, originOf } from "@/lib/derivation";
 import { Math } from "../../components/math";
 import { SpaceView } from "./space-view";
 
@@ -26,6 +27,7 @@ export default async function SpacePage({
   const { id } = await params;
   if (!spaceSlugs().includes(id)) notFound();
   const space = loadSpace(id);
+  const origin = originOf(space);
 
   return (
     <main className="wrap page">
@@ -47,16 +49,14 @@ export default async function SpacePage({
         {space.topological_type ? ` · ${space.topological_type}` : ""}
       </p>
 
-      {coverageText(space.coverage) ? (
-        <p className="small muted">{coverageText(space.coverage)}</p>
-      ) : null}
-
-      {space.catalogue_source.startsWith("derived:") ? (
-        <p className="small derived-note">
-          <strong>Derived.</strong> The invariants on this page are derived from
-          the standard cell structure, not computed by the kernel.
-        </p>
-      ) : null}
+      <p className="small provenance-line">
+        <strong>{origin.label}</strong> — {origin.detail} {" · "}
+        <Link href="/trust/#coverage">{coverageLabel(space)}</Link>
+        {" · "}
+        <Link href="/trust/#review">{NO_REVIEW}</Link>
+        {" · "}
+        <Link href="/trust/#check">How to check</Link>
+      </p>
 
       <h2>Invariants</h2>
       <SpaceView theories={space.theories} steenrod={space.steenrod} />
@@ -90,26 +90,4 @@ export default async function SpacePage({
       </p>
     </main>
   );
-}
-
-function coverageText(
-  coverage: {
-    computed_through_degree?: number;
-    upper_vanishing_starts_at?: number;
-    kind?: string;
-    period?: number;
-    detail?: string;
-  } | null,
-): string | null {
-  if (!coverage) return null;
-  if (coverage.kind === "periodic") {
-    return `Known through degree ${coverage.computed_through_degree}; repeats with period ${coverage.period ?? 2}.`;
-  }
-  if (
-    coverage.computed_through_degree != null &&
-    coverage.upper_vanishing_starts_at != null
-  ) {
-    return `Complete through degree ${coverage.computed_through_degree}; zero above ${coverage.upper_vanishing_starts_at}. A missing row is only zero because this claim says so.`;
-  }
-  return coverage.detail ?? null;
 }

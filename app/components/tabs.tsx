@@ -7,7 +7,7 @@ const TABS = [
   { href: "/", label: "Home", match: (path: string) => path === "/" },
   { href: "/spaces/", label: "Spaces", match: (path: string) => path.startsWith("/spaces") },
   { href: "/query/", label: "Query", match: (path: string) => path.startsWith("/query") },
-  { href: "/about/", label: "About", match: (path: string) => path.startsWith("/about") },
+  { href: "/trust/", label: "Trust", match: (path: string) => path.startsWith("/trust") || path.startsWith("/about") },
 ];
 
 export function Tabs() {

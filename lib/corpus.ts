@@ -11,8 +11,22 @@ export type GroupRow = {
   torsion: string[];
 };
 
+export type Computation = {
+  engine: string;
+  algorithm_id: string;
+  model_source: string | null;
+  citation: string | null;
+  date: string | null;
+  version: string | null;
+  generator?: string;
+  git_commit?: string | null;
+  git_dirty?: boolean | null;
+  tools?: Record<string, string> | null;
+};
+
 export type Theory = {
   provenance?: string;
+  computation?: Computation;
   homology?: { euler_characteristic: number | null; degrees: GroupRow[] };
   cohomology?: {
     complete: boolean | null;
@@ -44,6 +58,7 @@ export type Operation = [
 
 export type SteenrodRecord = {
   status: string;
+  computation?: Computation;
   closed_manifold: boolean | null;
   method_sha256: string | null;
   checks: { pass: number; fail: number; not_applicable: number };
