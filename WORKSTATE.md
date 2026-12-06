@@ -68,7 +68,7 @@ is fog pending Gabriel's Lean findings.
 
 | issue | what |
 | --- | --- |
-| #41 | trust layer map; #42–#45 closed, next #46 and #47 in one round; #48 prepares the corpus, #38 delivers afterwards |
+| #41 | trust layer map; all six decisions closed; #48 prepares the corpus, then #38 delivers the page |
 | — | review contract — what "reviewed" means, whether Lean certificates count, who signs — fog in #41, awaiting Gabriel |
 | — | report the corrected odd-primary `P` finding to Gabriel |
 | — | periodic-aware search and a maximum stored degree (roughly 100) — deferred together |
