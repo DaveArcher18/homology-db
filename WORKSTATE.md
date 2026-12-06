@@ -61,11 +61,9 @@ deleted.
 
 ## Active map
 
-[#41 wayfinder: the trust layer of the v0.1 atlas](https://github.com/DaveArcher18/homology-db/issues/41).
-Destination: a live `/trust` page that explains origin, derivation, coverage and
-how to check the site, and never claims a human review that has not happened.
-Six decision tickets (#42–#47) and the delivery ticket (#38). The review contract
-is fog pending Gabriel's Lean findings.
+None. Map #41 (the trust layer) is delivered and closed: `/trust/` is live.
+The review contract remains fog awaiting Gabriel. The next candidate is the
+homotopy-v1.1 v0.2 schema plan, which needs his answers first.
 
 ## Open work
 
