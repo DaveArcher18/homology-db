@@ -459,9 +459,18 @@ degree 2; `computed`, `carry`, `model`, `not_computed` and `over_budget` stay
      "components": [ { "index": 1, "degrees": { "2": { "...": "..." } } } ],
      "model": { "r": 2, "q": 3, "facets_sha256": "...", "model_degrees": {} },
      "checks": { "label": [] },
-     "provenance": { "...": "..." }
+     "provenance": { "...": "..." },
+     "computation": {
+       "engine": "Teocalli.jl", "algorithm_id": "whitehead-tower/teocalli-0.1.0",
+       "version": "0.1.0", "git_commit": "4e67d5a...", "git_dirty": null,
+       "date": "...", "citation": "teocalli-kenzo", "tools": { "...": "..." }
+     }
    }
    ```
+
+   The `computation` block mirrors the per-computation provenance now carried
+   by `theories[*].computation` and `steenrod[*].computation`; the homotopy
+   loader should read it rather than re-deriving a `computations` row.
 
    Drop `group_text`, `summary.statuses` and `summary.manifest` (derived);
    drop `model.facets` and `model.facets_text` (presentations; keep the hash).

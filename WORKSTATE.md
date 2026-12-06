@@ -18,7 +18,7 @@ Live: <https://homology-db.homology-db.workers.dev>
 | --- | --- |
 | Schema | v0.1, 15 tables and 3 views (`schema/v0.1.sql`); ADR 0008, 0009, 0010 |
 | Corpus | 212 spaces, 1,484 theory records, 13 MB; 14 derived |
-| D1 | 212 spaces, 9,088 Steenrod actions, 1,754 characteristic classes, 0 dangling; hash `6b734bf8…` |
+| D1 | 212 spaces, 2,544 computations, 9,088 Steenrod actions, 1,754 characteristic classes, 0 dangling; hash `4a4f3b33…` |
 | Site | static export, 218 pages; live |
 | Query | `/api/query`; torsion, group, Steenrod, characteristic class; AND only |
 | Tests | `npm test` (35), `python3 -m unittest` (32), smoke (8 pages) |
@@ -68,7 +68,7 @@ is fog pending Gabriel's Lean findings.
 
 | issue | what |
 | --- | --- |
-| #41 | trust layer map; all six decisions closed; #48 prepares the corpus, then #38 delivers the page |
+| #41 | trust layer map; decisions closed and #48 done; next is the page delivery (#38) |
 | — | review contract — what "reviewed" means, whether Lean certificates count, who signs — fog in #41, awaiting Gabriel |
 | — | report the corrected odd-primary `P` finding to Gabriel |
 | — | periodic-aware search and a maximum stored degree (roughly 100) — deferred together |

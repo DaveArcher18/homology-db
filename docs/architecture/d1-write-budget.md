@@ -91,3 +91,17 @@ existing row was rewritten. The SQL is under `.wrangler/d1-delta/`; the ledger i
 
 The ledger is local and gitignored. A failed batch is not recorded and stops the
 run; the next attempt should diff again rather than replay the file.
+
+## The provenance delta, 2026-12-06
+
+Per-computation provenance moved into the corpus (#48). Every theory and every
+Steenrod record now carries a `computation` object — 1,484 and 1,060 — with the
+engine, the algorithm id, the model source, a citation, a date, and a version
+only where one is recorded. The projection writes it; the importer reads it
+instead of inferring `FpKernel` and assigning algorithm ids by rule.
+
+The D1 delta was **408 writes**: 168 computation rows (the 14 derived spaces now
+carry their citation and model source), 70 provenance rows (the derived tool
+blobs lose two null keys), and 2 meta rows. The corpus hash moved to
+`4a4f3b3344cfe2dae2db45176769edd834ac95d878d5e9983748aa855ceb8d8c`;
+`verify_v01.py --remote` reports OK.
