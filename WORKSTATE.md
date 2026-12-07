@@ -61,15 +61,15 @@ deleted.
 
 ## Active map
 
-None. Map #41 (the trust layer) is delivered and closed: `/trust/` is live.
-The review contract remains fog awaiting Gabriel. The next candidate is the
-homotopy-v1.1 v0.2 schema plan, which needs his answers first.
+[#49 wayfinder: homotopy groups in the v0.2 schema](https://github.com/DaveArcher18/homology-db/issues/49).
+Destination: the atlas carries Gabriel's π₂–π₁₆ records with their statuses
+intact, in an additive v0.2 schema, and the v0.1 pages and queries do not change.
+Eight tickets: #50–#57. The review contract and Lean remain fog with Gabriel.
 
 ## Open work
 
 | issue | what |
 | --- | --- |
-| — | homotopy-v1.1 upstream branch (Gabriel, 2026-12-06): 204 additive π₂–π₁₆ records, 198 matching spaces; plan at `docs/architecture/homotopy-v1.1-schema-plan.md`; eight questions for Gabriel |
 | — | review contract — what "reviewed" means, whether Lean certificates count, who signs — fog in #41, awaiting Gabriel |
 | — | report the corrected odd-primary `P` finding to Gabriel |
 | — | periodic-aware search and a maximum stored degree (roughly 100) — deferred together |
@@ -92,6 +92,6 @@ history. CI now also runs on push to `main`.
 1. Work through map #41: #42–#45 are closed; next are "Decide what 'check us'
    means for a reader without a checkout" (#46) and "Decide how the page
    states that no human review is recorded" (#47), in one round.
-2. Decide whether the homotopy-v1.1 schema plan becomes the next map — it needs
-   Gabriel's answers first, especially coverage beyond 16 and what π₁ is.
+2. Send Gabriel the corrected odd-primary numbers, the Lean question, and the
+   coverage-beyond-16 question from the homotopy map.
 3. #28 stays unscheduled.
