@@ -89,8 +89,8 @@ history. CI now also runs on push to `main`.
 
 ## Next
 
-1. Work through map #49: first is "Decide the homotopy status vocabulary" (#50).
-   #52 closed: π₁ is gate-only in the source, so #53 starts from that.
+1. Work through map #49: #52 and #53 are closed; #50, "Decide the homotopy
+   status vocabulary", is claimed and its first round is with the user.
 2. Send Gabriel the corrected odd-primary numbers, the Lean question, and the
    coverage-beyond-16 question from the homotopy map.
 3. #28 stays unscheduled.
