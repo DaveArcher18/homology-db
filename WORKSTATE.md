@@ -89,9 +89,8 @@ history. CI now also runs on push to `main`.
 
 ## Next
 
-1. Work through map #41: #42–#45 are closed; next are "Decide what 'check us'
-   means for a reader without a checkout" (#46) and "Decide how the page
-   states that no human review is recorded" (#47), in one round.
+1. Work through map #49: first is "Decide the homotopy status vocabulary" (#50).
+   #52 closed: π₁ is gate-only in the source, so #53 starts from that.
 2. Send Gabriel the corrected odd-primary numbers, the Lean question, and the
    coverage-beyond-16 question from the homotopy map.
 3. #28 stays unscheduled.
