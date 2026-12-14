@@ -143,7 +143,15 @@ export function HomotopySection({
                       sources.map((source, index) => (
                         <span key={source.name}>
                           {index > 0 ? " and " : null}
-                          <Math tex={source.name_tex} plain={source.name} />
+                          {source.name.startsWith("Sphere ")
+                            ? "Sphere "
+                            : source.name.startsWith("Product ")
+                              ? "Product "
+                              : null}
+                          <Math
+                            tex={source.name_tex}
+                            plain={source.name.replace(/^(?:Sphere|Product)\s+/, "")}
+                          />
                         </span>
                       ))
                     ) : (

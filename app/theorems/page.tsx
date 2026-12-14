@@ -1,10 +1,11 @@
 import Link from "next/link";
+import { Math } from "../components/math";
 import { loadSpace, manifest, spaceSlugs } from "@/lib/corpus";
 import type { TheoremRef } from "@/lib/homotopy";
 
 export const metadata = { title: "Theorems · Homology Atlas" };
 
-type Entry = { slug: string; name: string };
+type Entry = { slug: string; name: string; name_tex: string | null };
 
 export default function TheoremsPage() {
   const theorems = manifest().theorems ?? [];
@@ -19,11 +20,11 @@ export default function TheoremsPage() {
     for (const id of route?.supporting_theorem_ids ?? []) ids.add(id);
     for (const id of ids) {
       const entry = usage.get(id) ?? [];
-      entry.push({ slug, name: space.name });
+      entry.push({ slug, name: space.name, name_tex: space.name_tex });
       usage.set(id, entry);
     }
     if (space.catalogue_source === "derived:projective") {
-      derived.push({ slug, name: space.name });
+      derived.push({ slug, name: space.name, name_tex: space.name_tex });
     }
   }
 
@@ -70,7 +71,9 @@ export default function TheoremsPage() {
               {spaces.slice(0, 6).map((space, index) => (
                 <span key={space.slug}>
                   {index > 0 ? ", " : null}
-                  <Link href={`/spaces/${space.slug}/`}>{space.name}</Link>
+                  <Link href={`/spaces/${space.slug}/`}>
+                    <Math tex={space.name_tex} plain={space.name} />
+                  </Link>
                 </span>
               ))}
               {spaces.length > 6 ? `, and ${spaces.length - 6} more` : null}
