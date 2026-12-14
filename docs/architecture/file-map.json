@@ -126,6 +126,11 @@
       "summary": "Basis \u00d7 basis cup-product square with degree labels"
     },
     {
+      "path": "app/spaces/[id]/homotopy-section.tsx",
+      "role": "server",
+      "summary": "Homotopy first: pi1, theorem claims and the per-component status table"
+    },
+    {
       "path": "app/spaces/[id]/page.tsx",
       "role": "server",
       "summary": "Space page: provenance line, coverage and the invariants view"
@@ -154,6 +159,11 @@
       "path": "app/spaces/spaces-index.tsx",
       "role": "client",
       "summary": "Search by name or alias, filter by family"
+    },
+    {
+      "path": "app/theorems/page.tsx",
+      "role": "server",
+      "summary": "The theorems the records cite, with statement, source and users"
     },
     {
       "path": "app/trust/page.tsx",
@@ -189,6 +199,11 @@
       "path": "lib/format.ts",
       "role": "shared",
       "summary": "groupText and imageText, the only group formatting"
+    },
+    {
+      "path": "lib/homotopy.ts",
+      "role": "shared",
+      "summary": "Homotopy types, theorem keys and status text"
     },
     {
       "path": "lib/labels.ts",

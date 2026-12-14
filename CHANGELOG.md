@@ -65,3 +65,9 @@
   `28d46ca4…`; `verify_v01.py --remote` OK.
 - **Still to come**: the homotopy section on space pages, the fifth query kind,
   the `/theorems/` page, and the transcribed π₁ groups.
+
+- **Homotopy page**: homotopy is the first invariant — π₁, theorem claims, and a
+  per-component table of degree, status and group. “Not computed” and “not
+  finitely generated” are never zero; statuses link to `/theorems/`.
+- **Theorems page**: every theorem the records cite, with its statement,
+  citation and the spaces it governs.

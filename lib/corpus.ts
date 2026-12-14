@@ -1,4 +1,5 @@
 import { readFileSync, readdirSync } from "node:fs";
+import type { Homotopy } from "./homotopy";
 import { join } from "node:path";
 
 /** The corpus is the display source. D1 is only consulted for structured queries. */
@@ -124,6 +125,7 @@ export type Space = {
   }[];
   theories: Record<string, Theory>;
   steenrod: Record<string, SteenrodRecord>;
+  homotopy?: Homotopy;
 };
 
 export type Family = { id: string; label: string; count: number };

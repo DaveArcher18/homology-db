@@ -22,6 +22,10 @@ CHECKS = {
     "spaces/real-projective-space-4/index.html": [
         "Cup products", "Basis classes", "x2³", "no human review recorded",
     ],
+    "spaces/complex-projective-space-2/index.html": [
+        "Homotopy groups", "π₁ = 1", "known by theorem",
+    ],
+    "theorems/index.html": ["Theorems the atlas cites", "Hatcher"],
     "spaces/real-projective-space-7/index.html": [
         "Derived", "Cup products", "Real projective spaces",
     ],

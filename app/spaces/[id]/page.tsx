@@ -4,6 +4,7 @@ import { loadSpace, spaceSlugs } from "@/lib/corpus";
 import { NO_REVIEW, coverageLabel, originOf } from "@/lib/derivation";
 import { Math } from "../../components/math";
 import { SpaceView } from "./space-view";
+import { HomotopySection } from "./homotopy-section";
 
 export async function generateMetadata({
   params,
@@ -57,6 +58,10 @@ export default async function SpacePage({
         {" · "}
         <Link href="/trust/#check">How to check</Link>
       </p>
+
+      {space.homotopy ? (
+        <HomotopySection homotopy={space.homotopy} />
+      ) : null}
 
       <h2>Invariants</h2>
       <SpaceView theories={space.theories} steenrod={space.steenrod} />
