@@ -78,3 +78,8 @@
   Everything else stays gate-only, never zero.
 - **Query**: the `h` condition now takes rank and torsion orders for degrees ≥ 2,
   mirroring the homology picker, and a named-group dropdown for π₁.
+
+- **Space-page clarity**: the trust line and the cohomology provenance line are
+  separate; coverage is scoped to homology/cohomology under “Invariants”.
+  Homotopy degrees are subscripted (π₉); carried values name their source
+  (Sphere S⁵) and the theorem expands with its statement and citation.

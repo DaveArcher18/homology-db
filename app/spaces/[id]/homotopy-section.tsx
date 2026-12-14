@@ -1,37 +1,60 @@
 import Link from "next/link";
 import type { Homotopy, HomotopyDegree } from "@/lib/homotopy";
-import { claimsOf, groupOf, pi1Text, statusText } from "@/lib/homotopy";
+import {
+  claimsOf,
+  groupOf,
+  pi1Text,
+  piLabel,
+  statusText,
+  theoremOf,
+} from "@/lib/homotopy";
 
-function statusCell(entry: HomotopyDegree) {
-  return statusText(entry.status);
+const THEOREM_STATUSES = new Set([
+  "known_by_theorem",
+  "vanishing_by_theorem",
+  "not_finitely_generated",
+]);
+
+function statusCell(entry: HomotopyDegree, statement: string | null) {
+  const text = statusText(entry.status);
+  if (!statement || !THEOREM_STATUSES.has(entry.status)) return text;
+  return <span title={statement}>{text}</span>;
 }
 
-function claimSentence(
-  label: string,
-  from: number,
-  to: number | null,
-  key: string | null,
-  name: string,
-) {
-  const range =
-    to === null ? `for all k ≥ ${from}` : to === from ? `at k = ${from}` : `for ${from} ≤ k ≤ ${to}`;
-  const by = key ? <>by {name}</> : "by the recorded theorem";
-  if (label === "Isomorphic to") {
-    return (
-      <>
-        <strong>Carried values</strong> {range} from another record.
-      </>
-    );
+type Source = { name: string; min: number; max: number };
+
+function sourceSummary(homotopy: Homotopy): Source | null {
+  const found = new Map<string, Source>();
+  for (const component of homotopy.components) {
+    for (const entry of Object.values(component.degrees)) {
+      for (const row of entry.source_rows ?? []) {
+        const name = row.name ?? row.space_id;
+        const current = found.get(name);
+        if (current) {
+          current.min = Math.min(current.min, row.degree);
+          current.max = Math.max(current.max, row.degree);
+        } else {
+          found.set(name, { name, min: row.degree, max: row.degree });
+        }
+      }
+    }
   }
-  return (
-    <>
-      <strong>{label}</strong> {range} {by}.
-    </>
+  const sources = [...found.values()].sort(
+    (a, b) => b.max - b.min - (a.max - a.min),
   );
+  return sources[0] ?? null;
+}
+
+function range(from: number, to: number | null): string {
+  if (to === null) return `for all k ≥ ${from}`;
+  if (to === from) return `at k = ${from}`;
+  return `for ${from} ≤ k ≤ ${to}`;
 }
 
 export function HomotopySection({ homotopy }: { homotopy: Homotopy }) {
+  const theorem = theoremOf(homotopy.route);
   const claims = claimsOf(homotopy.route);
+  const source = sourceSummary(homotopy);
 
   return (
     <section id="homotopy">
@@ -40,7 +63,10 @@ export function HomotopySection({ homotopy }: { homotopy: Homotopy }) {
       {homotopy.pi1 ? (
         <p className="small">
           {pi1Text(homotopy.pi1)}{" "}
-          <span className="muted">
+          <span
+            className="muted"
+            title={homotopy.pi1.group?.citation ?? undefined}
+          >
             {homotopy.pi1.group
               ? "· transcribed from a cited source"
               : "· gate outcome and abelianization only; no π₁ group is stored"}
@@ -52,16 +78,36 @@ export function HomotopySection({ homotopy }: { homotopy: Homotopy }) {
         <ul className="small homotopy-claims">
           {claims.map((claim) => (
             <li key={`${claim.label}-${claim.from}-${claim.to ?? "open"}`}>
-              {claimSentence(
-                claim.label,
-                claim.from,
-                claim.to,
-                claim.theorem?.key ?? null,
-                claim.theorem?.name ?? "the theorem",
+              {claim.label === "Isomorphic to" ? (
+                <>
+                  <strong>Carried values</strong> {range(claim.from, claim.to)}{" "}
+                  from {source ? source.name : "another record"} by the theorem
+                  below.
+                </>
+              ) : (
+                <>
+                  <strong>{claim.label}</strong> {range(claim.from, claim.to)} by
+                  the theorem below.
+                </>
               )}
             </li>
           ))}
         </ul>
+      ) : null}
+
+      {theorem ? (
+        <details className="small theorem-note">
+          <summary>
+            The theorem:{" "}
+            {theorem.citation
+              ? theorem.citation.split(",").slice(-1)[0].trim()
+              : "statement and source"}
+          </summary>
+          <p>{theorem.statement}</p>
+          {theorem.citation ? (
+            <p className="muted">{theorem.citation}</p>
+          ) : null}
+        </details>
       ) : null}
 
       {homotopy.components.map((component) => (
@@ -84,8 +130,13 @@ export function HomotopySection({ homotopy }: { homotopy: Homotopy }) {
                   const entry = component.degrees[degree];
                   return (
                     <tr key={degree}>
-                      <td className="mono">π{degree}</td>
-                      <td>{statusCell(entry)}</td>
+                      <td className="mono">{piLabel(degree)}</td>
+                      <td>
+                        {statusCell(
+                          entry,
+                          theorem?.statement ?? null,
+                        )}
+                      </td>
                       <td className="mono">{groupOf(entry) ?? "—"}</td>
                     </tr>
                   );

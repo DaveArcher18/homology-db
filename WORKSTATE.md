@@ -89,8 +89,8 @@ history. CI now also runs on push to `main`.
 
 ## Next
 
-1. #57's build is complete: schema, import, D1, homotopy page, query and the π₁
-   layer. Remaining polish is #59 (curated theorems) and #60 (display and copy).
+1. #57's build and #60's display/copy fixes are complete. Next is #59, the
+   curated theorem registry, then the map can close.
 2. Send Gabriel the corrected odd-primary numbers, the Lean question, and the
    coverage-beyond-16 question from the homotopy map.
 3. #28 stays unscheduled.

@@ -39,6 +39,7 @@
         "component_index": 1,
         "degree": 10,
         "degree_shift": 0,
+        "name": "Sphere S^3",
         "space_id": "sphere:3"
        }
       ],
@@ -58,6 +59,7 @@
         "component_index": 1,
         "degree": 11,
         "degree_shift": 0,
+        "name": "Sphere S^3",
         "space_id": "sphere:3"
        }
       ],
@@ -77,6 +79,7 @@
         "component_index": 1,
         "degree": 12,
         "degree_shift": 0,
+        "name": "Sphere S^3",
         "space_id": "sphere:3"
        }
       ],
@@ -96,6 +99,7 @@
         "component_index": 1,
         "degree": 13,
         "degree_shift": 0,
+        "name": "Sphere S^3",
         "space_id": "sphere:3"
        }
       ],
@@ -115,6 +119,7 @@
         "component_index": 1,
         "degree": 14,
         "degree_shift": 0,
+        "name": "Sphere S^3",
         "space_id": "sphere:3"
        }
       ],
@@ -134,6 +139,7 @@
         "component_index": 1,
         "degree": 15,
         "degree_shift": 0,
+        "name": "Sphere S^3",
         "space_id": "sphere:3"
        }
       ],
@@ -153,6 +159,7 @@
         "component_index": 1,
         "degree": 16,
         "degree_shift": 0,
+        "name": "Sphere S^3",
         "space_id": "sphere:3"
        }
       ],
@@ -181,6 +188,7 @@
         "component_index": 1,
         "degree": 2,
         "degree_shift": 0,
+        "name": "Sphere S^3",
         "space_id": "sphere:3"
        }
       ],
@@ -209,6 +217,7 @@
         "component_index": 1,
         "degree": 3,
         "degree_shift": 0,
+        "name": "Sphere S^3",
         "space_id": "sphere:3"
        }
       ],
@@ -239,6 +248,7 @@
         "component_index": 1,
         "degree": 4,
         "degree_shift": 0,
+        "name": "Sphere S^3",
         "space_id": "sphere:3"
        }
       ],
@@ -269,6 +279,7 @@
         "component_index": 1,
         "degree": 5,
         "degree_shift": 0,
+        "name": "Sphere S^3",
         "space_id": "sphere:3"
        }
       ],
@@ -299,6 +310,7 @@
         "component_index": 1,
         "degree": 6,
         "degree_shift": 0,
+        "name": "Sphere S^3",
         "space_id": "sphere:3"
        }
       ],
@@ -329,6 +341,7 @@
         "component_index": 1,
         "degree": 7,
         "degree_shift": 0,
+        "name": "Sphere S^3",
         "space_id": "sphere:3"
        }
       ],
@@ -349,6 +362,7 @@
         "component_index": 1,
         "degree": 8,
         "degree_shift": 0,
+        "name": "Sphere S^3",
         "space_id": "sphere:3"
        }
       ],
@@ -368,6 +382,7 @@
         "component_index": 1,
         "degree": 9,
         "degree_shift": 0,
+        "name": "Sphere S^3",
         "space_id": "sphere:3"
        }
       ],

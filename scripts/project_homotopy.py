@@ -33,13 +33,14 @@ def _slug_nodes(spaces_directory: Path) -> dict[str, Path]:
 
 
 def _stem_map(records: list[dict[str, Any]], nodes: dict[str, Path],
-              slugs: dict[str, Path]) -> dict[str, str]:
-    stems: dict[str, str] = {}
+              slugs: dict[str, Path]) -> dict[str, dict[str, str]]:
+    stems: dict[str, dict[str, str]] = {}
     for record in records:
         label = record.get("space")
         path = nodes.get(label) or slugs.get(ALIASES.get(label, ""))
         if path:
-            stems[record["stem"]] = json.loads(path.read_text())["id"]
+            document = json.loads(path.read_text())
+            stems[record["stem"]] = {"id": document["id"], "name": document["name"]}
     return stems
 
 
@@ -51,12 +52,13 @@ def _source_rows(entry: dict[str, Any], stems: dict[str, str]) -> list[dict[str,
     rows: list[dict[str, Any]] = []
     for source in entry.get("sources") or []:
         name = source.get("source_record") or source.get("record") or ""
-        space_id = stems.get(_record_stem(name))
+        space = stems.get(_record_stem(name))
         degree = source.get("source_degree")
-        if space_id and degree is not None:
+        if space and degree is not None:
             rows.append(
                 {
-                    "space_id": space_id,
+                    "space_id": space["id"],
+                    "name": space["name"],
                     "component_index": 1,
                     "degree": int(degree),
                     "degree_shift": int(source.get("degree_shift") or 0),
@@ -64,12 +66,13 @@ def _source_rows(entry: dict[str, Any], stems: dict[str, str]) -> list[dict[str,
             )
     for origin in entry.get("origin") or []:
         name = origin.get("record") or ""
-        space_id = stems.get(_record_stem(name))
+        space = stems.get(_record_stem(name))
         degree = origin.get("degree")
-        if space_id and degree is not None:
+        if space and degree is not None:
             rows.append(
                 {
-                    "space_id": space_id,
+                    "space_id": space["id"],
+                    "name": space["name"],
                     "component_index": 1,
                     "degree": int(degree),
                     "degree_shift": 0,

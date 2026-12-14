@@ -8,6 +8,7 @@ export type HomotopyDegree = {
   limit?: string;
   source_rows?: {
     space_id: string;
+    name?: string;
     component_index: number;
     degree: number;
     degree_shift: number;
@@ -137,6 +138,12 @@ const STATUS_TEXT: Record<string, string> = {
 
 export function statusText(status: string): string {
   return STATUS_TEXT[status] ?? status.replaceAll("_", " ");
+}
+
+const SUBSCRIPT = ["₀", "₁", "₂", "₃", "₄", "₅", "₆", "₇", "₈", "₉"];
+
+export function piLabel(degree: number | string): string {
+  return `π${String(degree).replace(/\d/g, (digit) => SUBSCRIPT[Number(digit)] ?? digit)}`;
 }
 
 export function groupOf(entry: HomotopyDegree): string | null {

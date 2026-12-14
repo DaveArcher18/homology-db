@@ -51,9 +51,6 @@ export default async function SpacePage({
       </p>
 
       <p className="small provenance-line">
-        <strong>{origin.label}</strong> — {origin.detail} {" · "}
-        <Link href="/trust/#coverage">{coverageLabel(space)}</Link>
-        {" · "}
         <Link href="/trust/#review">{NO_REVIEW}</Link>
         {" · "}
         <Link href="/trust/#check">How to check</Link>
@@ -64,6 +61,10 @@ export default async function SpacePage({
       ) : null}
 
       <h2>Invariants</h2>
+      <p className="small muted invariants-note">
+        <strong>{origin.label}</strong> — {origin.detail} {" · "}
+        <Link href="/trust/#coverage">Coverage: {coverageLabel(space)}</Link>
+      </p>
       <SpaceView theories={space.theories} steenrod={space.steenrod} />
 
       {space.citations.length > 0 ? (
