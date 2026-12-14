@@ -59,12 +59,14 @@ deleted.
 - D1 receives deltas only; `scripts/d1_delta.py` estimates writes and refuses to
   exceed the daily cap.
 
-## Active map
+## Maps
 
-[#49 wayfinder: homotopy groups in the v0.2 schema](https://github.com/DaveArcher18/homology-db/issues/49).
-Destination: the atlas carries Gabriel's π₂–π₁₆ records with their statuses
-intact, in an additive v0.2 schema, and the v0.1 pages and queries do not change.
-Eight tickets: #50–#57. The review contract and Lean remain fog with Gabriel.
+Map [#49](https://github.com/DaveArcher18/homology-db/issues/49) — homotopy
+groups in the v0.2 schema — is **closed** (2026-12-14). All eleven tickets
+#50–#60 resolved: the additive schema, one importer, the `/2` corpus, ledgered
+D1 deltas, homotopy-first space pages, the `h` query condition, the transcribed
+π₁ layer, and the curated theorem registry under ADR 0012. The v0.1 pages and
+queries did not change. The review contract and Lean remain fog with Gabriel.
 
 ## Open work
 
@@ -90,8 +92,8 @@ history. CI now also runs on push to `main`.
 
 ## Next
 
-1. #49's destination is met: schema, import, D1, homotopy page, query, π₁ layer,
-   curated theorems, and the display/copy fixes. #57, #59 and #60 close with it.
+1. No active map. Map #49 closed on 2026-12-14; ADR 0012 records the theorem
+   registry and the delete-ordering fix in the D1 delta guard.
 2. Send Gabriel the corrected odd-primary numbers, the Lean question, and the
    coverage-beyond-16 question from the homotopy map.
 3. #28 stays unscheduled.
