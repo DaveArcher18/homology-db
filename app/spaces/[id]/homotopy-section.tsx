@@ -16,10 +16,16 @@ function claimSentence(
   const range =
     to === null ? `for all k ≥ ${from}` : to === from ? `at k = ${from}` : `for ${from} ≤ k ≤ ${to}`;
   const by = key ? <>by {name}</> : "by the recorded theorem";
+  if (label === "Isomorphic to") {
+    return (
+      <>
+        <strong>Carried values</strong> {range} from another record.
+      </>
+    );
+  }
   return (
     <>
-      <strong>{label === "Isomorphic to" ? "Carried values" : label}</strong>{" "}
-      {range} {by}.
+      <strong>{label}</strong> {range} {by}.
     </>
   );
 }
