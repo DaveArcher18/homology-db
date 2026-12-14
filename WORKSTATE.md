@@ -89,8 +89,9 @@ history. CI now also runs on push to `main`.
 
 ## Next
 
-1. Work through map #49: #50–#52 are closed; #53 is superseded by #58, which
-   gates delivery. Next in map order is #54, the catalogue edge.
+1. Work through map #49: #50–#52 and #54 are closed; #53 is superseded by #58,
+   which gates delivery. Next in map order is #55, the corpus bump and D1
+   migration.
 2. Send Gabriel the corrected odd-primary numbers, the Lean question, and the
    coverage-beyond-16 question from the homotopy map.
 3. #28 stays unscheduled.
