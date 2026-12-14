@@ -45,6 +45,14 @@
      "10": {
       "limit": "memory",
       "reason": "carried over from \u03c0_10 of S^5, which is over_budget: the resident size of the run reached 18.2 GiB, above the cap of 18.0 GiB",
+      "source_rows": [
+       {
+        "component_index": 1,
+        "degree": 10,
+        "degree_shift": 0,
+        "space_id": "sphere:5"
+       }
+      ],
       "sources": [
        {
         "source_degree": 10,
@@ -56,6 +64,14 @@
      },
      "11": {
       "reason": "carried over from \u03c0_11 of S^5, which is not_computed: not reached: degree 10 is over budget",
+      "source_rows": [
+       {
+        "component_index": 1,
+        "degree": 11,
+        "degree_shift": 0,
+        "space_id": "sphere:5"
+       }
+      ],
       "sources": [
        {
         "source_degree": 11,
@@ -67,6 +83,14 @@
      },
      "12": {
       "reason": "carried over from \u03c0_12 of S^5, which is not_computed: not reached: degree 10 is over budget",
+      "source_rows": [
+       {
+        "component_index": 1,
+        "degree": 12,
+        "degree_shift": 0,
+        "space_id": "sphere:5"
+       }
+      ],
       "sources": [
        {
         "source_degree": 12,
@@ -78,6 +102,14 @@
      },
      "13": {
       "reason": "carried over from \u03c0_13 of S^5, which is not_computed: not reached: degree 10 is over budget",
+      "source_rows": [
+       {
+        "component_index": 1,
+        "degree": 13,
+        "degree_shift": 0,
+        "space_id": "sphere:5"
+       }
+      ],
       "sources": [
        {
         "source_degree": 13,
@@ -89,6 +121,14 @@
      },
      "14": {
       "reason": "carried over from \u03c0_14 of S^5, which is not_computed: not reached: degree 10 is over budget",
+      "source_rows": [
+       {
+        "component_index": 1,
+        "degree": 14,
+        "degree_shift": 0,
+        "space_id": "sphere:5"
+       }
+      ],
       "sources": [
        {
         "source_degree": 14,
@@ -100,6 +140,14 @@
      },
      "15": {
       "reason": "carried over from \u03c0_15 of S^5, which is not_computed: not reached: degree 10 is over budget",
+      "source_rows": [
+       {
+        "component_index": 1,
+        "degree": 15,
+        "degree_shift": 0,
+        "space_id": "sphere:5"
+       }
+      ],
       "sources": [
        {
         "source_degree": 15,
@@ -111,6 +159,14 @@
      },
      "16": {
       "reason": "carried over from \u03c0_16 of S^5, which is not_computed: not reached: degree 10 is over budget",
+      "source_rows": [
+       {
+        "component_index": 1,
+        "degree": 16,
+        "degree_shift": 0,
+        "space_id": "sphere:5"
+       }
+      ],
       "sources": [
        {
         "source_degree": 16,
@@ -129,6 +185,14 @@
        {
         "degree": 2,
         "record": "S_5_954b3156.homotopy.json"
+       }
+      ],
+      "source_rows": [
+       {
+        "component_index": 1,
+        "degree": 2,
+        "degree_shift": 0,
+        "space_id": "sphere:5"
        }
       ],
       "sources": [
@@ -151,6 +215,14 @@
         "record": "S_5_954b3156.homotopy.json"
        }
       ],
+      "source_rows": [
+       {
+        "component_index": 1,
+        "degree": 3,
+        "degree_shift": 0,
+        "space_id": "sphere:5"
+       }
+      ],
       "sources": [
        {
         "source_degree": 3,
@@ -171,6 +243,14 @@
         "record": "S_5_954b3156.homotopy.json"
        }
       ],
+      "source_rows": [
+       {
+        "component_index": 1,
+        "degree": 4,
+        "degree_shift": 0,
+        "space_id": "sphere:5"
+       }
+      ],
       "sources": [
        {
         "source_degree": 4,
@@ -189,6 +269,14 @@
        {
         "degree": 5,
         "record": "S_5_954b3156.homotopy.json"
+       }
+      ],
+      "source_rows": [
+       {
+        "component_index": 1,
+        "degree": 5,
+        "degree_shift": 0,
+        "space_id": "sphere:5"
        }
       ],
       "sources": [
@@ -213,6 +301,14 @@
         "record": "S_5_954b3156.homotopy.json"
        }
       ],
+      "source_rows": [
+       {
+        "component_index": 1,
+        "degree": 6,
+        "degree_shift": 0,
+        "space_id": "sphere:5"
+       }
+      ],
       "sources": [
        {
         "source_degree": 6,
@@ -233,6 +329,14 @@
        {
         "degree": 7,
         "record": "S_5_954b3156.homotopy.json"
+       }
+      ],
+      "source_rows": [
+       {
+        "component_index": 1,
+        "degree": 7,
+        "degree_shift": 0,
+        "space_id": "sphere:5"
        }
       ],
       "sources": [
@@ -257,6 +361,14 @@
         "record": "S_5_954b3156.homotopy.json"
        }
       ],
+      "source_rows": [
+       {
+        "component_index": 1,
+        "degree": 8,
+        "degree_shift": 0,
+        "space_id": "sphere:5"
+       }
+      ],
       "sources": [
        {
         "source_degree": 8,
@@ -277,6 +389,14 @@
        {
         "degree": 9,
         "record": "S_5_954b3156.homotopy.json"
+       }
+      ],
+      "source_rows": [
+       {
+        "component_index": 1,
+        "degree": 9,
+        "degree_shift": 0,
+        "space_id": "sphere:5"
        }
       ],
       "sources": [

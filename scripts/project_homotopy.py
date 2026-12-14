@@ -43,11 +43,15 @@ def _stem_map(records: list[dict[str, Any]], nodes: dict[str, Path],
     return stems
 
 
+def _record_stem(name: str) -> str:
+    return Path(name).name.removesuffix(".homotopy.json")
+
+
 def _source_rows(entry: dict[str, Any], stems: dict[str, str]) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     for source in entry.get("sources") or []:
         name = source.get("source_record") or source.get("record") or ""
-        space_id = stems.get(Path(name).stem)
+        space_id = stems.get(_record_stem(name))
         degree = source.get("source_degree")
         if space_id and degree is not None:
             rows.append(
@@ -60,7 +64,7 @@ def _source_rows(entry: dict[str, Any], stems: dict[str, str]) -> list[dict[str,
             )
     for origin in entry.get("origin") or []:
         name = origin.get("record") or ""
-        space_id = stems.get(Path(name).stem)
+        space_id = stems.get(_record_stem(name))
         degree = origin.get("degree")
         if space_id and degree is not None:
             rows.append(

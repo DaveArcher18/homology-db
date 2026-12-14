@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from pathlib import Path
 from typing import Any
 
 VALUE_STATUSES = {"computed", "known_by_theorem", "vanishing_by_theorem"}
@@ -93,14 +94,6 @@ def load_homotopy(connection, document: dict[str, Any], stats) -> None:
                 (space_id, index, int(degree), *_degree_row(entry)),
             )
             stats["homotopy_degrees"] += 1
-            for source in entry.get("source_rows") or []:
-                connection.execute(
-                    "INSERT OR IGNORE INTO homotopy_degree_sources VALUES (?, ?, ?, ?, ?, ?, ?)",
-                    (space_id, index, int(degree), source["space_id"],
-                     int(source["component_index"]), int(source["degree"]),
-                     int(source["degree_shift"])),
-                )
-                stats["homotopy_sources"] += 1
         if claim and theorem_id:
             label, start, end = claim
             connection.execute(
@@ -133,3 +126,25 @@ def load_homotopy(connection, document: dict[str, Any], stats) -> None:
              json.dumps(model.get("model_degrees")) if model.get("model_degrees") is not None else None),
         )
         stats["homotopy_models"] += 1
+
+
+def load_homotopy_sources(connection, corpus: Path, stats) -> None:
+    """Second pass: every source space now exists, so the FKs can hold."""
+    for path in sorted((corpus / "spaces").glob("*.json")):
+        document = json.loads(path.read_text())
+        block = document.get("homotopy")
+        if not block:
+            continue
+        space_id = document["id"]
+        for component in block.get("components") or []:
+            index = int(component.get("index") or 1)
+            for degree, entry in (component.get("degrees") or {}).items():
+                for source in entry.get("source_rows") or []:
+                    connection.execute(
+                        "INSERT OR IGNORE INTO homotopy_degree_sources "
+                        "VALUES (?, ?, ?, ?, ?, ?, ?)",
+                        (space_id, index, int(degree), source["space_id"],
+                         int(source["component_index"]), int(source["degree"]),
+                         int(source["degree_shift"])),
+                    )
+                    stats["homotopy_sources"] += 1

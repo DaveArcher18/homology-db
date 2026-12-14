@@ -56,6 +56,14 @@
     "degrees": {
      "10": {
       "reason": "carried over from \u03c0_10 of S^3xS^2, which is not_computed: not reached: degree 7 is over budget",
+      "source_rows": [
+       {
+        "component_index": 1,
+        "degree": 10,
+        "degree_shift": 0,
+        "space_id": "five_manifold:s3xs2"
+       }
+      ],
       "sources": [
        {
         "source_degree": 10,
@@ -67,6 +75,14 @@
      },
      "11": {
       "reason": "carried over from \u03c0_11 of S^3xS^2, which is not_computed: not reached: degree 7 is over budget",
+      "source_rows": [
+       {
+        "component_index": 1,
+        "degree": 11,
+        "degree_shift": 0,
+        "space_id": "five_manifold:s3xs2"
+       }
+      ],
       "sources": [
        {
         "source_degree": 11,
@@ -78,6 +94,14 @@
      },
      "12": {
       "reason": "carried over from \u03c0_12 of S^3xS^2, which is not_computed: not reached: degree 7 is over budget",
+      "source_rows": [
+       {
+        "component_index": 1,
+        "degree": 12,
+        "degree_shift": 0,
+        "space_id": "five_manifold:s3xs2"
+       }
+      ],
       "sources": [
        {
         "source_degree": 12,
@@ -89,6 +113,14 @@
      },
      "13": {
       "reason": "carried over from \u03c0_13 of S^3xS^2, which is not_computed: not reached: degree 7 is over budget",
+      "source_rows": [
+       {
+        "component_index": 1,
+        "degree": 13,
+        "degree_shift": 0,
+        "space_id": "five_manifold:s3xs2"
+       }
+      ],
       "sources": [
        {
         "source_degree": 13,
@@ -100,6 +132,14 @@
      },
      "14": {
       "reason": "carried over from \u03c0_14 of S^3xS^2, which is not_computed: not reached: degree 7 is over budget",
+      "source_rows": [
+       {
+        "component_index": 1,
+        "degree": 14,
+        "degree_shift": 0,
+        "space_id": "five_manifold:s3xs2"
+       }
+      ],
       "sources": [
        {
         "source_degree": 14,
@@ -111,6 +151,14 @@
      },
      "15": {
       "reason": "carried over from \u03c0_15 of S^3xS^2, which is not_computed: not reached: degree 7 is over budget",
+      "source_rows": [
+       {
+        "component_index": 1,
+        "degree": 15,
+        "degree_shift": 0,
+        "space_id": "five_manifold:s3xs2"
+       }
+      ],
       "sources": [
        {
         "source_degree": 15,
@@ -122,6 +170,14 @@
      },
      "16": {
       "reason": "carried over from \u03c0_16 of S^3xS^2, which is not_computed: not reached: degree 7 is over budget",
+      "source_rows": [
+       {
+        "component_index": 1,
+        "degree": 16,
+        "degree_shift": 0,
+        "space_id": "five_manifold:s3xs2"
+       }
+      ],
       "sources": [
        {
         "source_degree": 16,
@@ -142,6 +198,14 @@
         "record": "S_3xS_2_4ae40a43.homotopy.json"
        }
       ],
+      "source_rows": [
+       {
+        "component_index": 1,
+        "degree": 2,
+        "degree_shift": 0,
+        "space_id": "five_manifold:s3xs2"
+       }
+      ],
       "sources": [
        {
         "source_degree": 2,
@@ -160,6 +224,14 @@
        {
         "degree": 3,
         "record": "S_3xS_2_4ae40a43.homotopy.json"
+       }
+      ],
+      "source_rows": [
+       {
+        "component_index": 1,
+        "degree": 3,
+        "degree_shift": 0,
+        "space_id": "five_manifold:s3xs2"
        }
       ],
       "sources": [
@@ -185,6 +257,14 @@
         "record": "S_3xS_2_4ae40a43.homotopy.json"
        }
       ],
+      "source_rows": [
+       {
+        "component_index": 1,
+        "degree": 4,
+        "degree_shift": 0,
+        "space_id": "five_manifold:s3xs2"
+       }
+      ],
       "sources": [
        {
         "source_degree": 4,
@@ -208,6 +288,14 @@
         "record": "S_3xS_2_4ae40a43.homotopy.json"
        }
       ],
+      "source_rows": [
+       {
+        "component_index": 1,
+        "degree": 5,
+        "degree_shift": 0,
+        "space_id": "five_manifold:s3xs2"
+       }
+      ],
       "sources": [
        {
         "source_degree": 5,
@@ -229,6 +317,14 @@
        {
         "degree": 6,
         "record": "S_3xS_2_4ae40a43.homotopy.json"
+       }
+      ],
+      "source_rows": [
+       {
+        "component_index": 1,
+        "degree": 6,
+        "degree_shift": 0,
+        "space_id": "five_manifold:s3xs2"
        }
       ],
       "sources": [
@@ -258,6 +354,26 @@
         "record": "S_2_c8d0b37b.homotopy.json"
        }
       ],
+      "source_rows": [
+       {
+        "component_index": 1,
+        "degree": 7,
+        "degree_shift": 0,
+        "space_id": "five_manifold:s3xs2"
+       },
+       {
+        "component_index": 1,
+        "degree": 7,
+        "degree_shift": 0,
+        "space_id": "sphere:3"
+       },
+       {
+        "component_index": 1,
+        "degree": 7,
+        "degree_shift": 0,
+        "space_id": "sphere:2"
+       }
+      ],
       "sources": [
        {
         "source_degree": 7,
@@ -269,6 +385,14 @@
      },
      "8": {
       "reason": "carried over from \u03c0_8 of S^3xS^2, which is not_computed: not reached: degree 7 is over budget",
+      "source_rows": [
+       {
+        "component_index": 1,
+        "degree": 8,
+        "degree_shift": 0,
+        "space_id": "five_manifold:s3xs2"
+       }
+      ],
       "sources": [
        {
         "source_degree": 8,
@@ -280,6 +404,14 @@
      },
      "9": {
       "reason": "carried over from \u03c0_9 of S^3xS^2, which is not_computed: not reached: degree 7 is over budget",
+      "source_rows": [
+       {
+        "component_index": 1,
+        "degree": 9,
+        "degree_shift": 0,
+        "space_id": "five_manifold:s3xs2"
+       }
+      ],
       "sources": [
        {
         "source_degree": 9,

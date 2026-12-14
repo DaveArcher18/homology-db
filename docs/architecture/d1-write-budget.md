@@ -105,3 +105,27 @@ carry their citation and model source), 70 provenance rows (the derived tool
 blobs lose two null keys), and 2 meta rows. The corpus hash moved to
 `4a4f3b3344cfe2dae2db45176769edd834ac95d878d5e9983748aa855ceb8d8c`;
 `verify_v01.py --remote` reports OK.
+
+## The homotopy delta, 2026-12-14
+
+v0.2 added the homotopy tables and loaded the producer's 198 records (199
+atlas spaces, one heavy record on an existing space). The additive DDL created
+nine tables and four indexes; the data delta was **10,688 writes**:
+
+| table | rows | writes |
+| --- | ---: | ---: |
+| `homotopy_degrees` | 2,985 | 8,955 |
+| `homotopy_degree_sources` | 553 | 553 |
+| `homotopy_pi1` | 199 | 398 |
+| `homotopy_claims` | 173 | 346 |
+| `homotopy_components` | 199 | 199 |
+| `homotopy_records` | 198 | 198 |
+| `theorems` | 34 | 34 |
+| `homotopy_models` | 3 | 3 |
+| `meta` | 2 | 2 |
+
+No v0.1 table row changed. The corpus hash moved to
+`28d46ca4ef0ae33c91ffe0e725238bbfb7342aca500086eaf69de10b95136a20` and
+`verify_v01.py --remote` reports OK. One write is outside the ledger: the remote
+`meta.schema_version` was already `0.1` on both sides of the delta base, so it
+was updated directly.

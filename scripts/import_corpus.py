@@ -37,7 +37,7 @@ from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
 
-from import_homotopy import load_homotopy
+from import_homotopy import load_homotopy, load_homotopy_sources
 from collections import defaultdict
 from typing import Any
 
@@ -430,6 +430,8 @@ def main() -> int:
             # One space is one unit of work: a failure halfway through must not
             # leave the rows it already wrote behind.
             load_document(connection, document, stats, failures)
+
+        load_homotopy_sources(connection, arguments.corpus, stats)
 
         connection.execute(
             "INSERT INTO meta VALUES ('schema_version', ?)", (SCHEMA_VERSION,)

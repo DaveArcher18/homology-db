@@ -43,6 +43,15 @@ SECONDARY_INDEXES = {
     "steenrod_actions": 2,
     "characteristic_classes": 0,
     "computation_provenance": 0,
+    "theorems": 0,
+    "homotopy_groups": 0,
+    "homotopy_records": 0,
+    "homotopy_components": 0,
+    "homotopy_degrees": 2,
+    "homotopy_degree_sources": 0,
+    "homotopy_claims": 1,
+    "homotopy_pi1": 1,
+    "homotopy_models": 0,
     "meta": 0,
 }
 
@@ -62,6 +71,15 @@ TABLE_ORDER = [
     "steenrod_actions",
     "characteristic_classes",
     "computation_provenance",
+    "theorems",
+    "homotopy_groups",
+    "homotopy_records",
+    "homotopy_components",
+    "homotopy_degrees",
+    "homotopy_degree_sources",
+    "homotopy_claims",
+    "homotopy_pi1",
+    "homotopy_models",
     "meta",
 ]
 

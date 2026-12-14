@@ -51,3 +51,17 @@
   record carries engine, algorithm id, model source, citation, date and version
   where recorded; the importer reads it instead of inferring `FpKernel`. A
   408-write D1 delta; corpus hash `4a4f3b33…`.
+
+## v0.2 (in progress) — 2026-12-14
+
+- **Schema**: `schema/v0.2.sql` (24 tables, 3 views); every v0.1 table verbatim, plus
+  the homotopy tables and the theorem registry. The v0.1 core is frozen by a test.
+- **Corpus**: 212 spaces, 198 homotopy records projected from `homotopy-v1.1`
+  (pin `5c0da405…`), 2,985 degrees with their statuses; model facets dropped,
+  facet hash kept.
+- **Import**: one importer, `scripts/import_corpus.py`, with a second pass for
+  carried-value sources; 553 source rows resolved.
+- **D1**: additive DDL, then 10,688 writes; no v0.1 row changed; hash
+  `28d46ca4…`; `verify_v01.py --remote` OK.
+- **Still to come**: the homotopy section on space pages, the fifth query kind,
+  the `/theorems/` page, and the transcribed π₁ groups.
