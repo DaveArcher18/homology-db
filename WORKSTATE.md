@@ -89,9 +89,8 @@ history. CI now also runs on push to `main`.
 
 ## Next
 
-1. Work through map #49: #50 and #52 are closed; #53 is superseded by #58,
-   "Decide π₁ group storage and prose transcription scope", which now gates
-   delivery. Next in map order is #51, coverage.
+1. Work through map #49: #50–#52 are closed; #53 is superseded by #58, which
+   gates delivery. Next in map order is #54, the catalogue edge.
 2. Send Gabriel the corrected odd-primary numbers, the Lean question, and the
    coverage-beyond-16 question from the homotopy map.
 3. #28 stays unscheduled.
