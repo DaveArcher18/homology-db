@@ -392,6 +392,25 @@
     "teocalli_commit": "4e67d5a0e626"
    },
    "certificate_sha256": "1aa32d503d4d2fe1b6190d63c9aa4051350106a7413bf258c24a47e8c995316d",
+   "group": {
+    "citation": "Hatcher, Algebraic Topology (2002)",
+    "generators": [
+     "a1",
+     "a2",
+     "a3",
+     "a4",
+     "a5"
+    ],
+    "id": "named:nonorientable-surface-genus-5",
+    "kind": "presentation",
+    "locator": "Section 1.2, pp. 51-52 (standard presentation of the closed nonorientable surface N_g)",
+    "name": "pi_1(N_5)",
+    "note": "Standard presentation of the closed nonorientable surface of genus 5: 5 generators and the single relation a1^2...a5^2. Its abelianization is Z^4 + Z/2, which agrees with the corpus homology record as a check, not as the source.",
+    "relations": [
+     "a1^2a2^2a3^2a4^2a5^2"
+    ]
+   },
+   "group_id": "named:nonorientable-surface-genus-5",
    "outcome": "nontrivial"
   },
   "provenance": {

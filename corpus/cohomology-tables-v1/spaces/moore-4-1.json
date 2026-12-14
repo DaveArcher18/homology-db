@@ -622,6 +622,19 @@
     "teocalli_commit": "4e67d5a0e626"
    },
    "certificate_sha256": "9c449e20f0568c4489a706aba69ee6a5666ea9bc8ffb7346a96d82dce06b6b1e",
+   "group": {
+    "citation": "Hatcher, Algebraic Topology (2002)",
+    "free_rank": 0,
+    "id": "abelian:0:4",
+    "kind": "abelian",
+    "locator": "Example 1.47, p. 78 (Z_n = <x | x^n>); Example 2.43, pp. 144-146 (pi_1(L) = Z_m, p. 145)",
+    "name": "Z/4",
+    "note": "Cyclic of order 4. Used by the model space M(Z/4,1) and by the lens space L^3(4;1,1).",
+    "torsion": [
+     4
+    ]
+   },
+   "group_id": "abelian:0:4",
    "outcome": "nontrivial"
   },
   "provenance": {

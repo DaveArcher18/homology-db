@@ -45,6 +45,14 @@ export type Homotopy = {
   components: HomotopyComponent[];
   pi1?: {
     outcome?: string;
+    group_id?: string | null;
+    group?: {
+      id: string;
+      name: string;
+      kind: string;
+      citation?: string;
+      locator?: string;
+    } | null;
     certificate_sha256?: string | null;
     abelianizations?: {
       index: number;
@@ -137,6 +145,7 @@ export function groupOf(entry: HomotopyDegree): string | null {
 }
 
 export function pi1Text(pi1: NonNullable<Homotopy["pi1"]>): string {
+  if (pi1.group) return `π₁ ≅ ${pi1.group.name}`;
   if (pi1.outcome === "trivial") return "π₁ = 1";
   if (pi1.outcome !== "nontrivial") return "π₁ not recorded";
   const abelianization = pi1.abelianizations?.[0]?.abelianization;

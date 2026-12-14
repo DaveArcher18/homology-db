@@ -1480,6 +1480,19 @@
     "teocalli_commit": "4e67d5a0e626"
    },
    "certificate_sha256": "463b090ceb32560162d79059c6624ba705d8e17e0b030f1e0e293301cfcbb645",
+   "group": {
+    "citation": "Hatcher, Algebraic Topology (2002)",
+    "free_rank": 0,
+    "id": "abelian:0:2",
+    "kind": "abelian",
+    "locator": "Example 1.43, p. 74 (pi_1(RP^n) = Z/2 for n >= 2); Example 1.47, p. 78 (Z_2 = <x | x^2>)",
+    "name": "Z/2",
+    "note": "Cyclic of order 2. Used by every RP^n entry (n >= 2, including RP^infinity) and by the RP^3 summands of the nfg connected sums. No uncertainty: the cited covering S^n -> RP^n has deck group Z/2.",
+    "torsion": [
+     2
+    ]
+   },
+   "group_id": "abelian:0:2",
    "outcome": "nontrivial"
   },
   "provenance": {

@@ -72,3 +72,9 @@
 - **Theorems page withdrawn**: the first version mirrored the producer's
   per-route prose (34 entries for 172 routes, with "Carry-over" as a theorem).
   A curated registry is #59.
+
+- **π₁ layer**: 95 spaces carry a transcribed π₁ — 52 canonical groups, including
+  the 54 `nfg` free products — each with a citation and marked `known_by_theorem`.
+  Everything else stays gate-only, never zero.
+- **Query**: the `h` condition now takes rank and torsion orders for degrees ≥ 2,
+  mirroring the homology picker, and a named-group dropdown for π₁.

@@ -999,6 +999,19 @@
     "teocalli_commit": "4e67d5a0e626"
    },
    "certificate_sha256": "179f983e05c00191e6c2471b616e5af2b867dcf704890cb7fd0edcda897bcc01",
+   "group": {
+    "citation": "Hatcher, Algebraic Topology (2002)",
+    "free_rank": 0,
+    "id": "abelian:0:10",
+    "kind": "abelian",
+    "locator": "Example 2.43, pp. 144-146 (pi_1(L_m(l_1,...,l_n)) = Z_m, p. 145)",
+    "name": "Z/10",
+    "note": "Cyclic of order 10, read from the lens-space corpus id/name. The weights q enter the homeomorphism classification of lens spaces but do not affect pi_1.",
+    "torsion": [
+     10
+    ]
+   },
+   "group_id": "abelian:0:10",
    "outcome": "nontrivial"
   },
   "provenance": {

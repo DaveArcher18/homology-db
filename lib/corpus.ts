@@ -133,7 +133,8 @@ export type Family = { id: string; label: string; count: number };
 export type Manifest = {
   schema_version: string;
   source: { repository: string; commit: string; license: string; catalogue: string; catalogue_sha256: string };
-  counts: { spaces: number; matched_by_hash: number; matched_by_name: number; theories: number };
+  counts: { spaces: number; matched_by_hash: number; matched_by_name: number; theories: number; homotopy_records?: number; pi1_transcriptions?: number };
+  pi1_groups?: { id: string; name: string; kind: string }[];
   unmatched_upstream: string[];
   unmatched_catalogue: string[];
   methods: Record<string, string>;

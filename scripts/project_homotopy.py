@@ -173,3 +173,41 @@ def attach(spaces_directory: Path, records_directory: Path) -> dict[str, Any]:
         "degrees": degrees,
         "unmatched": sorted(unmatched),
     }
+
+
+def attach_pi1(spaces_directory: Path, annotation: Path) -> dict[str, Any]:
+    """Attach our transcribed π₁ groups to spaces that have a homotopy block.
+
+    The annotation is our layer, not the producer's: it carries its own
+    citations. Spaces without a homotopy record are left alone.
+    """
+    data = json.loads(annotation.read_text())
+    groups = {group["id"]: group for group in data.get("groups", [])}
+    by_id = {}
+    for path in spaces_directory.glob("*.json"):
+        document = json.loads(path.read_text())
+        by_id[document["id"]] = path
+
+    attached = 0
+    for row in data.get("spaces", []):
+        path = by_id.get(row["space_id"])
+        if path is None:
+            continue
+        document = json.loads(path.read_text())
+        block = document.get("homotopy")
+        if not block:
+            continue
+        group = groups.get(row["group_id"])
+        if group is None:
+            continue
+        pi1 = block.setdefault("pi1", {})
+        pi1["group_id"] = row["group_id"]
+        pi1["group"] = group
+        pi1.setdefault("outcome", "nontrivial")
+        path.write_text(
+            json.dumps(document, sort_keys=True, indent=1) + "\n", encoding="utf-8"
+        )
+        attached += 1
+
+    return {"groups": sorted(groups.values(), key=lambda g: g["id"]),
+            "attached": attached}

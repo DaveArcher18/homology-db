@@ -1414,6 +1414,19 @@
     "teocalli_commit": "4e67d5a0e626"
    },
    "certificate_sha256": "522e388dbde6963ee660c2128ca9c09e4c454fbb712befabf21998d3c9642596",
+   "group": {
+    "citation": "Hatcher, Algebraic Topology (2002)",
+    "free_rank": 0,
+    "id": "abelian:0:7",
+    "kind": "abelian",
+    "locator": "Example 2.43, pp. 144-146 (pi_1(L_m(l_1,...,l_n)) = Z_m, p. 145)",
+    "name": "Z/7",
+    "note": "Cyclic of order 7, read from the lens-space corpus id/name. The weights q enter the homeomorphism classification of lens spaces but do not affect pi_1.",
+    "torsion": [
+     7
+    ]
+   },
+   "group_id": "abelian:0:7",
    "outcome": "nontrivial"
   },
   "provenance": {

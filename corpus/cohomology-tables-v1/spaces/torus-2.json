@@ -262,6 +262,17 @@
     "teocalli_commit": "4e67d5a0e626"
    },
    "certificate_sha256": "1cc806dcf55f6aab4b7442cb71face47a073dee9c65499331fe02617eca2af0c",
+   "group": {
+    "citation": "Hatcher, Algebraic Topology (2002)",
+    "free_rank": 2,
+    "id": "abelian:2:",
+    "kind": "abelian",
+    "locator": "Section 1.2, p. 51 (M_1 = T^2; <a,b | [a,b]> = Z^2)",
+    "name": "Z^2",
+    "note": "Free abelian of rank 2. The torus is the genus-1 orientable surface; its standard one-relator presentation is abelian, so it is recorded as an abelian group.",
+    "torsion": []
+   },
+   "group_id": "abelian:2:",
    "outcome": "nontrivial"
   },
   "provenance": {

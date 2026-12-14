@@ -1111,6 +1111,34 @@
     "teocalli_commit": "4e67d5a0e626"
    },
    "certificate_sha256": "e62bc2ac610e070fb2b7c0f4f4ebbe878789abba43160accb1ae0f4072826f48",
+   "group": {
+    "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+    "factors": [
+     "abelian:1:",
+     "abelian:1:",
+     "abelian:1:",
+     "abelian:1:",
+     "abelian:1:",
+     "abelian:1:",
+     "abelian:1:",
+     "abelian:1:",
+     "abelian:1:",
+     "abelian:1:",
+     "abelian:1:",
+     "abelian:1:",
+     "abelian:1:",
+     "abelian:1:",
+     "abelian:1:",
+     "abelian:1:",
+     "abelian:1:"
+    ],
+    "id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+    "kind": "free_product",
+    "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+    "name": "Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z",
+    "note": "Free product of 17 copies of Z (abstractly the free group F_17). Composed from the names of the nfg connected sums; each Z is pi_1(S^2xS^1) or pi_1(S^2twistS^1). Van Kampen for connected sums (Hatcher, Section 1.2) gives the free product; no factor is inferred."
+   },
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
    "outcome": "nontrivial"
   },
   "provenance": {

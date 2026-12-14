@@ -356,6 +356,24 @@
     "teocalli_commit": "4e67d5a0e626"
    },
    "certificate_sha256": "6be06a654642a4fa7bb10a524f11579a62d46b6ccff0796cd7c9aa136b9c1d45",
+   "group": {
+    "citation": "Hatcher, Algebraic Topology (2002)",
+    "generators": [
+     "a1",
+     "a2",
+     "a3",
+     "a4"
+    ],
+    "id": "named:nonorientable-surface-genus-4",
+    "kind": "presentation",
+    "locator": "Section 1.2, pp. 51-52 (standard presentation of the closed nonorientable surface N_g)",
+    "name": "pi_1(N_4)",
+    "note": "Standard presentation of the closed nonorientable surface of genus 4: 4 generators and the single relation a1^2...a4^2. Its abelianization is Z^3 + Z/2, which agrees with the corpus homology record as a check, not as the source.",
+    "relations": [
+     "a1^2a2^2a3^2a4^2"
+    ]
+   },
+   "group_id": "named:nonorientable-surface-genus-4",
    "outcome": "nontrivial"
   },
   "provenance": {

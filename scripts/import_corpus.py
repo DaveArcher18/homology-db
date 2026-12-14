@@ -418,6 +418,19 @@ def main() -> int:
             )
 
         manifest = json.loads((arguments.corpus / "manifest.json").read_text())
+        for group in manifest.get("pi1_groups", []):
+            connection.execute(
+                "INSERT INTO homotopy_groups VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?)",
+                (
+                    group["id"], group["name"], group["kind"],
+                    group.get("free_rank"),
+                    json.dumps(group["torsion"]) if group.get("torsion") is not None else None,
+                    json.dumps(group["generators"]) if group.get("generators") is not None else None,
+                    json.dumps(group["relations"]) if group.get("relations") is not None else None,
+                    json.dumps(group["factors"]) if group.get("factors") is not None else None,
+                    group.get("citation"), group.get("locator"), group.get("note"),
+                ),
+            )
         documents = [
             json.loads(path.read_text(encoding="utf-8"))
             for path in sorted((arguments.corpus / "spaces").glob("*.json"))

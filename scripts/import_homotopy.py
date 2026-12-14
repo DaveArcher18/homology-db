@@ -108,14 +108,26 @@ def load_homotopy(connection, document: dict[str, Any], stats) -> None:
         for component in components:
             index = int(component.get("index") or 1)
             abelianization = component.get("abelianization") or {}
+            group_id = pi1.get("group_id")
             connection.execute(
-                "INSERT INTO homotopy_pi1 VALUES (?, ?, ?, ?, ?, ?, ?, NULL)",
+                "INSERT INTO homotopy_pi1 VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
                 (space_id, index, pi1.get("outcome") or "unknown",
                  abelianization.get("free_rank"),
                  json.dumps(abelianization.get("torsion", [])),
                  pi1.get("certificate_sha256"),
-                 json.dumps(pi1.get("certificate")) if pi1.get("certificate") else None),
+                 json.dumps(pi1.get("certificate")) if pi1.get("certificate") else None,
+                 group_id),
             )
+            if group_id:
+                group = pi1.get("group") or {}
+                connection.execute(
+                    "INSERT INTO homotopy_degrees VALUES "
+                    "(?, ?, 1, 'known_by_theorem', NULL, NULL, ?, ?, NULL, NULL, ?)",
+                    (space_id, index, group_id, "transcribed pi1",
+                     json.dumps({"citation": group.get("citation"),
+                                 "locator": group.get("locator")})),
+                )
+                stats["homotopy_degrees"] += 1
         stats["homotopy_pi1"] += 1
 
     model = block.get("model")

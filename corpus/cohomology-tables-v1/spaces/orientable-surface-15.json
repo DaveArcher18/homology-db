@@ -711,6 +711,50 @@
     "teocalli_commit": "4e67d5a0e626"
    },
    "certificate_sha256": "4dc783f5596e6727050d541f19184d77bd9924ff85387041774caf1c689f4951",
+   "group": {
+    "citation": "Hatcher, Algebraic Topology (2002)",
+    "generators": [
+     "a1",
+     "b1",
+     "a2",
+     "b2",
+     "a3",
+     "b3",
+     "a4",
+     "b4",
+     "a5",
+     "b5",
+     "a6",
+     "b6",
+     "a7",
+     "b7",
+     "a8",
+     "b8",
+     "a9",
+     "b9",
+     "a10",
+     "b10",
+     "a11",
+     "b11",
+     "a12",
+     "b12",
+     "a13",
+     "b13",
+     "a14",
+     "b14",
+     "a15",
+     "b15"
+    ],
+    "id": "named:orientable-surface-genus-15",
+    "kind": "presentation",
+    "locator": "Section 1.2, p. 51 (standard presentation of the closed orientable surface M_g)",
+    "name": "pi_1(Sigma_15)",
+    "note": "Standard presentation of the closed orientable surface of genus 15: 30 generators and the single relation [a1,b1]...[a15,b15]. Its abelianization is Z^30, which agrees with the corpus homology record as a check, not as the source.",
+    "relations": [
+     "[a1,b1][a2,b2][a3,b3][a4,b4][a5,b5][a6,b6][a7,b7][a8,b8][a9,b9][a10,b10][a11,b11][a12,b12][a13,b13][a14,b14][a15,b15]"
+    ]
+   },
+   "group_id": "named:orientable-surface-genus-15",
    "outcome": "nontrivial"
   },
   "provenance": {

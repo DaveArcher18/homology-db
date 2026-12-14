@@ -833,6 +833,19 @@
     "teocalli_commit": "4e67d5a0e626"
    },
    "certificate_sha256": "72523fd573bf173ed63b731f917e1614d3deffb6e4775ce905e5bd1351c67bfc",
+   "group": {
+    "citation": "Hatcher, Algebraic Topology (2002)",
+    "free_rank": 0,
+    "id": "abelian:0:3",
+    "kind": "abelian",
+    "locator": "Example 1.47, p. 78 (Z_n = <x | x^n>); Example 2.43, pp. 144-146 (pi_1(L) = Z_m, p. 145)",
+    "name": "Z/3",
+    "note": "Cyclic of order 3. Used by the model spaces M(Z/3,1) and Matching(7), by the lens space L^3(3;1,1), and by the L_3_1 summands of the nfg connected sums.",
+    "torsion": [
+     3
+    ]
+   },
+   "group_id": "abelian:0:3",
    "outcome": "nontrivial"
   },
   "provenance": {

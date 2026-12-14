@@ -543,6 +543,32 @@
     "teocalli_commit": "4e67d5a0e626"
    },
    "certificate_sha256": "e3a08e1ce0b5f1f85178c061ebc6c01c946494ab0c468d2ee829ff0e430f7360",
+   "group": {
+    "citation": "Hatcher, Algebraic Topology (2002)",
+    "generators": [
+     "a1",
+     "b1",
+     "a2",
+     "b2",
+     "a3",
+     "b3",
+     "a4",
+     "b4",
+     "a5",
+     "b5",
+     "a6",
+     "b6"
+    ],
+    "id": "named:orientable-surface-genus-6",
+    "kind": "presentation",
+    "locator": "Section 1.2, p. 51 (standard presentation of the closed orientable surface M_g)",
+    "name": "pi_1(Sigma_6)",
+    "note": "Standard presentation of the closed orientable surface of genus 6: 12 generators and the single relation [a1,b1]...[a6,b6]. Its abelianization is Z^12, which agrees with the corpus homology record as a check, not as the source.",
+    "relations": [
+     "[a1,b1][a2,b2][a3,b3][a4,b4][a5,b5][a6,b6]"
+    ]
+   },
+   "group_id": "named:orientable-surface-genus-6",
    "outcome": "nontrivial"
   },
   "provenance": {

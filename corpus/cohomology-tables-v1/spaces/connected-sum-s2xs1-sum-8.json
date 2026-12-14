@@ -679,6 +679,25 @@
     "teocalli_commit": "4e67d5a0e626"
    },
    "certificate_sha256": "0d3be2f3e448450d6630a721608d7d093221553cbd5a60cbf38e00737f0f0286",
+   "group": {
+    "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+    "factors": [
+     "abelian:1:",
+     "abelian:1:",
+     "abelian:1:",
+     "abelian:1:",
+     "abelian:1:",
+     "abelian:1:",
+     "abelian:1:",
+     "abelian:1:"
+    ],
+    "id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+    "kind": "free_product",
+    "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+    "name": "Z * Z * Z * Z * Z * Z * Z * Z",
+    "note": "Free product of 8 copies of Z (abstractly the free group F_8). Composed from the names of the nfg connected sums; each Z is pi_1(S^2xS^1) or pi_1(S^2twistS^1). Van Kampen for connected sums (Hatcher, Section 1.2) gives the free product; no factor is inferred."
+   },
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
    "outcome": "nontrivial"
   },
   "provenance": {

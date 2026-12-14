@@ -276,6 +276,22 @@
     "teocalli_commit": "4e67d5a0e626"
    },
    "certificate_sha256": "449d1f5a730ac6682ad639f1e107094aeafeda5a78e55ccd468b758d9ad8c8fc",
+   "group": {
+    "citation": "Hatcher, Algebraic Topology (2002)",
+    "generators": [
+     "a",
+     "b"
+    ],
+    "id": "named:klein-bottle",
+    "kind": "presentation",
+    "locator": "Section 1.2, p. 52 (N_2 is the Klein bottle; usual word aba^-1b)",
+    "name": "Klein bottle group",
+    "note": "The usual presentation <a,b | aba^-1b> of the Klein bottle, which is N_2. Hatcher p. 52 also gives the equivalent presentation <a,c | a^2c^2>; this record uses the usual word. It is recorded under the Klein bottle's own name and is not merged with the N_g family by an inferred isomorphism.",
+    "relations": [
+     "a b a^-1 b"
+    ]
+   },
+   "group_id": "named:klein-bottle",
    "outcome": "nontrivial"
   },
   "provenance": {

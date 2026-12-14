@@ -129,3 +129,18 @@ No v0.1 table row changed. The corpus hash moved to
 `verify_v01.py --remote` reports OK. One write is outside the ledger: the remote
 `meta.schema_version` was already `0.1` on both sides of the delta base, so it
 was updated directly.
+
+## The π₁ transcription delta, 2026-12-14
+
+The transcribed π₁ layer added **52 canonical groups** and **89 degree-1 rows**
+(95 spaces were transcribed; six derived projectives have no homotopy record and
+stay gate-only). The delta was **499 writes**:
+
+| table | rows | writes |
+| --- | ---: | ---: |
+| `homotopy_degrees` | 89 | 267 |
+| `homotopy_pi1` (update) | 89 | 178 |
+| `homotopy_groups` | 52 | 52 |
+| `meta` | 2 | 2 |
+
+Corpus hash `6461b626…`; `verify_v01.py --remote` OK.

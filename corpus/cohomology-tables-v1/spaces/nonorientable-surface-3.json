@@ -320,6 +320,23 @@
     "teocalli_commit": "4e67d5a0e626"
    },
    "certificate_sha256": "1f66d9f04ce54aff7b12732c5e8817fcf12b7c9517c031a708d65fe3607c94bb",
+   "group": {
+    "citation": "Hatcher, Algebraic Topology (2002)",
+    "generators": [
+     "a1",
+     "a2",
+     "a3"
+    ],
+    "id": "named:nonorientable-surface-genus-3",
+    "kind": "presentation",
+    "locator": "Section 1.2, pp. 51-52 (standard presentation of the closed nonorientable surface N_g)",
+    "name": "pi_1(N_3)",
+    "note": "Standard presentation of the closed nonorientable surface of genus 3: 3 generators and the single relation a1^2...a3^2. Its abelianization is Z^2 + Z/2, which agrees with the corpus homology record as a check, not as the source.",
+    "relations": [
+     "a1^2a2^2a3^2"
+    ]
+   },
+   "group_id": "named:nonorientable-surface-genus-3",
    "outcome": "nontrivial"
   },
   "provenance": {

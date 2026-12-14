@@ -34,10 +34,10 @@ function slugFor(id: string, slugs: Record<string, string>): string {
 
 export function QueryForm({
   slugs,
-  groups,
+  namedGroups,
 }: {
   slugs: Record<string, string>;
-  groups: { id: string; label: string }[];
+  namedGroups: { id: string; label: string }[];
 }) {
   const [conditions, setConditions] = useState<Condition[]>([]);
   const [state, setState] = useState<State>({ status: "idle" });
@@ -109,7 +109,7 @@ export function QueryForm({
     <>
       <TorsionEditor onAdd={add} />
       <GroupEditor onAdd={add} />
-      <HomotopyEditor groups={groups} onAdd={add} />
+      <HomotopyEditor namedGroups={namedGroups} onAdd={add} />
       <SteenrodEditor onAdd={add} />
       <CharacteristicEditor onAdd={add} />
 

@@ -349,6 +349,34 @@
     "teocalli_commit": "4e67d5a0e626"
    },
    "certificate_sha256": "d28b6df64d86217e71e6285746f782d32847aedabb3b65fe9bab0a497dea69a4",
+   "group": {
+    "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+    "generators": [
+     "a1",
+     "a2",
+     "a3",
+     "a4",
+     "a5",
+     "a6",
+     "a7",
+     "a8",
+     "a9",
+     "a10",
+     "a11",
+     "a12",
+     "a13",
+     "a14",
+     "a15",
+     "a16"
+    ],
+    "id": "named:free-group-16",
+    "kind": "presentation",
+    "locator": "Routes: aspherical (2-complex, free pi_1), Matching(6) (b_1 = 16, chi = -15)",
+    "name": "F_16 (free group of rank 16)",
+    "note": "Free of rank 16. The gate's final presentation has 16 generators and no relators; b_1 = 16 and chi = -15 = 1 - b_1, so HOMOTOPY.md's aspherical 2-complex route applies. The producer stores no pi_1 group; the empty relation list is the transcription. Recorded separately from any free-product record of rank 16, since reuse here follows the cited free-rank theorem.",
+    "relations": []
+   },
+   "group_id": "named:free-group-16",
    "outcome": "nontrivial"
   },
   "provenance": {

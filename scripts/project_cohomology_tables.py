@@ -47,7 +47,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from project_homotopy import attach as attach_homotopy
+from project_homotopy import attach as attach_homotopy, attach_pi1
 
 from classical_name_map import NAME_MAP
 
@@ -433,6 +433,10 @@ def main() -> int:
     records_directory = arguments.gabriel / "records"
     if records_directory.is_dir():
         homotopy = attach_homotopy(spaces_directory, records_directory)
+    pi1 = {"groups": [], "attached": 0}
+    annotation = arguments.output / "pi1-transcriptions.json"
+    if annotation.is_file():
+        pi1 = attach_pi1(spaces_directory, annotation)
 
     manifest = {
         "schema_version": MANIFEST_VERSION,
@@ -463,6 +467,7 @@ def main() -> int:
             "theories": sum(len(item["theories"]) for item in
                             (json.loads(p.read_text()) for p in spaces_directory.glob("*.json"))),
             "homotopy_records": homotopy["projected"],
+            "pi1_transcriptions": pi1["attached"],
         },
         "unmatched_upstream": unmatched_upstream,
         "unmatched_catalogue": sorted(missing),
@@ -477,6 +482,7 @@ def main() -> int:
         ],
         "methods": methods,
         "criteria": criteria,
+        "pi1_groups": pi1["groups"],
     }
     (arguments.output / "manifest.json").write_text(
         json.dumps(manifest, sort_keys=True, indent=1) + "\n", encoding="utf-8"

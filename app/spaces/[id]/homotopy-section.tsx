@@ -41,7 +41,9 @@ export function HomotopySection({ homotopy }: { homotopy: Homotopy }) {
         <p className="small">
           {pi1Text(homotopy.pi1)}{" "}
           <span className="muted">
-            · gate outcome and abelianization only; no π₁ group is stored
+            {homotopy.pi1.group
+              ? "· transcribed from a cited source"
+              : "· gate outcome and abelianization only; no π₁ group is stored"}
           </span>
         </p>
       ) : null}

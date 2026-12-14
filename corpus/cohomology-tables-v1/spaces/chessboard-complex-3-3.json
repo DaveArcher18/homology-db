@@ -265,6 +265,22 @@
     "teocalli_commit": "4e67d5a0e626"
    },
    "certificate_sha256": "b992101d6a87201c4fa6fa54f9550c049ed2cda53b391f934169b6d59c04e59e",
+   "group": {
+    "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+    "generators": [
+     "a1",
+     "a2",
+     "a3",
+     "a4"
+    ],
+    "id": "named:free-group-4",
+    "kind": "presentation",
+    "locator": "Routes: aspherical (2-complex, free pi_1), Chessboard(3,3) (b_1 = 4, chi = -3)",
+    "name": "F_4 (free group of rank 4)",
+    "note": "Free of rank 4. The gate's final presentation has 4 generators and no relators; b_1 = 4 and chi = -3 = 1 - b_1, so HOMOTOPY.md's aspherical 2-complex route applies. The producer stores no pi_1 group; the empty relation list is the transcription. Recorded separately from any free-product record of rank 4, since reuse here follows the cited free-rank theorem.",
+    "relations": []
+   },
+   "group_id": "named:free-group-4",
    "outcome": "nontrivial"
   },
   "provenance": {

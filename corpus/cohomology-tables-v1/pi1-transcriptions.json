@@ -1,0 +1,1741 @@
+{
+ "groups": [
+  {
+   "id": "abelian:0:10",
+   "name": "Z/10",
+   "kind": "abelian",
+   "free_rank": 0,
+   "torsion": [
+    10
+   ],
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Example 2.43, pp. 144-146 (pi_1(L_m(l_1,...,l_n)) = Z_m, p. 145)",
+   "note": "Cyclic of order 10, read from the lens-space corpus id/name. The weights q enter the homeomorphism classification of lens spaces but do not affect pi_1."
+  },
+  {
+   "id": "abelian:0:2",
+   "name": "Z/2",
+   "kind": "abelian",
+   "free_rank": 0,
+   "torsion": [
+    2
+   ],
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Example 1.43, p. 74 (pi_1(RP^n) = Z/2 for n >= 2); Example 1.47, p. 78 (Z_2 = <x | x^2>)",
+   "note": "Cyclic of order 2. Used by every RP^n entry (n >= 2, including RP^infinity) and by the RP^3 summands of the nfg connected sums. No uncertainty: the cited covering S^n -> RP^n has deck group Z/2."
+  },
+  {
+   "id": "abelian:0:3",
+   "name": "Z/3",
+   "kind": "abelian",
+   "free_rank": 0,
+   "torsion": [
+    3
+   ],
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Example 1.47, p. 78 (Z_n = <x | x^n>); Example 2.43, pp. 144-146 (pi_1(L) = Z_m, p. 145)",
+   "note": "Cyclic of order 3. Used by the model spaces M(Z/3,1) and Matching(7), by the lens space L^3(3;1,1), and by the L_3_1 summands of the nfg connected sums."
+  },
+  {
+   "id": "abelian:0:4",
+   "name": "Z/4",
+   "kind": "abelian",
+   "free_rank": 0,
+   "torsion": [
+    4
+   ],
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Example 1.47, p. 78 (Z_n = <x | x^n>); Example 2.43, pp. 144-146 (pi_1(L) = Z_m, p. 145)",
+   "note": "Cyclic of order 4. Used by the model space M(Z/4,1) and by the lens space L^3(4;1,1)."
+  },
+  {
+   "id": "abelian:0:5",
+   "name": "Z/5",
+   "kind": "abelian",
+   "free_rank": 0,
+   "torsion": [
+    5
+   ],
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Example 2.43, pp. 144-146 (pi_1(L_m(l_1,...,l_n)) = Z_m, p. 145)",
+   "note": "Cyclic of order 5, read from the lens-space corpus id/name. The weights q enter the homeomorphism classification of lens spaces but do not affect pi_1."
+  },
+  {
+   "id": "abelian:0:6",
+   "name": "Z/6",
+   "kind": "abelian",
+   "free_rank": 0,
+   "torsion": [
+    6
+   ],
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Example 2.43, pp. 144-146 (pi_1(L_m(l_1,...,l_n)) = Z_m, p. 145)",
+   "note": "Cyclic of order 6, read from the lens-space corpus id/name. The weights q enter the homeomorphism classification of lens spaces but do not affect pi_1."
+  },
+  {
+   "id": "abelian:0:7",
+   "name": "Z/7",
+   "kind": "abelian",
+   "free_rank": 0,
+   "torsion": [
+    7
+   ],
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Example 2.43, pp. 144-146 (pi_1(L_m(l_1,...,l_n)) = Z_m, p. 145)",
+   "note": "Cyclic of order 7, read from the lens-space corpus id/name. The weights q enter the homeomorphism classification of lens spaces but do not affect pi_1."
+  },
+  {
+   "id": "abelian:0:8",
+   "name": "Z/8",
+   "kind": "abelian",
+   "free_rank": 0,
+   "torsion": [
+    8
+   ],
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Example 2.43, pp. 144-146 (pi_1(L_m(l_1,...,l_n)) = Z_m, p. 145)",
+   "note": "Cyclic of order 8, read from the lens-space corpus id/name. The weights q enter the homeomorphism classification of lens spaces but do not affect pi_1."
+  },
+  {
+   "id": "abelian:0:9",
+   "name": "Z/9",
+   "kind": "abelian",
+   "free_rank": 0,
+   "torsion": [
+    9
+   ],
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Example 2.43, pp. 144-146 (pi_1(L_m(l_1,...,l_n)) = Z_m, p. 145)",
+   "note": "Cyclic of order 9, read from the lens-space corpus id/name. The weights q enter the homeomorphism classification of lens spaces but do not affect pi_1."
+  },
+  {
+   "id": "abelian:1:",
+   "name": "Z",
+   "kind": "abelian",
+   "free_rank": 1,
+   "torsion": [],
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Proposition 1.12, p. 34 (pi_1(X x Y) = pi_1(X) x pi_1(Y))",
+   "note": "Infinite cyclic. Used only as a free-product factor: pi_1(S^2xS^1) = Z by Proposition 1.12, and S^2twistS^1 has universal cover S^2 x R (HOMOTOPY.md, Routes: carry), so its pi_1 is the deck group Z."
+  },
+  {
+   "id": "abelian:2:",
+   "name": "Z^2",
+   "kind": "abelian",
+   "free_rank": 2,
+   "torsion": [],
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Section 1.2, p. 51 (M_1 = T^2; <a,b | [a,b]> = Z^2)",
+   "note": "Free abelian of rank 2. The torus is the genus-1 orientable surface; its standard one-relator presentation is abelian, so it is recorded as an abelian group."
+  },
+  {
+   "id": "named:free-group-16",
+   "name": "F_16 (free group of rank 16)",
+   "kind": "presentation",
+   "generators": [
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a5",
+    "a6",
+    "a7",
+    "a8",
+    "a9",
+    "a10",
+    "a11",
+    "a12",
+    "a13",
+    "a14",
+    "a15",
+    "a16"
+   ],
+   "relations": [],
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: aspherical (2-complex, free pi_1), Matching(6) (b_1 = 16, chi = -15)",
+   "note": "Free of rank 16. The gate's final presentation has 16 generators and no relators; b_1 = 16 and chi = -15 = 1 - b_1, so HOMOTOPY.md's aspherical 2-complex route applies. The producer stores no pi_1 group; the empty relation list is the transcription. Recorded separately from any free-product record of rank 16, since reuse here follows the cited free-rank theorem."
+  },
+  {
+   "id": "named:free-group-4",
+   "name": "F_4 (free group of rank 4)",
+   "kind": "presentation",
+   "generators": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relations": [],
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: aspherical (2-complex, free pi_1), Chessboard(3,3) (b_1 = 4, chi = -3)",
+   "note": "Free of rank 4. The gate's final presentation has 4 generators and no relators; b_1 = 4 and chi = -3 = 1 - b_1, so HOMOTOPY.md's aspherical 2-complex route applies. The producer stores no pi_1 group; the empty relation list is the transcription. Recorded separately from any free-product record of rank 4, since reuse here follows the cited free-rank theorem."
+  },
+  {
+   "id": "named:klein-bottle",
+   "name": "Klein bottle group",
+   "kind": "presentation",
+   "generators": [
+    "a",
+    "b"
+   ],
+   "relations": [
+    "a b a^-1 b"
+   ],
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Section 1.2, p. 52 (N_2 is the Klein bottle; usual word aba^-1b)",
+   "note": "The usual presentation <a,b | aba^-1b> of the Klein bottle, which is N_2. Hatcher p. 52 also gives the equivalent presentation <a,c | a^2c^2>; this record uses the usual word. It is recorded under the Klein bottle's own name and is not merged with the N_g family by an inferred isomorphism."
+  },
+  {
+   "id": "named:nonorientable-surface-genus-3",
+   "name": "pi_1(N_3)",
+   "kind": "presentation",
+   "generators": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "relations": [
+    "a1^2a2^2a3^2"
+   ],
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Section 1.2, pp. 51-52 (standard presentation of the closed nonorientable surface N_g)",
+   "note": "Standard presentation of the closed nonorientable surface of genus 3: 3 generators and the single relation a1^2...a3^2. Its abelianization is Z^2 + Z/2, which agrees with the corpus homology record as a check, not as the source."
+  },
+  {
+   "id": "named:nonorientable-surface-genus-4",
+   "name": "pi_1(N_4)",
+   "kind": "presentation",
+   "generators": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relations": [
+    "a1^2a2^2a3^2a4^2"
+   ],
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Section 1.2, pp. 51-52 (standard presentation of the closed nonorientable surface N_g)",
+   "note": "Standard presentation of the closed nonorientable surface of genus 4: 4 generators and the single relation a1^2...a4^2. Its abelianization is Z^3 + Z/2, which agrees with the corpus homology record as a check, not as the source."
+  },
+  {
+   "id": "named:nonorientable-surface-genus-5",
+   "name": "pi_1(N_5)",
+   "kind": "presentation",
+   "generators": [
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a5"
+   ],
+   "relations": [
+    "a1^2a2^2a3^2a4^2a5^2"
+   ],
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Section 1.2, pp. 51-52 (standard presentation of the closed nonorientable surface N_g)",
+   "note": "Standard presentation of the closed nonorientable surface of genus 5: 5 generators and the single relation a1^2...a5^2. Its abelianization is Z^4 + Z/2, which agrees with the corpus homology record as a check, not as the source."
+  },
+  {
+   "id": "named:nonorientable-surface-genus-6",
+   "name": "pi_1(N_6)",
+   "kind": "presentation",
+   "generators": [
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a5",
+    "a6"
+   ],
+   "relations": [
+    "a1^2a2^2a3^2a4^2a5^2a6^2"
+   ],
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Section 1.2, pp. 51-52 (standard presentation of the closed nonorientable surface N_g)",
+   "note": "Standard presentation of the closed nonorientable surface of genus 6: 6 generators and the single relation a1^2...a6^2. Its abelianization is Z^5 + Z/2, which agrees with the corpus homology record as a check, not as the source."
+  },
+  {
+   "id": "named:orientable-surface-genus-15",
+   "name": "pi_1(Sigma_15)",
+   "kind": "presentation",
+   "generators": [
+    "a1",
+    "b1",
+    "a2",
+    "b2",
+    "a3",
+    "b3",
+    "a4",
+    "b4",
+    "a5",
+    "b5",
+    "a6",
+    "b6",
+    "a7",
+    "b7",
+    "a8",
+    "b8",
+    "a9",
+    "b9",
+    "a10",
+    "b10",
+    "a11",
+    "b11",
+    "a12",
+    "b12",
+    "a13",
+    "b13",
+    "a14",
+    "b14",
+    "a15",
+    "b15"
+   ],
+   "relations": [
+    "[a1,b1][a2,b2][a3,b3][a4,b4][a5,b5][a6,b6][a7,b7][a8,b8][a9,b9][a10,b10][a11,b11][a12,b12][a13,b13][a14,b14][a15,b15]"
+   ],
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Section 1.2, p. 51 (standard presentation of the closed orientable surface M_g)",
+   "note": "Standard presentation of the closed orientable surface of genus 15: 30 generators and the single relation [a1,b1]...[a15,b15]. Its abelianization is Z^30, which agrees with the corpus homology record as a check, not as the source."
+  },
+  {
+   "id": "named:orientable-surface-genus-2",
+   "name": "pi_1(Sigma_2)",
+   "kind": "presentation",
+   "generators": [
+    "a1",
+    "b1",
+    "a2",
+    "b2"
+   ],
+   "relations": [
+    "[a1,b1][a2,b2]"
+   ],
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Section 1.2, p. 51 (standard presentation of the closed orientable surface M_g)",
+   "note": "Standard presentation of the closed orientable surface of genus 2: 4 generators and the single relation [a1,b1]...[a2,b2]. Its abelianization is Z^4, which agrees with the corpus homology record as a check, not as the source."
+  },
+  {
+   "id": "named:orientable-surface-genus-26",
+   "name": "pi_1(Sigma_26)",
+   "kind": "presentation",
+   "generators": [
+    "a1",
+    "b1",
+    "a2",
+    "b2",
+    "a3",
+    "b3",
+    "a4",
+    "b4",
+    "a5",
+    "b5",
+    "a6",
+    "b6",
+    "a7",
+    "b7",
+    "a8",
+    "b8",
+    "a9",
+    "b9",
+    "a10",
+    "b10",
+    "a11",
+    "b11",
+    "a12",
+    "b12",
+    "a13",
+    "b13",
+    "a14",
+    "b14",
+    "a15",
+    "b15",
+    "a16",
+    "b16",
+    "a17",
+    "b17",
+    "a18",
+    "b18",
+    "a19",
+    "b19",
+    "a20",
+    "b20",
+    "a21",
+    "b21",
+    "a22",
+    "b22",
+    "a23",
+    "b23",
+    "a24",
+    "b24",
+    "a25",
+    "b25",
+    "a26",
+    "b26"
+   ],
+   "relations": [
+    "[a1,b1][a2,b2][a3,b3][a4,b4][a5,b5][a6,b6][a7,b7][a8,b8][a9,b9][a10,b10][a11,b11][a12,b12][a13,b13][a14,b14][a15,b15][a16,b16][a17,b17][a18,b18][a19,b19][a20,b20][a21,b21][a22,b22][a23,b23][a24,b24][a25,b25][a26,b26]"
+   ],
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Section 1.2, p. 51 (standard presentation of the closed orientable surface M_g)",
+   "note": "Standard presentation of the closed orientable surface of genus 26: 52 generators and the single relation [a1,b1]...[a26,b26]. Its abelianization is Z^52, which agrees with the corpus homology record as a check, not as the source."
+  },
+  {
+   "id": "named:orientable-surface-genus-3",
+   "name": "pi_1(Sigma_3)",
+   "kind": "presentation",
+   "generators": [
+    "a1",
+    "b1",
+    "a2",
+    "b2",
+    "a3",
+    "b3"
+   ],
+   "relations": [
+    "[a1,b1][a2,b2][a3,b3]"
+   ],
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Section 1.2, p. 51 (standard presentation of the closed orientable surface M_g)",
+   "note": "Standard presentation of the closed orientable surface of genus 3: 6 generators and the single relation [a1,b1]...[a3,b3]. Its abelianization is Z^6, which agrees with the corpus homology record as a check, not as the source."
+  },
+  {
+   "id": "named:orientable-surface-genus-4",
+   "name": "pi_1(Sigma_4)",
+   "kind": "presentation",
+   "generators": [
+    "a1",
+    "b1",
+    "a2",
+    "b2",
+    "a3",
+    "b3",
+    "a4",
+    "b4"
+   ],
+   "relations": [
+    "[a1,b1][a2,b2][a3,b3][a4,b4]"
+   ],
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Section 1.2, p. 51 (standard presentation of the closed orientable surface M_g)",
+   "note": "Standard presentation of the closed orientable surface of genus 4: 8 generators and the single relation [a1,b1]...[a4,b4]. Its abelianization is Z^8, which agrees with the corpus homology record as a check, not as the source."
+  },
+  {
+   "id": "named:orientable-surface-genus-5",
+   "name": "pi_1(Sigma_5)",
+   "kind": "presentation",
+   "generators": [
+    "a1",
+    "b1",
+    "a2",
+    "b2",
+    "a3",
+    "b3",
+    "a4",
+    "b4",
+    "a5",
+    "b5"
+   ],
+   "relations": [
+    "[a1,b1][a2,b2][a3,b3][a4,b4][a5,b5]"
+   ],
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Section 1.2, p. 51 (standard presentation of the closed orientable surface M_g)",
+   "note": "Standard presentation of the closed orientable surface of genus 5: 10 generators and the single relation [a1,b1]...[a5,b5]. Its abelianization is Z^10, which agrees with the corpus homology record as a check, not as the source."
+  },
+  {
+   "id": "named:orientable-surface-genus-6",
+   "name": "pi_1(Sigma_6)",
+   "kind": "presentation",
+   "generators": [
+    "a1",
+    "b1",
+    "a2",
+    "b2",
+    "a3",
+    "b3",
+    "a4",
+    "b4",
+    "a5",
+    "b5",
+    "a6",
+    "b6"
+   ],
+   "relations": [
+    "[a1,b1][a2,b2][a3,b3][a4,b4][a5,b5][a6,b6]"
+   ],
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Section 1.2, p. 51 (standard presentation of the closed orientable surface M_g)",
+   "note": "Standard presentation of the closed orientable surface of genus 6: 12 generators and the single relation [a1,b1]...[a6,b6]. Its abelianization is Z^12, which agrees with the corpus homology record as a check, not as the source."
+  },
+  {
+   "id": "named:abelian-0-3-star-abelian-0-3",
+   "name": "Z/3 * Z/3",
+   "kind": "free_product",
+   "factors": [
+    "abelian:0:3",
+    "abelian:0:3"
+   ],
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Free product of the ordered factors Z/3, Z/3, composed from the names of the nfg connected sums. Each factor's pi_1 is recorded and cited separately; van Kampen for connected sums (Hatcher, Section 1.2) gives the free product. No factor is inferred."
+  },
+  {
+   "id": "named:abelian-1-star-abelian-0-2",
+   "name": "Z * Z/2",
+   "kind": "free_product",
+   "factors": [
+    "abelian:1:",
+    "abelian:0:2"
+   ],
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Free product of the ordered factors Z, Z/2, composed from the names of the nfg connected sums. Each factor's pi_1 is recorded and cited separately; van Kampen for connected sums (Hatcher, Section 1.2) gives the free product. No factor is inferred."
+  },
+  {
+   "id": "named:abelian-1-star-abelian-0-3",
+   "name": "Z * Z/3",
+   "kind": "free_product",
+   "factors": [
+    "abelian:1:",
+    "abelian:0:3"
+   ],
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Free product of the ordered factors Z, Z/3, composed from the names of the nfg connected sums. Each factor's pi_1 is recorded and cited separately; van Kampen for connected sums (Hatcher, Section 1.2) gives the free product. No factor is inferred."
+  },
+  {
+   "id": "named:abelian-1-star-abelian-1",
+   "name": "Z * Z",
+   "kind": "free_product",
+   "factors": [
+    "abelian:1:",
+    "abelian:1:"
+   ],
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Free product of 2 copies of Z (abstractly the free group F_2). Composed from the names of the nfg connected sums; each Z is pi_1(S^2xS^1) or pi_1(S^2twistS^1). Van Kampen for connected sums (Hatcher, Section 1.2) gives the free product; no factor is inferred."
+  },
+  {
+   "id": "named:abelian-1-star-abelian-1-star-abelian-0-2",
+   "name": "Z * Z * Z/2",
+   "kind": "free_product",
+   "factors": [
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:0:2"
+   ],
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Free product of the ordered factors Z, Z, Z/2, composed from the names of the nfg connected sums. Each factor's pi_1 is recorded and cited separately; van Kampen for connected sums (Hatcher, Section 1.2) gives the free product. No factor is inferred."
+  },
+  {
+   "id": "named:abelian-1-star-abelian-1-star-abelian-0-3",
+   "name": "Z * Z * Z/3",
+   "kind": "free_product",
+   "factors": [
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:0:3"
+   ],
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Free product of the ordered factors Z, Z, Z/3, composed from the names of the nfg connected sums. Each factor's pi_1 is recorded and cited separately; van Kampen for connected sums (Hatcher, Section 1.2) gives the free product. No factor is inferred."
+  },
+  {
+   "id": "named:abelian-1-star-abelian-1-star-abelian-1",
+   "name": "Z * Z * Z",
+   "kind": "free_product",
+   "factors": [
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:"
+   ],
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Free product of 3 copies of Z (abstractly the free group F_3). Composed from the names of the nfg connected sums; each Z is pi_1(S^2xS^1) or pi_1(S^2twistS^1). Van Kampen for connected sums (Hatcher, Section 1.2) gives the free product; no factor is inferred."
+  },
+  {
+   "id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-0-2",
+   "name": "Z * Z * Z * Z/2",
+   "kind": "free_product",
+   "factors": [
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:0:2"
+   ],
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Free product of the ordered factors Z, Z, Z, Z/2, composed from the names of the nfg connected sums. Each factor's pi_1 is recorded and cited separately; van Kampen for connected sums (Hatcher, Section 1.2) gives the free product. No factor is inferred."
+  },
+  {
+   "id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "name": "Z * Z * Z * Z",
+   "kind": "free_product",
+   "factors": [
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:"
+   ],
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Free product of 4 copies of Z (abstractly the free group F_4). Composed from the names of the nfg connected sums; each Z is pi_1(S^2xS^1) or pi_1(S^2twistS^1). Van Kampen for connected sums (Hatcher, Section 1.2) gives the free product; no factor is inferred."
+  },
+  {
+   "id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-0-2",
+   "name": "Z * Z * Z * Z * Z/2",
+   "kind": "free_product",
+   "factors": [
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:0:2"
+   ],
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Free product of the ordered factors Z, Z, Z, Z, Z/2, composed from the names of the nfg connected sums. Each factor's pi_1 is recorded and cited separately; van Kampen for connected sums (Hatcher, Section 1.2) gives the free product. No factor is inferred."
+  },
+  {
+   "id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "name": "Z * Z * Z * Z * Z",
+   "kind": "free_product",
+   "factors": [
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:"
+   ],
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Free product of 5 copies of Z (abstractly the free group F_5). Composed from the names of the nfg connected sums; each Z is pi_1(S^2xS^1) or pi_1(S^2twistS^1). Van Kampen for connected sums (Hatcher, Section 1.2) gives the free product; no factor is inferred."
+  },
+  {
+   "id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-0-2",
+   "name": "Z * Z * Z * Z * Z * Z/2",
+   "kind": "free_product",
+   "factors": [
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:0:2"
+   ],
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Free product of the ordered factors Z, Z, Z, Z, Z, Z/2, composed from the names of the nfg connected sums. Each factor's pi_1 is recorded and cited separately; van Kampen for connected sums (Hatcher, Section 1.2) gives the free product. No factor is inferred."
+  },
+  {
+   "id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "name": "Z * Z * Z * Z * Z * Z",
+   "kind": "free_product",
+   "factors": [
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:"
+   ],
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Free product of 6 copies of Z (abstractly the free group F_6). Composed from the names of the nfg connected sums; each Z is pi_1(S^2xS^1) or pi_1(S^2twistS^1). Van Kampen for connected sums (Hatcher, Section 1.2) gives the free product; no factor is inferred."
+  },
+  {
+   "id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "name": "Z * Z * Z * Z * Z * Z * Z",
+   "kind": "free_product",
+   "factors": [
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:"
+   ],
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Free product of 7 copies of Z (abstractly the free group F_7). Composed from the names of the nfg connected sums; each Z is pi_1(S^2xS^1) or pi_1(S^2twistS^1). Van Kampen for connected sums (Hatcher, Section 1.2) gives the free product; no factor is inferred."
+  },
+  {
+   "id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "name": "Z * Z * Z * Z * Z * Z * Z * Z",
+   "kind": "free_product",
+   "factors": [
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:"
+   ],
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Free product of 8 copies of Z (abstractly the free group F_8). Composed from the names of the nfg connected sums; each Z is pi_1(S^2xS^1) or pi_1(S^2twistS^1). Van Kampen for connected sums (Hatcher, Section 1.2) gives the free product; no factor is inferred."
+  },
+  {
+   "id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "name": "Z * Z * Z * Z * Z * Z * Z * Z * Z",
+   "kind": "free_product",
+   "factors": [
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:"
+   ],
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Free product of 9 copies of Z (abstractly the free group F_9). Composed from the names of the nfg connected sums; each Z is pi_1(S^2xS^1) or pi_1(S^2twistS^1). Van Kampen for connected sums (Hatcher, Section 1.2) gives the free product; no factor is inferred."
+  },
+  {
+   "id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "name": "Z * Z * Z * Z * Z * Z * Z * Z * Z * Z",
+   "kind": "free_product",
+   "factors": [
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:"
+   ],
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Free product of 10 copies of Z (abstractly the free group F_10). Composed from the names of the nfg connected sums; each Z is pi_1(S^2xS^1) or pi_1(S^2twistS^1). Van Kampen for connected sums (Hatcher, Section 1.2) gives the free product; no factor is inferred."
+  },
+  {
+   "id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "name": "Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z",
+   "kind": "free_product",
+   "factors": [
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:"
+   ],
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Free product of 11 copies of Z (abstractly the free group F_11). Composed from the names of the nfg connected sums; each Z is pi_1(S^2xS^1) or pi_1(S^2twistS^1). Van Kampen for connected sums (Hatcher, Section 1.2) gives the free product; no factor is inferred."
+  },
+  {
+   "id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "name": "Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z",
+   "kind": "free_product",
+   "factors": [
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:"
+   ],
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Free product of 12 copies of Z (abstractly the free group F_12). Composed from the names of the nfg connected sums; each Z is pi_1(S^2xS^1) or pi_1(S^2twistS^1). Van Kampen for connected sums (Hatcher, Section 1.2) gives the free product; no factor is inferred."
+  },
+  {
+   "id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "name": "Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z",
+   "kind": "free_product",
+   "factors": [
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:"
+   ],
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Free product of 13 copies of Z (abstractly the free group F_13). Composed from the names of the nfg connected sums; each Z is pi_1(S^2xS^1) or pi_1(S^2twistS^1). Van Kampen for connected sums (Hatcher, Section 1.2) gives the free product; no factor is inferred."
+  },
+  {
+   "id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "name": "Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z",
+   "kind": "free_product",
+   "factors": [
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:"
+   ],
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Free product of 14 copies of Z (abstractly the free group F_14). Composed from the names of the nfg connected sums; each Z is pi_1(S^2xS^1) or pi_1(S^2twistS^1). Van Kampen for connected sums (Hatcher, Section 1.2) gives the free product; no factor is inferred."
+  },
+  {
+   "id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "name": "Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z",
+   "kind": "free_product",
+   "factors": [
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:"
+   ],
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Free product of 15 copies of Z (abstractly the free group F_15). Composed from the names of the nfg connected sums; each Z is pi_1(S^2xS^1) or pi_1(S^2twistS^1). Van Kampen for connected sums (Hatcher, Section 1.2) gives the free product; no factor is inferred."
+  },
+  {
+   "id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "name": "Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z",
+   "kind": "free_product",
+   "factors": [
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:"
+   ],
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Free product of 16 copies of Z (abstractly the free group F_16). Composed from the names of the nfg connected sums; each Z is pi_1(S^2xS^1) or pi_1(S^2twistS^1). Van Kampen for connected sums (Hatcher, Section 1.2) gives the free product; no factor is inferred."
+  },
+  {
+   "id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "name": "Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z",
+   "kind": "free_product",
+   "factors": [
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:"
+   ],
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Free product of 17 copies of Z (abstractly the free group F_17). Composed from the names of the nfg connected sums; each Z is pi_1(S^2xS^1) or pi_1(S^2twistS^1). Van Kampen for connected sums (Hatcher, Section 1.2) gives the free product; no factor is inferred."
+  },
+  {
+   "id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "name": "Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z",
+   "kind": "free_product",
+   "factors": [
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:"
+   ],
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Free product of 18 copies of Z (abstractly the free group F_18). Composed from the names of the nfg connected sums; each Z is pi_1(S^2xS^1) or pi_1(S^2twistS^1). Van Kampen for connected sums (Hatcher, Section 1.2) gives the free product; no factor is inferred."
+  },
+  {
+   "id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "name": "Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z",
+   "kind": "free_product",
+   "factors": [
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:"
+   ],
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Free product of 19 copies of Z (abstractly the free group F_19). Composed from the names of the nfg connected sums; each Z is pi_1(S^2xS^1) or pi_1(S^2twistS^1). Van Kampen for connected sums (Hatcher, Section 1.2) gives the free product; no factor is inferred."
+  },
+  {
+   "id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "name": "Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z * Z",
+   "kind": "free_product",
+   "factors": [
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:",
+    "abelian:1:"
+   ],
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Free product of 20 copies of Z (abstractly the free group F_20). Composed from the names of the nfg connected sums; each Z is pi_1(S^2xS^1) or pi_1(S^2twistS^1). Van Kampen for connected sums (Hatcher, Section 1.2) gives the free product; no factor is inferred."
+  }
+ ],
+ "spaces": [
+  {
+   "space_id": "moore:3:1",
+   "component_index": 1,
+   "group_id": "abelian:0:3",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: model of the universal cover (M(Z/3,1), r = 2)",
+   "note": "The gate's presentation simplifies to <a | a^3>, so pi_1 = Z/3; Teocalli ran on the model of the universal cover, a wedge of 2 two-spheres. HOMOTOPY.md states the group; the producer stores no pi_1 group. No uncertainty."
+  },
+  {
+   "space_id": "moore:4:1",
+   "component_index": 1,
+   "group_id": "abelian:0:4",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: model of the universal cover (M(Z/4,1), r = 3)",
+   "note": "The gate's presentation simplifies to <a | a^4>, so pi_1 = Z/4; Teocalli ran on the model of the universal cover, a wedge of 3 two-spheres. HOMOTOPY.md states the group; the producer stores no pi_1 group. No uncertainty."
+  },
+  {
+   "space_id": "matching_complex:7",
+   "component_index": 1,
+   "group_id": "abelian:0:3",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: model of the universal cover (Matching(7), pi_1 = Z/3, chi = 21, r = 62)",
+   "note": "The gate's presentation simplifies to <a | a^3>, so pi_1 = Z/3; Teocalli ran on the model of the universal cover, a wedge of 62 two-spheres. HOMOTOPY.md states the group; the producer stores no pi_1 group. No uncertainty."
+  },
+  {
+   "space_id": "chessboard_complex:3:3",
+   "component_index": 1,
+   "group_id": "named:free-group-4",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: aspherical (2-complex, free pi_1), Chessboard(3,3) (b_1 = 4, chi = -3)",
+   "note": "The gate certifies the final presentation free (4 generators, no relators); b_1 = 4 and chi = -3 = 1 - b_1, so pi_1 = F_4. The group is recorded as a presentation with no relations. No uncertainty."
+  },
+  {
+   "space_id": "matching_complex:6",
+   "component_index": 1,
+   "group_id": "named:free-group-16",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: aspherical (2-complex, free pi_1), Matching(6) (b_1 = 16, chi = -15)",
+   "note": "The gate certifies the final presentation free (16 generators, no relators); b_1 = 16 and chi = -15 = 1 - b_1, so pi_1 = F_16. The group is recorded as a presentation with no relations. No uncertainty."
+  },
+  {
+   "space_id": "lens:10:3:1-1",
+   "component_index": 1,
+   "group_id": "abelian:0:10",
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Example 2.43, pp. 144-146 (pi_1(L_m(l_1,...,l_n)) = Z_m, p. 145); p = 10 read from the corpus id lens:10:3:1-1",
+   "note": "pi_1 = Z/10. The weights q = (1, 1) enter the homeomorphism classification of the lens space but do not affect pi_1. No uncertainty."
+  },
+  {
+   "space_id": "lens:10:3:1-3",
+   "component_index": 1,
+   "group_id": "abelian:0:10",
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Example 2.43, pp. 144-146 (pi_1(L_m(l_1,...,l_n)) = Z_m, p. 145); p = 10 read from the corpus id lens:10:3:1-3",
+   "note": "pi_1 = Z/10. The weights q = (1, 3) enter the homeomorphism classification of the lens space but do not affect pi_1. No uncertainty."
+  },
+  {
+   "space_id": "lens:3:3:1-1",
+   "component_index": 1,
+   "group_id": "abelian:0:3",
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Example 2.43, pp. 144-146 (pi_1(L_m(l_1,...,l_n)) = Z_m, p. 145); p = 3 read from the corpus id lens:3:3:1-1",
+   "note": "pi_1 = Z/3. The weights q = (1, 1) enter the homeomorphism classification of the lens space but do not affect pi_1. No uncertainty."
+  },
+  {
+   "space_id": "lens:4:3:1-1",
+   "component_index": 1,
+   "group_id": "abelian:0:4",
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Example 2.43, pp. 144-146 (pi_1(L_m(l_1,...,l_n)) = Z_m, p. 145); p = 4 read from the corpus id lens:4:3:1-1",
+   "note": "pi_1 = Z/4. The weights q = (1, 1) enter the homeomorphism classification of the lens space but do not affect pi_1. No uncertainty."
+  },
+  {
+   "space_id": "lens:5:3:1-1",
+   "component_index": 1,
+   "group_id": "abelian:0:5",
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Example 2.43, pp. 144-146 (pi_1(L_m(l_1,...,l_n)) = Z_m, p. 145); p = 5 read from the corpus id lens:5:3:1-1",
+   "note": "pi_1 = Z/5. The weights q = (1, 1) enter the homeomorphism classification of the lens space but do not affect pi_1. No uncertainty."
+  },
+  {
+   "space_id": "lens:5:3:1-2",
+   "component_index": 1,
+   "group_id": "abelian:0:5",
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Example 2.43, pp. 144-146 (pi_1(L_m(l_1,...,l_n)) = Z_m, p. 145); p = 5 read from the corpus id lens:5:3:1-2",
+   "note": "pi_1 = Z/5. The weights q = (1, 2) enter the homeomorphism classification of the lens space but do not affect pi_1. No uncertainty."
+  },
+  {
+   "space_id": "lens:6:3:1-1",
+   "component_index": 1,
+   "group_id": "abelian:0:6",
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Example 2.43, pp. 144-146 (pi_1(L_m(l_1,...,l_n)) = Z_m, p. 145); p = 6 read from the corpus id lens:6:3:1-1",
+   "note": "pi_1 = Z/6. The weights q = (1, 1) enter the homeomorphism classification of the lens space but do not affect pi_1. No uncertainty."
+  },
+  {
+   "space_id": "lens:7:3:1-1",
+   "component_index": 1,
+   "group_id": "abelian:0:7",
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Example 2.43, pp. 144-146 (pi_1(L_m(l_1,...,l_n)) = Z_m, p. 145); p = 7 read from the corpus id lens:7:3:1-1",
+   "note": "pi_1 = Z/7. The weights q = (1, 1) enter the homeomorphism classification of the lens space but do not affect pi_1. No uncertainty."
+  },
+  {
+   "space_id": "lens:7:3:1-2",
+   "component_index": 1,
+   "group_id": "abelian:0:7",
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Example 2.43, pp. 144-146 (pi_1(L_m(l_1,...,l_n)) = Z_m, p. 145); p = 7 read from the corpus id lens:7:3:1-2",
+   "note": "pi_1 = Z/7. The weights q = (1, 2) enter the homeomorphism classification of the lens space but do not affect pi_1. No uncertainty."
+  },
+  {
+   "space_id": "lens:8:3:1-1",
+   "component_index": 1,
+   "group_id": "abelian:0:8",
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Example 2.43, pp. 144-146 (pi_1(L_m(l_1,...,l_n)) = Z_m, p. 145); p = 8 read from the corpus id lens:8:3:1-1",
+   "note": "pi_1 = Z/8. The weights q = (1, 1) enter the homeomorphism classification of the lens space but do not affect pi_1. No uncertainty."
+  },
+  {
+   "space_id": "lens:8:3:1-3",
+   "component_index": 1,
+   "group_id": "abelian:0:8",
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Example 2.43, pp. 144-146 (pi_1(L_m(l_1,...,l_n)) = Z_m, p. 145); p = 8 read from the corpus id lens:8:3:1-3",
+   "note": "pi_1 = Z/8. The weights q = (1, 3) enter the homeomorphism classification of the lens space but do not affect pi_1. No uncertainty."
+  },
+  {
+   "space_id": "lens:9:3:1-1",
+   "component_index": 1,
+   "group_id": "abelian:0:9",
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Example 2.43, pp. 144-146 (pi_1(L_m(l_1,...,l_n)) = Z_m, p. 145); p = 9 read from the corpus id lens:9:3:1-1",
+   "note": "pi_1 = Z/9. The weights q = (1, 1) enter the homeomorphism classification of the lens space but do not affect pi_1. No uncertainty."
+  },
+  {
+   "space_id": "lens:9:3:1-2",
+   "component_index": 1,
+   "group_id": "abelian:0:9",
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Example 2.43, pp. 144-146 (pi_1(L_m(l_1,...,l_n)) = Z_m, p. 145); p = 9 read from the corpus id lens:9:3:1-2",
+   "note": "pi_1 = Z/9. The weights q = (1, 2) enter the homeomorphism classification of the lens space but do not affect pi_1. No uncertainty."
+  },
+  {
+   "space_id": "real_projective_space:10",
+   "component_index": 1,
+   "group_id": "abelian:0:2",
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Example 1.43, p. 74 (pi_1(RP^n) = Z/2 for n >= 2)",
+   "note": "pi_1(RP^10) = Z/2 from the universal cover S^10 -> RP^10 (n >= 2). This is a derived projective space with no producer homotopy record in the corpus, so the group is taken from the standard theorem, not from a gate outcome."
+  },
+  {
+   "space_id": "real_projective_space:2",
+   "component_index": 1,
+   "group_id": "abelian:0:2",
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Example 1.43, p. 74 (pi_1(RP^n) = Z/2 for n >= 2)",
+   "note": "pi_1(RP^2) = Z/2 from the universal cover S^2 -> RP^2 (n >= 2). The corpus homotopy record's gate abelianization agrees; the theorem is the source."
+  },
+  {
+   "space_id": "real_projective_space:3",
+   "component_index": 1,
+   "group_id": "abelian:0:2",
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Example 1.43, p. 74 (pi_1(RP^n) = Z/2 for n >= 2)",
+   "note": "pi_1(RP^3) = Z/2 from the universal cover S^3 -> RP^3 (n >= 2). The corpus homotopy record's gate abelianization agrees; the theorem is the source."
+  },
+  {
+   "space_id": "real_projective_space:4",
+   "component_index": 1,
+   "group_id": "abelian:0:2",
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Example 1.43, p. 74 (pi_1(RP^n) = Z/2 for n >= 2)",
+   "note": "pi_1(RP^4) = Z/2 from the universal cover S^4 -> RP^4 (n >= 2). The corpus homotopy record's gate abelianization agrees; the theorem is the source."
+  },
+  {
+   "space_id": "real_projective_space:5",
+   "component_index": 1,
+   "group_id": "abelian:0:2",
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Example 1.43, p. 74 (pi_1(RP^n) = Z/2 for n >= 2)",
+   "note": "pi_1(RP^5) = Z/2 from the universal cover S^5 -> RP^5 (n >= 2). The corpus homotopy record's gate abelianization agrees; the theorem is the source."
+  },
+  {
+   "space_id": "real_projective_space:6",
+   "component_index": 1,
+   "group_id": "abelian:0:2",
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Example 1.43, p. 74 (pi_1(RP^n) = Z/2 for n >= 2)",
+   "note": "pi_1(RP^6) = Z/2 from the universal cover S^6 -> RP^6 (n >= 2). This is a derived projective space with no producer homotopy record in the corpus, so the group is taken from the standard theorem, not from a gate outcome."
+  },
+  {
+   "space_id": "real_projective_space:7",
+   "component_index": 1,
+   "group_id": "abelian:0:2",
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Example 1.43, p. 74 (pi_1(RP^n) = Z/2 for n >= 2)",
+   "note": "pi_1(RP^7) = Z/2 from the universal cover S^7 -> RP^7 (n >= 2). This is a derived projective space with no producer homotopy record in the corpus, so the group is taken from the standard theorem, not from a gate outcome."
+  },
+  {
+   "space_id": "real_projective_space:8",
+   "component_index": 1,
+   "group_id": "abelian:0:2",
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Example 1.43, p. 74 (pi_1(RP^n) = Z/2 for n >= 2)",
+   "note": "pi_1(RP^8) = Z/2 from the universal cover S^8 -> RP^8 (n >= 2). This is a derived projective space with no producer homotopy record in the corpus, so the group is taken from the standard theorem, not from a gate outcome."
+  },
+  {
+   "space_id": "real_projective_space:9",
+   "component_index": 1,
+   "group_id": "abelian:0:2",
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Example 1.43, p. 74 (pi_1(RP^n) = Z/2 for n >= 2)",
+   "note": "pi_1(RP^9) = Z/2 from the universal cover S^9 -> RP^9 (n >= 2). This is a derived projective space with no producer homotopy record in the corpus, so the group is taken from the standard theorem, not from a gate outcome."
+  },
+  {
+   "space_id": "real_projective_space:infinity",
+   "component_index": 1,
+   "group_id": "abelian:0:2",
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Example 1.43, p. 74 (n >= 2); Example 2.43, p. 146 (RP^infinity = K(Z/2,1))",
+   "note": "RP^infinity = K(Z/2,1); pi_1 = Z/2. This is a derived projective space with no producer homotopy record in the corpus, so the group is taken from the standard theorem (Hatcher Example 2.43, p. 146), not from a gate outcome."
+  },
+  {
+   "space_id": "torus:2",
+   "component_index": 1,
+   "group_id": "abelian:2:",
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Section 1.2, p. 51 (M_1 = T^2; <a,b | [a,b]> = Z^2)",
+   "note": "The torus is the genus-1 orientable surface; its standard presentation is abelian, so pi_1 = Z^2. No uncertainty."
+  },
+  {
+   "space_id": "nonorientable_surface:3",
+   "component_index": 1,
+   "group_id": "named:nonorientable-surface-genus-3",
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Section 1.2, pp. 51-52 (standard presentation of the closed nonorientable surface N_3)",
+   "note": "Standard g-generator, one-relator presentation a1^2...ag^2 of N_3, with g = 3. The abelianization Z^2 + Z/2 matches the corpus homology record as a check; the presentation is the cited source. No uncertainty."
+  },
+  {
+   "space_id": "nonorientable_surface:4",
+   "component_index": 1,
+   "group_id": "named:nonorientable-surface-genus-4",
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Section 1.2, pp. 51-52 (standard presentation of the closed nonorientable surface N_4)",
+   "note": "Standard g-generator, one-relator presentation a1^2...ag^2 of N_4, with g = 4. The abelianization Z^3 + Z/2 matches the corpus homology record as a check; the presentation is the cited source. No uncertainty."
+  },
+  {
+   "space_id": "nonorientable_surface:5",
+   "component_index": 1,
+   "group_id": "named:nonorientable-surface-genus-5",
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Section 1.2, pp. 51-52 (standard presentation of the closed nonorientable surface N_5)",
+   "note": "Standard g-generator, one-relator presentation a1^2...ag^2 of N_5, with g = 5. The abelianization Z^4 + Z/2 matches the corpus homology record as a check; the presentation is the cited source. No uncertainty."
+  },
+  {
+   "space_id": "nonorientable_surface:6",
+   "component_index": 1,
+   "group_id": "named:nonorientable-surface-genus-6",
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Section 1.2, pp. 51-52 (standard presentation of the closed nonorientable surface N_6)",
+   "note": "Standard g-generator, one-relator presentation a1^2...ag^2 of N_6, with g = 6. The abelianization Z^5 + Z/2 matches the corpus homology record as a check; the presentation is the cited source. No uncertainty."
+  },
+  {
+   "space_id": "orientable_surface:15",
+   "component_index": 1,
+   "group_id": "named:orientable-surface-genus-15",
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Section 1.2, p. 51 (standard presentation of the closed orientable surface M_15)",
+   "note": "Standard 2g-generator, one-relator presentation of Sigma_15, with g = 15. The abelianization Z^30 matches the corpus homology record as a check; the presentation is the cited source. No uncertainty."
+  },
+  {
+   "space_id": "orientable_surface:2",
+   "component_index": 1,
+   "group_id": "named:orientable-surface-genus-2",
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Section 1.2, p. 51 (standard presentation of the closed orientable surface M_2)",
+   "note": "Standard 2g-generator, one-relator presentation of Sigma_2, with g = 2. The abelianization Z^4 matches the corpus homology record as a check; the presentation is the cited source. No uncertainty."
+  },
+  {
+   "space_id": "orientable_surface:26",
+   "component_index": 1,
+   "group_id": "named:orientable-surface-genus-26",
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Section 1.2, p. 51 (standard presentation of the closed orientable surface M_26)",
+   "note": "Standard 2g-generator, one-relator presentation of Sigma_26, with g = 26. The abelianization Z^52 matches the corpus homology record as a check; the presentation is the cited source. No uncertainty."
+  },
+  {
+   "space_id": "orientable_surface:3",
+   "component_index": 1,
+   "group_id": "named:orientable-surface-genus-3",
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Section 1.2, p. 51 (standard presentation of the closed orientable surface M_3)",
+   "note": "Standard 2g-generator, one-relator presentation of Sigma_3, with g = 3. The abelianization Z^6 matches the corpus homology record as a check; the presentation is the cited source. No uncertainty."
+  },
+  {
+   "space_id": "orientable_surface:4",
+   "component_index": 1,
+   "group_id": "named:orientable-surface-genus-4",
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Section 1.2, p. 51 (standard presentation of the closed orientable surface M_4)",
+   "note": "Standard 2g-generator, one-relator presentation of Sigma_4, with g = 4. The abelianization Z^8 matches the corpus homology record as a check; the presentation is the cited source. No uncertainty."
+  },
+  {
+   "space_id": "orientable_surface:5",
+   "component_index": 1,
+   "group_id": "named:orientable-surface-genus-5",
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Section 1.2, p. 51 (standard presentation of the closed orientable surface M_5)",
+   "note": "Standard 2g-generator, one-relator presentation of Sigma_5, with g = 5. The abelianization Z^10 matches the corpus homology record as a check; the presentation is the cited source. No uncertainty."
+  },
+  {
+   "space_id": "orientable_surface:6",
+   "component_index": 1,
+   "group_id": "named:orientable-surface-genus-6",
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Section 1.2, p. 51 (standard presentation of the closed orientable surface M_6)",
+   "note": "Standard 2g-generator, one-relator presentation of Sigma_6, with g = 6. The abelianization Z^12 matches the corpus homology record as a check; the presentation is the cited source. No uncertainty."
+  },
+  {
+   "space_id": "klein_bottle",
+   "component_index": 1,
+   "group_id": "named:klein-bottle",
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "locator": "Section 1.2, p. 52 (N_2 is the Klein bottle; usual word aba^-1b)",
+   "note": "The Klein bottle is N_2. Recorded with its usual presentation <a,b | aba^-1b>; Hatcher p. 52 also gives the equivalent a^2c^2 presentation. No uncertainty."
+  },
+  {
+   "space_id": "connected_sum:l31-sum-l31",
+   "component_index": 1,
+   "group_id": "named:abelian-0-3-star-abelian-0-3",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name L_3_1#L_3_1 names two L_3_1 summands, each with pi_1 = Z/3. Van Kampen gives Z/3 * Z/3. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:l31-sum-minus-l31",
+   "component_index": 1,
+   "group_id": "named:abelian-0-3-star-abelian-0-3",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name L_3_1#-L_3_1 names two L_3_1 summands, each with pi_1 = Z/3; the orientation reversal of the second does not change pi_1. Van Kampen gives Z/3 * Z/3. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2-twist-s1-sum-10",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2twistS^1)#10 names the summands 10 copies of S^2twistS^1 (pi_1 = Z). Each summand's pi_1 is recorded and cited; van Kampen gives the free product of 10 copies of Z. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2-twist-s1-sum-11",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2twistS^1)#11 names the summands 11 copies of S^2twistS^1 (pi_1 = Z). Each summand's pi_1 is recorded and cited; van Kampen gives the free product of 11 copies of Z. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2-twist-s1-sum-12",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2twistS^1)#12 names the summands 12 copies of S^2twistS^1 (pi_1 = Z). Each summand's pi_1 is recorded and cited; van Kampen gives the free product of 12 copies of Z. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2-twist-s1-sum-13",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2twistS^1)#13 names the summands 13 copies of S^2twistS^1 (pi_1 = Z). Each summand's pi_1 is recorded and cited; van Kampen gives the free product of 13 copies of Z. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2-twist-s1-sum-14",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2twistS^1)#14 names the summands 14 copies of S^2twistS^1 (pi_1 = Z). Each summand's pi_1 is recorded and cited; van Kampen gives the free product of 14 copies of Z. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2-twist-s1-sum-15",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2twistS^1)#15 names the summands 15 copies of S^2twistS^1 (pi_1 = Z). Each summand's pi_1 is recorded and cited; van Kampen gives the free product of 15 copies of Z. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2-twist-s1-sum-16",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2twistS^1)#16 names the summands 16 copies of S^2twistS^1 (pi_1 = Z). Each summand's pi_1 is recorded and cited; van Kampen gives the free product of 16 copies of Z. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2-twist-s1-sum-17",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2twistS^1)#17 names the summands 17 copies of S^2twistS^1 (pi_1 = Z). Each summand's pi_1 is recorded and cited; van Kampen gives the free product of 17 copies of Z. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2-twist-s1-sum-18",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2twistS^1)#18 names the summands 18 copies of S^2twistS^1 (pi_1 = Z). Each summand's pi_1 is recorded and cited; van Kampen gives the free product of 18 copies of Z. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2-twist-s1-sum-19",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2twistS^1)#19 names the summands 19 copies of S^2twistS^1 (pi_1 = Z). Each summand's pi_1 is recorded and cited; van Kampen gives the free product of 19 copies of Z. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2-twist-s1-sum-2",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2twistS^1)#2 names the summands S^2twistS^1 (pi_1 = Z), S^2twistS^1 (pi_1 = Z). Each summand's pi_1 is recorded and cited; van Kampen gives the free product of 2 copies of Z. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2-twist-s1-sum-2-sum-l31",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-0-3",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2twistS^1)#2#L_3_1 names the summands S^2twistS^1 (pi_1 = Z), S^2twistS^1 (pi_1 = Z), L_3_1 (pi_1 = Z/3). Each summand's pi_1 is recorded and cited; van Kampen gives the free product Z * Z * Z/3. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2-twist-s1-sum-2-sum-rp3",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-0-2",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2twistS^1)#2#RP^3 names the summands S^2twistS^1 (pi_1 = Z), S^2twistS^1 (pi_1 = Z), RP^3 (pi_1 = Z/2). Each summand's pi_1 is recorded and cited; van Kampen gives the free product Z * Z * Z/2. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2-twist-s1-sum-20",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2twistS^1)#20 names the summands 20 copies of S^2twistS^1 (pi_1 = Z). Each summand's pi_1 is recorded and cited; van Kampen gives the free product of 20 copies of Z. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2-twist-s1-sum-3",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2twistS^1)#3 names the summands S^2twistS^1 (pi_1 = Z), S^2twistS^1 (pi_1 = Z), S^2twistS^1 (pi_1 = Z). Each summand's pi_1 is recorded and cited; van Kampen gives the free product of 3 copies of Z. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2-twist-s1-sum-3-sum-rp3",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-0-2",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2twistS^1)#3#RP^3 names the summands 3 copies of S^2twistS^1 (pi_1 = Z), RP^3 (pi_1 = Z/2). Each summand's pi_1 is recorded and cited; van Kampen gives the free product Z * Z * Z * Z/2. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2-twist-s1-sum-4",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2twistS^1)#4 names the summands 4 copies of S^2twistS^1 (pi_1 = Z). Each summand's pi_1 is recorded and cited; van Kampen gives the free product of 4 copies of Z. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2-twist-s1-sum-4-sum-rp3",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-0-2",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2twistS^1)#4#RP^3 names the summands 4 copies of S^2twistS^1 (pi_1 = Z), RP^3 (pi_1 = Z/2). Each summand's pi_1 is recorded and cited; van Kampen gives the free product Z * Z * Z * Z * Z/2. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2-twist-s1-sum-5",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2twistS^1)#5 names the summands 5 copies of S^2twistS^1 (pi_1 = Z). Each summand's pi_1 is recorded and cited; van Kampen gives the free product of 5 copies of Z. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2-twist-s1-sum-5-sum-rp3",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-0-2",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2twistS^1)#5#RP^3 names the summands 5 copies of S^2twistS^1 (pi_1 = Z), RP^3 (pi_1 = Z/2). Each summand's pi_1 is recorded and cited; van Kampen gives the free product Z * Z * Z * Z * Z * Z/2. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2-twist-s1-sum-6",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2twistS^1)#6 names the summands 6 copies of S^2twistS^1 (pi_1 = Z). Each summand's pi_1 is recorded and cited; van Kampen gives the free product of 6 copies of Z. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2-twist-s1-sum-7",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2twistS^1)#7 names the summands 7 copies of S^2twistS^1 (pi_1 = Z). Each summand's pi_1 is recorded and cited; van Kampen gives the free product of 7 copies of Z. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2-twist-s1-sum-8",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2twistS^1)#8 names the summands 8 copies of S^2twistS^1 (pi_1 = Z). Each summand's pi_1 is recorded and cited; van Kampen gives the free product of 8 copies of Z. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2-twist-s1-sum-9",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2twistS^1)#9 names the summands 9 copies of S^2twistS^1 (pi_1 = Z). Each summand's pi_1 is recorded and cited; van Kampen gives the free product of 9 copies of Z. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2-twist-s1-sum-l31",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-0-3",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2twistS^1)#L_3_1 names the summands S^2twistS^1 (pi_1 = Z), L_3_1 (pi_1 = Z/3). Each summand's pi_1 is recorded and cited; van Kampen gives the free product Z * Z/3. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2-twist-s1-sum-rp3",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-0-2",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2twistS^1)#RP^3 names the summands S^2twistS^1 (pi_1 = Z), RP^3 (pi_1 = Z/2). Each summand's pi_1 is recorded and cited; van Kampen gives the free product Z * Z/2. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2xs1-sum-10",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2xS^1)#10 names the summands 10 copies of S^2xS^1 (pi_1 = Z). Each summand's pi_1 is recorded and cited; van Kampen gives the free product of 10 copies of Z. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2xs1-sum-11",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2xS^1)#11 names the summands 11 copies of S^2xS^1 (pi_1 = Z). Each summand's pi_1 is recorded and cited; van Kampen gives the free product of 11 copies of Z. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2xs1-sum-12",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2xS^1)#12 names the summands 12 copies of S^2xS^1 (pi_1 = Z). Each summand's pi_1 is recorded and cited; van Kampen gives the free product of 12 copies of Z. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2xs1-sum-13",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2xS^1)#13 names the summands 13 copies of S^2xS^1 (pi_1 = Z). Each summand's pi_1 is recorded and cited; van Kampen gives the free product of 13 copies of Z. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2xs1-sum-14",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2xS^1)#14 names the summands 14 copies of S^2xS^1 (pi_1 = Z). Each summand's pi_1 is recorded and cited; van Kampen gives the free product of 14 copies of Z. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2xs1-sum-15",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2xS^1)#15 names the summands 15 copies of S^2xS^1 (pi_1 = Z). Each summand's pi_1 is recorded and cited; van Kampen gives the free product of 15 copies of Z. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2xs1-sum-16",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2xS^1)#16 names the summands 16 copies of S^2xS^1 (pi_1 = Z). Each summand's pi_1 is recorded and cited; van Kampen gives the free product of 16 copies of Z. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2xs1-sum-17",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2xS^1)#17 names the summands 17 copies of S^2xS^1 (pi_1 = Z). Each summand's pi_1 is recorded and cited; van Kampen gives the free product of 17 copies of Z. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2xs1-sum-18",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2xS^1)#18 names the summands 18 copies of S^2xS^1 (pi_1 = Z). Each summand's pi_1 is recorded and cited; van Kampen gives the free product of 18 copies of Z. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2xs1-sum-19",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2xS^1)#19 names the summands 19 copies of S^2xS^1 (pi_1 = Z). Each summand's pi_1 is recorded and cited; van Kampen gives the free product of 19 copies of Z. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2xs1-sum-2",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2xS^1)#2 names the summands S^2xS^1 (pi_1 = Z), S^2xS^1 (pi_1 = Z). Each summand's pi_1 is recorded and cited; van Kampen gives the free product of 2 copies of Z. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2xs1-sum-2-sum-l31",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-0-3",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2xS^1)#2#L_3_1 names the summands S^2xS^1 (pi_1 = Z), S^2xS^1 (pi_1 = Z), L_3_1 (pi_1 = Z/3). Each summand's pi_1 is recorded and cited; van Kampen gives the free product Z * Z * Z/3. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2xs1-sum-2-sum-rp3",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-0-2",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2xS^1)#2#RP^3 names the summands S^2xS^1 (pi_1 = Z), S^2xS^1 (pi_1 = Z), RP^3 (pi_1 = Z/2). Each summand's pi_1 is recorded and cited; van Kampen gives the free product Z * Z * Z/2. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2xs1-sum-20",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2xS^1)#20 names the summands 20 copies of S^2xS^1 (pi_1 = Z). Each summand's pi_1 is recorded and cited; van Kampen gives the free product of 20 copies of Z. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2xs1-sum-3",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2xS^1)#3 names the summands S^2xS^1 (pi_1 = Z), S^2xS^1 (pi_1 = Z), S^2xS^1 (pi_1 = Z). Each summand's pi_1 is recorded and cited; van Kampen gives the free product of 3 copies of Z. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2xs1-sum-3-sum-rp3",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-0-2",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2xS^1)#3#RP^3 names the summands 3 copies of S^2xS^1 (pi_1 = Z), RP^3 (pi_1 = Z/2). Each summand's pi_1 is recorded and cited; van Kampen gives the free product Z * Z * Z * Z/2. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2xs1-sum-4",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2xS^1)#4 names the summands 4 copies of S^2xS^1 (pi_1 = Z). Each summand's pi_1 is recorded and cited; van Kampen gives the free product of 4 copies of Z. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2xs1-sum-4-sum-rp3",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-0-2",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2xS^1)#4#RP^3 names the summands 4 copies of S^2xS^1 (pi_1 = Z), RP^3 (pi_1 = Z/2). Each summand's pi_1 is recorded and cited; van Kampen gives the free product Z * Z * Z * Z * Z/2. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2xs1-sum-5",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2xS^1)#5 names the summands 5 copies of S^2xS^1 (pi_1 = Z). Each summand's pi_1 is recorded and cited; van Kampen gives the free product of 5 copies of Z. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2xs1-sum-5-sum-rp3",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-0-2",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2xS^1)#5#RP^3 names the summands 5 copies of S^2xS^1 (pi_1 = Z), RP^3 (pi_1 = Z/2). Each summand's pi_1 is recorded and cited; van Kampen gives the free product Z * Z * Z * Z * Z * Z/2. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2xs1-sum-6",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2xS^1)#6 names the summands 6 copies of S^2xS^1 (pi_1 = Z). Each summand's pi_1 is recorded and cited; van Kampen gives the free product of 6 copies of Z. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2xs1-sum-7",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2xS^1)#7 names the summands 7 copies of S^2xS^1 (pi_1 = Z). Each summand's pi_1 is recorded and cited; van Kampen gives the free product of 7 copies of Z. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2xs1-sum-8",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2xS^1)#8 names the summands 8 copies of S^2xS^1 (pi_1 = Z). Each summand's pi_1 is recorded and cited; van Kampen gives the free product of 8 copies of Z. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2xs1-sum-9",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1-star-abelian-1",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2xS^1)#9 names the summands 9 copies of S^2xS^1 (pi_1 = Z). Each summand's pi_1 is recorded and cited; van Kampen gives the free product of 9 copies of Z. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2xs1-sum-l31",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-0-3",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2xS^1)#L_3_1 names the summands S^2xS^1 (pi_1 = Z), L_3_1 (pi_1 = Z/3). Each summand's pi_1 is recorded and cited; van Kampen gives the free product Z * Z/3. No factor is unresolved."
+  },
+  {
+   "space_id": "connected_sum:s2xs1-sum-rp3",
+   "component_index": 1,
+   "group_id": "named:abelian-1-star-abelian-0-2",
+   "citation": "cohomology-tables, HOMOTOPY.md (release 1.1)",
+   "locator": "Routes: not finitely generated (pi_1 = G_1 * G_2; summands read from the entry name)",
+   "note": "Entry name (S^2xS^1)#RP^3 names the summands S^2xS^1 (pi_1 = Z), RP^3 (pi_1 = Z/2). Each summand's pi_1 is recorded and cited; van Kampen gives the free product Z * Z/2. No factor is unresolved."
+  }
+ ],
+ "unresolved": []
+}
