@@ -89,9 +89,9 @@ history. CI now also runs on push to `main`.
 
 ## Next
 
-1. Work through map #49: #50–#52, #54 and #55 are closed; #53 is superseded by
-   #58. Next in map order is #56, display and query; #58 then transcribes the
-   26 π₁ descriptions into canonical group records.
+1. Work through map #49: only #58 remains before delivery — the canonical π₁
+   groups and the transcription of the 26 prose descriptions. #57 then builds
+   the v0.2 schema, import, page and query.
 2. Send Gabriel the corrected odd-primary numbers, the Lean question, and the
    coverage-beyond-16 question from the homotopy map.
 3. #28 stays unscheduled.
