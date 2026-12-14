@@ -1,6 +1,7 @@
 {
  "counts": {
   "derived": 14,
+  "homotopy_records": 199,
   "matched_by_hash": 145,
   "matched_by_name": 53,
   "spaces": 212,
@@ -277,7 +278,7 @@
   "sphere:6": "S^6",
   "torus:2": "T^2"
  },
- "schema_version": "homology-db.corpus-manifest/1",
+ "schema_version": "homology-db.corpus-manifest/2",
  "shapes": {
   "operations": [
    "op",
@@ -298,7 +299,21 @@
  "source": {
   "catalogue": "dist/atlas.html",
   "catalogue_sha256": "12455986a12a616826e39f34e390729312812fbf09a844aec8ccedfceee11a53",
-  "commit": "4b3f8074ea03681627e048f43a5bcd3f6478ba51",
+  "commit": "5c0da405529399c25db0f7594f165a0d0774602c",
+  "homotopy": {
+   "commit": "5c0da405529399c25db0f7594f165a0d0774602c",
+   "degrees": 3000,
+   "projected": 199,
+   "records": 204,
+   "schema": "cohomology-tables/homotopy-record/1",
+   "unmatched": [
+    "AG_5_3",
+    "Hom_C5_K5",
+    "Hom_n9_655_compl_K4",
+    "PG128",
+    "PG64"
+   ]
+  },
   "license": "CC0-1.0",
   "repository": "https://github.com/wgabrielong/cohomology-tables"
  },

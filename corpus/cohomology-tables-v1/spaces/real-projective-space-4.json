@@ -38,11 +38,805 @@
  "dimension": 4,
  "family": "real_projective_space",
  "family_label": "Real projective spaces",
+ "homotopy": {
+  "components": [
+   {
+    "degrees": {
+     "10": {
+      "reason": "carried over from \u03c0_10 of S^4, which is not_computed: not reached: degree 9 is over budget",
+      "sources": [
+       {
+        "source_degree": 10,
+        "source_record": "S_4_994ff0da.homotopy.json",
+        "source_status": "not_computed"
+       }
+      ],
+      "status": "not_computed"
+     },
+     "11": {
+      "reason": "carried over from \u03c0_11 of S^4, which is not_computed: not reached: degree 9 is over budget",
+      "sources": [
+       {
+        "source_degree": 11,
+        "source_record": "S_4_994ff0da.homotopy.json",
+        "source_status": "not_computed"
+       }
+      ],
+      "status": "not_computed"
+     },
+     "12": {
+      "reason": "carried over from \u03c0_12 of S^4, which is not_computed: not reached: degree 9 is over budget",
+      "sources": [
+       {
+        "source_degree": 12,
+        "source_record": "S_4_994ff0da.homotopy.json",
+        "source_status": "not_computed"
+       }
+      ],
+      "status": "not_computed"
+     },
+     "13": {
+      "reason": "carried over from \u03c0_13 of S^4, which is not_computed: not reached: degree 9 is over budget",
+      "sources": [
+       {
+        "source_degree": 13,
+        "source_record": "S_4_994ff0da.homotopy.json",
+        "source_status": "not_computed"
+       }
+      ],
+      "status": "not_computed"
+     },
+     "14": {
+      "reason": "carried over from \u03c0_14 of S^4, which is not_computed: not reached: degree 9 is over budget",
+      "sources": [
+       {
+        "source_degree": 14,
+        "source_record": "S_4_994ff0da.homotopy.json",
+        "source_status": "not_computed"
+       }
+      ],
+      "status": "not_computed"
+     },
+     "15": {
+      "reason": "carried over from \u03c0_15 of S^4, which is not_computed: not reached: degree 9 is over budget",
+      "sources": [
+       {
+        "source_degree": 15,
+        "source_record": "S_4_994ff0da.homotopy.json",
+        "source_status": "not_computed"
+       }
+      ],
+      "status": "not_computed"
+     },
+     "16": {
+      "reason": "carried over from \u03c0_16 of S^4, which is not_computed: not reached: degree 9 is over budget",
+      "sources": [
+       {
+        "source_degree": 16,
+        "source_record": "S_4_994ff0da.homotopy.json",
+        "source_status": "not_computed"
+       }
+      ],
+      "status": "not_computed"
+     },
+     "2": {
+      "group": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "origin": [
+       {
+        "degree": 2,
+        "record": "S_4_994ff0da.homotopy.json"
+       }
+      ],
+      "sources": [
+       {
+        "source_degree": 2,
+        "source_record": "S_4_994ff0da.homotopy.json",
+        "source_status": "computed"
+       }
+      ],
+      "status": "known_by_theorem"
+     },
+     "3": {
+      "group": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "origin": [
+       {
+        "degree": 3,
+        "record": "S_4_994ff0da.homotopy.json"
+       }
+      ],
+      "sources": [
+       {
+        "source_degree": 3,
+        "source_record": "S_4_994ff0da.homotopy.json",
+        "source_status": "computed"
+       }
+      ],
+      "status": "known_by_theorem"
+     },
+     "4": {
+      "group": {
+       "free_rank": 1,
+       "torsion": []
+      },
+      "origin": [
+       {
+        "degree": 4,
+        "record": "S_4_994ff0da.homotopy.json"
+       }
+      ],
+      "sources": [
+       {
+        "source_degree": 4,
+        "source_record": "S_4_994ff0da.homotopy.json",
+        "source_status": "computed"
+       }
+      ],
+      "status": "known_by_theorem"
+     },
+     "5": {
+      "group": {
+       "free_rank": 0,
+       "torsion": [
+        2
+       ]
+      },
+      "origin": [
+       {
+        "degree": 5,
+        "record": "S_4_994ff0da.homotopy.json"
+       }
+      ],
+      "sources": [
+       {
+        "source_degree": 5,
+        "source_record": "S_4_994ff0da.homotopy.json",
+        "source_status": "computed"
+       }
+      ],
+      "status": "known_by_theorem"
+     },
+     "6": {
+      "group": {
+       "free_rank": 0,
+       "torsion": [
+        2
+       ]
+      },
+      "origin": [
+       {
+        "degree": 6,
+        "record": "S_4_994ff0da.homotopy.json"
+       }
+      ],
+      "sources": [
+       {
+        "source_degree": 6,
+        "source_record": "S_4_994ff0da.homotopy.json",
+        "source_status": "computed"
+       }
+      ],
+      "status": "known_by_theorem"
+     },
+     "7": {
+      "group": {
+       "free_rank": 1,
+       "torsion": [
+        12
+       ]
+      },
+      "origin": [
+       {
+        "degree": 7,
+        "record": "S_4_994ff0da.homotopy.json"
+       }
+      ],
+      "sources": [
+       {
+        "source_degree": 7,
+        "source_record": "S_4_994ff0da.homotopy.json",
+        "source_status": "computed"
+       }
+      ],
+      "status": "known_by_theorem"
+     },
+     "8": {
+      "group": {
+       "free_rank": 0,
+       "torsion": [
+        2,
+        2
+       ]
+      },
+      "origin": [
+       {
+        "degree": 8,
+        "record": "S_4_994ff0da.homotopy.json"
+       }
+      ],
+      "sources": [
+       {
+        "source_degree": 8,
+        "source_record": "S_4_994ff0da.homotopy.json",
+        "source_status": "computed"
+       }
+      ],
+      "status": "known_by_theorem"
+     },
+     "9": {
+      "limit": "memory",
+      "reason": "carried over from \u03c0_9 of S^4, which is over_budget: more than 12884901888 bytes live in the perturbation series",
+      "sources": [
+       {
+        "source_degree": 9,
+        "source_record": "S_4_994ff0da.homotopy.json",
+        "source_status": "over_budget"
+       }
+      ],
+      "status": "over_budget"
+     }
+    },
+    "index": 1
+   }
+  ],
+  "degrees": [
+   2,
+   16
+  ],
+  "model": null,
+  "pi1": {
+   "abelianizations": [
+    {
+     "abelianization": {
+      "free_rank": 0,
+      "torsion": [
+       2
+      ]
+     },
+     "index": 1
+    }
+   ],
+   "certificate": {
+    "components": [
+     {
+      "abelianization": {
+       "free_rank": 0,
+       "torsion": [
+        2
+       ]
+      },
+      "degree": 2,
+      "images": [
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      "index": 1,
+      "kind": "perm",
+      "method": "character Z/2",
+      "original": {
+       "gens": 105,
+       "length": 864,
+       "relators": 330
+      },
+      "outcome": "nontrivial",
+      "presentation_sha256": "671d326c10441af1cbacf46ed8523134c29719477e91bf7489ed32936ffdb099",
+      "searched": [],
+      "seconds": 0.001,
+      "simplified": {
+       "gens": 1,
+       "length": 2,
+       "relators": 1
+      },
+      "vertices": 16
+     }
+    ],
+    "construction": "teocalli-edge-path/1: BFS spanning forest from the smallest vertex of each component, neighbours ascending; generators = non-tree edges (u<v) in lexicographic order; relators = triangles a<b<c in lexicographic order, e(ab) e(bc) e(ac)^-1, tree edges deleted, then cyclic reduction, empty and duplicate relators dropped",
+    "date": "2026-12-05T18:26:58+0100",
+    "entry_abelianization": {
+     "free_rank": 0,
+     "torsion": [
+      2
+     ]
+    },
+    "facets_sha256": "4062380d7f2008443b5088ec682acbcb6b7cd7070482bee64a886e128e873679",
+    "julia_version": "1.12.7",
+    "moves_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "outcome": "nontrivial",
+    "schema": "teocalli-pi1/2",
+    "seconds": 0.001,
+    "space": "RP^4",
+    "stem": "RP_4_8ddd5cde",
+    "teocalli_commit": "4e67d5a0e626"
+   },
+   "certificate_sha256": "d3087c1e79b5f98b01f63f007abb0cfbb597c3dca00b32aed1e9ca91d625f01c",
+   "outcome": "nontrivial"
+  },
+  "provenance": {
+   "generator": "scripts/homotopy_export.jl",
+   "teocalli": {
+    "budget": {
+     "hard_cap_seconds": 2100,
+     "heap_bytes": 12884901888,
+     "heap_size_hint": "12G",
+     "rss_cap_gib": 18,
+     "seconds": 1800
+    },
+    "commit": "4e67d5a0e62620bb78b4890392ea78501a2d7c31",
+    "gc_threads": 8,
+    "julia": "1.12.7",
+    "machine": {
+     "cpu": "Apple M2 Max",
+     "cpu_threads": 8,
+     "memory_bytes": 68719476736,
+     "os": "Darwin aarch64"
+    },
+    "model": "contractible",
+    "packages": {
+     "AbstractAlgebra": "0.52.0",
+     "FLINT_jll": "301.600.1+0",
+     "JSON3": "1.14.4",
+     "Nemo": "0.58.0",
+     "Teocalli": "0.1.0"
+    },
+    "route": "product",
+    "threads": 8
+   },
+   "values_from": "Teocalli.jl"
+  },
+  "route": {
+   "carry_over": {
+    "applies": "every degree",
+    "citation": "Hatcher, Algebraic Topology, 2002, Prop. 4.1",
+    "degree_shift": 0,
+    "degrees": [
+     2,
+     16
+    ],
+    "sources": [
+     "S_4_994ff0da.homotopy.json"
+    ],
+    "theorem": "The universal cover of RP^4 is S^4. A covering map induces isomorphisms on \u03c0_n for n \u2265 2 (Hatcher, Algebraic Topology, 2002, Prop. 4.1)."
+   },
+   "kind": "carry",
+   "name": "universal cover S^4"
+  },
+  "schema": "homology-db.homotopy-record/1",
+  "source": {
+   "invocation": "simplicial_complexes.RealProjectiveSpace(4)",
+   "kind": "sage",
+   "note": "regenerate with scripts/regenerate_sage.jl; Sage example definitions and vertex labellings can change between releases, so the version pin is load-bearing",
+   "reproducible_labelling": true,
+   "sage_version": "SageMath version 10.3, Release Date: 2024-03-19"
+  }
+ },
  "id": "real_projective_space:4",
  "kind": "finite",
  "name": "Real projective space RP^4",
  "name_tex": "\\mathbb{R}P^{4}",
- "schema_version": "homology-db.corpus-space/1",
+ "schema_version": "homology-db.corpus-space/2",
  "slug": "real-projective-space-4",
  "steenrod": {
   "11": {

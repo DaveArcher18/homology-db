@@ -50,11 +50,864 @@
  "dimension": 2,
  "family": "combinatorial_complex",
  "family_label": "Combinatorial complexes",
+ "homotopy": {
+  "components": [
+   {
+    "degrees": {
+     "10": {
+      "reason": "carried over from \u03c0_10 of the model \u2228_62 S^2, which is not_computed: not reached: degree 3 is over budget",
+      "sources": [
+       {
+        "source_degree": 10,
+        "source_record": "model",
+        "source_status": "not_computed"
+       }
+      ],
+      "status": "not_computed"
+     },
+     "11": {
+      "reason": "carried over from \u03c0_11 of the model \u2228_62 S^2, which is not_computed: not reached: degree 3 is over budget",
+      "sources": [
+       {
+        "source_degree": 11,
+        "source_record": "model",
+        "source_status": "not_computed"
+       }
+      ],
+      "status": "not_computed"
+     },
+     "12": {
+      "reason": "carried over from \u03c0_12 of the model \u2228_62 S^2, which is not_computed: not reached: degree 3 is over budget",
+      "sources": [
+       {
+        "source_degree": 12,
+        "source_record": "model",
+        "source_status": "not_computed"
+       }
+      ],
+      "status": "not_computed"
+     },
+     "13": {
+      "reason": "carried over from \u03c0_13 of the model \u2228_62 S^2, which is not_computed: not reached: degree 3 is over budget",
+      "sources": [
+       {
+        "source_degree": 13,
+        "source_record": "model",
+        "source_status": "not_computed"
+       }
+      ],
+      "status": "not_computed"
+     },
+     "14": {
+      "reason": "carried over from \u03c0_14 of the model \u2228_62 S^2, which is not_computed: not reached: degree 3 is over budget",
+      "sources": [
+       {
+        "source_degree": 14,
+        "source_record": "model",
+        "source_status": "not_computed"
+       }
+      ],
+      "status": "not_computed"
+     },
+     "15": {
+      "reason": "carried over from \u03c0_15 of the model \u2228_62 S^2, which is not_computed: not reached: degree 3 is over budget",
+      "sources": [
+       {
+        "source_degree": 15,
+        "source_record": "model",
+        "source_status": "not_computed"
+       }
+      ],
+      "status": "not_computed"
+     },
+     "16": {
+      "reason": "carried over from \u03c0_16 of the model \u2228_62 S^2, which is not_computed: not reached: degree 3 is over budget",
+      "sources": [
+       {
+        "source_degree": 16,
+        "source_record": "model",
+        "source_status": "not_computed"
+       }
+      ],
+      "status": "not_computed"
+     },
+     "2": {
+      "checks": {
+       "hilton_milnor": {
+        "expected": {
+         "free_rank": 62,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "the model \u2228_62 S^2: Hilton\u2013Milnor with Toda 1962 (data/homotopy/sphere-groups.json)"
+       },
+       "hurewicz": {
+        "expected": {
+         "free_rank": 62,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "the model \u2228_62 S^2: \u03c0_2 \u2245 H_2 = Z^62"
+       }
+      },
+      "group": {
+       "free_rank": 62,
+       "torsion": []
+      },
+      "origin": [
+       {
+        "degree": 2,
+        "record": "model"
+       }
+      ],
+      "sources": [
+       {
+        "source_degree": 2,
+        "source_record": "model",
+        "source_status": "computed"
+       }
+      ],
+      "status": "known_by_theorem"
+     },
+     "3": {
+      "limit": "memory",
+      "reason": "carried over from \u03c0_3 of the model \u2228_62 S^2, which is over_budget: the resident size of the run reached 18.0 GiB, above the cap of 18.0 GiB",
+      "sources": [
+       {
+        "source_degree": 3,
+        "source_record": "model",
+        "source_status": "over_budget"
+       }
+      ],
+      "status": "over_budget"
+     },
+     "4": {
+      "reason": "carried over from \u03c0_4 of the model \u2228_62 S^2, which is not_computed: not reached: degree 3 is over budget",
+      "sources": [
+       {
+        "source_degree": 4,
+        "source_record": "model",
+        "source_status": "not_computed"
+       }
+      ],
+      "status": "not_computed"
+     },
+     "5": {
+      "reason": "carried over from \u03c0_5 of the model \u2228_62 S^2, which is not_computed: not reached: degree 3 is over budget",
+      "sources": [
+       {
+        "source_degree": 5,
+        "source_record": "model",
+        "source_status": "not_computed"
+       }
+      ],
+      "status": "not_computed"
+     },
+     "6": {
+      "reason": "carried over from \u03c0_6 of the model \u2228_62 S^2, which is not_computed: not reached: degree 3 is over budget",
+      "sources": [
+       {
+        "source_degree": 6,
+        "source_record": "model",
+        "source_status": "not_computed"
+       }
+      ],
+      "status": "not_computed"
+     },
+     "7": {
+      "reason": "carried over from \u03c0_7 of the model \u2228_62 S^2, which is not_computed: not reached: degree 3 is over budget",
+      "sources": [
+       {
+        "source_degree": 7,
+        "source_record": "model",
+        "source_status": "not_computed"
+       }
+      ],
+      "status": "not_computed"
+     },
+     "8": {
+      "reason": "carried over from \u03c0_8 of the model \u2228_62 S^2, which is not_computed: not reached: degree 3 is over budget",
+      "sources": [
+       {
+        "source_degree": 8,
+        "source_record": "model",
+        "source_status": "not_computed"
+       }
+      ],
+      "status": "not_computed"
+     },
+     "9": {
+      "reason": "carried over from \u03c0_9 of the model \u2228_62 S^2, which is not_computed: not reached: degree 3 is over budget",
+      "sources": [
+       {
+        "source_degree": 9,
+        "source_record": "model",
+        "source_status": "not_computed"
+       }
+      ],
+      "status": "not_computed"
+     }
+    },
+    "index": 1
+   }
+  ],
+  "degrees": [
+   2,
+   16
+  ],
+  "model": {
+   "description": "\u2228_62 S^2: 62 copies of the boundary of the 3-simplex glued at vertex 0, a model of the universal cover",
+   "facets_sha256": "4640fc157c2272d189e72565e2586c1eb4c5fb70cbf4abc15c8f702ec5ee9f84",
+   "model_degrees": {
+    "10": {
+     "reason": "not reached: degree 3 is over budget",
+     "status": "not_computed"
+    },
+    "11": {
+     "reason": "not reached: degree 3 is over budget",
+     "status": "not_computed"
+    },
+    "12": {
+     "reason": "not reached: degree 3 is over budget",
+     "status": "not_computed"
+    },
+    "13": {
+     "reason": "not reached: degree 3 is over budget",
+     "status": "not_computed"
+    },
+    "14": {
+     "reason": "not reached: degree 3 is over budget",
+     "status": "not_computed"
+    },
+    "15": {
+     "reason": "not reached: degree 3 is over budget",
+     "status": "not_computed"
+    },
+    "16": {
+     "reason": "not reached: degree 3 is over budget",
+     "status": "not_computed"
+    },
+    "2": {
+     "cost": {
+      "cumulative_seconds": 0.47,
+      "peak_heap_bytes": 31349184,
+      "peak_rss_bytes": 815104000,
+      "seconds": 0.21
+     },
+     "group": {
+      "free_rank": 62,
+      "torsion": []
+     },
+     "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+     "stage": 1,
+     "stage_homology": [
+      {
+       "free_rank": 0,
+       "torsion": []
+      },
+      {
+       "free_rank": 62,
+       "torsion": []
+      }
+     ],
+     "status": "computed"
+    },
+    "3": {
+     "limit": "memory",
+     "reason": "the resident size of the run reached 18.0 GiB, above the cap of 18.0 GiB",
+     "status": "over_budget"
+    },
+    "4": {
+     "reason": "not reached: degree 3 is over budget",
+     "status": "not_computed"
+    },
+    "5": {
+     "reason": "not reached: degree 3 is over budget",
+     "status": "not_computed"
+    },
+    "6": {
+     "reason": "not reached: degree 3 is over budget",
+     "status": "not_computed"
+    },
+    "7": {
+     "reason": "not reached: degree 3 is over budget",
+     "status": "not_computed"
+    },
+    "8": {
+     "reason": "not reached: degree 3 is over budget",
+     "status": "not_computed"
+    },
+    "9": {
+     "reason": "not reached: degree 3 is over budget",
+     "status": "not_computed"
+    }
+   },
+   "q": 3,
+   "r": 62
+  },
+  "pi1": {
+   "abelianizations": [
+    {
+     "abelianization": {
+      "free_rank": 0,
+      "torsion": [
+       3
+      ]
+     },
+     "index": 1
+    }
+   ],
+   "certificate": {
+    "components": [
+     {
+      "abelianization": {
+       "free_rank": 0,
+       "torsion": [
+        3
+       ]
+      },
+      "degree": 3,
+      "images": [
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        3,
+        1,
+        2
+       ],
+       [
+        2,
+        3,
+        1
+       ],
+       [
+        3,
+        1,
+        2
+       ],
+       [
+        2,
+        3,
+        1
+       ],
+       [
+        2,
+        3,
+        1
+       ],
+       [
+        3,
+        1,
+        2
+       ],
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        2,
+        3,
+        1
+       ],
+       [
+        3,
+        1,
+        2
+       ],
+       [
+        2,
+        3,
+        1
+       ],
+       [
+        3,
+        1,
+        2
+       ],
+       [
+        3,
+        1,
+        2
+       ],
+       [
+        2,
+        3,
+        1
+       ],
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        3,
+        1,
+        2
+       ],
+       [
+        2,
+        3,
+        1
+       ],
+       [
+        2,
+        3,
+        1
+       ],
+       [
+        3,
+        1,
+        2
+       ],
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        3,
+        1,
+        2
+       ],
+       [
+        2,
+        3,
+        1
+       ],
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        2,
+        3,
+        1
+       ],
+       [
+        3,
+        1,
+        2
+       ],
+       [
+        3,
+        1,
+        2
+       ],
+       [
+        2,
+        3,
+        1
+       ],
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        2,
+        3,
+        1
+       ],
+       [
+        3,
+        1,
+        2
+       ],
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        3,
+        1,
+        2
+       ],
+       [
+        2,
+        3,
+        1
+       ],
+       [
+        2,
+        3,
+        1
+       ],
+       [
+        3,
+        1,
+        2
+       ],
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        2,
+        3,
+        1
+       ],
+       [
+        3,
+        1,
+        2
+       ],
+       [
+        3,
+        1,
+        2
+       ],
+       [
+        2,
+        3,
+        1
+       ],
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        3,
+        1,
+        2
+       ],
+       [
+        2,
+        3,
+        1
+       ],
+       [
+        2,
+        3,
+        1
+       ],
+       [
+        3,
+        1,
+        2
+       ],
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        2,
+        3,
+        1
+       ],
+       [
+        3,
+        1,
+        2
+       ],
+       [
+        3,
+        1,
+        2
+       ],
+       [
+        2,
+        3,
+        1
+       ],
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        3,
+        1,
+        2
+       ],
+       [
+        2,
+        3,
+        1
+       ],
+       [
+        2,
+        3,
+        1
+       ],
+       [
+        3,
+        1,
+        2
+       ],
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        2,
+        3,
+        1
+       ],
+       [
+        3,
+        1,
+        2
+       ],
+       [
+        3,
+        1,
+        2
+       ],
+       [
+        2,
+        3,
+        1
+       ],
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        1,
+        2,
+        3
+       ]
+      ],
+      "index": 1,
+      "kind": "perm",
+      "method": "character Z/3",
+      "original": {
+       "gens": 85,
+       "length": 255,
+       "relators": 105
+      },
+      "outcome": "nontrivial",
+      "presentation_sha256": "0588f7bd55ed165fde5633fd2a4865ebdd52f72026b79c0ae0840b9390899558",
+      "searched": [],
+      "seconds": 0,
+      "simplified": {
+       "gens": 1,
+       "length": 3,
+       "relators": 1
+      },
+      "vertices": 21
+     }
+    ],
+    "construction": "teocalli-edge-path/1: BFS spanning forest from the smallest vertex of each component, neighbours ascending; generators = non-tree edges (u<v) in lexicographic order; relators = triangles a<b<c in lexicographic order, e(ab) e(bc) e(ac)^-1, tree edges deleted, then cyclic reduction, empty and duplicate relators dropped",
+    "date": "2026-12-05T18:26:58+0100",
+    "entry_abelianization": {
+     "free_rank": 0,
+     "torsion": [
+      3
+     ]
+    },
+    "facets_sha256": "cc2e699c081b9b613dade057c4a00bbd9f8dda5676efc81d8e4f021a19c4dbed",
+    "julia_version": "1.12.7",
+    "moves_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "outcome": "nontrivial",
+    "schema": "teocalli-pi1/2",
+    "seconds": 0,
+    "space": "Matching(7)",
+    "stem": "Matching_7_6fdd2ba8",
+    "teocalli_commit": "4e67d5a0e626"
+   },
+   "certificate_sha256": "72523fd573bf173ed63b731f917e1614d3deffb6e4775ce905e5bd1351c67bfc",
+   "outcome": "nontrivial"
+  },
+  "provenance": {
+   "generator": "scripts/homotopy_export.jl",
+   "runs": [
+    {
+     "end": "killed",
+     "n": 16,
+     "run": "model_wedge_62_S2",
+     "started": "2026-12-05T20:00:23"
+    }
+   ],
+   "teocalli": {
+    "budget": {
+     "hard_cap_seconds": 2100,
+     "heap_bytes": 12884901888,
+     "heap_size_hint": "12G",
+     "rss_cap_gib": 18,
+     "seconds": 1800
+    },
+    "commit": "4e67d5a0e62620bb78b4890392ea78501a2d7c31",
+    "gc_threads": 8,
+    "julia": "1.12.7",
+    "machine": {
+     "cpu": "Apple M2 Max",
+     "cpu_threads": 8,
+     "memory_bytes": 68719476736,
+     "os": "Darwin aarch64"
+    },
+    "model": "contractible",
+    "packages": {
+     "AbstractAlgebra": "0.52.0",
+     "FLINT_jll": "301.600.1+0",
+     "JSON3": "1.14.4",
+     "Nemo": "0.58.0",
+     "Teocalli": "0.1.0"
+    },
+    "route": "product",
+    "threads": 8
+   },
+   "values_from": "Teocalli.jl"
+  },
+  "route": {
+   "carry_over": {
+    "applies": "every degree",
+    "citation": "Whitehead's theorem with the Hurewicz theorem (Hatcher, Algebraic Topology, 2002, Thm. 4.5, Cor. 4.33, Prop. 4.1)",
+    "degree_shift": 0,
+    "degrees": [
+     2,
+     16
+    ],
+    "sources": [
+     "model"
+    ],
+    "theorem": "\u03c0_1 = Z/3 (the gate's presentation simplifies to \u27e8a | a^3\u27e9). The universal cover of a finite 2-complex X with finite \u03c0_1 = G is a simply connected 2-complex with \u03c7 = |G|\u03c7(X) = 3\u00b721, so H_2 = Z^62 and it is \u2243 \u2228_62 S^2. A covering map induces isomorphisms on \u03c0_n for n \u2265 2 (Hatcher, Algebraic Topology, 2002, Prop. 4.1)."
+   },
+   "citation": "Whitehead's theorem with the Hurewicz theorem (Hatcher, Algebraic Topology, 2002, Thm. 4.5, Cor. 4.33, Prop. 4.1)",
+   "kind": "model",
+   "name": "universal cover \u2228_62 S^2",
+   "theorem": "\u03c0_1 = Z/3 (the gate's presentation simplifies to \u27e8a | a^3\u27e9). The universal cover of a finite 2-complex X with finite \u03c0_1 = G is a simply connected 2-complex with \u03c7 = |G|\u03c7(X) = 3\u00b721, so H_2 = Z^62 and it is \u2243 \u2228_62 S^2. A covering map induces isomorphisms on \u03c0_n for n \u2265 2 (Hatcher, Algebraic Topology, 2002, Prop. 4.1)."
+  },
+  "schema": "homology-db.homotopy-record/1",
+  "source": {
+   "invocation": "simplicial_complexes.MatchingComplex(7)",
+   "kind": "sage",
+   "note": "regenerate with scripts/regenerate_sage.jl; Sage example definitions and vertex labellings can change between releases, so the version pin is load-bearing",
+   "reproducible_labelling": true,
+   "sage_version": "SageMath version 10.3, Release Date: 2024-03-19"
+  }
+ },
  "id": "matching_complex:7",
  "kind": "finite",
  "name": "Matching complex M_7",
  "name_tex": "\\mathrm{M}_{7}",
- "schema_version": "homology-db.corpus-space/1",
+ "schema_version": "homology-db.corpus-space/2",
  "slug": "matching-complex-7",
  "steenrod": {
   "11": {

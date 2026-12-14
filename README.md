@@ -28,7 +28,7 @@ cohomology-tables (upstream, CC0-1.0)
         │  scripts/project_cohomology_tables.py
         ▼
 corpus/cohomology-tables-v1/          the import source, git-tracked
-        │  scripts/import_v01.py
+        │  scripts/import_corpus.py
         ▼
 schema/v0.1.sql  ──────────────►  D1 (the canonical store)
 
@@ -54,7 +54,7 @@ Data work needs a checkout of the upstream repository:
 
 ```sh
 python3 scripts/project_cohomology_tables.py --gabriel ../cohomology-tables
-python3 scripts/import_v01.py
+python3 scripts/import_corpus.py
 python3 -m unittest discover -s tests -p "test_*.py"
 ```
 

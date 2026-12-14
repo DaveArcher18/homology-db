@@ -500,7 +500,7 @@ them at the canonical-store level, with two precision notes.
 2. **Zero images stored.** ADR §3: "`'[]'` is a computed zero, and the row exists so
    that 'computed and zero' stays distinguishable from 'not computed'"
    (`docs/adr/0009-steenrod-storage.md:86-87`). The canonical store has `'[]'` for
-   every all-zero image: `scripts/import_v01.py:121-128` drops every `"0"`
+   every all-zero image: `scripts/import_corpus.py:121-128` drops every `"0"`
    coefficient and writes `[]`. The corpus JSON is richer — it keeps `[]`, `["0"]`
    and longer all-zero vectors — but the importer's compaction is exactly the ADR's
    representation. Current totals: 8,479 all-zero rows of 9,088 (25 `P`, 6,765

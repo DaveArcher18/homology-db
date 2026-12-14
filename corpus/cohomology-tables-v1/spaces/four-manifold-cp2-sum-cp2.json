@@ -50,11 +50,827 @@
  "dimension": 4,
  "family": "four_manifold",
  "family_label": "Closed 4-manifolds",
+ "homotopy": {
+  "components": [
+   {
+    "degrees": {
+     "10": {
+      "reason": "not reached: degree 7 is over budget",
+      "status": "not_computed"
+     },
+     "11": {
+      "reason": "not reached: degree 7 is over budget",
+      "status": "not_computed"
+     },
+     "12": {
+      "reason": "not reached: degree 7 is over budget",
+      "status": "not_computed"
+     },
+     "13": {
+      "reason": "not reached: degree 7 is over budget",
+      "status": "not_computed"
+     },
+     "14": {
+      "reason": "not reached: degree 7 is over budget",
+      "status": "not_computed"
+     },
+     "15": {
+      "reason": "not reached: degree 7 is over budget",
+      "status": "not_computed"
+     },
+     "16": {
+      "reason": "not reached: degree 7 is over budget",
+      "status": "not_computed"
+     },
+     "2": {
+      "checks": {
+       "hurewicz": {
+        "expected": {
+         "free_rank": 2,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "Hurewicz: \u03c0_1 = 1 and H\u0303_i = 0 for i < 2, so \u03c0_k = 0 for k < 2 and \u03c0_2 \u2245 H_2"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 2,
+           "torsion": []
+          },
+          "golden_file": "24585a8caf0e0bd9be08f46cbad92594fef2c5461e8ec8eebb5e154842d7a0b6.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 2,
+           "torsion": []
+          },
+          "golden_file": "24585a8caf0e0bd9be08f46cbad92594fef2c5461e8ec8eebb5e154842d7a0b6.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 0.47,
+       "peak_heap_bytes": 30647312,
+       "peak_rss_bytes": 805388288,
+       "seconds": 0.21
+      },
+      "group": {
+       "free_rank": 2,
+       "torsion": []
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 1,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 2,
+        "torsion": []
+       }
+      ],
+      "status": "computed"
+     },
+     "3": {
+      "checks": {
+       "carry_over": {
+        "expected": {
+         "free_rank": 2,
+         "torsion": []
+        },
+        "result": "pass",
+        "sources": [
+         {
+          "source_degree": 3,
+          "source_record": "S_2_c8d0b37b.homotopy.json",
+          "source_status": "computed"
+         },
+         {
+          "source_degree": 3,
+          "source_record": "S_3_1e95f725.homotopy.json",
+          "source_status": "computed"
+         }
+        ],
+        "statement": "For a simply connected closed 4-manifold M with b_2 = 2, \u03c0_k(M) \u2245 \u03c0_k(S^2 \u00d7 S^3) = \u03c0_k(S^2) \u2295 \u03c0_k(S^3) for k \u2265 3."
+       },
+       "duan_liang": {
+        "expected": {
+         "free_rank": 2,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "b_2 = 2: \u03c0_k \u2245 \u03c0_k(S^2) \u2295 \u03c0_k(S^3) for k \u2265 3 (Duan and Liang, Circle bundles over 4-manifolds, Arch. Math. 85 (2005) 278\u2013282, doi:10.1007/s00013-005-1214-4, arXiv:math/0502469); Toda 1962 (data/homotopy/sphere-groups.json)"
+       },
+       "four_manifold_pi3": {
+        "expected": {
+         "free_rank": 2,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "simply connected closed 4-manifold with b_2 = 2: \u03c0_3 = Z^{b(b+1)/2 \u2212 1} (J. H. C. Whitehead's exact sequence)"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 2,
+           "torsion": []
+          },
+          "golden_file": "24585a8caf0e0bd9be08f46cbad92594fef2c5461e8ec8eebb5e154842d7a0b6.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 2,
+           "torsion": []
+          },
+          "golden_file": "24585a8caf0e0bd9be08f46cbad92594fef2c5461e8ec8eebb5e154842d7a0b6.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 4.69,
+       "peak_heap_bytes": 35273248,
+       "peak_rss_bytes": 829243392,
+       "seconds": 4.14
+      },
+      "group": {
+       "free_rank": 2,
+       "torsion": []
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 2,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 2,
+        "torsion": []
+       }
+      ],
+      "status": "computed"
+     },
+     "4": {
+      "checks": {
+       "carry_over": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": [
+          2,
+          2
+         ]
+        },
+        "result": "pass",
+        "sources": [
+         {
+          "source_degree": 4,
+          "source_record": "S_2_c8d0b37b.homotopy.json",
+          "source_status": "computed"
+         },
+         {
+          "source_degree": 4,
+          "source_record": "S_3_1e95f725.homotopy.json",
+          "source_status": "computed"
+         }
+        ],
+        "statement": "For a simply connected closed 4-manifold M with b_2 = 2, \u03c0_k(M) \u2245 \u03c0_k(S^2 \u00d7 S^3) = \u03c0_k(S^2) \u2295 \u03c0_k(S^3) for k \u2265 3."
+       },
+       "duan_liang": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": [
+          2,
+          2
+         ]
+        },
+        "result": "pass",
+        "statement": "b_2 = 2: \u03c0_k \u2245 \u03c0_k(S^2) \u2295 \u03c0_k(S^3) for k \u2265 3 (Duan and Liang, Circle bundles over 4-manifolds, Arch. Math. 85 (2005) 278\u2013282, doi:10.1007/s00013-005-1214-4, arXiv:math/0502469); Toda 1962 (data/homotopy/sphere-groups.json)"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": [
+            2,
+            2
+           ]
+          },
+          "golden_file": "24585a8caf0e0bd9be08f46cbad92594fef2c5461e8ec8eebb5e154842d7a0b6.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": [
+            2,
+            2
+           ]
+          },
+          "golden_file": "24585a8caf0e0bd9be08f46cbad92594fef2c5461e8ec8eebb5e154842d7a0b6.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 10.88,
+       "peak_heap_bytes": 53892208,
+       "peak_rss_bytes": 873103360,
+       "seconds": 6.16
+      },
+      "group": {
+       "free_rank": 0,
+       "torsion": [
+        2,
+        2
+       ]
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 3,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": [
+         2,
+         2
+        ]
+       }
+      ],
+      "status": "computed"
+     },
+     "5": {
+      "checks": {
+       "carry_over": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": [
+          2,
+          2
+         ]
+        },
+        "result": "pass",
+        "sources": [
+         {
+          "source_degree": 5,
+          "source_record": "S_2_c8d0b37b.homotopy.json",
+          "source_status": "computed"
+         },
+         {
+          "source_degree": 5,
+          "source_record": "S_3_1e95f725.homotopy.json",
+          "source_status": "computed"
+         }
+        ],
+        "statement": "For a simply connected closed 4-manifold M with b_2 = 2, \u03c0_k(M) \u2245 \u03c0_k(S^2 \u00d7 S^3) = \u03c0_k(S^2) \u2295 \u03c0_k(S^3) for k \u2265 3."
+       },
+       "duan_liang": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": [
+          2,
+          2
+         ]
+        },
+        "result": "pass",
+        "statement": "b_2 = 2: \u03c0_k \u2245 \u03c0_k(S^2) \u2295 \u03c0_k(S^3) for k \u2265 3 (Duan and Liang, Circle bundles over 4-manifolds, Arch. Math. 85 (2005) 278\u2013282, doi:10.1007/s00013-005-1214-4, arXiv:math/0502469); Toda 1962 (data/homotopy/sphere-groups.json)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 23.29,
+       "peak_heap_bytes": 402647472,
+       "peak_rss_bytes": 1398603776,
+       "seconds": 12.38
+      },
+      "group": {
+       "free_rank": 0,
+       "torsion": [
+        2,
+        2
+       ]
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 4,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": [
+         2,
+         2
+        ]
+       }
+      ],
+      "status": "computed"
+     },
+     "6": {
+      "checks": {
+       "carry_over": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": [
+          12,
+          12
+         ]
+        },
+        "result": "pass",
+        "sources": [
+         {
+          "source_degree": 6,
+          "source_record": "S_2_c8d0b37b.homotopy.json",
+          "source_status": "computed"
+         },
+         {
+          "source_degree": 6,
+          "source_record": "S_3_1e95f725.homotopy.json",
+          "source_status": "computed"
+         }
+        ],
+        "statement": "For a simply connected closed 4-manifold M with b_2 = 2, \u03c0_k(M) \u2245 \u03c0_k(S^2 \u00d7 S^3) = \u03c0_k(S^2) \u2295 \u03c0_k(S^3) for k \u2265 3."
+       },
+       "duan_liang": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": [
+          12,
+          12
+         ]
+        },
+        "result": "pass",
+        "statement": "b_2 = 2: \u03c0_k \u2245 \u03c0_k(S^2) \u2295 \u03c0_k(S^3) for k \u2265 3 (Duan and Liang, Circle bundles over 4-manifolds, Arch. Math. 85 (2005) 278\u2013282, doi:10.1007/s00013-005-1214-4, arXiv:math/0502469); Toda 1962 (data/homotopy/sphere-groups.json)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 353.4,
+       "peak_heap_bytes": 9920439856,
+       "peak_rss_bytes": 16867311616,
+       "seconds": 330.03
+      },
+      "group": {
+       "free_rank": 0,
+       "torsion": [
+        12,
+        12
+       ]
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 5,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": [
+         12,
+         12
+        ]
+       }
+      ],
+      "status": "computed"
+     },
+     "7": {
+      "group": {
+       "free_rank": 0,
+       "torsion": [
+        2,
+        2
+       ]
+      },
+      "origin": [
+       {
+        "degree": 7,
+        "record": "S_2_c8d0b37b.homotopy.json"
+       },
+       {
+        "degree": 7,
+        "record": "S_3_1e95f725.homotopy.json"
+       }
+      ],
+      "own": {
+       "limit": "memory",
+       "reason": "the resident size of the run reached 18.0 GiB, above the cap of 18.0 GiB",
+       "status": "over_budget"
+      },
+      "sources": [
+       {
+        "source_degree": 7,
+        "source_record": "S_2_c8d0b37b.homotopy.json",
+        "source_status": "computed"
+       },
+       {
+        "source_degree": 7,
+        "source_record": "S_3_1e95f725.homotopy.json",
+        "source_status": "computed"
+       }
+      ],
+      "status": "known_by_theorem"
+     },
+     "8": {
+      "reason": "not reached: degree 7 is over budget",
+      "status": "not_computed"
+     },
+     "9": {
+      "reason": "not reached: degree 7 is over budget",
+      "status": "not_computed"
+     }
+    },
+    "index": 1
+   }
+  ],
+  "degrees": [
+   2,
+   16
+  ],
+  "model": null,
+  "pi1": {
+   "abelianizations": [
+    {
+     "abelianization": {
+      "free_rank": 0,
+      "torsion": []
+     },
+     "index": 1
+    }
+   ],
+   "certificate": {
+    "components": [
+     {
+      "abelianization": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "index": 1,
+      "kind": "tietze",
+      "moves": [
+       [
+        9,
+        9
+       ],
+       [
+        10,
+        9
+       ],
+       [
+        11,
+        9
+       ],
+       [
+        13,
+        10
+       ],
+       [
+        22,
+        18
+       ],
+       [
+        23,
+        18
+       ],
+       [
+        25,
+        19
+       ],
+       [
+        29,
+        22
+       ],
+       [
+        31,
+        23
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        6,
+        4
+       ],
+       [
+        14,
+        7
+       ],
+       [
+        15,
+        7
+       ],
+       [
+        16,
+        7
+       ],
+       [
+        17,
+        7
+       ],
+       [
+        24,
+        11
+       ],
+       [
+        36,
+        19
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        19,
+        7
+       ],
+       [
+        26,
+        9
+       ],
+       [
+        27,
+        9
+       ],
+       [
+        28,
+        9
+       ],
+       [
+        35,
+        13
+       ],
+       [
+        7,
+        3
+       ],
+       [
+        32,
+        9
+       ],
+       [
+        33,
+        9
+       ],
+       [
+        34,
+        9
+       ],
+       [
+        8,
+        3
+       ],
+       [
+        12,
+        3
+       ],
+       [
+        37,
+        7
+       ],
+       [
+        38,
+        7
+       ],
+       [
+        39,
+        7
+       ],
+       [
+        18,
+        3
+       ],
+       [
+        20,
+        3
+       ],
+       [
+        40,
+        5
+       ],
+       [
+        41,
+        5
+       ],
+       [
+        42,
+        5
+       ],
+       [
+        43,
+        5
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        44,
+        4
+       ],
+       [
+        45,
+        4
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        21,
+        1
+       ],
+       [
+        30,
+        1
+       ],
+       [
+        46,
+        1
+       ]
+      ],
+      "moves_sha256": "118ec952420f7f52d873b1d9036038a79d6fbbc0325d7128c370b98845bb0dab",
+      "original": {
+       "gens": 46,
+       "length": 352,
+       "relators": 148
+      },
+      "outcome": "trivial",
+      "presentation_sha256": "c56bd929fbfe2b9897443f9994936647864e19e5ac4bd4488040722300fc4880",
+      "searched": [],
+      "seconds": 0,
+      "simplified": {
+       "gens": 0,
+       "length": 0,
+       "relators": 0
+      },
+      "vertices": 12
+     }
+    ],
+    "construction": "teocalli-edge-path/1: BFS spanning forest from the smallest vertex of each component, neighbours ascending; generators = non-tree edges (u<v) in lexicographic order; relators = triangles a<b<c in lexicographic order, e(ab) e(bc) e(ac)^-1, tree edges deleted, then cyclic reduction, empty and duplicate relators dropped",
+    "date": "2026-12-05T18:26:58+0100",
+    "entry_abelianization": {
+     "free_rank": 0,
+     "torsion": []
+    },
+    "facets_sha256": "24585a8caf0e0bd9be08f46cbad92594fef2c5461e8ec8eebb5e154842d7a0b6",
+    "julia_version": "1.12.7",
+    "moves_sha256": "7f66d11705d33b3bf3b77be3224428a767f786369fbe3813a0151666f95648dc",
+    "outcome": "trivial",
+    "schema": "teocalli-pi1/2",
+    "seconds": 0,
+    "space": "CP^2#CP^2",
+    "stem": "CP_2_CP_2_ee882b99",
+    "teocalli_commit": "4e67d5a0e626"
+   },
+   "certificate_sha256": "3012baac8bdf081c48762de0b6b4465e9660c6686bdd7c69384bccfe6ecbc575",
+   "outcome": "trivial"
+  },
+  "provenance": {
+   "generator": "scripts/homotopy_export.jl",
+   "kenzo_commits": [
+    "7fc399c5198d5f38d0d351c1562476fa8754ba69"
+   ],
+   "runs": [
+    {
+     "end": "killed",
+     "n": 16,
+     "run": "CP_2_CP_2_ee882b99",
+     "started": "2026-12-05T19:11:26"
+    }
+   ],
+   "teocalli": {
+    "budget": {
+     "hard_cap_seconds": 2100,
+     "heap_bytes": 12884901888,
+     "heap_size_hint": "12G",
+     "rss_cap_gib": 18,
+     "seconds": 1800
+    },
+    "commit": "4e67d5a0e62620bb78b4890392ea78501a2d7c31",
+    "gc_threads": 8,
+    "julia": "1.12.7",
+    "machine": {
+     "cpu": "Apple M2 Max",
+     "cpu_threads": 8,
+     "memory_bytes": 68719476736,
+     "os": "Darwin aarch64"
+    },
+    "model": "contractible",
+    "packages": {
+     "AbstractAlgebra": "0.52.0",
+     "FLINT_jll": "301.600.1+0",
+     "JSON3": "1.14.4",
+     "Nemo": "0.58.0",
+     "Teocalli": "0.1.0"
+    },
+    "route": "product",
+    "threads": 8
+   },
+   "values_from": "Teocalli.jl"
+  },
+  "route": {
+   "carry_over": {
+    "applies": "past the entry's own reach; a check where both exist",
+    "citation": "Duan and Liang, Circle bundles over 4-manifolds, Arch. Math. 85 (2005) 278\u2013282, doi:10.1007/s00013-005-1214-4, arXiv:math/0502469",
+    "degree_shift": 0,
+    "degrees": [
+     3,
+     16
+    ],
+    "sources": [
+     "S_2_c8d0b37b.homotopy.json",
+     "S_3_1e95f725.homotopy.json"
+    ],
+    "theorem": "For a simply connected closed 4-manifold M with b_2 = 2, \u03c0_k(M) \u2245 \u03c0_k(S^2 \u00d7 S^3) = \u03c0_k(S^2) \u2295 \u03c0_k(S^3) for k \u2265 3."
+   },
+   "kind": "computed",
+   "name": "Whitehead tower (Teocalli.jl)"
+  },
+  "schema": "homology-db.homotopy-record/1",
+  "source": {
+   "catalog": "small_4_manifolds",
+   "date_accessed": "2026-09-08",
+   "kind": "lutz",
+   "label": "CP^2#CP^2",
+   "note": "fetch with scripts/fetch_sources.jl; not redistributed here",
+   "url": "https://www3.math.tu-berlin.de/IfM/Nachrufe/Frank_Lutz/stellar/library_of_triangulations/small_4_manifolds.txt"
+  }
+ },
  "id": "four_manifold:cp2-sum-cp2",
  "kind": "finite",
  "name": "Connected sum CP^2 # CP^2",
  "name_tex": "\\mathbb{C}P^{2}\\#\\mathbb{C}P^{2}",
- "schema_version": "homology-db.corpus-space/1",
+ "schema_version": "homology-db.corpus-space/2",
  "slug": "four-manifold-cp2-sum-cp2",
  "steenrod": {
   "11": {

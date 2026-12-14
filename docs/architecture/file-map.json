@@ -216,9 +216,9 @@
       "summary": "Scripts and dependencies"
     },
     {
-      "path": "schema/v0.1.sql",
+      "path": "schema/v0.2.sql",
       "role": "schema",
-      "summary": "15 tables, 3 views, and every rule they enforce"
+      "summary": "24 tables and 3 views: v0.1 verbatim plus the homotopy tables"
     },
     {
       "path": "scripts/checks_v01.py",
@@ -246,9 +246,14 @@
       "summary": "Generate this map, and fail when a file is unmapped"
     },
     {
-      "path": "scripts/import_v01.py",
+      "path": "scripts/import_corpus.py",
       "role": "python",
       "summary": "Loads the corpus with savepoints, periodic coverage and derived provenance"
+    },
+    {
+      "path": "scripts/import_homotopy.py",
+      "role": "python",
+      "summary": "Loads the homotopy block: statuses, sources, claims, pi1 and models"
     },
     {
       "path": "scripts/line_budget.py",
@@ -259,6 +264,11 @@
       "path": "scripts/project_cohomology_tables.py",
       "role": "python",
       "summary": "Upstream to corpus: matching, trimming, UCT once, families"
+    },
+    {
+      "path": "scripts/project_homotopy.py",
+      "role": "python",
+      "summary": "Attaches the producer homotopy records to the projected spaces"
     },
     {
       "path": "scripts/projective_rule.py",
@@ -324,6 +334,11 @@
       "path": "tests/query.test.ts",
       "role": "test",
       "summary": "buildQuery, conditionSql and parseLimit"
+    },
+    {
+      "path": "tests/test_homotopy.py",
+      "role": "test",
+      "summary": "Statuses never collapse into zero; the v0.1 core is frozen"
     },
     {
       "path": "tests/test_import_checks.py",

@@ -64,11 +64,467 @@
  "dimension": 3,
  "family": "connected_sum_3manifold",
  "family_label": "Connected sums of 3-manifolds",
+ "homotopy": {
+  "components": [
+   {
+    "degrees": {
+     "10": {
+      "status": "not_finitely_generated"
+     },
+     "11": {
+      "status": "not_finitely_generated"
+     },
+     "12": {
+      "status": "not_finitely_generated"
+     },
+     "13": {
+      "status": "not_finitely_generated"
+     },
+     "14": {
+      "status": "not_finitely_generated"
+     },
+     "15": {
+      "status": "not_finitely_generated"
+     },
+     "16": {
+      "status": "not_finitely_generated"
+     },
+     "2": {
+      "status": "not_finitely_generated"
+     },
+     "3": {
+      "status": "not_finitely_generated"
+     },
+     "4": {
+      "status": "not_finitely_generated"
+     },
+     "5": {
+      "status": "not_finitely_generated"
+     },
+     "6": {
+      "status": "not_finitely_generated"
+     },
+     "7": {
+      "status": "not_finitely_generated"
+     },
+     "8": {
+      "status": "not_finitely_generated"
+     },
+     "9": {
+      "status": "not_finitely_generated"
+     }
+    },
+    "index": 1
+   }
+  ],
+  "degrees": [
+   2,
+   16
+  ],
+  "model": null,
+  "pi1": {
+   "abelianizations": [
+    {
+     "abelianization": {
+      "free_rank": 2,
+      "torsion": [
+       2
+      ]
+     },
+     "index": 1
+    }
+   ],
+   "certificate": {
+    "components": [
+     {
+      "abelianization": {
+       "free_rank": 2,
+       "torsion": [
+        2
+       ]
+      },
+      "degree": 2,
+      "images": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      "index": 1,
+      "kind": "perm",
+      "method": "character Z/2",
+      "original": {
+       "gens": 71,
+       "length": 356,
+       "relators": 140
+      },
+      "outcome": "nontrivial",
+      "presentation_sha256": "3c69f2874d27cbab668219dccb428c42f5d4ce14241c09652ff89519a9dc36d3",
+      "searched": [],
+      "seconds": 0,
+      "simplified": {
+       "gens": 3,
+       "length": 2,
+       "relators": 1
+      },
+      "vertices": 14
+     }
+    ],
+    "construction": "teocalli-edge-path/1: BFS spanning forest from the smallest vertex of each component, neighbours ascending; generators = non-tree edges (u<v) in lexicographic order; relators = triangles a<b<c in lexicographic order, e(ab) e(bc) e(ac)^-1, tree edges deleted, then cyclic reduction, empty and duplicate relators dropped",
+    "date": "2026-12-05T18:26:58+0100",
+    "entry_abelianization": {
+     "free_rank": 2,
+     "torsion": [
+      2
+     ]
+    },
+    "facets_sha256": "3da01966358fff0982caf9bba944e64d13c799a41772fea0542e6b01dc9b9e70",
+    "julia_version": "1.12.7",
+    "moves_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "outcome": "nontrivial",
+    "schema": "teocalli-pi1/2",
+    "seconds": 0,
+    "space": "(S^2twistS^1)#2#RP^3",
+    "stem": "S_2twistS_1_2_RP_3_25ecba8b",
+    "teocalli_commit": "4e67d5a0e626"
+   },
+   "certificate_sha256": "371ea87928c3e95105236c545181d5d4d855d1a7a2fd3424a3caf9d12901467a",
+   "outcome": "nontrivial"
+  },
+  "provenance": {
+   "generator": "scripts/homotopy_export.jl",
+   "teocalli": {
+    "budget": {
+     "hard_cap_seconds": 2100,
+     "heap_bytes": 12884901888,
+     "heap_size_hint": "12G",
+     "rss_cap_gib": 18,
+     "seconds": 1800
+    },
+    "commit": "4e67d5a0e62620bb78b4890392ea78501a2d7c31",
+    "gc_threads": 8,
+    "julia": "1.12.7",
+    "machine": {
+     "cpu": "Apple M2 Max",
+     "cpu_threads": 8,
+     "memory_bytes": 68719476736,
+     "os": "Darwin aarch64"
+    },
+    "model": "contractible",
+    "packages": {
+     "AbstractAlgebra": "0.52.0",
+     "FLINT_jll": "301.600.1+0",
+     "JSON3": "1.14.4",
+     "Nemo": "0.58.0",
+     "Teocalli": "0.1.0"
+    },
+    "route": "product",
+    "threads": 8
+   },
+   "values_from": "Teocalli.jl"
+  },
+  "route": {
+   "citation": "Hilton, On the homotopy groups of the union of spheres, J. London Math. Soc. 30 (1955) 154\u2013172; Milnor, A unique decomposition theorem for 3-manifolds, Amer. J. Math. 84 (1962) 1\u20137",
+   "kind": "nfg",
+   "name": "not finitely generated",
+   "reason": "\u03c0_1 = G_1 * G_2 with both factors nontrivial and not Z/2 * Z/2 (summands S^2twistS^1, S^2twistS^1, RP^3, none S^3), so the universal cover is \u2243 \u2228_\u221e S^2; by Hilton\u2013Milnor it has infinitely many basic products of weight n \u2212 1, each contributing \u03c0_n(S^n) = Z, so \u03c0_n is not finitely generated for every n \u2265 2.",
+   "theorem": "The universal cover of a closed reducible 3-manifold with \u03c0_1 = G_1 * G_2 (G_i \u2260 1, not Z/2 * Z/2) is homotopy equivalent to a countably infinite wedge of 2-spheres."
+  },
+  "schema": "homology-db.homotopy-record/1",
+  "source": {
+   "catalog": "connected_sums_3d",
+   "date_accessed": "2026-09-08",
+   "kind": "lutz",
+   "label": "(S^2twistS^1)#2#RP^3",
+   "note": "fetch with scripts/fetch_sources.jl; not redistributed here",
+   "url": "https://www3.math.tu-berlin.de/IfM/Nachrufe/Frank_Lutz/stellar/library_of_triangulations/connected_sums_3d.txt"
+  }
+ },
  "id": "connected_sum:s2-twist-s1-sum-2-sum-rp3",
  "kind": "finite",
  "name": "Connected sum (S^2twistS^1)#2#RP^3",
  "name_tex": "2(S^{2}\\widetilde{\\times}S^{1})\\#\\mathbb{R}P^{3}",
- "schema_version": "homology-db.corpus-space/1",
+ "schema_version": "homology-db.corpus-space/2",
  "slug": "connected-sum-s2-twist-s1-sum-2-sum-rp3",
  "steenrod": {
   "11": {

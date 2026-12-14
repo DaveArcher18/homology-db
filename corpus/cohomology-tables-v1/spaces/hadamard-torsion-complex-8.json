@@ -50,11 +50,1079 @@
  "dimension": 2,
  "family": "combinatorial_complex",
  "family_label": "Combinatorial complexes",
+ "homotopy": {
+  "components": [
+   {
+    "degrees": {
+     "10": {
+      "status": "not_computed"
+     },
+     "11": {
+      "status": "not_computed"
+     },
+     "12": {
+      "status": "not_computed"
+     },
+     "13": {
+      "status": "not_computed"
+     },
+     "14": {
+      "status": "not_computed"
+     },
+     "15": {
+      "status": "not_computed"
+     },
+     "16": {
+      "status": "not_computed"
+     },
+     "2": {
+      "status": "not_computed"
+     },
+     "3": {
+      "status": "not_computed"
+     },
+     "4": {
+      "status": "not_computed"
+     },
+     "5": {
+      "status": "not_computed"
+     },
+     "6": {
+      "status": "not_computed"
+     },
+     "7": {
+      "status": "not_computed"
+     },
+     "8": {
+      "status": "not_computed"
+     },
+     "9": {
+      "status": "not_computed"
+     }
+    },
+    "index": 1
+   }
+  ],
+  "degrees": [
+   2,
+   16
+  ],
+  "model": null,
+  "pi1": {
+   "abelianizations": [
+    {
+     "abelianization": {
+      "free_rank": 0,
+      "torsion": [
+       2,
+       2,
+       2,
+       4,
+       4,
+       4,
+       8
+      ]
+     },
+     "index": 1
+    }
+   ],
+   "certificate": {
+    "components": [
+     {
+      "abelianization": {
+       "free_rank": 0,
+       "torsion": [
+        2,
+        2,
+        2,
+        4,
+        4,
+        4,
+        8
+       ]
+      },
+      "degree": 2,
+      "images": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      "index": 1,
+      "kind": "perm",
+      "method": "character Z/2",
+      "original": {
+       "gens": 220,
+       "length": 488,
+       "relators": 220
+      },
+      "outcome": "nontrivial",
+      "presentation_sha256": "43fd468755844e6d21b9a118e02f3d172a22a42726ca86919d37886be7c8f027",
+      "searched": [],
+      "seconds": 0.003,
+      "simplified": {
+       "gens": 7,
+       "length": 94,
+       "relators": 7
+      },
+      "vertices": 39
+     }
+    ],
+    "construction": "teocalli-edge-path/1: BFS spanning forest from the smallest vertex of each component, neighbours ascending; generators = non-tree edges (u<v) in lexicographic order; relators = triangles a<b<c in lexicographic order, e(ab) e(bc) e(ac)^-1, tree edges deleted, then cyclic reduction, empty and duplicate relators dropped",
+    "date": "2026-12-05T18:26:58+0100",
+    "entry_abelianization": {
+     "free_rank": 0,
+     "torsion": [
+      2,
+      2,
+      2,
+      4,
+      4,
+      4,
+      8
+     ]
+    },
+    "facets_sha256": "226acd5be28021ecbf707c4771473a1b4958168403fa7d4991dd56708240db0d",
+    "julia_version": "1.12.7",
+    "moves_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "outcome": "nontrivial",
+    "schema": "teocalli-pi1/2",
+    "seconds": 0.003,
+    "space": "HMT_8",
+    "stem": "HMT_8_d45d999d",
+    "teocalli_commit": "4e67d5a0e626"
+   },
+   "certificate_sha256": "b9d21a6c4fdc2be82eeafa421865d591718fd74ba955c88542fab60c98d59985",
+   "outcome": "nontrivial"
+  },
+  "provenance": {
+   "generator": "scripts/homotopy_export.jl",
+   "teocalli": {
+    "budget": {
+     "hard_cap_seconds": 2100,
+     "heap_bytes": 12884901888,
+     "heap_size_hint": "12G",
+     "rss_cap_gib": 18,
+     "seconds": 1800
+    },
+    "commit": "4e67d5a0e62620bb78b4890392ea78501a2d7c31",
+    "gc_threads": 8,
+    "julia": "1.12.7",
+    "machine": {
+     "cpu": "Apple M2 Max",
+     "cpu_threads": 8,
+     "memory_bytes": 68719476736,
+     "os": "Darwin aarch64"
+    },
+    "model": "contractible",
+    "packages": {
+     "AbstractAlgebra": "0.52.0",
+     "FLINT_jll": "301.600.1+0",
+     "JSON3": "1.14.4",
+     "Nemo": "0.58.0",
+     "Teocalli": "0.1.0"
+    },
+    "route": "product",
+    "threads": 8
+   },
+   "values_from": "Teocalli.jl"
+  },
+  "route": {
+   "kind": "not_computed",
+   "name": "not computed",
+   "reason": "two-complex whose \u03c0_1 the gate reduces neither to \u27e8a | a^q\u27e9 nor to a free group with H_2 = 0 (simplified presentation 7 generators, 7 relators); \u03c0_2 is a module over Z[\u03c0_1] that this release does not compute"
+  },
+  "schema": "homology-db.homotopy-record/1",
+  "source": {
+   "catalog": "HMT_8",
+   "date_accessed": "2026-09-08",
+   "kind": "lutz",
+   "label": null,
+   "note": "fetch with scripts/fetch_sources.jl; not redistributed here",
+   "url": "https://www3.math.tu-berlin.de/IfM/Nachrufe/Frank_Lutz/stellar/library_of_triangulations/HMT_8.txt"
+  }
+ },
  "id": "hadamard_torsion_complex:8",
  "kind": "finite",
  "name": "Hadamard torsion complex HMT_8",
  "name_tex": "\\mathrm{HMT}_{8}",
- "schema_version": "homology-db.corpus-space/1",
+ "schema_version": "homology-db.corpus-space/2",
  "slug": "hadamard-torsion-complex-8",
  "steenrod": {
   "11": {

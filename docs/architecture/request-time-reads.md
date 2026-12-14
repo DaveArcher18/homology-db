@@ -9,7 +9,7 @@ page blocks, and measured `rows_read` on the live database. The verdict is at th
 end.
 
 Method: local SQLite at `/tmp/homology-db-v01.sqlite3` (11.9 MB), built from
-`corpus/` with `python3 scripts/import_v01.py`; `EXPLAIN QUERY PLAN` and
+`corpus/` with `python3 scripts/import_corpus.py`; `EXPLAIN QUERY PLAN` and
 `sqlite3_stmt_scanstatus` (`.scanstats on`) for plans and scan counts; read-only
 `wrangler d1 execute --remote --json` for D1's own `meta.rows_read` on four
 pages, the views and one query-API call. The live database reports 11,988,992

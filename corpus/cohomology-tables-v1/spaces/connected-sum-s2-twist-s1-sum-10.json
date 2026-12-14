@@ -64,11 +64,769 @@
  "dimension": 3,
  "family": "connected_sum_3manifold",
  "family_label": "Connected sums of 3-manifolds",
+ "homotopy": {
+  "components": [
+   {
+    "degrees": {
+     "10": {
+      "status": "not_finitely_generated"
+     },
+     "11": {
+      "status": "not_finitely_generated"
+     },
+     "12": {
+      "status": "not_finitely_generated"
+     },
+     "13": {
+      "status": "not_finitely_generated"
+     },
+     "14": {
+      "status": "not_finitely_generated"
+     },
+     "15": {
+      "status": "not_finitely_generated"
+     },
+     "16": {
+      "status": "not_finitely_generated"
+     },
+     "2": {
+      "status": "not_finitely_generated"
+     },
+     "3": {
+      "status": "not_finitely_generated"
+     },
+     "4": {
+      "status": "not_finitely_generated"
+     },
+     "5": {
+      "status": "not_finitely_generated"
+     },
+     "6": {
+      "status": "not_finitely_generated"
+     },
+     "7": {
+      "status": "not_finitely_generated"
+     },
+     "8": {
+      "status": "not_finitely_generated"
+     },
+     "9": {
+      "status": "not_finitely_generated"
+     }
+    },
+    "index": 1
+   }
+  ],
+  "degrees": [
+   2,
+   16
+  ],
+  "model": null,
+  "pi1": {
+   "abelianizations": [
+    {
+     "abelianization": {
+      "free_rank": 10,
+      "torsion": []
+     },
+     "index": 1
+    }
+   ],
+   "certificate": {
+    "components": [
+     {
+      "abelianization": {
+       "free_rank": 10,
+       "torsion": []
+      },
+      "degree": 2,
+      "images": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      "index": 1,
+      "kind": "perm",
+      "method": "character Z/2",
+      "original": {
+       "gens": 148,
+       "length": 783,
+       "relators": 294
+      },
+      "outcome": "nontrivial",
+      "presentation_sha256": "5746a1e685e065b03bc9d81c33d726ecdc38ae819b4e5274e7e1527278788b9b",
+      "searched": [],
+      "seconds": 0.001,
+      "simplified": {
+       "gens": 10,
+       "length": 0,
+       "relators": 0
+      },
+      "vertices": 19
+     }
+    ],
+    "construction": "teocalli-edge-path/1: BFS spanning forest from the smallest vertex of each component, neighbours ascending; generators = non-tree edges (u<v) in lexicographic order; relators = triangles a<b<c in lexicographic order, e(ab) e(bc) e(ac)^-1, tree edges deleted, then cyclic reduction, empty and duplicate relators dropped",
+    "date": "2026-12-05T18:26:58+0100",
+    "entry_abelianization": {
+     "free_rank": 10,
+     "torsion": []
+    },
+    "facets_sha256": "d7153d9be67d8f936541ac96786b695831e2a336a17eaf3465acde2a5f63e6c1",
+    "julia_version": "1.12.7",
+    "moves_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "outcome": "nontrivial",
+    "schema": "teocalli-pi1/2",
+    "seconds": 0.001,
+    "space": "(S^2twistS^1)#10",
+    "stem": "S_2twistS_1_10_a943ef50",
+    "teocalli_commit": "4e67d5a0e626"
+   },
+   "certificate_sha256": "aad230affd05416bb72d532482b041d1a901b51ab1195b0bd5acee17f4b7b7d8",
+   "outcome": "nontrivial"
+  },
+  "provenance": {
+   "generator": "scripts/homotopy_export.jl",
+   "teocalli": {
+    "budget": {
+     "hard_cap_seconds": 2100,
+     "heap_bytes": 12884901888,
+     "heap_size_hint": "12G",
+     "rss_cap_gib": 18,
+     "seconds": 1800
+    },
+    "commit": "4e67d5a0e62620bb78b4890392ea78501a2d7c31",
+    "gc_threads": 8,
+    "julia": "1.12.7",
+    "machine": {
+     "cpu": "Apple M2 Max",
+     "cpu_threads": 8,
+     "memory_bytes": 68719476736,
+     "os": "Darwin aarch64"
+    },
+    "model": "contractible",
+    "packages": {
+     "AbstractAlgebra": "0.52.0",
+     "FLINT_jll": "301.600.1+0",
+     "JSON3": "1.14.4",
+     "Nemo": "0.58.0",
+     "Teocalli": "0.1.0"
+    },
+    "route": "product",
+    "threads": 8
+   },
+   "values_from": "Teocalli.jl"
+  },
+  "route": {
+   "citation": "Hilton, On the homotopy groups of the union of spheres, J. London Math. Soc. 30 (1955) 154\u2013172; Milnor, A unique decomposition theorem for 3-manifolds, Amer. J. Math. 84 (1962) 1\u20137",
+   "kind": "nfg",
+   "name": "not finitely generated",
+   "reason": "\u03c0_1 = G_1 * G_2 with both factors nontrivial and not Z/2 * Z/2 (summands S^2twistS^1, S^2twistS^1, S^2twistS^1, S^2twistS^1, S^2twistS^1, S^2twistS^1, S^2twistS^1, S^2twistS^1, S^2twistS^1, S^2twistS^1, none S^3), so the universal cover is \u2243 \u2228_\u221e S^2; by Hilton\u2013Milnor it has infinitely many basic products of weight n \u2212 1, each contributing \u03c0_n(S^n) = Z, so \u03c0_n is not finitely generated for every n \u2265 2.",
+   "theorem": "The universal cover of a closed reducible 3-manifold with \u03c0_1 = G_1 * G_2 (G_i \u2260 1, not Z/2 * Z/2) is homotopy equivalent to a countably infinite wedge of 2-spheres."
+  },
+  "schema": "homology-db.homotopy-record/1",
+  "source": {
+   "catalog": "connected_sums_3d",
+   "date_accessed": "2026-09-08",
+   "kind": "lutz",
+   "label": "(S^2twistS^1)#10",
+   "note": "fetch with scripts/fetch_sources.jl; not redistributed here",
+   "url": "https://www3.math.tu-berlin.de/IfM/Nachrufe/Frank_Lutz/stellar/library_of_triangulations/connected_sums_3d.txt"
+  }
+ },
  "id": "connected_sum:s2-twist-s1-sum-10",
  "kind": "finite",
  "name": "Connected sum (S^2twistS^1)#10",
  "name_tex": "10(S^{2}\\widetilde{\\times}S^{1})",
- "schema_version": "homology-db.corpus-space/1",
+ "schema_version": "homology-db.corpus-space/2",
  "slug": "connected-sum-s2-twist-s1-sum-10",
  "steenrod": {
   "11": {

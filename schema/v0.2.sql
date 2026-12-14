@@ -1,8 +1,9 @@
--- Homology DB v0.1 schema.
+-- Homology DB v0.2 schema.
 -- Target: Cloudflare D1 (SQLite).
 --
--- Provisional location pending the repo-layout decision (#25).
--- Rationale and rejected alternatives: docs/adr/0008-v0.1-relational-schema.md
+-- v0.2 adds the homotopy tables; every v0.1 table and view is unchanged.
+-- Rationale: docs/adr/0008-v0.1-relational-schema.md and the homotopy plan at
+-- docs/architecture/homotopy-v1.1-schema-plan.md.
 --
 -- Design rules encoded here:
 --   * degrees are rows, never columns (D1 allows 100 columns per table);
@@ -12,7 +13,9 @@
 --   * provenance attaches to a computation, not to each group;
 --   * the chosen classes are rows, because every coordinate vector names one;
 --   * a Steenrod image is a row per class, and a zero image still has a row;
---   * the store records which corpus it holds, so drift is detectable, not silent.
+--   * the store records which corpus it holds, so drift is detectable, not silent;
+--   * a homotopy status is never a group: not computed, over budget and not
+--     finitely generated have no group columns, and a theorem-zero carries one.
 
 PRAGMA foreign_keys = ON;
 
@@ -377,3 +380,115 @@ CREATE INDEX computations_by_space ON computations(space_id);
 CREATE INDEX generators_by_degree ON cohomology_generators(theory_id, degree);
 CREATE INDEX steenrod_by_slot ON steenrod_actions(op, power, source_degree);
 CREATE INDEX steenrod_by_target ON steenrod_actions(target_degree);
+
+-- ================================================================ homotopy
+-- v0.2: one record per space the producer supplies homotopy data for.
+
+CREATE TABLE theorems (
+  id TEXT PRIMARY KEY, name TEXT NOT NULL, statement TEXT NOT NULL,
+  citation TEXT, citation_id TEXT REFERENCES citations(id), locator TEXT
+);
+
+CREATE TABLE homotopy_records (
+  space_id TEXT PRIMARY KEY REFERENCES spaces(id) ON DELETE CASCADE,
+  schema_version TEXT NOT NULL, degree_min INTEGER NOT NULL CHECK (degree_min >= 1),
+  degree_max INTEGER NOT NULL CHECK (degree_max >= degree_min),
+  route_kind TEXT NOT NULL, route_name TEXT, theorem_id TEXT REFERENCES theorems(id),
+  computation_id TEXT REFERENCES computations(id)
+);
+
+CREATE TABLE homotopy_components (
+  space_id TEXT NOT NULL REFERENCES spaces(id) ON DELETE CASCADE,
+  component_index INTEGER NOT NULL CHECK (component_index >= 1),
+  PRIMARY KEY (space_id, component_index)
+);
+
+-- Canonical groups: abelian, a named presentation, or an ordered free product.
+CREATE TABLE homotopy_groups (
+  id TEXT PRIMARY KEY, name TEXT NOT NULL,
+  kind TEXT NOT NULL CHECK (kind IN ('abelian','presentation','free_product')),
+  free_rank INTEGER,
+  torsion TEXT CHECK (torsion IS NULL OR (json_valid(torsion) AND json_type(torsion)='array')),
+  generators TEXT CHECK (generators IS NULL OR json_valid(generators)),
+  relations TEXT CHECK (relations IS NULL OR json_valid(relations)),
+  factors TEXT CHECK (factors IS NULL OR json_valid(factors)),
+  citation TEXT, citation_id TEXT REFERENCES citations(id), locator TEXT, note TEXT,
+  CHECK ((kind='abelian' AND free_rank IS NOT NULL AND torsion IS NOT NULL
+          AND generators IS NULL AND factors IS NULL)
+      OR (kind='presentation' AND generators IS NOT NULL AND free_rank IS NULL
+          AND torsion IS NULL AND factors IS NULL)
+      OR (kind='free_product' AND factors IS NOT NULL AND free_rank IS NULL
+          AND torsion IS NULL AND generators IS NULL))
+);
+
+-- Status decides which value columns exist. The CHECK is the anti-collapse rule.
+CREATE TABLE homotopy_degrees (
+  space_id TEXT NOT NULL, component_index INTEGER NOT NULL,
+  degree INTEGER NOT NULL CHECK (degree >= 1),
+  status TEXT NOT NULL CHECK (status IN ('computed','known_by_theorem',
+    'vanishing_by_theorem','not_finitely_generated','over_budget','not_computed')),
+  free_rank INTEGER,
+  torsion TEXT CHECK (torsion IS NULL OR (json_valid(torsion) AND json_type(torsion)='array')),
+  group_id TEXT REFERENCES homotopy_groups(id), reason TEXT,
+  cost TEXT CHECK (cost IS NULL OR json_valid(cost)), limit_reason TEXT,
+  detail TEXT CHECK (detail IS NULL OR json_valid(detail)),
+  PRIMARY KEY (space_id, component_index, degree),
+  FOREIGN KEY (space_id, component_index)
+    REFERENCES homotopy_components(space_id, component_index) ON DELETE CASCADE,
+  CHECK ((status IN ('computed','known_by_theorem','vanishing_by_theorem') AND (
+            (group_id IS NOT NULL AND free_rank IS NULL AND torsion IS NULL)
+         OR (group_id IS NULL AND free_rank IS NOT NULL AND torsion IS NOT NULL)))
+      OR (status IN ('not_finitely_generated','over_budget','not_computed')
+          AND free_rank IS NULL AND torsion IS NULL AND group_id IS NULL))
+);
+
+-- A carried value names its source.
+CREATE TABLE homotopy_degree_sources (
+  space_id TEXT NOT NULL, component_index INTEGER NOT NULL, degree INTEGER NOT NULL,
+  source_space_id TEXT NOT NULL REFERENCES spaces(id),
+  source_component_index INTEGER NOT NULL, source_degree INTEGER NOT NULL,
+  degree_shift INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (space_id, component_index, degree, source_space_id,
+               source_component_index, source_degree),
+  FOREIGN KEY (space_id, component_index, degree)
+    REFERENCES homotopy_degrees(space_id, component_index, degree) ON DELETE CASCADE
+);
+
+-- Theorem statements about a range; to_degree NULL means all above from_degree.
+CREATE TABLE homotopy_claims (
+  space_id TEXT NOT NULL, component_index INTEGER NOT NULL,
+  theorem_id TEXT NOT NULL REFERENCES theorems(id),
+  claim TEXT NOT NULL CHECK (claim IN ('zero','not_finitely_generated','isomorphic_to')),
+  from_degree INTEGER NOT NULL CHECK (from_degree >= 1),
+  to_degree INTEGER CHECK (to_degree IS NULL OR to_degree >= from_degree),
+  detail TEXT CHECK (detail IS NULL OR json_valid(detail)),
+  PRIMARY KEY (space_id, component_index, theorem_id, claim, from_degree),
+  FOREIGN KEY (space_id, component_index)
+    REFERENCES homotopy_components(space_id, component_index) ON DELETE CASCADE
+);
+
+-- The pi1 gate: outcome and evidence, not a group. group_id is a transcription.
+CREATE TABLE homotopy_pi1 (
+  space_id TEXT NOT NULL, component_index INTEGER NOT NULL,
+  outcome TEXT NOT NULL CHECK (outcome IN ('trivial','nontrivial','unknown')),
+  abelianization_free_rank INTEGER,
+  abelianization_torsion TEXT CHECK (abelianization_torsion IS NULL OR
+    (json_valid(abelianization_torsion) AND json_type(abelianization_torsion)='array')),
+  certificate_sha256 TEXT,
+  certificate TEXT CHECK (certificate IS NULL OR json_valid(certificate)),
+  group_id TEXT REFERENCES homotopy_groups(id),
+  PRIMARY KEY (space_id, component_index),
+  FOREIGN KEY (space_id, component_index)
+    REFERENCES homotopy_components(space_id, component_index) ON DELETE CASCADE
+);
+
+CREATE TABLE homotopy_models (
+  space_id TEXT PRIMARY KEY REFERENCES spaces(id) ON DELETE CASCADE,
+  r INTEGER NOT NULL, q INTEGER NOT NULL, facets_sha256 TEXT NOT NULL,
+  model_degrees TEXT CHECK (model_degrees IS NULL OR json_valid(model_degrees))
+);
+
+CREATE INDEX homotopy_degrees_by_status ON homotopy_degrees(status, degree);
+CREATE INDEX homotopy_degrees_by_group ON homotopy_degrees(group_id);
+CREATE INDEX homotopy_claims_by_theorem ON homotopy_claims(theorem_id);
+CREATE INDEX homotopy_pi1_by_group ON homotopy_pi1(group_id);

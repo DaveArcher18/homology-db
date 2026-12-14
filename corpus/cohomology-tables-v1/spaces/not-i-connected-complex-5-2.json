@@ -50,11 +50,852 @@
  "dimension": 6,
  "family": "combinatorial_complex",
  "family_label": "Combinatorial complexes",
+ "homotopy": {
+  "components": [
+   {
+    "degrees": {
+     "10": {
+      "cost": {
+       "cumulative_seconds": 0,
+       "peak_rss_bytes": 18101731328,
+       "seconds": 0
+      },
+      "reason": "not reached: degree 8 is over budget",
+      "status": "not_computed"
+     },
+     "11": {
+      "cost": {
+       "cumulative_seconds": 0,
+       "peak_rss_bytes": 18101731328,
+       "seconds": 0
+      },
+      "reason": "not reached: degree 8 is over budget",
+      "status": "not_computed"
+     },
+     "12": {
+      "cost": {
+       "cumulative_seconds": 0,
+       "peak_rss_bytes": 18101731328,
+       "seconds": 0
+      },
+      "reason": "not reached: degree 8 is over budget",
+      "status": "not_computed"
+     },
+     "13": {
+      "cost": {
+       "cumulative_seconds": 0,
+       "peak_rss_bytes": 18101731328,
+       "seconds": 0
+      },
+      "reason": "not reached: degree 8 is over budget",
+      "status": "not_computed"
+     },
+     "14": {
+      "cost": {
+       "cumulative_seconds": 0,
+       "peak_rss_bytes": 18101731328,
+       "seconds": 0
+      },
+      "reason": "not reached: degree 8 is over budget",
+      "status": "not_computed"
+     },
+     "15": {
+      "cost": {
+       "cumulative_seconds": 0,
+       "peak_rss_bytes": 18101731328,
+       "seconds": 0
+      },
+      "reason": "not reached: degree 8 is over budget",
+      "status": "not_computed"
+     },
+     "16": {
+      "cost": {
+       "cumulative_seconds": 0,
+       "peak_rss_bytes": 18101731328,
+       "seconds": 0
+      },
+      "reason": "not reached: degree 8 is over budget",
+      "status": "not_computed"
+     },
+     "2": {
+      "checks": {
+       "hilton_milnor": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "\u03c0_1 = 1 and H\u0303_* free of rank 6 in degree 5 only, so \u2243 \u2228_6 S^5; Hilton\u2013Milnor with Toda 1962 (data/homotopy/sphere-groups.json)"
+       },
+       "hurewicz": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "Hurewicz: \u03c0_1 = 1 and H\u0303_i = 0 for i < 5, so \u03c0_k = 0 for k < 5 and \u03c0_5 \u2245 H_5"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "b4dbbe03c829715b5afc56e0885f337eb80adb4f8bd958331be5364b6749630b.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "b4dbbe03c829715b5afc56e0885f337eb80adb4f8bd958331be5364b6749630b.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 0.43,
+       "peak_heap_bytes": 30576800,
+       "peak_rss_bytes": 805208064,
+       "seconds": 0.17
+      },
+      "group": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 1,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       }
+      ],
+      "status": "computed"
+     },
+     "3": {
+      "checks": {
+       "hilton_milnor": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "\u03c0_1 = 1 and H\u0303_* free of rank 6 in degree 5 only, so \u2243 \u2228_6 S^5; Hilton\u2013Milnor with Toda 1962 (data/homotopy/sphere-groups.json)"
+       },
+       "hurewicz": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "Hurewicz: \u03c0_1 = 1 and H\u0303_i = 0 for i < 5, so \u03c0_k = 0 for k < 5 and \u03c0_5 \u2245 H_5"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "b4dbbe03c829715b5afc56e0885f337eb80adb4f8bd958331be5364b6749630b.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "b4dbbe03c829715b5afc56e0885f337eb80adb4f8bd958331be5364b6749630b.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 0.51,
+       "peak_heap_bytes": 30734976,
+       "peak_rss_bytes": 805535744,
+       "seconds": 0
+      },
+      "group": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 1,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       }
+      ],
+      "status": "computed"
+     },
+     "4": {
+      "checks": {
+       "hilton_milnor": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "\u03c0_1 = 1 and H\u0303_* free of rank 6 in degree 5 only, so \u2243 \u2228_6 S^5; Hilton\u2013Milnor with Toda 1962 (data/homotopy/sphere-groups.json)"
+       },
+       "hurewicz": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "Hurewicz: \u03c0_1 = 1 and H\u0303_i = 0 for i < 5, so \u03c0_k = 0 for k < 5 and \u03c0_5 \u2245 H_5"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "b4dbbe03c829715b5afc56e0885f337eb80adb4f8bd958331be5364b6749630b.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "b4dbbe03c829715b5afc56e0885f337eb80adb4f8bd958331be5364b6749630b.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 0.54,
+       "peak_heap_bytes": 30735968,
+       "peak_rss_bytes": 805552128,
+       "seconds": 0
+      },
+      "group": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 1,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       }
+      ],
+      "status": "computed"
+     },
+     "5": {
+      "checks": {
+       "hilton_milnor": {
+        "expected": {
+         "free_rank": 6,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "\u03c0_1 = 1 and H\u0303_* free of rank 6 in degree 5 only, so \u2243 \u2228_6 S^5; Hilton\u2013Milnor with Toda 1962 (data/homotopy/sphere-groups.json)"
+       },
+       "hurewicz": {
+        "expected": {
+         "free_rank": 6,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "Hurewicz: \u03c0_1 = 1 and H\u0303_i = 0 for i < 5, so \u03c0_k = 0 for k < 5 and \u03c0_5 \u2245 H_5"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 6,
+           "torsion": []
+          },
+          "golden_file": "b4dbbe03c829715b5afc56e0885f337eb80adb4f8bd958331be5364b6749630b.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 6,
+           "torsion": []
+          },
+          "golden_file": "b4dbbe03c829715b5afc56e0885f337eb80adb4f8bd958331be5364b6749630b.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 0.6,
+       "peak_heap_bytes": 30800896,
+       "peak_rss_bytes": 805978112,
+       "seconds": 0.04
+      },
+      "group": {
+       "free_rank": 6,
+       "torsion": []
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 1,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 6,
+        "torsion": []
+       }
+      ],
+      "status": "computed"
+     },
+     "6": {
+      "checks": {
+       "hilton_milnor": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+         ]
+        },
+        "result": "pass",
+        "statement": "\u03c0_1 = 1 and H\u0303_* free of rank 6 in degree 5 only, so \u2243 \u2228_6 S^5; Hilton\u2013Milnor with Toda 1962 (data/homotopy/sphere-groups.json)"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+           ]
+          },
+          "golden_file": "b4dbbe03c829715b5afc56e0885f337eb80adb4f8bd958331be5364b6749630b.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+           ]
+          },
+          "golden_file": "b4dbbe03c829715b5afc56e0885f337eb80adb4f8bd958331be5364b6749630b.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 14.89,
+       "peak_heap_bytes": 59972080,
+       "peak_rss_bytes": 914178048,
+       "seconds": 14.26
+      },
+      "group": {
+       "free_rank": 0,
+       "torsion": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+       ]
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 2,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": [
+         2,
+         2,
+         2,
+         2,
+         2,
+         2
+        ]
+       }
+      ],
+      "status": "computed"
+     },
+     "7": {
+      "checks": {
+       "hilton_milnor": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+         ]
+        },
+        "result": "pass",
+        "statement": "\u03c0_1 = 1 and H\u0303_* free of rank 6 in degree 5 only, so \u2243 \u2228_6 S^5; Hilton\u2013Milnor with Toda 1962 (data/homotopy/sphere-groups.json)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 70.13,
+       "peak_heap_bytes": 4430829584,
+       "peak_rss_bytes": 7002767360,
+       "seconds": 55.21
+      },
+      "group": {
+       "free_rank": 0,
+       "torsion": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+       ]
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 3,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": [
+         2,
+         2,
+         2,
+         2,
+         2,
+         2
+        ]
+       }
+      ],
+      "status": "computed"
+     },
+     "8": {
+      "cost": {
+       "cumulative_seconds": 169.96,
+       "peak_rss_bytes": 18101731328,
+       "seconds": 99.01
+      },
+      "limit": "memory",
+      "reason": "more than 12884901888 bytes live in the perturbation series",
+      "status": "over_budget"
+     },
+     "9": {
+      "cost": {
+       "cumulative_seconds": 0,
+       "peak_rss_bytes": 18101731328,
+       "seconds": 0
+      },
+      "reason": "not reached: degree 8 is over budget",
+      "status": "not_computed"
+     }
+    },
+    "index": 1
+   }
+  ],
+  "degrees": [
+   2,
+   16
+  ],
+  "model": null,
+  "pi1": {
+   "abelianizations": [
+    {
+     "abelianization": {
+      "free_rank": 0,
+      "torsion": []
+     },
+     "index": 1
+    }
+   ],
+   "certificate": {
+    "components": [
+     {
+      "abelianization": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "index": 1,
+      "kind": "tietze",
+      "moves": [
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        7,
+        1
+       ],
+       [
+        8,
+        1
+       ],
+       [
+        9,
+        1
+       ],
+       [
+        10,
+        1
+       ],
+       [
+        11,
+        1
+       ],
+       [
+        12,
+        1
+       ],
+       [
+        13,
+        1
+       ],
+       [
+        14,
+        1
+       ],
+       [
+        15,
+        1
+       ],
+       [
+        16,
+        1
+       ],
+       [
+        17,
+        1
+       ],
+       [
+        18,
+        1
+       ],
+       [
+        19,
+        1
+       ],
+       [
+        20,
+        1
+       ],
+       [
+        21,
+        1
+       ],
+       [
+        22,
+        1
+       ],
+       [
+        23,
+        1
+       ],
+       [
+        24,
+        1
+       ],
+       [
+        25,
+        1
+       ],
+       [
+        26,
+        1
+       ],
+       [
+        27,
+        1
+       ],
+       [
+        28,
+        1
+       ],
+       [
+        29,
+        1
+       ],
+       [
+        30,
+        1
+       ],
+       [
+        31,
+        1
+       ],
+       [
+        32,
+        1
+       ],
+       [
+        33,
+        1
+       ],
+       [
+        34,
+        1
+       ],
+       [
+        35,
+        1
+       ],
+       [
+        36,
+        1
+       ]
+      ],
+      "moves_sha256": "b8529915e1c5ca5d4a2479495e108f08856bc1d9a8a4ce05115091c9839113b7",
+      "original": {
+       "gens": 36,
+       "length": 288,
+       "relators": 120
+      },
+      "outcome": "trivial",
+      "presentation_sha256": "78a98e854a84e43a5cbd7cd3c84a4bcb1b7fe7d66c805900e8312bbe5f0209c7",
+      "searched": [],
+      "seconds": 0,
+      "simplified": {
+       "gens": 0,
+       "length": 0,
+       "relators": 0
+      },
+      "vertices": 10
+     }
+    ],
+    "construction": "teocalli-edge-path/1: BFS spanning forest from the smallest vertex of each component, neighbours ascending; generators = non-tree edges (u<v) in lexicographic order; relators = triangles a<b<c in lexicographic order, e(ab) e(bc) e(ac)^-1, tree edges deleted, then cyclic reduction, empty and duplicate relators dropped",
+    "date": "2026-12-05T18:26:58+0100",
+    "entry_abelianization": {
+     "free_rank": 0,
+     "torsion": []
+    },
+    "facets_sha256": "b4dbbe03c829715b5afc56e0885f337eb80adb4f8bd958331be5364b6749630b",
+    "julia_version": "1.12.7",
+    "moves_sha256": "158eddd2f1c2594b00cc703b3d7378cd01111969f9870289199bd99a3d8f9a7e",
+    "outcome": "trivial",
+    "schema": "teocalli-pi1/2",
+    "seconds": 0,
+    "space": "NotIConnected(5,2)",
+    "stem": "NotIConnected_5_2_a05ce633",
+    "teocalli_commit": "4e67d5a0e626"
+   },
+   "certificate_sha256": "39205ae22c4ec4288f31d234569728ffb55086596487b7a6dd42f0d73a774e2e",
+   "outcome": "trivial"
+  },
+  "provenance": {
+   "generator": "scripts/homotopy_export.jl",
+   "kenzo_commits": [
+    "7fc399c5198d5f38d0d351c1562476fa8754ba69"
+   ],
+   "runs": [
+    {
+     "end": "done",
+     "ended": "2026-12-05T19:08:12",
+     "model_counts": [
+      1,
+      0,
+      0,
+      0,
+      9,
+      18,
+      3
+     ],
+     "n": 16,
+     "run": "NotIConnected_5_2_a05ce633",
+     "started": "2026-12-05T19:05:18"
+    }
+   ],
+   "teocalli": {
+    "budget": {
+     "hard_cap_seconds": 2100,
+     "heap_bytes": 12884901888,
+     "heap_size_hint": "12G",
+     "rss_cap_gib": 18,
+     "seconds": 1800
+    },
+    "commit": "4e67d5a0e62620bb78b4890392ea78501a2d7c31",
+    "gc_threads": 8,
+    "julia": "1.12.7",
+    "machine": {
+     "cpu": "Apple M2 Max",
+     "cpu_threads": 8,
+     "memory_bytes": 68719476736,
+     "os": "Darwin aarch64"
+    },
+    "model": "contractible",
+    "packages": {
+     "AbstractAlgebra": "0.52.0",
+     "FLINT_jll": "301.600.1+0",
+     "JSON3": "1.14.4",
+     "Nemo": "0.58.0",
+     "Teocalli": "0.1.0"
+    },
+    "route": "product",
+    "threads": 8
+   },
+   "values_from": "Teocalli.jl"
+  },
+  "route": {
+   "kind": "computed",
+   "name": "Whitehead tower (Teocalli.jl)"
+  },
+  "schema": "homology-db.homotopy-record/1",
+  "source": {
+   "invocation": "simplicial_complexes.NotIConnectedGraphs(5,2)",
+   "kind": "sage",
+   "note": "regenerate with scripts/regenerate_sage.jl; Sage example definitions and vertex labellings can change between releases, so the version pin is load-bearing",
+   "reproducible_labelling": true,
+   "sage_version": "SageMath version 10.3, Release Date: 2024-03-19"
+  }
+ },
  "id": "not_i_connected_complex:5:2",
  "kind": "finite",
  "name": "Not-2-connected graph complex on 5 vertices",
  "name_tex": "\\mathrm{NC}_{5,2}",
- "schema_version": "homology-db.corpus-space/1",
+ "schema_version": "homology-db.corpus-space/2",
  "slug": "not-i-connected-complex-5-2",
  "steenrod": {
   "11": {

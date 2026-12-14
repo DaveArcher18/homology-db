@@ -50,11 +50,1429 @@
  "dimension": 6,
  "family": "complex_projective_space",
  "family_label": "Complex projective spaces",
+ "homotopy": {
+  "components": [
+   {
+    "degrees": {
+     "10": {
+      "checks": {
+       "fibration_identity": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": [
+          24
+         ]
+        },
+        "result": "pass",
+        "statement": "\u03c0_10(CP^3) \u2245 \u03c0_10(S^7) (Hopf fibration); Toda 1962 (data/homotopy/sphere-groups.json)"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": [
+            24
+           ]
+          },
+          "golden_file": "f7f58a27e2315c39c4bbda1a6de275f9321821248213726aa5deae13dacdecfe.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 1123.94,
+       "peak_heap_bytes": 11134587872,
+       "peak_rss_bytes": 14661451776,
+       "seconds": 1078.65
+      },
+      "group": {
+       "free_rank": 0,
+       "torsion": [
+        24
+       ]
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 5,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": [
+         24
+        ]
+       }
+      ],
+      "status": "computed"
+     },
+     "11": {
+      "cost": {
+       "cumulative_seconds": 1341.93,
+       "peak_rss_bytes": 16036642816,
+       "seconds": 216.58
+      },
+      "limit": "memory",
+      "reason": "more than 12884901888 bytes live in the perturbation series",
+      "status": "over_budget"
+     },
+     "12": {
+      "cost": {
+       "cumulative_seconds": 0,
+       "peak_rss_bytes": 16036855808,
+       "seconds": 0
+      },
+      "reason": "not reached: degree 11 is over budget",
+      "status": "not_computed"
+     },
+     "13": {
+      "cost": {
+       "cumulative_seconds": 0,
+       "peak_rss_bytes": 16036855808,
+       "seconds": 0
+      },
+      "reason": "not reached: degree 11 is over budget",
+      "status": "not_computed"
+     },
+     "14": {
+      "cost": {
+       "cumulative_seconds": 0,
+       "peak_rss_bytes": 16036855808,
+       "seconds": 0
+      },
+      "reason": "not reached: degree 11 is over budget",
+      "status": "not_computed"
+     },
+     "15": {
+      "cost": {
+       "cumulative_seconds": 0,
+       "peak_rss_bytes": 16036855808,
+       "seconds": 0
+      },
+      "reason": "not reached: degree 11 is over budget",
+      "status": "not_computed"
+     },
+     "16": {
+      "cost": {
+       "cumulative_seconds": 0,
+       "peak_rss_bytes": 16036855808,
+       "seconds": 0
+      },
+      "reason": "not reached: degree 11 is over budget",
+      "status": "not_computed"
+     },
+     "2": {
+      "checks": {
+       "hurewicz": {
+        "expected": {
+         "free_rank": 1,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "Hurewicz: \u03c0_1 = 1 and H\u0303_i = 0 for i < 2, so \u03c0_k = 0 for k < 2 and \u03c0_2 \u2245 H_2"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 1,
+           "torsion": []
+          },
+          "golden_file": "f7f58a27e2315c39c4bbda1a6de275f9321821248213726aa5deae13dacdecfe.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 1,
+           "torsion": []
+          },
+          "golden_file": "f7f58a27e2315c39c4bbda1a6de275f9321821248213726aa5deae13dacdecfe.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 0.52,
+       "peak_heap_bytes": 35347840,
+       "peak_rss_bytes": 836468736,
+       "seconds": 0.26
+      },
+      "group": {
+       "free_rank": 1,
+       "torsion": []
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 1,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 1,
+        "torsion": []
+       }
+      ],
+      "status": "computed"
+     },
+     "3": {
+      "checks": {
+       "fibration_identity": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "\u03c0_3(CP^3) \u2245 \u03c0_3(S^7) (Hopf fibration); Toda 1962 (data/homotopy/sphere-groups.json)"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "f7f58a27e2315c39c4bbda1a6de275f9321821248213726aa5deae13dacdecfe.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "f7f58a27e2315c39c4bbda1a6de275f9321821248213726aa5deae13dacdecfe.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 3.49,
+       "peak_heap_bytes": 38986880,
+       "peak_rss_bytes": 867762176,
+       "seconds": 2.9
+      },
+      "group": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 2,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       }
+      ],
+      "status": "computed"
+     },
+     "4": {
+      "checks": {
+       "fibration_identity": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "\u03c0_4(CP^3) \u2245 \u03c0_4(S^7) (Hopf fibration); Toda 1962 (data/homotopy/sphere-groups.json)"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "f7f58a27e2315c39c4bbda1a6de275f9321821248213726aa5deae13dacdecfe.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "f7f58a27e2315c39c4bbda1a6de275f9321821248213726aa5deae13dacdecfe.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 3.53,
+       "peak_heap_bytes": 39386720,
+       "peak_rss_bytes": 867811328,
+       "seconds": 0
+      },
+      "group": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 2,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       }
+      ],
+      "status": "computed"
+     },
+     "5": {
+      "checks": {
+       "fibration_identity": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "\u03c0_5(CP^3) \u2245 \u03c0_5(S^7) (Hopf fibration); Toda 1962 (data/homotopy/sphere-groups.json)"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "f7f58a27e2315c39c4bbda1a6de275f9321821248213726aa5deae13dacdecfe.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "f7f58a27e2315c39c4bbda1a6de275f9321821248213726aa5deae13dacdecfe.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 3.59,
+       "peak_heap_bytes": 45306896,
+       "peak_rss_bytes": 868515840,
+       "seconds": 0.03
+      },
+      "group": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 2,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       }
+      ],
+      "status": "computed"
+     },
+     "6": {
+      "checks": {
+       "fibration_identity": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "\u03c0_6(CP^3) \u2245 \u03c0_6(S^7) (Hopf fibration); Toda 1962 (data/homotopy/sphere-groups.json)"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "f7f58a27e2315c39c4bbda1a6de275f9321821248213726aa5deae13dacdecfe.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "f7f58a27e2315c39c4bbda1a6de275f9321821248213726aa5deae13dacdecfe.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 3.66,
+       "peak_heap_bytes": 53317040,
+       "peak_rss_bytes": 870055936,
+       "seconds": 0.04
+      },
+      "group": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 2,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       }
+      ],
+      "status": "computed"
+     },
+     "7": {
+      "checks": {
+       "fibration_identity": {
+        "expected": {
+         "free_rank": 1,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "\u03c0_7(CP^3) \u2245 \u03c0_7(S^7) (Hopf fibration); Toda 1962 (data/homotopy/sphere-groups.json)"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 1,
+           "torsion": []
+          },
+          "golden_file": "f7f58a27e2315c39c4bbda1a6de275f9321821248213726aa5deae13dacdecfe.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 1,
+           "torsion": []
+          },
+          "golden_file": "f7f58a27e2315c39c4bbda1a6de275f9321821248213726aa5deae13dacdecfe.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 3.7,
+       "peak_heap_bytes": 53320448,
+       "peak_rss_bytes": 870170624,
+       "seconds": 0
+      },
+      "group": {
+       "free_rank": 1,
+       "torsion": []
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 2,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 1,
+        "torsion": []
+       }
+      ],
+      "status": "computed"
+     },
+     "8": {
+      "checks": {
+       "fibration_identity": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": [
+          2
+         ]
+        },
+        "result": "pass",
+        "statement": "\u03c0_8(CP^3) \u2245 \u03c0_8(S^7) (Hopf fibration); Toda 1962 (data/homotopy/sphere-groups.json)"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": [
+            2
+           ]
+          },
+          "golden_file": "f7f58a27e2315c39c4bbda1a6de275f9321821248213726aa5deae13dacdecfe.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": [
+            2
+           ]
+          },
+          "golden_file": "f7f58a27e2315c39c4bbda1a6de275f9321821248213726aa5deae13dacdecfe.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 17.78,
+       "peak_heap_bytes": 85986080,
+       "peak_rss_bytes": 1055309824,
+       "seconds": 14.06
+      },
+      "group": {
+       "free_rank": 0,
+       "torsion": [
+        2
+       ]
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 3,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": [
+         2
+        ]
+       }
+      ],
+      "status": "computed"
+     },
+     "9": {
+      "checks": {
+       "fibration_identity": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": [
+          2
+         ]
+        },
+        "result": "pass",
+        "statement": "\u03c0_9(CP^3) \u2245 \u03c0_9(S^7) (Hopf fibration); Toda 1962 (data/homotopy/sphere-groups.json)"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": [
+            2
+           ]
+          },
+          "golden_file": "f7f58a27e2315c39c4bbda1a6de275f9321821248213726aa5deae13dacdecfe.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 45.19,
+       "peak_heap_bytes": 497474320,
+       "peak_rss_bytes": 1708015616,
+       "seconds": 27.37
+      },
+      "group": {
+       "free_rank": 0,
+       "torsion": [
+        2
+       ]
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 4,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": [
+         2
+        ]
+       }
+      ],
+      "status": "computed"
+     }
+    },
+    "index": 1
+   }
+  ],
+  "degrees": [
+   2,
+   16
+  ],
+  "model": null,
+  "pi1": {
+   "abelianizations": [
+    {
+     "abelianization": {
+      "free_rank": 0,
+      "torsion": []
+     },
+     "index": 1
+    }
+   ],
+   "certificate": {
+    "components": [
+     {
+      "abelianization": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "index": 1,
+      "kind": "tietze",
+      "moves": [
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        6,
+        2
+       ],
+       [
+        7,
+        2
+       ],
+       [
+        8,
+        2
+       ],
+       [
+        9,
+        2
+       ],
+       [
+        10,
+        2
+       ],
+       [
+        11,
+        2
+       ],
+       [
+        12,
+        2
+       ],
+       [
+        14,
+        3
+       ],
+       [
+        15,
+        3
+       ],
+       [
+        16,
+        3
+       ],
+       [
+        18,
+        4
+       ],
+       [
+        28,
+        13
+       ],
+       [
+        42,
+        26
+       ],
+       [
+        49,
+        32
+       ],
+       [
+        50,
+        32
+       ],
+       [
+        56,
+        37
+       ],
+       [
+        57,
+        37
+       ],
+       [
+        112,
+        91
+       ],
+       [
+        131,
+        109
+       ],
+       [
+        19,
+        4
+       ],
+       [
+        20,
+        4
+       ],
+       [
+        21,
+        4
+       ],
+       [
+        25,
+        7
+       ],
+       [
+        31,
+        11
+       ],
+       [
+        32,
+        11
+       ],
+       [
+        34,
+        12
+       ],
+       [
+        35,
+        12
+       ],
+       [
+        45,
+        20
+       ],
+       [
+        51,
+        23
+       ],
+       [
+        68,
+        37
+       ],
+       [
+        73,
+        41
+       ],
+       [
+        74,
+        41
+       ],
+       [
+        76,
+        42
+       ],
+       [
+        77,
+        42
+       ],
+       [
+        79,
+        43
+       ],
+       [
+        80,
+        43
+       ],
+       [
+        84,
+        46
+       ],
+       [
+        86,
+        47
+       ],
+       [
+        87,
+        47
+       ],
+       [
+        89,
+        48
+       ],
+       [
+        90,
+        48
+       ],
+       [
+        94,
+        51
+       ],
+       [
+        95,
+        51
+       ],
+       [
+        96,
+        51
+       ],
+       [
+        100,
+        54
+       ],
+       [
+        102,
+        55
+       ],
+       [
+        105,
+        57
+       ],
+       [
+        108,
+        59
+       ],
+       [
+        109,
+        59
+       ],
+       [
+        115,
+        63
+       ],
+       [
+        119,
+        66
+       ],
+       [
+        120,
+        66
+       ],
+       [
+        127,
+        72
+       ],
+       [
+        135,
+        78
+       ],
+       [
+        136,
+        78
+       ],
+       [
+        61,
+        30
+       ],
+       [
+        62,
+        30
+       ],
+       [
+        63,
+        30
+       ],
+       [
+        69,
+        34
+       ],
+       [
+        83,
+        41
+       ],
+       [
+        123,
+        63
+       ],
+       [
+        130,
+        68
+       ],
+       [
+        132,
+        68
+       ],
+       [
+        33,
+        11
+       ],
+       [
+        39,
+        14
+       ],
+       [
+        54,
+        23
+       ],
+       [
+        116,
+        55
+       ],
+       [
+        117,
+        55
+       ],
+       [
+        126,
+        60
+       ],
+       [
+        53,
+        22
+       ],
+       [
+        66,
+        28
+       ],
+       [
+        72,
+        31
+       ],
+       [
+        97,
+        40
+       ],
+       [
+        65,
+        27
+       ],
+       [
+        82,
+        33
+       ],
+       [
+        22,
+        4
+       ],
+       [
+        23,
+        4
+       ],
+       [
+        24,
+        4
+       ],
+       [
+        29,
+        6
+       ],
+       [
+        30,
+        6
+       ],
+       [
+        36,
+        6
+       ],
+       [
+        37,
+        6
+       ],
+       [
+        38,
+        6
+       ],
+       [
+        43,
+        8
+       ],
+       [
+        44,
+        8
+       ],
+       [
+        103,
+        31
+       ],
+       [
+        104,
+        31
+       ],
+       [
+        110,
+        33
+       ],
+       [
+        111,
+        33
+       ],
+       [
+        124,
+        38
+       ],
+       [
+        125,
+        38
+       ],
+       [
+        128,
+        38
+       ],
+       [
+        129,
+        38
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        13,
+        1
+       ],
+       [
+        59,
+        12
+       ],
+       [
+        71,
+        16
+       ],
+       [
+        75,
+        16
+       ],
+       [
+        81,
+        17
+       ],
+       [
+        47,
+        7
+       ],
+       [
+        78,
+        15
+       ],
+       [
+        85,
+        15
+       ],
+       [
+        121,
+        27
+       ],
+       [
+        52,
+        8
+       ],
+       [
+        60,
+        10
+       ],
+       [
+        93,
+        16
+       ],
+       [
+        98,
+        16
+       ],
+       [
+        101,
+        17
+       ],
+       [
+        106,
+        17
+       ],
+       [
+        114,
+        19
+       ],
+       [
+        134,
+        22
+       ],
+       [
+        64,
+        10
+       ],
+       [
+        88,
+        12
+       ],
+       [
+        91,
+        12
+       ],
+       [
+        122,
+        17
+       ],
+       [
+        26,
+        2
+       ],
+       [
+        40,
+        3
+       ],
+       [
+        48,
+        5
+       ],
+       [
+        118,
+        13
+       ],
+       [
+        17,
+        1
+       ],
+       [
+        27,
+        1
+       ],
+       [
+        41,
+        1
+       ],
+       [
+        46,
+        1
+       ],
+       [
+        55,
+        1
+       ],
+       [
+        58,
+        1
+       ],
+       [
+        67,
+        1
+       ],
+       [
+        70,
+        1
+       ],
+       [
+        92,
+        1
+       ],
+       [
+        99,
+        1
+       ],
+       [
+        107,
+        1
+       ],
+       [
+        113,
+        1
+       ],
+       [
+        133,
+        1
+       ]
+      ],
+      "moves_sha256": "b01608248825b5b94b35e1735041a76facf77dd9d5dfc888b53e6189701d0791",
+      "original": {
+       "gens": 136,
+       "length": 2077,
+       "relators": 783
+      },
+      "outcome": "trivial",
+      "presentation_sha256": "935942b49c30192f394f16febb63689557bd236e0ab57ebc84ef97ace1e4af1e",
+      "searched": [],
+      "seconds": 0.002,
+      "simplified": {
+       "gens": 0,
+       "length": 0,
+       "relators": 0
+      },
+      "vertices": 18
+     }
+    ],
+    "construction": "teocalli-edge-path/1: BFS spanning forest from the smallest vertex of each component, neighbours ascending; generators = non-tree edges (u<v) in lexicographic order; relators = triangles a<b<c in lexicographic order, e(ab) e(bc) e(ac)^-1, tree edges deleted, then cyclic reduction, empty and duplicate relators dropped",
+    "date": "2026-12-05T18:26:58+0100",
+    "entry_abelianization": {
+     "free_rank": 0,
+     "torsion": []
+    },
+    "facets_sha256": "f7f58a27e2315c39c4bbda1a6de275f9321821248213726aa5deae13dacdecfe",
+    "julia_version": "1.12.7",
+    "moves_sha256": "5dd089f5923498c9ccdde88319998bf930b26a400511c830671cf1274099fecc",
+    "outcome": "trivial",
+    "schema": "teocalli-pi1/2",
+    "seconds": 0.003,
+    "space": "CP^3",
+    "stem": "CP_3_13288718",
+    "teocalli_commit": "4e67d5a0e626"
+   },
+   "certificate_sha256": "7386fd23a56b7579f26c198ce60cd0b2b2ef33c263f174d85964a74c8daeae59",
+   "outcome": "trivial"
+  },
+  "provenance": {
+   "generator": "scripts/homotopy_export.jl",
+   "kenzo_commits": [
+    "7fc399c5198d5f38d0d351c1562476fa8754ba69"
+   ],
+   "runs": [
+    {
+     "end": "done",
+     "ended": "2026-12-05T20:53:41",
+     "model_counts": [
+      1,
+      0,
+      143,
+      689,
+      1306,
+      1113,
+      356
+     ],
+     "n": 16,
+     "run": "CP_3_13288718",
+     "started": "2026-12-05T20:31:15"
+    }
+   ],
+   "teocalli": {
+    "budget": {
+     "hard_cap_seconds": 2100,
+     "heap_bytes": 12884901888,
+     "heap_size_hint": "12G",
+     "rss_cap_gib": 18,
+     "seconds": 1800
+    },
+    "commit": "4e67d5a0e62620bb78b4890392ea78501a2d7c31",
+    "gc_threads": 8,
+    "julia": "1.12.7",
+    "machine": {
+     "cpu": "Apple M2 Max",
+     "cpu_threads": 8,
+     "memory_bytes": 68719476736,
+     "os": "Darwin aarch64"
+    },
+    "model": "contractible",
+    "packages": {
+     "AbstractAlgebra": "0.52.0",
+     "FLINT_jll": "301.600.1+0",
+     "JSON3": "1.14.4",
+     "Nemo": "0.58.0",
+     "Teocalli": "0.1.0"
+    },
+    "route": "product",
+    "threads": 8
+   },
+   "values_from": "Teocalli.jl"
+  },
+  "route": {
+   "kind": "computed",
+   "name": "Whitehead tower (Teocalli.jl)"
+  },
+  "schema": "homology-db.homotopy-record/1",
+  "source": {
+   "arxiv_id": "1012.3235",
+   "date_accessed": "2026-09-08",
+   "kind": "arxiv",
+   "url": "https://arxiv.org/abs/1012.3235"
+  }
+ },
  "id": "complex_projective_space:3",
  "kind": "finite",
  "name": "Complex projective space CP^3",
  "name_tex": "\\mathbb{C}P^{3}",
- "schema_version": "homology-db.corpus-space/1",
+ "schema_version": "homology-db.corpus-space/2",
  "slug": "complex-projective-space-3",
  "steenrod": {
   "11": {

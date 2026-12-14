@@ -64,11 +64,1131 @@
  "dimension": 3,
  "family": "hyperbolic_3manifold",
  "family_label": "Hyperbolic 3-manifolds",
+ "homotopy": {
+  "components": [
+   {
+    "degrees": {
+     "10": {
+      "group": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "status": "vanishing_by_theorem"
+     },
+     "11": {
+      "group": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "status": "vanishing_by_theorem"
+     },
+     "12": {
+      "group": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "status": "vanishing_by_theorem"
+     },
+     "13": {
+      "group": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "status": "vanishing_by_theorem"
+     },
+     "14": {
+      "group": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "status": "vanishing_by_theorem"
+     },
+     "15": {
+      "group": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "status": "vanishing_by_theorem"
+     },
+     "16": {
+      "group": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "status": "vanishing_by_theorem"
+     },
+     "2": {
+      "group": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "status": "vanishing_by_theorem"
+     },
+     "3": {
+      "group": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "status": "vanishing_by_theorem"
+     },
+     "4": {
+      "group": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "status": "vanishing_by_theorem"
+     },
+     "5": {
+      "group": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "status": "vanishing_by_theorem"
+     },
+     "6": {
+      "group": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "status": "vanishing_by_theorem"
+     },
+     "7": {
+      "group": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "status": "vanishing_by_theorem"
+     },
+     "8": {
+      "group": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "status": "vanishing_by_theorem"
+     },
+     "9": {
+      "group": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "status": "vanishing_by_theorem"
+     }
+    },
+    "index": 1
+   }
+  ],
+  "degrees": [
+   2,
+   16
+  ],
+  "model": null,
+  "pi1": {
+   "abelianizations": [
+    {
+     "abelianization": {
+      "free_rank": 0,
+      "torsion": [
+       5
+      ]
+     },
+     "index": 1
+    }
+   ],
+   "certificate": {
+    "components": [
+     {
+      "abelianization": {
+       "free_rank": 0,
+       "torsion": [
+        5
+       ]
+      },
+      "degree": 5,
+      "images": [
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        2,
+        3,
+        4,
+        5,
+        1
+       ],
+       [
+        4,
+        5,
+        1,
+        2,
+        3
+       ],
+       [
+        4,
+        5,
+        1,
+        2,
+        3
+       ],
+       [
+        2,
+        3,
+        4,
+        5,
+        1
+       ],
+       [
+        2,
+        3,
+        4,
+        5,
+        1
+       ],
+       [
+        4,
+        5,
+        1,
+        2,
+        3
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        3,
+        4,
+        5,
+        1,
+        2
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        4,
+        5,
+        1,
+        2,
+        3
+       ],
+       [
+        4,
+        5,
+        1,
+        2,
+        3
+       ],
+       [
+        4,
+        5,
+        1,
+        2,
+        3
+       ],
+       [
+        2,
+        3,
+        4,
+        5,
+        1
+       ],
+       [
+        2,
+        3,
+        4,
+        5,
+        1
+       ],
+       [
+        4,
+        5,
+        1,
+        2,
+        3
+       ],
+       [
+        3,
+        4,
+        5,
+        1,
+        2
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        3,
+        4,
+        5,
+        1,
+        2
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        4,
+        5,
+        1,
+        2,
+        3
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        4,
+        5,
+        1,
+        2,
+        3
+       ],
+       [
+        4,
+        5,
+        1,
+        2,
+        3
+       ],
+       [
+        2,
+        3,
+        4,
+        5,
+        1
+       ],
+       [
+        4,
+        5,
+        1,
+        2,
+        3
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        2,
+        3,
+        4,
+        5,
+        1
+       ],
+       [
+        2,
+        3,
+        4,
+        5,
+        1
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        3,
+        4,
+        5,
+        1,
+        2
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        2,
+        3,
+        4,
+        5,
+        1
+       ],
+       [
+        4,
+        5,
+        1,
+        2,
+        3
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        2,
+        3,
+        4,
+        5,
+        1
+       ],
+       [
+        5,
+        1,
+        2,
+        3,
+        4
+       ],
+       [
+        2,
+        3,
+        4,
+        5,
+        1
+       ],
+       [
+        4,
+        5,
+        1,
+        2,
+        3
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        2,
+        3,
+        4,
+        5,
+        1
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        2,
+        3,
+        4,
+        5,
+        1
+       ],
+       [
+        2,
+        3,
+        4,
+        5,
+        1
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        3,
+        4,
+        5,
+        1,
+        2
+       ],
+       [
+        2,
+        3,
+        4,
+        5,
+        1
+       ],
+       [
+        3,
+        4,
+        5,
+        1,
+        2
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        4,
+        5,
+        1,
+        2,
+        3
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        4,
+        5,
+        1,
+        2,
+        3
+       ],
+       [
+        4,
+        5,
+        1,
+        2,
+        3
+       ],
+       [
+        5,
+        1,
+        2,
+        3,
+        4
+       ],
+       [
+        4,
+        5,
+        1,
+        2,
+        3
+       ],
+       [
+        5,
+        1,
+        2,
+        3,
+        4
+       ],
+       [
+        4,
+        5,
+        1,
+        2,
+        3
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        4,
+        5,
+        1,
+        2,
+        3
+       ],
+       [
+        4,
+        5,
+        1,
+        2,
+        3
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        2,
+        3,
+        4,
+        5,
+        1
+       ],
+       [
+        3,
+        4,
+        5,
+        1,
+        2
+       ],
+       [
+        2,
+        3,
+        4,
+        5,
+        1
+       ],
+       [
+        3,
+        4,
+        5,
+        1,
+        2
+       ],
+       [
+        2,
+        3,
+        4,
+        5,
+        1
+       ],
+       [
+        4,
+        5,
+        1,
+        2,
+        3
+       ],
+       [
+        4,
+        5,
+        1,
+        2,
+        3
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        4,
+        5,
+        1,
+        2,
+        3
+       ],
+       [
+        5,
+        1,
+        2,
+        3,
+        4
+       ],
+       [
+        5,
+        1,
+        2,
+        3,
+        4
+       ],
+       [
+        3,
+        4,
+        5,
+        1,
+        2
+       ],
+       [
+        5,
+        1,
+        2,
+        3,
+        4
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        2,
+        3,
+        4,
+        5,
+        1
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        3,
+        4,
+        5,
+        1,
+        2
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        3,
+        4,
+        5,
+        1,
+        2
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        4,
+        5,
+        1,
+        2,
+        3
+       ],
+       [
+        5,
+        1,
+        2,
+        3,
+        4
+       ],
+       [
+        4,
+        5,
+        1,
+        2,
+        3
+       ],
+       [
+        5,
+        1,
+        2,
+        3,
+        4
+       ],
+       [
+        5,
+        1,
+        2,
+        3,
+        4
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        5,
+        1,
+        2,
+        3,
+        4
+       ],
+       [
+        5,
+        1,
+        2,
+        3,
+        4
+       ],
+       [
+        5,
+        1,
+        2,
+        3,
+        4
+       ],
+       [
+        2,
+        3,
+        4,
+        5,
+        1
+       ],
+       [
+        5,
+        1,
+        2,
+        3,
+        4
+       ],
+       [
+        4,
+        5,
+        1,
+        2,
+        3
+       ],
+       [
+        3,
+        4,
+        5,
+        1,
+        2
+       ],
+       [
+        4,
+        5,
+        1,
+        2,
+        3
+       ],
+       [
+        2,
+        3,
+        4,
+        5,
+        1
+       ],
+       [
+        5,
+        1,
+        2,
+        3,
+        4
+       ],
+       [
+        2,
+        3,
+        4,
+        5,
+        1
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        4,
+        5,
+        1,
+        2,
+        3
+       ],
+       [
+        2,
+        3,
+        4,
+        5,
+        1
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        4,
+        5,
+        1,
+        2,
+        3
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        4,
+        5,
+        1,
+        2,
+        3
+       ]
+      ],
+      "index": 1,
+      "kind": "perm",
+      "method": "character Z/5",
+      "original": {
+       "gens": 127,
+       "length": 670,
+       "relators": 252
+      },
+      "outcome": "nontrivial",
+      "presentation_sha256": "8c7413b1b7d10ec4d58cb953b69d518b6f9abd8be6fced5bd78f514e119266ed",
+      "searched": [],
+      "seconds": 0.001,
+      "simplified": {
+       "gens": 2,
+       "length": 46,
+       "relators": 3
+      },
+      "vertices": 18
+     }
+    ],
+    "construction": "teocalli-edge-path/1: BFS spanning forest from the smallest vertex of each component, neighbours ascending; generators = non-tree edges (u<v) in lexicographic order; relators = triangles a<b<c in lexicographic order, e(ab) e(bc) e(ac)^-1, tree edges deleted, then cyclic reduction, empty and duplicate relators dropped",
+    "date": "2026-12-05T18:26:58+0100",
+    "entry_abelianization": {
+     "free_rank": 0,
+     "torsion": [
+      5
+     ]
+    },
+    "facets_sha256": "07a9bfc0dd12b6e28c1cc7f4f7b634a0add251b2d37ba3f2813d564a4dc35552",
+    "julia_version": "1.12.7",
+    "moves_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "outcome": "nontrivial",
+    "schema": "teocalli-pi1/2",
+    "seconds": 0.001,
+    "space": "hyperbolic vol 1.52947733",
+    "stem": "hyperbolic_vol_1_52947733_ce8890d1",
+    "teocalli_commit": "4e67d5a0e626"
+   },
+   "certificate_sha256": "10a363ee45139b21255cbd981acd59c853556cdac7d482127bb6c8530215f7a2",
+   "outcome": "nontrivial"
+  },
+  "provenance": {
+   "generator": "scripts/homotopy_export.jl",
+   "teocalli": {
+    "budget": {
+     "hard_cap_seconds": 2100,
+     "heap_bytes": 12884901888,
+     "heap_size_hint": "12G",
+     "rss_cap_gib": 18,
+     "seconds": 1800
+    },
+    "commit": "4e67d5a0e62620bb78b4890392ea78501a2d7c31",
+    "gc_threads": 8,
+    "julia": "1.12.7",
+    "machine": {
+     "cpu": "Apple M2 Max",
+     "cpu_threads": 8,
+     "memory_bytes": 68719476736,
+     "os": "Darwin aarch64"
+    },
+    "model": "contractible",
+    "packages": {
+     "AbstractAlgebra": "0.52.0",
+     "FLINT_jll": "301.600.1+0",
+     "JSON3": "1.14.4",
+     "Nemo": "0.58.0",
+     "Teocalli": "0.1.0"
+    },
+    "route": "product",
+    "threads": 8
+   },
+   "values_from": "Teocalli.jl"
+  },
+  "route": {
+   "citation": "Scott, The geometries of 3-manifolds, Bull. London Math. Soc. 15 (1983) 401\u2013487",
+   "kind": "vanishing",
+   "name": "aspherical (H^3 geometry)",
+   "theorem": "A closed 3-manifold with H^3 geometry has universal cover R^3."
+  },
+  "schema": "homology-db.homotopy-record/1",
+  "source": {
+   "catalog": "hyperbolic_3manifolds",
+   "date_accessed": "2026-09-08",
+   "kind": "lutz",
+   "label": "or_1.52947733",
+   "note": "fetch with scripts/fetch_sources.jl; not redistributed here",
+   "url": "https://www3.math.tu-berlin.de/IfM/Nachrufe/Frank_Lutz/stellar/library_of_triangulations/hyperbolic_3manifolds.txt"
+  }
+ },
  "id": "hyperbolic:vol:1.52947733",
  "kind": "finite",
  "name": "Hyperbolic 3-manifold of volume 1.52947733",
  "name_tex": "\\mathrm{hyp}(1.52947733)",
- "schema_version": "homology-db.corpus-space/1",
+ "schema_version": "homology-db.corpus-space/2",
  "slug": "hyperbolic-vol-1-52947733",
  "steenrod": {
   "11": {

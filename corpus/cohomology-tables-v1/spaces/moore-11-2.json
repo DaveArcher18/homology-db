@@ -40,11 +40,825 @@
  "dimension": 3,
  "family": "moore_space",
  "family_label": "Moore spaces",
+ "homotopy": {
+  "components": [
+   {
+    "degrees": {
+     "10": {
+      "reason": "not reached: degree 4 is over budget",
+      "status": "not_computed"
+     },
+     "11": {
+      "reason": "not reached: degree 4 is over budget",
+      "status": "not_computed"
+     },
+     "12": {
+      "reason": "not reached: degree 4 is over budget",
+      "status": "not_computed"
+     },
+     "13": {
+      "reason": "not reached: degree 4 is over budget",
+      "status": "not_computed"
+     },
+     "14": {
+      "reason": "not reached: degree 4 is over budget",
+      "status": "not_computed"
+     },
+     "15": {
+      "reason": "not reached: degree 4 is over budget",
+      "status": "not_computed"
+     },
+     "16": {
+      "reason": "not reached: degree 4 is over budget",
+      "status": "not_computed"
+     },
+     "2": {
+      "checks": {
+       "hurewicz": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": [
+          11
+         ]
+        },
+        "result": "pass",
+        "statement": "Hurewicz: \u03c0_1 = 1 and H\u0303_i = 0 for i < 2, so \u03c0_k = 0 for k < 2 and \u03c0_2 \u2245 H_2"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": [
+            11
+           ]
+          },
+          "golden_file": "57a693db6198c0c34e83bece4a57adc22e89041ea783c03115df231f928cfb89.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": [
+            11
+           ]
+          },
+          "golden_file": "57a693db6198c0c34e83bece4a57adc22e89041ea783c03115df231f928cfb89.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 0.48,
+       "peak_heap_bytes": 30642336,
+       "peak_rss_bytes": 814170112,
+       "seconds": 0.22
+      },
+      "group": {
+       "free_rank": 0,
+       "torsion": [
+        11
+       ]
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 1,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": [
+         11
+        ]
+       }
+      ],
+      "status": "computed"
+     },
+     "3": {
+      "checks": {
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": [
+            11
+           ]
+          },
+          "golden_file": "57a693db6198c0c34e83bece4a57adc22e89041ea783c03115df231f928cfb89.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": [
+            11
+           ]
+          },
+          "golden_file": "57a693db6198c0c34e83bece4a57adc22e89041ea783c03115df231f928cfb89.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       },
+       "moore": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": [
+          11
+         ]
+        },
+        "result": "pass",
+        "statement": "\u03c0_1 = 1 and H\u0303_* = Z/11 in degree 2 only, so \u2243 M(Z/11,2); \u03c0_3 = \u0393(Z/11) (J. H. C. Whitehead, A certain exact sequence, Ann. of Math. 52 (1950) 51\u2013110)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 14.69,
+       "peak_heap_bytes": 880238992,
+       "peak_rss_bytes": 2770354176,
+       "seconds": 14.12
+      },
+      "group": {
+       "free_rank": 0,
+       "torsion": [
+        11
+       ]
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 2,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": [
+         11
+        ]
+       }
+      ],
+      "status": "computed"
+     },
+     "4": {
+      "limit": "memory",
+      "reason": "the resident size of the run reached 20.1 GiB, above the cap of 18.0 GiB",
+      "status": "over_budget"
+     },
+     "5": {
+      "reason": "not reached: degree 4 is over budget",
+      "status": "not_computed"
+     },
+     "6": {
+      "reason": "not reached: degree 4 is over budget",
+      "status": "not_computed"
+     },
+     "7": {
+      "reason": "not reached: degree 4 is over budget",
+      "status": "not_computed"
+     },
+     "8": {
+      "reason": "not reached: degree 4 is over budget",
+      "status": "not_computed"
+     },
+     "9": {
+      "reason": "not reached: degree 4 is over budget",
+      "status": "not_computed"
+     }
+    },
+    "index": 1
+   }
+  ],
+  "degrees": [
+   2,
+   16
+  ],
+  "model": null,
+  "pi1": {
+   "abelianizations": [
+    {
+     "abelianization": {
+      "free_rank": 0,
+      "torsion": []
+     },
+     "index": 1
+    }
+   ],
+   "certificate": {
+    "components": [
+     {
+      "abelianization": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "index": 1,
+      "kind": "tietze",
+      "moves": [
+       [
+        37,
+        25
+       ],
+       [
+        38,
+        25
+       ],
+       [
+        51,
+        26
+       ],
+       [
+        52,
+        26
+       ],
+       [
+        13,
+        12
+       ],
+       [
+        1,
+        88
+       ],
+       [
+        14,
+        12
+       ],
+       [
+        66,
+        31
+       ],
+       [
+        67,
+        31
+       ],
+       [
+        71,
+        32
+       ],
+       [
+        72,
+        32
+       ],
+       [
+        76,
+        33
+       ],
+       [
+        77,
+        33
+       ],
+       [
+        81,
+        34
+       ],
+       [
+        82,
+        34
+       ],
+       [
+        86,
+        35
+       ],
+       [
+        87,
+        35
+       ],
+       [
+        91,
+        36
+       ],
+       [
+        92,
+        36
+       ],
+       [
+        96,
+        37
+       ],
+       [
+        97,
+        37
+       ],
+       [
+        100,
+        38
+       ],
+       [
+        101,
+        38
+       ],
+       [
+        56,
+        25
+       ],
+       [
+        57,
+        25
+       ],
+       [
+        61,
+        26
+       ],
+       [
+        62,
+        26
+       ],
+       [
+        26,
+        12
+       ],
+       [
+        27,
+        12
+       ],
+       [
+        28,
+        12
+       ],
+       [
+        29,
+        12
+       ],
+       [
+        30,
+        12
+       ],
+       [
+        31,
+        12
+       ],
+       [
+        32,
+        12
+       ],
+       [
+        33,
+        12
+       ],
+       [
+        34,
+        12
+       ],
+       [
+        35,
+        12
+       ],
+       [
+        36,
+        12
+       ],
+       [
+        50,
+        12
+       ],
+       [
+        54,
+        12
+       ],
+       [
+        60,
+        12
+       ],
+       [
+        64,
+        12
+       ],
+       [
+        69,
+        12
+       ],
+       [
+        74,
+        12
+       ],
+       [
+        79,
+        12
+       ],
+       [
+        84,
+        12
+       ],
+       [
+        89,
+        12
+       ],
+       [
+        94,
+        12
+       ],
+       [
+        98,
+        12
+       ],
+       [
+        15,
+        46
+       ],
+       [
+        49,
+        44
+       ],
+       [
+        16,
+        45
+       ],
+       [
+        55,
+        43
+       ],
+       [
+        17,
+        44
+       ],
+       [
+        59,
+        42
+       ],
+       [
+        18,
+        43
+       ],
+       [
+        65,
+        41
+       ],
+       [
+        19,
+        42
+       ],
+       [
+        70,
+        40
+       ],
+       [
+        20,
+        41
+       ],
+       [
+        75,
+        39
+       ],
+       [
+        21,
+        40
+       ],
+       [
+        80,
+        38
+       ],
+       [
+        22,
+        39
+       ],
+       [
+        85,
+        37
+       ],
+       [
+        23,
+        38
+       ],
+       [
+        90,
+        36
+       ],
+       [
+        24,
+        37
+       ],
+       [
+        95,
+        35
+       ],
+       [
+        25,
+        36
+       ],
+       [
+        99,
+        34
+       ],
+       [
+        41,
+        39
+       ],
+       [
+        42,
+        40
+       ],
+       [
+        43,
+        40
+       ],
+       [
+        44,
+        40
+       ],
+       [
+        45,
+        40
+       ],
+       [
+        46,
+        40
+       ],
+       [
+        47,
+        40
+       ],
+       [
+        48,
+        39
+       ],
+       [
+        39,
+        35
+       ],
+       [
+        40,
+        35
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        7,
+        1
+       ],
+       [
+        8,
+        1
+       ],
+       [
+        9,
+        1
+       ],
+       [
+        10,
+        1
+       ],
+       [
+        11,
+        1
+       ],
+       [
+        12,
+        1
+       ],
+       [
+        53,
+        23
+       ],
+       [
+        58,
+        23
+       ],
+       [
+        63,
+        23
+       ],
+       [
+        68,
+        23
+       ],
+       [
+        73,
+        23
+       ],
+       [
+        78,
+        23
+       ],
+       [
+        83,
+        23
+       ],
+       [
+        88,
+        23
+       ],
+       [
+        93,
+        23
+       ],
+       [
+        102,
+        1
+       ],
+       [
+        103,
+        1
+       ],
+       [
+        104,
+        1
+       ],
+       [
+        105,
+        1
+       ],
+       [
+        106,
+        1
+       ],
+       [
+        107,
+        1
+       ],
+       [
+        108,
+        1
+       ],
+       [
+        109,
+        1
+       ],
+       [
+        110,
+        1
+       ],
+       [
+        111,
+        1
+       ],
+       [
+        112,
+        1
+       ],
+       [
+        113,
+        1
+       ],
+       [
+        114,
+        1
+       ],
+       [
+        115,
+        1
+       ],
+       [
+        116,
+        1
+       ],
+       [
+        117,
+        1
+       ],
+       [
+        118,
+        1
+       ],
+       [
+        119,
+        1
+       ],
+       [
+        120,
+        1
+       ],
+       [
+        121,
+        1
+       ],
+       [
+        122,
+        1
+       ],
+       [
+        123,
+        1
+       ]
+      ],
+      "moves_sha256": "19d94588dff5ffdf6a0232e19219224ebe8d8610b9081770c2b99371b82dfd15",
+      "original": {
+       "gens": 123,
+       "length": 657,
+       "relators": 273
+      },
+      "outcome": "trivial",
+      "presentation_sha256": "5cb490dacd126287382aa5e78c06f1d6701f13bfa7e1faeec50301e975df5310",
+      "searched": [],
+      "seconds": 0.001,
+      "simplified": {
+       "gens": 0,
+       "length": 0,
+       "relators": 0
+      },
+      "vertices": 27
+     }
+    ],
+    "construction": "teocalli-edge-path/1: BFS spanning forest from the smallest vertex of each component, neighbours ascending; generators = non-tree edges (u<v) in lexicographic order; relators = triangles a<b<c in lexicographic order, e(ab) e(bc) e(ac)^-1, tree edges deleted, then cyclic reduction, empty and duplicate relators dropped",
+    "date": "2026-12-05T18:26:58+0100",
+    "entry_abelianization": {
+     "free_rank": 0,
+     "torsion": []
+    },
+    "facets_sha256": "57a693db6198c0c34e83bece4a57adc22e89041ea783c03115df231f928cfb89",
+    "julia_version": "1.12.7",
+    "moves_sha256": "1469f9eb417ddb0c10b9ad9556bb9cbcf33a193dbdec1052f2b06e33e855b197",
+    "outcome": "trivial",
+    "schema": "teocalli-pi1/2",
+    "seconds": 0.001,
+    "space": "M(Z/11,2)",
+    "stem": "M_Z_11_2_eea7bac5",
+    "teocalli_commit": "4e67d5a0e626"
+   },
+   "certificate_sha256": "cb5b7a54568bbffa3b2bae1eb823217b5a32714b19ff1060a7fb2835dc3e3bcf",
+   "outcome": "trivial"
+  },
+  "provenance": {
+   "generator": "scripts/homotopy_export.jl",
+   "kenzo_commits": [
+    "7fc399c5198d5f38d0d351c1562476fa8754ba69"
+   ],
+   "runs": [
+    {
+     "end": "killed",
+     "n": 16,
+     "run": "M_Z_11_2_eea7bac5",
+     "started": "2026-12-05T19:55:53"
+    }
+   ],
+   "teocalli": {
+    "budget": {
+     "hard_cap_seconds": 2100,
+     "heap_bytes": 12884901888,
+     "heap_size_hint": "12G",
+     "rss_cap_gib": 18,
+     "seconds": 1800
+    },
+    "commit": "4e67d5a0e62620bb78b4890392ea78501a2d7c31",
+    "gc_threads": 8,
+    "julia": "1.12.7",
+    "machine": {
+     "cpu": "Apple M2 Max",
+     "cpu_threads": 8,
+     "memory_bytes": 68719476736,
+     "os": "Darwin aarch64"
+    },
+    "model": "contractible",
+    "packages": {
+     "AbstractAlgebra": "0.52.0",
+     "FLINT_jll": "301.600.1+0",
+     "JSON3": "1.14.4",
+     "Nemo": "0.58.0",
+     "Teocalli": "0.1.0"
+    },
+    "route": "product",
+    "threads": 8
+   },
+   "values_from": "Teocalli.jl"
+  },
+  "route": {
+   "kind": "computed",
+   "name": "Whitehead tower (Teocalli.jl)"
+  },
+  "schema": "homology-db.homotopy-record/1",
+  "source": {
+   "invocation": "simplicial_complexes.MooreSpace(11).suspension(1)",
+   "kind": "sage",
+   "note": "regenerate with scripts/regenerate_sage.jl; Sage example definitions and vertex labellings can change between releases, so the version pin is load-bearing",
+   "reproducible_labelling": true,
+   "sage_version": "SageMath version 10.3, Release Date: 2024-03-19"
+  }
+ },
  "id": "moore:11:2",
  "kind": "finite",
  "name": "Moore space M(Z/11,2)",
  "name_tex": "M(\\mathbb{Z}/11,2)",
- "schema_version": "homology-db.corpus-space/1",
+ "schema_version": "homology-db.corpus-space/2",
  "slug": "moore-11-2",
  "steenrod": {
   "11": {

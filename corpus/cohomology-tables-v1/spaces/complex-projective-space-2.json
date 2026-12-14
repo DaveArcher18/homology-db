@@ -51,11 +51,986 @@
  "dimension": 4,
  "family": "complex_projective_space",
  "family_label": "Complex projective spaces",
+ "homotopy": {
+  "components": [
+   {
+    "degrees": {
+     "10": {
+      "cost": {
+       "cumulative_seconds": 0,
+       "peak_rss_bytes": 18360041472,
+       "seconds": 0
+      },
+      "reason": "not reached: degree 9 is over budget",
+      "status": "not_computed"
+     },
+     "11": {
+      "cost": {
+       "cumulative_seconds": 0,
+       "peak_rss_bytes": 18360041472,
+       "seconds": 0
+      },
+      "reason": "not reached: degree 9 is over budget",
+      "status": "not_computed"
+     },
+     "12": {
+      "cost": {
+       "cumulative_seconds": 0,
+       "peak_rss_bytes": 18360041472,
+       "seconds": 0
+      },
+      "reason": "not reached: degree 9 is over budget",
+      "status": "not_computed"
+     },
+     "13": {
+      "cost": {
+       "cumulative_seconds": 0,
+       "peak_rss_bytes": 18360041472,
+       "seconds": 0
+      },
+      "reason": "not reached: degree 9 is over budget",
+      "status": "not_computed"
+     },
+     "14": {
+      "cost": {
+       "cumulative_seconds": 0,
+       "peak_rss_bytes": 18360041472,
+       "seconds": 0
+      },
+      "reason": "not reached: degree 9 is over budget",
+      "status": "not_computed"
+     },
+     "15": {
+      "cost": {
+       "cumulative_seconds": 0,
+       "peak_rss_bytes": 18360041472,
+       "seconds": 0
+      },
+      "reason": "not reached: degree 9 is over budget",
+      "status": "not_computed"
+     },
+     "16": {
+      "cost": {
+       "cumulative_seconds": 0,
+       "peak_rss_bytes": 18360041472,
+       "seconds": 0
+      },
+      "reason": "not reached: degree 9 is over budget",
+      "status": "not_computed"
+     },
+     "2": {
+      "checks": {
+       "hurewicz": {
+        "expected": {
+         "free_rank": 1,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "Hurewicz: \u03c0_1 = 1 and H\u0303_i = 0 for i < 2, so \u03c0_k = 0 for k < 2 and \u03c0_2 \u2245 H_2"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 1,
+           "torsion": []
+          },
+          "golden_file": "d971a268a347c27aa9ddda5c5b04290d9d98049297f4a9cc73e7fddf9454a34a.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 1,
+           "torsion": []
+          },
+          "golden_file": "d971a268a347c27aa9ddda5c5b04290d9d98049297f4a9cc73e7fddf9454a34a.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 0.46,
+       "peak_heap_bytes": 30580672,
+       "peak_rss_bytes": 810369024,
+       "seconds": 0.21
+      },
+      "group": {
+       "free_rank": 1,
+       "torsion": []
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 1,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 1,
+        "torsion": []
+       }
+      ],
+      "status": "computed"
+     },
+     "3": {
+      "checks": {
+       "carry_over": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": []
+        },
+        "result": "pass",
+        "sources": [
+         {
+          "source_degree": 3,
+          "source_record": "S_5_954b3156.homotopy.json",
+          "source_status": "computed"
+         }
+        ],
+        "statement": "S^1 \u2192 S^5 \u2192 CP^2 gives \u03c0_k(CP^2) \u2245 \u03c0_k(S^5) for k \u2265 3 (long exact sequence of the Hopf fibration)."
+       },
+       "fibration_identity": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "\u03c0_3(CP^2) \u2245 \u03c0_3(S^5) (Hopf fibration); Toda 1962 (data/homotopy/sphere-groups.json)"
+       },
+       "four_manifold_pi3": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "simply connected closed 4-manifold with b_2 = 1: \u03c0_3 = Z^{b(b+1)/2 \u2212 1} (J. H. C. Whitehead's exact sequence)"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "d971a268a347c27aa9ddda5c5b04290d9d98049297f4a9cc73e7fddf9454a34a.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "d971a268a347c27aa9ddda5c5b04290d9d98049297f4a9cc73e7fddf9454a34a.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 3.36,
+       "peak_heap_bytes": 34084736,
+       "peak_rss_bytes": 826966016,
+       "seconds": 2.82
+      },
+      "group": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 2,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       }
+      ],
+      "status": "computed"
+     },
+     "4": {
+      "checks": {
+       "carry_over": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": []
+        },
+        "result": "pass",
+        "sources": [
+         {
+          "source_degree": 4,
+          "source_record": "S_5_954b3156.homotopy.json",
+          "source_status": "computed"
+         }
+        ],
+        "statement": "S^1 \u2192 S^5 \u2192 CP^2 gives \u03c0_k(CP^2) \u2245 \u03c0_k(S^5) for k \u2265 3 (long exact sequence of the Hopf fibration)."
+       },
+       "fibration_identity": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "\u03c0_4(CP^2) \u2245 \u03c0_4(S^5) (Hopf fibration); Toda 1962 (data/homotopy/sphere-groups.json)"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "d971a268a347c27aa9ddda5c5b04290d9d98049297f4a9cc73e7fddf9454a34a.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "d971a268a347c27aa9ddda5c5b04290d9d98049297f4a9cc73e7fddf9454a34a.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 3.4,
+       "peak_heap_bytes": 34297696,
+       "peak_rss_bytes": 826966016,
+       "seconds": 0
+      },
+      "group": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 2,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       }
+      ],
+      "status": "computed"
+     },
+     "5": {
+      "checks": {
+       "carry_over": {
+        "expected": {
+         "free_rank": 1,
+         "torsion": []
+        },
+        "result": "pass",
+        "sources": [
+         {
+          "source_degree": 5,
+          "source_record": "S_5_954b3156.homotopy.json",
+          "source_status": "computed"
+         }
+        ],
+        "statement": "S^1 \u2192 S^5 \u2192 CP^2 gives \u03c0_k(CP^2) \u2245 \u03c0_k(S^5) for k \u2265 3 (long exact sequence of the Hopf fibration)."
+       },
+       "fibration_identity": {
+        "expected": {
+         "free_rank": 1,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "\u03c0_5(CP^2) \u2245 \u03c0_5(S^5) (Hopf fibration); Toda 1962 (data/homotopy/sphere-groups.json)"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 1,
+           "torsion": []
+          },
+          "golden_file": "d971a268a347c27aa9ddda5c5b04290d9d98049297f4a9cc73e7fddf9454a34a.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 1,
+           "torsion": []
+          },
+          "golden_file": "d971a268a347c27aa9ddda5c5b04290d9d98049297f4a9cc73e7fddf9454a34a.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 3.42,
+       "peak_heap_bytes": 34300992,
+       "peak_rss_bytes": 826998784,
+       "seconds": 0
+      },
+      "group": {
+       "free_rank": 1,
+       "torsion": []
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 2,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 1,
+        "torsion": []
+       }
+      ],
+      "status": "computed"
+     },
+     "6": {
+      "checks": {
+       "carry_over": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": [
+          2
+         ]
+        },
+        "result": "pass",
+        "sources": [
+         {
+          "source_degree": 6,
+          "source_record": "S_5_954b3156.homotopy.json",
+          "source_status": "computed"
+         }
+        ],
+        "statement": "S^1 \u2192 S^5 \u2192 CP^2 gives \u03c0_k(CP^2) \u2245 \u03c0_k(S^5) for k \u2265 3 (long exact sequence of the Hopf fibration)."
+       },
+       "fibration_identity": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": [
+          2
+         ]
+        },
+        "result": "pass",
+        "statement": "\u03c0_6(CP^2) \u2245 \u03c0_6(S^5) (Hopf fibration); Toda 1962 (data/homotopy/sphere-groups.json)"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": [
+            2
+           ]
+          },
+          "golden_file": "d971a268a347c27aa9ddda5c5b04290d9d98049297f4a9cc73e7fddf9454a34a.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": [
+            2
+           ]
+          },
+          "golden_file": "d971a268a347c27aa9ddda5c5b04290d9d98049297f4a9cc73e7fddf9454a34a.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 12.93,
+       "peak_heap_bytes": 42555888,
+       "peak_rss_bytes": 978452480,
+       "seconds": 9.48
+      },
+      "group": {
+       "free_rank": 0,
+       "torsion": [
+        2
+       ]
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 3,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": [
+         2
+        ]
+       }
+      ],
+      "status": "computed"
+     },
+     "7": {
+      "checks": {
+       "carry_over": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": [
+          2
+         ]
+        },
+        "result": "pass",
+        "sources": [
+         {
+          "source_degree": 7,
+          "source_record": "S_5_954b3156.homotopy.json",
+          "source_status": "computed"
+         }
+        ],
+        "statement": "S^1 \u2192 S^5 \u2192 CP^2 gives \u03c0_k(CP^2) \u2245 \u03c0_k(S^5) for k \u2265 3 (long exact sequence of the Hopf fibration)."
+       },
+       "fibration_identity": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": [
+          2
+         ]
+        },
+        "result": "pass",
+        "statement": "\u03c0_7(CP^2) \u2245 \u03c0_7(S^5) (Hopf fibration); Toda 1962 (data/homotopy/sphere-groups.json)"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": [
+            2
+           ]
+          },
+          "golden_file": "d971a268a347c27aa9ddda5c5b04290d9d98049297f4a9cc73e7fddf9454a34a.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": [
+            2
+           ]
+          },
+          "golden_file": "d971a268a347c27aa9ddda5c5b04290d9d98049297f4a9cc73e7fddf9454a34a.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 23.45,
+       "peak_heap_bytes": 86183008,
+       "peak_rss_bytes": 1048838144,
+       "seconds": 10.49
+      },
+      "group": {
+       "free_rank": 0,
+       "torsion": [
+        2
+       ]
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 4,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": [
+         2
+        ]
+       }
+      ],
+      "status": "computed"
+     },
+     "8": {
+      "checks": {
+       "carry_over": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": [
+          24
+         ]
+        },
+        "result": "pass",
+        "sources": [
+         {
+          "source_degree": 8,
+          "source_record": "S_5_954b3156.homotopy.json",
+          "source_status": "computed"
+         }
+        ],
+        "statement": "S^1 \u2192 S^5 \u2192 CP^2 gives \u03c0_k(CP^2) \u2245 \u03c0_k(S^5) for k \u2265 3 (long exact sequence of the Hopf fibration)."
+       },
+       "fibration_identity": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": [
+          24
+         ]
+        },
+        "result": "pass",
+        "statement": "\u03c0_8(CP^2) \u2245 \u03c0_8(S^5) (Hopf fibration); Toda 1962 (data/homotopy/sphere-groups.json)"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": [
+            24
+           ]
+          },
+          "golden_file": "d971a268a347c27aa9ddda5c5b04290d9d98049297f4a9cc73e7fddf9454a34a.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 65.96,
+       "peak_heap_bytes": 1103301440,
+       "peak_rss_bytes": 2578448384,
+       "seconds": 42.47
+      },
+      "group": {
+       "free_rank": 0,
+       "torsion": [
+        24
+       ]
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 5,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": [
+         24
+        ]
+       }
+      ],
+      "status": "computed"
+     },
+     "9": {
+      "group": {
+       "free_rank": 0,
+       "torsion": [
+        2
+       ]
+      },
+      "origin": [
+       {
+        "degree": 9,
+        "record": "S_5_954b3156.homotopy.json"
+       }
+      ],
+      "own": {
+       "cost": {
+        "cumulative_seconds": 352.26,
+        "peak_rss_bytes": 18359812096,
+        "seconds": 286.08
+       },
+       "limit": "memory",
+       "reason": "more than 12884901888 bytes live in the perturbation series",
+       "status": "over_budget"
+      },
+      "sources": [
+       {
+        "source_degree": 9,
+        "source_record": "S_5_954b3156.homotopy.json",
+        "source_status": "computed"
+       }
+      ],
+      "status": "known_by_theorem"
+     }
+    },
+    "index": 1
+   }
+  ],
+  "degrees": [
+   2,
+   16
+  ],
+  "model": null,
+  "pi1": {
+   "abelianizations": [
+    {
+     "abelianization": {
+      "free_rank": 0,
+      "torsion": []
+     },
+     "index": 1
+    }
+   ],
+   "certificate": {
+    "components": [
+     {
+      "abelianization": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "index": 1,
+      "kind": "tietze",
+      "moves": [
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        7,
+        1
+       ],
+       [
+        8,
+        1
+       ],
+       [
+        9,
+        1
+       ],
+       [
+        10,
+        1
+       ],
+       [
+        11,
+        1
+       ],
+       [
+        12,
+        1
+       ],
+       [
+        13,
+        1
+       ],
+       [
+        14,
+        1
+       ],
+       [
+        15,
+        1
+       ],
+       [
+        16,
+        1
+       ],
+       [
+        17,
+        1
+       ],
+       [
+        18,
+        1
+       ],
+       [
+        19,
+        1
+       ],
+       [
+        20,
+        1
+       ],
+       [
+        21,
+        1
+       ],
+       [
+        22,
+        1
+       ],
+       [
+        23,
+        1
+       ],
+       [
+        24,
+        1
+       ],
+       [
+        25,
+        1
+       ],
+       [
+        26,
+        1
+       ],
+       [
+        27,
+        1
+       ],
+       [
+        28,
+        1
+       ]
+      ],
+      "moves_sha256": "77e79dd562ab3a483320f69572c16fe34d18c3b3870ea1d5b4cfdaa7f791375a",
+      "original": {
+       "gens": 28,
+       "length": 196,
+       "relators": 84
+      },
+      "outcome": "trivial",
+      "presentation_sha256": "f7ed702fee3838f8406b4681d5a10cfc6d51ee5445ea13ece6df874a8407c6a8",
+      "searched": [],
+      "seconds": 0,
+      "simplified": {
+       "gens": 0,
+       "length": 0,
+       "relators": 0
+      },
+      "vertices": 9
+     }
+    ],
+    "construction": "teocalli-edge-path/1: BFS spanning forest from the smallest vertex of each component, neighbours ascending; generators = non-tree edges (u<v) in lexicographic order; relators = triangles a<b<c in lexicographic order, e(ab) e(bc) e(ac)^-1, tree edges deleted, then cyclic reduction, empty and duplicate relators dropped",
+    "date": "2026-12-05T18:26:58+0100",
+    "entry_abelianization": {
+     "free_rank": 0,
+     "torsion": []
+    },
+    "facets_sha256": "d971a268a347c27aa9ddda5c5b04290d9d98049297f4a9cc73e7fddf9454a34a",
+    "julia_version": "1.12.7",
+    "moves_sha256": "4c1a39eb86944e71e9aec3fd5f1550103d66dd7300816463f4b94a634327e011",
+    "outcome": "trivial",
+    "schema": "teocalli-pi1/2",
+    "seconds": 0,
+    "space": "CP^2",
+    "stem": "CP_2_644de9b6",
+    "teocalli_commit": "4e67d5a0e626"
+   },
+   "certificate_sha256": "c77106beed503a231f256f571b15c2ae4510d52c17d77084a24627e1e433af87",
+   "outcome": "trivial"
+  },
+  "provenance": {
+   "generator": "scripts/homotopy_export.jl",
+   "kenzo_commits": [
+    "7fc399c5198d5f38d0d351c1562476fa8754ba69"
+   ],
+   "runs": [
+    {
+     "end": "done",
+     "ended": "2026-12-05T19:05:16",
+     "model_counts": [
+      1,
+      0,
+      16,
+      30,
+      16
+     ],
+     "n": 16,
+     "run": "CP_2_644de9b6",
+     "started": "2026-12-05T18:59:20"
+    }
+   ],
+   "teocalli": {
+    "budget": {
+     "hard_cap_seconds": 2100,
+     "heap_bytes": 12884901888,
+     "heap_size_hint": "12G",
+     "rss_cap_gib": 18,
+     "seconds": 1800
+    },
+    "commit": "4e67d5a0e62620bb78b4890392ea78501a2d7c31",
+    "gc_threads": 8,
+    "julia": "1.12.7",
+    "machine": {
+     "cpu": "Apple M2 Max",
+     "cpu_threads": 8,
+     "memory_bytes": 68719476736,
+     "os": "Darwin aarch64"
+    },
+    "model": "contractible",
+    "packages": {
+     "AbstractAlgebra": "0.52.0",
+     "FLINT_jll": "301.600.1+0",
+     "JSON3": "1.14.4",
+     "Nemo": "0.58.0",
+     "Teocalli": "0.1.0"
+    },
+    "route": "product",
+    "threads": 8
+   },
+   "values_from": "Teocalli.jl"
+  },
+  "route": {
+   "carry_over": {
+    "applies": "past the entry's own reach; a check where both exist",
+    "citation": "Hatcher, Algebraic Topology, 2002, Thm. 4.41 and Example 4.45",
+    "degree_shift": 0,
+    "degrees": [
+     3,
+     16
+    ],
+    "sources": [
+     "S_5_954b3156.homotopy.json"
+    ],
+    "theorem": "S^1 \u2192 S^5 \u2192 CP^2 gives \u03c0_k(CP^2) \u2245 \u03c0_k(S^5) for k \u2265 3 (long exact sequence of the Hopf fibration)."
+   },
+   "kind": "computed",
+   "name": "Whitehead tower (Teocalli.jl)"
+  },
+  "schema": "homology-db.homotopy-record/1",
+  "source": {
+   "invocation": "simplicial_complexes.ComplexProjectivePlane()",
+   "kind": "sage",
+   "note": "regenerate with scripts/regenerate_sage.jl; Sage example definitions and vertex labellings can change between releases, so the version pin is load-bearing",
+   "reproducible_labelling": true,
+   "sage_version": "SageMath version 10.3, Release Date: 2024-03-19"
+  }
+ },
  "id": "complex_projective_space:2",
  "kind": "finite",
  "name": "Complex projective plane CP^2",
  "name_tex": "\\mathbb{C}P^{2}",
- "schema_version": "homology-db.corpus-space/1",
+ "schema_version": "homology-db.corpus-space/2",
  "slug": "complex-projective-space-2",
  "steenrod": {
   "11": {

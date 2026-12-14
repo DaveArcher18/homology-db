@@ -50,11 +50,576 @@
  "dimension": 4,
  "family": "four_manifold",
  "family_label": "Closed 4-manifolds",
+ "homotopy": {
+  "components": [
+   {
+    "degrees": {
+     "10": {
+      "reason": "not reached: degree 5 is over budget",
+      "status": "not_computed"
+     },
+     "11": {
+      "reason": "not reached: degree 5 is over budget",
+      "status": "not_computed"
+     },
+     "12": {
+      "reason": "not reached: degree 5 is over budget",
+      "status": "not_computed"
+     },
+     "13": {
+      "reason": "not reached: degree 5 is over budget",
+      "status": "not_computed"
+     },
+     "14": {
+      "reason": "not reached: degree 5 is over budget",
+      "status": "not_computed"
+     },
+     "15": {
+      "reason": "not reached: degree 5 is over budget",
+      "status": "not_computed"
+     },
+     "16": {
+      "reason": "not reached: degree 5 is over budget",
+      "status": "not_computed"
+     },
+     "2": {
+      "checks": {
+       "hurewicz": {
+        "expected": {
+         "free_rank": 3,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "Hurewicz: \u03c0_1 = 1 and H\u0303_i = 0 for i < 2, so \u03c0_k = 0 for k < 2 and \u03c0_2 \u2245 H_2"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 3,
+           "torsion": []
+          },
+          "golden_file": "342a9f76df3030711c77c876abba02eb09409f922cf2856ae546a67398c72369.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 3,
+           "torsion": []
+          },
+          "golden_file": "342a9f76df3030711c77c876abba02eb09409f922cf2856ae546a67398c72369.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 0.5,
+       "peak_heap_bytes": 30724512,
+       "peak_rss_bytes": 807993344,
+       "seconds": 0.24
+      },
+      "group": {
+       "free_rank": 3,
+       "torsion": []
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 1,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 3,
+        "torsion": []
+       }
+      ],
+      "status": "computed"
+     },
+     "3": {
+      "checks": {
+       "four_manifold_pi3": {
+        "expected": {
+         "free_rank": 5,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "simply connected closed 4-manifold with b_2 = 3: \u03c0_3 = Z^{b(b+1)/2 \u2212 1} (J. H. C. Whitehead's exact sequence)"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 5,
+           "torsion": []
+          },
+          "golden_file": "342a9f76df3030711c77c876abba02eb09409f922cf2856ae546a67398c72369.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 5,
+           "torsion": []
+          },
+          "golden_file": "342a9f76df3030711c77c876abba02eb09409f922cf2856ae546a67398c72369.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 6.07,
+       "peak_heap_bytes": 37638832,
+       "peak_rss_bytes": 836255744,
+       "seconds": 5.49
+      },
+      "group": {
+       "free_rank": 5,
+       "torsion": []
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 2,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 5,
+        "torsion": []
+       }
+      ],
+      "status": "computed"
+     },
+     "4": {
+      "checks": {},
+      "cost": {
+       "cumulative_seconds": 16.23,
+       "peak_heap_bytes": 455987776,
+       "peak_rss_bytes": 1577811968,
+       "seconds": 10.12
+      },
+      "group": {
+       "free_rank": 5,
+       "torsion": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ]
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 3,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 5,
+        "torsion": [
+         2,
+         2,
+         2,
+         2,
+         2
+        ]
+       }
+      ],
+      "status": "computed"
+     },
+     "5": {
+      "limit": "memory",
+      "reason": "the resident size of the run reached 18.1 GiB, above the cap of 18.0 GiB",
+      "status": "over_budget"
+     },
+     "6": {
+      "reason": "not reached: degree 5 is over budget",
+      "status": "not_computed"
+     },
+     "7": {
+      "reason": "not reached: degree 5 is over budget",
+      "status": "not_computed"
+     },
+     "8": {
+      "reason": "not reached: degree 5 is over budget",
+      "status": "not_computed"
+     },
+     "9": {
+      "reason": "not reached: degree 5 is over budget",
+      "status": "not_computed"
+     }
+    },
+    "index": 1
+   }
+  ],
+  "degrees": [
+   2,
+   16
+  ],
+  "model": null,
+  "pi1": {
+   "abelianizations": [
+    {
+     "abelianization": {
+      "free_rank": 0,
+      "torsion": []
+     },
+     "index": 1
+    }
+   ],
+   "certificate": {
+    "components": [
+     {
+      "abelianization": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "index": 1,
+      "kind": "tietze",
+      "moves": [
+       [
+        2,
+        2
+       ],
+       [
+        5,
+        4
+       ],
+       [
+        6,
+        4
+       ],
+       [
+        7,
+        4
+       ],
+       [
+        8,
+        4
+       ],
+       [
+        20,
+        14
+       ],
+       [
+        21,
+        14
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        10,
+        4
+       ],
+       [
+        22,
+        12
+       ],
+       [
+        23,
+        12
+       ],
+       [
+        42,
+        25
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        9,
+        2
+       ],
+       [
+        19,
+        9
+       ],
+       [
+        25,
+        10
+       ],
+       [
+        43,
+        21
+       ],
+       [
+        44,
+        21
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        18,
+        7
+       ],
+       [
+        24,
+        7
+       ],
+       [
+        36,
+        12
+       ],
+       [
+        46,
+        18
+       ],
+       [
+        47,
+        18
+       ],
+       [
+        48,
+        18
+       ],
+       [
+        11,
+        1
+       ],
+       [
+        17,
+        24
+       ],
+       [
+        31,
+        6
+       ],
+       [
+        37,
+        10
+       ],
+       [
+        40,
+        12
+       ],
+       [
+        50,
+        15
+       ],
+       [
+        52,
+        16
+       ],
+       [
+        12,
+        1
+       ],
+       [
+        15,
+        3
+       ],
+       [
+        26,
+        17
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        34,
+        6
+       ],
+       [
+        35,
+        6
+       ],
+       [
+        51,
+        11
+       ],
+       [
+        39,
+        7
+       ],
+       [
+        45,
+        8
+       ],
+       [
+        53,
+        9
+       ],
+       [
+        13,
+        1
+       ],
+       [
+        27,
+        10
+       ],
+       [
+        41,
+        6
+       ],
+       [
+        29,
+        9
+       ],
+       [
+        30,
+        9
+       ],
+       [
+        32,
+        3
+       ],
+       [
+        49,
+        5
+       ],
+       [
+        14,
+        1
+       ],
+       [
+        16,
+        1
+       ],
+       [
+        33,
+        1
+       ],
+       [
+        38,
+        1
+       ],
+       [
+        54,
+        1
+       ],
+       [
+        55,
+        1
+       ]
+      ],
+      "moves_sha256": "a5cab560c3e804ee01441a463491e77dcc4e2da198319826fe69a4dd2a793d30",
+      "original": {
+       "gens": 55,
+       "length": 460,
+       "relators": 188
+      },
+      "outcome": "trivial",
+      "presentation_sha256": "af496898cc3dc483df13c19474dc69002c32b196329bafca3512f24ad0ad91f7",
+      "searched": [],
+      "seconds": 0,
+      "simplified": {
+       "gens": 0,
+       "length": 0,
+       "relators": 0
+      },
+      "vertices": 13
+     }
+    ],
+    "construction": "teocalli-edge-path/1: BFS spanning forest from the smallest vertex of each component, neighbours ascending; generators = non-tree edges (u<v) in lexicographic order; relators = triangles a<b<c in lexicographic order, e(ab) e(bc) e(ac)^-1, tree edges deleted, then cyclic reduction, empty and duplicate relators dropped",
+    "date": "2026-12-05T18:26:58+0100",
+    "entry_abelianization": {
+     "free_rank": 0,
+     "torsion": []
+    },
+    "facets_sha256": "342a9f76df3030711c77c876abba02eb09409f922cf2856ae546a67398c72369",
+    "julia_version": "1.12.7",
+    "moves_sha256": "71d7d259425a31baecb9c78e6e4bb72c0f7d0c36a1ba89446b2da030b2782522",
+    "outcome": "trivial",
+    "schema": "teocalli-pi1/2",
+    "seconds": 0,
+    "space": "CP^2#(S^2xS^2)",
+    "stem": "CP_2_S_2xS_2_55285420",
+    "teocalli_commit": "4e67d5a0e626"
+   },
+   "certificate_sha256": "85c980fcb6408af34ff65032ca84eabede7ffff2237c1e058f93289ddc3699cf",
+   "outcome": "trivial"
+  },
+  "provenance": {
+   "generator": "scripts/homotopy_export.jl",
+   "kenzo_commits": [
+    "7fc399c5198d5f38d0d351c1562476fa8754ba69"
+   ],
+   "runs": [
+    {
+     "end": "killed",
+     "n": 16,
+     "run": "CP_2_S_2xS_2_55285420",
+     "started": "2026-12-05T19:42:44"
+    }
+   ],
+   "teocalli": {
+    "budget": {
+     "hard_cap_seconds": 2100,
+     "heap_bytes": 12884901888,
+     "heap_size_hint": "12G",
+     "rss_cap_gib": 18,
+     "seconds": 1800
+    },
+    "commit": "4e67d5a0e62620bb78b4890392ea78501a2d7c31",
+    "gc_threads": 8,
+    "julia": "1.12.7",
+    "machine": {
+     "cpu": "Apple M2 Max",
+     "cpu_threads": 8,
+     "memory_bytes": 68719476736,
+     "os": "Darwin aarch64"
+    },
+    "model": "contractible",
+    "packages": {
+     "AbstractAlgebra": "0.52.0",
+     "FLINT_jll": "301.600.1+0",
+     "JSON3": "1.14.4",
+     "Nemo": "0.58.0",
+     "Teocalli": "0.1.0"
+    },
+    "route": "product",
+    "threads": 8
+   },
+   "values_from": "Teocalli.jl"
+  },
+  "route": {
+   "kind": "computed",
+   "name": "Whitehead tower (Teocalli.jl)"
+  },
+  "schema": "homology-db.homotopy-record/1",
+  "source": {
+   "catalog": "small_4_manifolds",
+   "date_accessed": "2026-09-08",
+   "kind": "lutz",
+   "label": "CP^2#(S^2xS^2)",
+   "note": "fetch with scripts/fetch_sources.jl; not redistributed here",
+   "url": "https://www3.math.tu-berlin.de/IfM/Nachrufe/Frank_Lutz/stellar/library_of_triangulations/small_4_manifolds.txt"
+  }
+ },
  "id": "four_manifold:cp2-sum-s2xs2",
  "kind": "finite",
  "name": "Connected sum CP^2 # (S^2 x S^2)",
  "name_tex": "\\mathbb{C}P^{2}\\#(S^{2}\\times S^{2})",
- "schema_version": "homology-db.corpus-space/1",
+ "schema_version": "homology-db.corpus-space/2",
  "slug": "four-manifold-cp2-sum-s2xs2",
  "steenrod": {
   "11": {

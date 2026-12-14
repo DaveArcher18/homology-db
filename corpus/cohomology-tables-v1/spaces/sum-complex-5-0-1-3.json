@@ -50,11 +50,1473 @@
  "dimension": 2,
  "family": "combinatorial_complex",
  "family_label": "Combinatorial complexes",
+ "homotopy": {
+  "components": [
+   {
+    "degrees": {
+     "10": {
+      "checks": {
+       "contractible": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "\u03c0_1 = 1 (gate) and H\u0303_* = 0 (homology record), so the space is contractible"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "5dc2dde8e87e2b6e9ade2861fbf6bbc43bcadb00d7861e562a2b39f8e10fcdda.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "5dc2dde8e87e2b6e9ade2861fbf6bbc43bcadb00d7861e562a2b39f8e10fcdda.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 0.68,
+       "peak_heap_bytes": 30614560,
+       "peak_rss_bytes": 810172416,
+       "seconds": 0
+      },
+      "group": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 1,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       }
+      ],
+      "status": "computed"
+     },
+     "11": {
+      "checks": {
+       "contractible": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "\u03c0_1 = 1 (gate) and H\u0303_* = 0 (homology record), so the space is contractible"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "5dc2dde8e87e2b6e9ade2861fbf6bbc43bcadb00d7861e562a2b39f8e10fcdda.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "5dc2dde8e87e2b6e9ade2861fbf6bbc43bcadb00d7861e562a2b39f8e10fcdda.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 0.7,
+       "peak_heap_bytes": 30617168,
+       "peak_rss_bytes": 810172416,
+       "seconds": 0
+      },
+      "group": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 1,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       }
+      ],
+      "status": "computed"
+     },
+     "12": {
+      "checks": {
+       "contractible": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "\u03c0_1 = 1 (gate) and H\u0303_* = 0 (homology record), so the space is contractible"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "5dc2dde8e87e2b6e9ade2861fbf6bbc43bcadb00d7861e562a2b39f8e10fcdda.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "5dc2dde8e87e2b6e9ade2861fbf6bbc43bcadb00d7861e562a2b39f8e10fcdda.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 0.72,
+       "peak_heap_bytes": 30622752,
+       "peak_rss_bytes": 810172416,
+       "seconds": 0
+      },
+      "group": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 1,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       }
+      ],
+      "status": "computed"
+     },
+     "13": {
+      "checks": {
+       "contractible": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "\u03c0_1 = 1 (gate) and H\u0303_* = 0 (homology record), so the space is contractible"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "5dc2dde8e87e2b6e9ade2861fbf6bbc43bcadb00d7861e562a2b39f8e10fcdda.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "5dc2dde8e87e2b6e9ade2861fbf6bbc43bcadb00d7861e562a2b39f8e10fcdda.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 0.75,
+       "peak_heap_bytes": 30624608,
+       "peak_rss_bytes": 810205184,
+       "seconds": 0
+      },
+      "group": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 1,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       }
+      ],
+      "status": "computed"
+     },
+     "14": {
+      "checks": {
+       "contractible": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "\u03c0_1 = 1 (gate) and H\u0303_* = 0 (homology record), so the space is contractible"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "5dc2dde8e87e2b6e9ade2861fbf6bbc43bcadb00d7861e562a2b39f8e10fcdda.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "5dc2dde8e87e2b6e9ade2861fbf6bbc43bcadb00d7861e562a2b39f8e10fcdda.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 0.77,
+       "peak_heap_bytes": 30626544,
+       "peak_rss_bytes": 810205184,
+       "seconds": 0
+      },
+      "group": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 1,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       }
+      ],
+      "status": "computed"
+     },
+     "15": {
+      "checks": {
+       "contractible": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "\u03c0_1 = 1 (gate) and H\u0303_* = 0 (homology record), so the space is contractible"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "5dc2dde8e87e2b6e9ade2861fbf6bbc43bcadb00d7861e562a2b39f8e10fcdda.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "5dc2dde8e87e2b6e9ade2861fbf6bbc43bcadb00d7861e562a2b39f8e10fcdda.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 0.8,
+       "peak_heap_bytes": 30628512,
+       "peak_rss_bytes": 810205184,
+       "seconds": 0
+      },
+      "group": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 1,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       }
+      ],
+      "status": "computed"
+     },
+     "16": {
+      "checks": {
+       "contractible": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "\u03c0_1 = 1 (gate) and H\u0303_* = 0 (homology record), so the space is contractible"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "5dc2dde8e87e2b6e9ade2861fbf6bbc43bcadb00d7861e562a2b39f8e10fcdda.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "5dc2dde8e87e2b6e9ade2861fbf6bbc43bcadb00d7861e562a2b39f8e10fcdda.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 0.82,
+       "peak_heap_bytes": 30630512,
+       "peak_rss_bytes": 810205184,
+       "seconds": 0
+      },
+      "group": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 1,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       }
+      ],
+      "status": "computed"
+     },
+     "2": {
+      "checks": {
+       "contractible": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "\u03c0_1 = 1 (gate) and H\u0303_* = 0 (homology record), so the space is contractible"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "5dc2dde8e87e2b6e9ade2861fbf6bbc43bcadb00d7861e562a2b39f8e10fcdda.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "5dc2dde8e87e2b6e9ade2861fbf6bbc43bcadb00d7861e562a2b39f8e10fcdda.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 0.42,
+       "peak_heap_bytes": 30439952,
+       "peak_rss_bytes": 809713664,
+       "seconds": 0.17
+      },
+      "group": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 1,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       }
+      ],
+      "status": "computed"
+     },
+     "3": {
+      "checks": {
+       "contractible": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "\u03c0_1 = 1 (gate) and H\u0303_* = 0 (homology record), so the space is contractible"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "5dc2dde8e87e2b6e9ade2861fbf6bbc43bcadb00d7861e562a2b39f8e10fcdda.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "5dc2dde8e87e2b6e9ade2861fbf6bbc43bcadb00d7861e562a2b39f8e10fcdda.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 0.51,
+       "peak_heap_bytes": 30601248,
+       "peak_rss_bytes": 810074112,
+       "seconds": 0
+      },
+      "group": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 1,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       }
+      ],
+      "status": "computed"
+     },
+     "4": {
+      "checks": {
+       "contractible": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "\u03c0_1 = 1 (gate) and H\u0303_* = 0 (homology record), so the space is contractible"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "5dc2dde8e87e2b6e9ade2861fbf6bbc43bcadb00d7861e562a2b39f8e10fcdda.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "5dc2dde8e87e2b6e9ade2861fbf6bbc43bcadb00d7861e562a2b39f8e10fcdda.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 0.53,
+       "peak_heap_bytes": 30602368,
+       "peak_rss_bytes": 810074112,
+       "seconds": 0
+      },
+      "group": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 1,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       }
+      ],
+      "status": "computed"
+     },
+     "5": {
+      "checks": {
+       "contractible": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "\u03c0_1 = 1 (gate) and H\u0303_* = 0 (homology record), so the space is contractible"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "5dc2dde8e87e2b6e9ade2861fbf6bbc43bcadb00d7861e562a2b39f8e10fcdda.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "5dc2dde8e87e2b6e9ade2861fbf6bbc43bcadb00d7861e562a2b39f8e10fcdda.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 0.55,
+       "peak_heap_bytes": 30603632,
+       "peak_rss_bytes": 810106880,
+       "seconds": 0
+      },
+      "group": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 1,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       }
+      ],
+      "status": "computed"
+     },
+     "6": {
+      "checks": {
+       "contractible": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "\u03c0_1 = 1 (gate) and H\u0303_* = 0 (homology record), so the space is contractible"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "5dc2dde8e87e2b6e9ade2861fbf6bbc43bcadb00d7861e562a2b39f8e10fcdda.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "5dc2dde8e87e2b6e9ade2861fbf6bbc43bcadb00d7861e562a2b39f8e10fcdda.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 0.58,
+       "peak_heap_bytes": 30606032,
+       "peak_rss_bytes": 810106880,
+       "seconds": 0
+      },
+      "group": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 1,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       }
+      ],
+      "status": "computed"
+     },
+     "7": {
+      "checks": {
+       "contractible": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "\u03c0_1 = 1 (gate) and H\u0303_* = 0 (homology record), so the space is contractible"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "5dc2dde8e87e2b6e9ade2861fbf6bbc43bcadb00d7861e562a2b39f8e10fcdda.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "5dc2dde8e87e2b6e9ade2861fbf6bbc43bcadb00d7861e562a2b39f8e10fcdda.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 0.6,
+       "peak_heap_bytes": 30607408,
+       "peak_rss_bytes": 810156032,
+       "seconds": 0
+      },
+      "group": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 1,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       }
+      ],
+      "status": "computed"
+     },
+     "8": {
+      "checks": {
+       "contractible": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "\u03c0_1 = 1 (gate) and H\u0303_* = 0 (homology record), so the space is contractible"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "5dc2dde8e87e2b6e9ade2861fbf6bbc43bcadb00d7861e562a2b39f8e10fcdda.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "5dc2dde8e87e2b6e9ade2861fbf6bbc43bcadb00d7861e562a2b39f8e10fcdda.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 0.63,
+       "peak_heap_bytes": 30608816,
+       "peak_rss_bytes": 810172416,
+       "seconds": 0
+      },
+      "group": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 1,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       }
+      ],
+      "status": "computed"
+     },
+     "9": {
+      "checks": {
+       "contractible": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "\u03c0_1 = 1 (gate) and H\u0303_* = 0 (homology record), so the space is contractible"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "5dc2dde8e87e2b6e9ade2861fbf6bbc43bcadb00d7861e562a2b39f8e10fcdda.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "5dc2dde8e87e2b6e9ade2861fbf6bbc43bcadb00d7861e562a2b39f8e10fcdda.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 0.65,
+       "peak_heap_bytes": 30610496,
+       "peak_rss_bytes": 810172416,
+       "seconds": 0
+      },
+      "group": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 1,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       }
+      ],
+      "status": "computed"
+     }
+    },
+    "index": 1
+   }
+  ],
+  "degrees": [
+   2,
+   16
+  ],
+  "model": null,
+  "pi1": {
+   "abelianizations": [
+    {
+     "abelianization": {
+      "free_rank": 0,
+      "torsion": []
+     },
+     "index": 1
+    }
+   ],
+   "certificate": {
+    "components": [
+     {
+      "abelianization": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "index": 1,
+      "kind": "tietze",
+      "moves": [
+       [
+        6,
+        6
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        5,
+        1
+       ]
+      ],
+      "moves_sha256": "ed0a2c0ae0f2860cd3791e5753511ab2918a9d1ebb7d0eac01554b65ddd3a913",
+      "original": {
+       "gens": 6,
+       "length": 10,
+       "relators": 6
+      },
+      "outcome": "trivial",
+      "presentation_sha256": "ebb0f9005ac91f02c0701f933d1a254c86d1e887e341ebf92d83bfa8a5ac3778",
+      "searched": [],
+      "seconds": 0,
+      "simplified": {
+       "gens": 0,
+       "length": 0,
+       "relators": 0
+      },
+      "vertices": 5
+     }
+    ],
+    "construction": "teocalli-edge-path/1: BFS spanning forest from the smallest vertex of each component, neighbours ascending; generators = non-tree edges (u<v) in lexicographic order; relators = triangles a<b<c in lexicographic order, e(ab) e(bc) e(ac)^-1, tree edges deleted, then cyclic reduction, empty and duplicate relators dropped",
+    "date": "2026-12-05T18:26:58+0100",
+    "entry_abelianization": {
+     "free_rank": 0,
+     "torsion": []
+    },
+    "facets_sha256": "5dc2dde8e87e2b6e9ade2861fbf6bbc43bcadb00d7861e562a2b39f8e10fcdda",
+    "julia_version": "1.12.7",
+    "moves_sha256": "dbd334c703782ec760a71b4c66e103734fa6885e08b5d81e7e30c56147d73dd5",
+    "outcome": "trivial",
+    "schema": "teocalli-pi1/2",
+    "seconds": 0,
+    "space": "SumComplex(5,[0,1,3])",
+    "stem": "SumComplex_5_0_1_3_6e31a649",
+    "teocalli_commit": "4e67d5a0e626"
+   },
+   "certificate_sha256": "15e95e213b2bbffc0953359c77280a8c71b7cc13f7fb196acfe5485299e85648",
+   "outcome": "trivial"
+  },
+  "provenance": {
+   "generator": "scripts/homotopy_export.jl",
+   "kenzo_commits": [
+    "7fc399c5198d5f38d0d351c1562476fa8754ba69"
+   ],
+   "runs": [
+    {
+     "end": "done",
+     "ended": "2026-12-05T18:31:49",
+     "model_counts": [
+      1,
+      0,
+      0
+     ],
+     "n": 16,
+     "run": "SumComplex_5_0_1_3_6e31a649",
+     "started": "2026-12-05T18:31:45"
+    }
+   ],
+   "teocalli": {
+    "budget": {
+     "hard_cap_seconds": 2100,
+     "heap_bytes": 12884901888,
+     "heap_size_hint": "12G",
+     "rss_cap_gib": 18,
+     "seconds": 1800
+    },
+    "commit": "4e67d5a0e62620bb78b4890392ea78501a2d7c31",
+    "gc_threads": 8,
+    "julia": "1.12.7",
+    "machine": {
+     "cpu": "Apple M2 Max",
+     "cpu_threads": 8,
+     "memory_bytes": 68719476736,
+     "os": "Darwin aarch64"
+    },
+    "model": "contractible",
+    "packages": {
+     "AbstractAlgebra": "0.52.0",
+     "FLINT_jll": "301.600.1+0",
+     "JSON3": "1.14.4",
+     "Nemo": "0.58.0",
+     "Teocalli": "0.1.0"
+    },
+    "route": "product",
+    "threads": 8
+   },
+   "values_from": "Teocalli.jl"
+  },
+  "route": {
+   "kind": "computed",
+   "name": "Whitehead tower (Teocalli.jl)"
+  },
+  "schema": "homology-db.homotopy-record/1",
+  "source": {
+   "invocation": "simplicial_complexes.SumComplex(5,[0,1,3])",
+   "kind": "sage",
+   "note": "regenerate with scripts/regenerate_sage.jl; Sage example definitions and vertex labellings can change between releases, so the version pin is load-bearing",
+   "reproducible_labelling": true,
+   "sage_version": "SageMath version 10.3, Release Date: 2024-03-19"
+  }
+ },
  "id": "sum_complex:5:0-1-3",
  "kind": "finite",
  "name": "Sum complex on five vertices",
  "name_tex": "X_{5}(0,1,3)",
- "schema_version": "homology-db.corpus-space/1",
+ "schema_version": "homology-db.corpus-space/2",
  "slug": "sum-complex-5-0-1-3",
  "steenrod": {
   "11": {

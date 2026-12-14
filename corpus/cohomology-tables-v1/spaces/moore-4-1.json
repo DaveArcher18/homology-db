@@ -40,11 +40,663 @@
  "dimension": 2,
  "family": "moore_space",
  "family_label": "Moore spaces",
+ "homotopy": {
+  "components": [
+   {
+    "degrees": {
+     "10": {
+      "reason": "carried over from \u03c0_10 of the model \u2228_3 S^2, which is not_computed: not reached: degree 5 is over budget",
+      "sources": [
+       {
+        "source_degree": 10,
+        "source_record": "model",
+        "source_status": "not_computed"
+       }
+      ],
+      "status": "not_computed"
+     },
+     "11": {
+      "reason": "carried over from \u03c0_11 of the model \u2228_3 S^2, which is not_computed: not reached: degree 5 is over budget",
+      "sources": [
+       {
+        "source_degree": 11,
+        "source_record": "model",
+        "source_status": "not_computed"
+       }
+      ],
+      "status": "not_computed"
+     },
+     "12": {
+      "reason": "carried over from \u03c0_12 of the model \u2228_3 S^2, which is not_computed: not reached: degree 5 is over budget",
+      "sources": [
+       {
+        "source_degree": 12,
+        "source_record": "model",
+        "source_status": "not_computed"
+       }
+      ],
+      "status": "not_computed"
+     },
+     "13": {
+      "reason": "carried over from \u03c0_13 of the model \u2228_3 S^2, which is not_computed: not reached: degree 5 is over budget",
+      "sources": [
+       {
+        "source_degree": 13,
+        "source_record": "model",
+        "source_status": "not_computed"
+       }
+      ],
+      "status": "not_computed"
+     },
+     "14": {
+      "reason": "carried over from \u03c0_14 of the model \u2228_3 S^2, which is not_computed: not reached: degree 5 is over budget",
+      "sources": [
+       {
+        "source_degree": 14,
+        "source_record": "model",
+        "source_status": "not_computed"
+       }
+      ],
+      "status": "not_computed"
+     },
+     "15": {
+      "reason": "carried over from \u03c0_15 of the model \u2228_3 S^2, which is not_computed: not reached: degree 5 is over budget",
+      "sources": [
+       {
+        "source_degree": 15,
+        "source_record": "model",
+        "source_status": "not_computed"
+       }
+      ],
+      "status": "not_computed"
+     },
+     "16": {
+      "reason": "carried over from \u03c0_16 of the model \u2228_3 S^2, which is not_computed: not reached: degree 5 is over budget",
+      "sources": [
+       {
+        "source_degree": 16,
+        "source_record": "model",
+        "source_status": "not_computed"
+       }
+      ],
+      "status": "not_computed"
+     },
+     "2": {
+      "checks": {
+       "hilton_milnor": {
+        "expected": {
+         "free_rank": 3,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "the model \u2228_3 S^2: Hilton\u2013Milnor with Toda 1962 (data/homotopy/sphere-groups.json)"
+       },
+       "hurewicz": {
+        "expected": {
+         "free_rank": 3,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "the model \u2228_3 S^2: \u03c0_2 \u2245 H_2 = Z^3"
+       }
+      },
+      "group": {
+       "free_rank": 3,
+       "torsion": []
+      },
+      "origin": [
+       {
+        "degree": 2,
+        "record": "model"
+       }
+      ],
+      "sources": [
+       {
+        "source_degree": 2,
+        "source_record": "model",
+        "source_status": "computed"
+       }
+      ],
+      "status": "known_by_theorem"
+     },
+     "3": {
+      "checks": {
+       "hilton_milnor": {
+        "expected": {
+         "free_rank": 6,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "the model \u2228_3 S^2: Hilton\u2013Milnor with Toda 1962 (data/homotopy/sphere-groups.json)"
+       }
+      },
+      "group": {
+       "free_rank": 6,
+       "torsion": []
+      },
+      "origin": [
+       {
+        "degree": 3,
+        "record": "model"
+       }
+      ],
+      "sources": [
+       {
+        "source_degree": 3,
+        "source_record": "model",
+        "source_status": "computed"
+       }
+      ],
+      "status": "known_by_theorem"
+     },
+     "4": {
+      "checks": {
+       "hilton_milnor": {
+        "expected": {
+         "free_rank": 8,
+         "torsion": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+         ]
+        },
+        "result": "pass",
+        "statement": "the model \u2228_3 S^2: Hilton\u2013Milnor with Toda 1962 (data/homotopy/sphere-groups.json)"
+       }
+      },
+      "group": {
+       "free_rank": 8,
+       "torsion": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+       ]
+      },
+      "origin": [
+       {
+        "degree": 4,
+        "record": "model"
+       }
+      ],
+      "sources": [
+       {
+        "source_degree": 4,
+        "source_record": "model",
+        "source_status": "computed"
+       }
+      ],
+      "status": "known_by_theorem"
+     },
+     "5": {
+      "limit": "memory",
+      "reason": "carried over from \u03c0_5 of the model \u2228_3 S^2, which is over_budget: the resident size of the run reached 18.2 GiB, above the cap of 18.0 GiB",
+      "sources": [
+       {
+        "source_degree": 5,
+        "source_record": "model",
+        "source_status": "over_budget"
+       }
+      ],
+      "status": "over_budget"
+     },
+     "6": {
+      "reason": "carried over from \u03c0_6 of the model \u2228_3 S^2, which is not_computed: not reached: degree 5 is over budget",
+      "sources": [
+       {
+        "source_degree": 6,
+        "source_record": "model",
+        "source_status": "not_computed"
+       }
+      ],
+      "status": "not_computed"
+     },
+     "7": {
+      "reason": "carried over from \u03c0_7 of the model \u2228_3 S^2, which is not_computed: not reached: degree 5 is over budget",
+      "sources": [
+       {
+        "source_degree": 7,
+        "source_record": "model",
+        "source_status": "not_computed"
+       }
+      ],
+      "status": "not_computed"
+     },
+     "8": {
+      "reason": "carried over from \u03c0_8 of the model \u2228_3 S^2, which is not_computed: not reached: degree 5 is over budget",
+      "sources": [
+       {
+        "source_degree": 8,
+        "source_record": "model",
+        "source_status": "not_computed"
+       }
+      ],
+      "status": "not_computed"
+     },
+     "9": {
+      "reason": "carried over from \u03c0_9 of the model \u2228_3 S^2, which is not_computed: not reached: degree 5 is over budget",
+      "sources": [
+       {
+        "source_degree": 9,
+        "source_record": "model",
+        "source_status": "not_computed"
+       }
+      ],
+      "status": "not_computed"
+     }
+    },
+    "index": 1
+   }
+  ],
+  "degrees": [
+   2,
+   16
+  ],
+  "model": {
+   "description": "\u2228_3 S^2: 3 copies of the boundary of the 3-simplex glued at vertex 0, a model of the universal cover",
+   "facets_sha256": "648b854d3d5b928adaef5e62eada70b4b071c3b8286f625979999f063782d146",
+   "model_degrees": {
+    "10": {
+     "reason": "not reached: degree 5 is over budget",
+     "status": "not_computed"
+    },
+    "11": {
+     "reason": "not reached: degree 5 is over budget",
+     "status": "not_computed"
+    },
+    "12": {
+     "reason": "not reached: degree 5 is over budget",
+     "status": "not_computed"
+    },
+    "13": {
+     "reason": "not reached: degree 5 is over budget",
+     "status": "not_computed"
+    },
+    "14": {
+     "reason": "not reached: degree 5 is over budget",
+     "status": "not_computed"
+    },
+    "15": {
+     "reason": "not reached: degree 5 is over budget",
+     "status": "not_computed"
+    },
+    "16": {
+     "reason": "not reached: degree 5 is over budget",
+     "status": "not_computed"
+    },
+    "2": {
+     "cost": {
+      "cumulative_seconds": 0.46,
+      "peak_heap_bytes": 30508304,
+      "peak_rss_bytes": 798375936,
+      "seconds": 0.21
+     },
+     "group": {
+      "free_rank": 3,
+      "torsion": []
+     },
+     "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+     "stage": 1,
+     "stage_homology": [
+      {
+       "free_rank": 0,
+       "torsion": []
+      },
+      {
+       "free_rank": 3,
+       "torsion": []
+      }
+     ],
+     "status": "computed"
+    },
+    "3": {
+     "cost": {
+      "cumulative_seconds": 5.97,
+      "peak_heap_bytes": 36205072,
+      "peak_rss_bytes": 826982400,
+      "seconds": 5.43
+     },
+     "group": {
+      "free_rank": 6,
+      "torsion": []
+     },
+     "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+     "stage": 2,
+     "stage_homology": [
+      {
+       "free_rank": 0,
+       "torsion": []
+      },
+      {
+       "free_rank": 0,
+       "torsion": []
+      },
+      {
+       "free_rank": 6,
+       "torsion": []
+      }
+     ],
+     "status": "computed"
+    },
+    "4": {
+     "cost": {
+      "cumulative_seconds": 14.79,
+      "peak_heap_bytes": 221035840,
+      "peak_rss_bytes": 1120354304,
+      "seconds": 8.79
+     },
+     "group": {
+      "free_rank": 8,
+      "torsion": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ]
+     },
+     "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+     "stage": 3,
+     "stage_homology": [
+      {
+       "free_rank": 0,
+       "torsion": []
+      },
+      {
+       "free_rank": 0,
+       "torsion": []
+      },
+      {
+       "free_rank": 0,
+       "torsion": []
+      },
+      {
+       "free_rank": 8,
+       "torsion": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+       ]
+      }
+     ],
+     "status": "computed"
+    },
+    "5": {
+     "limit": "memory",
+     "reason": "the resident size of the run reached 18.2 GiB, above the cap of 18.0 GiB",
+     "status": "over_budget"
+    },
+    "6": {
+     "reason": "not reached: degree 5 is over budget",
+     "status": "not_computed"
+    },
+    "7": {
+     "reason": "not reached: degree 5 is over budget",
+     "status": "not_computed"
+    },
+    "8": {
+     "reason": "not reached: degree 5 is over budget",
+     "status": "not_computed"
+    },
+    "9": {
+     "reason": "not reached: degree 5 is over budget",
+     "status": "not_computed"
+    }
+   },
+   "q": 4,
+   "r": 3
+  },
+  "pi1": {
+   "abelianizations": [
+    {
+     "abelianization": {
+      "free_rank": 0,
+      "torsion": [
+       4
+      ]
+     },
+     "index": 1
+    }
+   ],
+   "certificate": {
+    "components": [
+     {
+      "abelianization": {
+       "free_rank": 0,
+       "torsion": [
+        4
+       ]
+      },
+      "degree": 2,
+      "images": [
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      "index": 1,
+      "kind": "perm",
+      "method": "character Z/2",
+      "original": {
+       "gens": 26,
+       "length": 54,
+       "relators": 26
+      },
+      "outcome": "nontrivial",
+      "presentation_sha256": "770ece9743254725e65e8bdd38b349d78140393e63872cfe05cad2b680d1bb32",
+      "searched": [],
+      "seconds": 0,
+      "simplified": {
+       "gens": 1,
+       "length": 4,
+       "relators": 1
+      },
+      "vertices": 11
+     }
+    ],
+    "construction": "teocalli-edge-path/1: BFS spanning forest from the smallest vertex of each component, neighbours ascending; generators = non-tree edges (u<v) in lexicographic order; relators = triangles a<b<c in lexicographic order, e(ab) e(bc) e(ac)^-1, tree edges deleted, then cyclic reduction, empty and duplicate relators dropped",
+    "date": "2026-12-05T18:26:58+0100",
+    "entry_abelianization": {
+     "free_rank": 0,
+     "torsion": [
+      4
+     ]
+    },
+    "facets_sha256": "9d864a11d11767283ab2c17e84d17c78c4ecb212b0d621a1539952d665a0c41d",
+    "julia_version": "1.12.7",
+    "moves_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "outcome": "nontrivial",
+    "schema": "teocalli-pi1/2",
+    "seconds": 0,
+    "space": "M(Z/4,1)",
+    "stem": "M_Z_4_1_a0247ca4",
+    "teocalli_commit": "4e67d5a0e626"
+   },
+   "certificate_sha256": "9c449e20f0568c4489a706aba69ee6a5666ea9bc8ffb7346a96d82dce06b6b1e",
+   "outcome": "nontrivial"
+  },
+  "provenance": {
+   "generator": "scripts/homotopy_export.jl",
+   "runs": [
+    {
+     "end": "killed",
+     "n": 16,
+     "run": "model_wedge_3_S2",
+     "started": "2026-12-05T18:46:13"
+    }
+   ],
+   "teocalli": {
+    "budget": {
+     "hard_cap_seconds": 2100,
+     "heap_bytes": 12884901888,
+     "heap_size_hint": "12G",
+     "rss_cap_gib": 18,
+     "seconds": 1800
+    },
+    "commit": "4e67d5a0e62620bb78b4890392ea78501a2d7c31",
+    "gc_threads": 8,
+    "julia": "1.12.7",
+    "machine": {
+     "cpu": "Apple M2 Max",
+     "cpu_threads": 8,
+     "memory_bytes": 68719476736,
+     "os": "Darwin aarch64"
+    },
+    "model": "contractible",
+    "packages": {
+     "AbstractAlgebra": "0.52.0",
+     "FLINT_jll": "301.600.1+0",
+     "JSON3": "1.14.4",
+     "Nemo": "0.58.0",
+     "Teocalli": "0.1.0"
+    },
+    "route": "product",
+    "threads": 8
+   },
+   "values_from": "Teocalli.jl"
+  },
+  "route": {
+   "carry_over": {
+    "applies": "every degree",
+    "citation": "Whitehead's theorem with the Hurewicz theorem (Hatcher, Algebraic Topology, 2002, Thm. 4.5, Cor. 4.33, Prop. 4.1)",
+    "degree_shift": 0,
+    "degrees": [
+     2,
+     16
+    ],
+    "sources": [
+     "model"
+    ],
+    "theorem": "\u03c0_1 = Z/4 (the gate's presentation simplifies to \u27e8a | a^4\u27e9). The universal cover of a finite 2-complex X with finite \u03c0_1 = G is a simply connected 2-complex with \u03c7 = |G|\u03c7(X) = 4\u00b71, so H_2 = Z^3 and it is \u2243 \u2228_3 S^2. A covering map induces isomorphisms on \u03c0_n for n \u2265 2 (Hatcher, Algebraic Topology, 2002, Prop. 4.1)."
+   },
+   "citation": "Whitehead's theorem with the Hurewicz theorem (Hatcher, Algebraic Topology, 2002, Thm. 4.5, Cor. 4.33, Prop. 4.1)",
+   "kind": "model",
+   "name": "universal cover \u2228_3 S^2",
+   "theorem": "\u03c0_1 = Z/4 (the gate's presentation simplifies to \u27e8a | a^4\u27e9). The universal cover of a finite 2-complex X with finite \u03c0_1 = G is a simply connected 2-complex with \u03c7 = |G|\u03c7(X) = 4\u00b71, so H_2 = Z^3 and it is \u2243 \u2228_3 S^2. A covering map induces isomorphisms on \u03c0_n for n \u2265 2 (Hatcher, Algebraic Topology, 2002, Prop. 4.1)."
+  },
+  "schema": "homology-db.homotopy-record/1",
+  "source": {
+   "invocation": "simplicial_complexes.MooreSpace(4)",
+   "kind": "sage",
+   "note": "regenerate with scripts/regenerate_sage.jl; Sage example definitions and vertex labellings can change between releases, so the version pin is load-bearing",
+   "reproducible_labelling": true,
+   "sage_version": "SageMath version 10.3, Release Date: 2024-03-19"
+  }
+ },
  "id": "moore:4:1",
  "kind": "finite",
  "name": "Moore space M(Z/4,1)",
  "name_tex": "M(\\mathbb{Z}/4,1)",
- "schema_version": "homology-db.corpus-space/1",
+ "schema_version": "homology-db.corpus-space/2",
  "slug": "moore-4-1",
  "steenrod": {
   "11": {

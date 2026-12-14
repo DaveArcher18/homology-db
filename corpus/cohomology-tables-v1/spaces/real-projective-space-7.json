@@ -31,7 +31,7 @@
  "kind": "finite",
  "name": "Real projective space RP^7",
  "name_tex": "\\mathbb{R}P^{7}",
- "schema_version": "homology-db.corpus-space/1",
+ "schema_version": "homology-db.corpus-space/2",
  "slug": "real-projective-space-7",
  "steenrod": {
   "11": {

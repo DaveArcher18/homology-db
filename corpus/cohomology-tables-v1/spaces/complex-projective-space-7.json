@@ -31,7 +31,7 @@
  "kind": "finite",
  "name": "Complex projective space CP^7",
  "name_tex": "\\mathbb{C}P^{7}",
- "schema_version": "homology-db.corpus-space/1",
+ "schema_version": "homology-db.corpus-space/2",
  "slug": "complex-projective-space-7",
  "steenrod": {
   "11": {

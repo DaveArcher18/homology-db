@@ -50,11 +50,1367 @@
  "dimension": 2,
  "family": "combinatorial_complex",
  "family_label": "Combinatorial complexes",
+ "homotopy": {
+  "components": [
+   {
+    "degrees": {
+     "10": {
+      "reason": "not reached: degree 3 is over budget",
+      "status": "not_computed"
+     },
+     "11": {
+      "reason": "not reached: degree 3 is over budget",
+      "status": "not_computed"
+     },
+     "12": {
+      "reason": "not reached: degree 3 is over budget",
+      "status": "not_computed"
+     },
+     "13": {
+      "reason": "not reached: degree 3 is over budget",
+      "status": "not_computed"
+     },
+     "14": {
+      "reason": "not reached: degree 3 is over budget",
+      "status": "not_computed"
+     },
+     "15": {
+      "reason": "not reached: degree 3 is over budget",
+      "status": "not_computed"
+     },
+     "16": {
+      "reason": "not reached: degree 3 is over budget",
+      "status": "not_computed"
+     },
+     "2": {
+      "checks": {
+       "hilton_milnor": {
+        "expected": {
+         "free_rank": 475,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "\u03c0_1 = 1 and H\u0303_* free of rank 475 in degree 2 only, so \u2243 \u2228_475 S^2; Hilton\u2013Milnor with Toda 1962 (data/homotopy/sphere-groups.json)"
+       },
+       "hurewicz": {
+        "expected": {
+         "free_rank": 475,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "Hurewicz: \u03c0_1 = 1 and H\u0303_i = 0 for i < 2, so \u03c0_k = 0 for k < 2 and \u03c0_2 \u2245 H_2"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 475,
+           "torsion": []
+          },
+          "golden_file": "5b41e1d92569cf2397d9cfe6266633f9a84b8b0b893e8172f190782746634ad8.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 475,
+           "torsion": []
+          },
+          "golden_file": "5b41e1d92569cf2397d9cfe6266633f9a84b8b0b893e8172f190782746634ad8.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 0.69,
+       "peak_heap_bytes": 53408448,
+       "peak_rss_bytes": 879984640,
+       "seconds": 0.43
+      },
+      "group": {
+       "free_rank": 475,
+       "torsion": []
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 1,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 475,
+        "torsion": []
+       }
+      ],
+      "status": "computed"
+     },
+     "3": {
+      "limit": "memory",
+      "reason": "the resident size of the run reached 19.3 GiB, above the cap of 18.0 GiB",
+      "status": "over_budget"
+     },
+     "4": {
+      "reason": "not reached: degree 3 is over budget",
+      "status": "not_computed"
+     },
+     "5": {
+      "reason": "not reached: degree 3 is over budget",
+      "status": "not_computed"
+     },
+     "6": {
+      "reason": "not reached: degree 3 is over budget",
+      "status": "not_computed"
+     },
+     "7": {
+      "reason": "not reached: degree 3 is over budget",
+      "status": "not_computed"
+     },
+     "8": {
+      "reason": "not reached: degree 3 is over budget",
+      "status": "not_computed"
+     },
+     "9": {
+      "reason": "not reached: degree 3 is over budget",
+      "status": "not_computed"
+     }
+    },
+    "index": 1
+   }
+  ],
+  "degrees": [
+   2,
+   16
+  ],
+  "model": null,
+  "pi1": {
+   "abelianizations": [
+    {
+     "abelianization": {
+      "free_rank": 0,
+      "torsion": []
+     },
+     "index": 1
+    }
+   ],
+   "certificate": {
+    "components": [
+     {
+      "abelianization": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "index": 1,
+      "kind": "tietze",
+      "moves": [
+       [
+        35,
+        12
+       ],
+       [
+        28,
+        10
+       ],
+       [
+        151,
+        44
+       ],
+       [
+        127,
+        37
+       ],
+       [
+        204,
+        63
+       ],
+       [
+        223,
+        72
+       ],
+       [
+        247,
+        81
+       ],
+       [
+        59,
+        19
+       ],
+       [
+        69,
+        20
+       ],
+       [
+        70,
+        20
+       ],
+       [
+        124,
+        321
+       ],
+       [
+        78,
+        21
+       ],
+       [
+        128,
+        33
+       ],
+       [
+        138,
+        35
+       ],
+       [
+        152,
+        37
+       ],
+       [
+        163,
+        42
+       ],
+       [
+        172,
+        43
+       ],
+       [
+        197,
+        50
+       ],
+       [
+        216,
+        58
+       ],
+       [
+        11,
+        2
+       ],
+       [
+        57,
+        17
+       ],
+       [
+        73,
+        312
+       ],
+       [
+        143,
+        318
+       ],
+       [
+        193,
+        523
+       ],
+       [
+        194,
+        523
+       ],
+       [
+        83,
+        19
+       ],
+       [
+        94,
+        23
+       ],
+       [
+        116,
+        26
+       ],
+       [
+        154,
+        460
+       ],
+       [
+        166,
+        37
+       ],
+       [
+        198,
+        44
+       ],
+       [
+        212,
+        48
+       ],
+       [
+        225,
+        53
+       ],
+       [
+        14,
+        2
+       ],
+       [
+        16,
+        2
+       ],
+       [
+        19,
+        3
+       ],
+       [
+        63,
+        14
+       ],
+       [
+        77,
+        14
+       ],
+       [
+        131,
+        300
+       ],
+       [
+        3,
+        87
+       ],
+       [
+        15,
+        86
+       ],
+       [
+        79,
+        86
+       ],
+       [
+        133,
+        293
+       ],
+       [
+        191,
+        309
+       ],
+       [
+        89,
+        16
+       ],
+       [
+        92,
+        341
+       ],
+       [
+        105,
+        357
+       ],
+       [
+        129,
+        22
+       ],
+       [
+        75,
+        288
+       ],
+       [
+        67,
+        275
+       ],
+       [
+        4,
+        78
+       ],
+       [
+        102,
+        271
+       ],
+       [
+        47,
+        209
+       ],
+       [
+        50,
+        202
+       ],
+       [
+        62,
+        217
+       ],
+       [
+        130,
+        22
+       ],
+       [
+        188,
+        407
+       ],
+       [
+        175,
+        505
+       ],
+       [
+        137,
+        264
+       ],
+       [
+        141,
+        427
+       ],
+       [
+        158,
+        473
+       ],
+       [
+        157,
+        462
+       ],
+       [
+        159,
+        27
+       ],
+       [
+        165,
+        470
+       ],
+       [
+        150,
+        423
+       ],
+       [
+        226,
+        44
+       ],
+       [
+        265,
+        59
+       ],
+       [
+        269,
+        517
+       ],
+       [
+        18,
+        2
+       ],
+       [
+        44,
+        10
+       ],
+       [
+        45,
+        10
+       ],
+       [
+        91,
+        13
+       ],
+       [
+        90,
+        289
+       ],
+       [
+        93,
+        75
+       ],
+       [
+        95,
+        294
+       ],
+       [
+        134,
+        372
+       ],
+       [
+        156,
+        22
+       ],
+       [
+        266,
+        414
+       ],
+       [
+        167,
+        388
+       ],
+       [
+        169,
+        387
+       ],
+       [
+        189,
+        363
+       ],
+       [
+        162,
+        412
+       ],
+       [
+        199,
+        30
+       ],
+       [
+        206,
+        99
+       ],
+       [
+        221,
+        290
+       ],
+       [
+        227,
+        444
+       ],
+       [
+        56,
+        208
+       ],
+       [
+        52,
+        193
+       ],
+       [
+        229,
+        38
+       ],
+       [
+        183,
+        418
+       ],
+       [
+        245,
+        43
+       ],
+       [
+        272,
+        490
+       ],
+       [
+        65,
+        211
+       ],
+       [
+        249,
+        44
+       ],
+       [
+        255,
+        427
+       ],
+       [
+        123,
+        319
+       ],
+       [
+        256,
+        392
+       ],
+       [
+        258,
+        351
+       ],
+       [
+        274,
+        52
+       ],
+       [
+        2,
+        58
+       ],
+       [
+        12,
+        93
+       ],
+       [
+        17,
+        90
+       ],
+       [
+        21,
+        2
+       ],
+       [
+        253,
+        93
+       ],
+       [
+        164,
+        370
+       ],
+       [
+        241,
+        365
+       ],
+       [
+        36,
+        114
+       ],
+       [
+        41,
+        137
+       ],
+       [
+        72,
+        182
+       ],
+       [
+        9,
+        58
+       ],
+       [
+        111,
+        14
+       ],
+       [
+        140,
+        16
+       ],
+       [
+        153,
+        17
+       ],
+       [
+        185,
+        21
+       ],
+       [
+        66,
+        149
+       ],
+       [
+        208,
+        283
+       ],
+       [
+        237,
+        155
+       ],
+       [
+        246,
+        80
+       ],
+       [
+        273,
+        46
+       ],
+       [
+        22,
+        79
+       ],
+       [
+        29,
+        94
+       ],
+       [
+        33,
+        92
+       ],
+       [
+        37,
+        5
+       ],
+       [
+        48,
+        115
+       ],
+       [
+        122,
+        113
+       ],
+       [
+        49,
+        112
+       ],
+       [
+        85,
+        159
+       ],
+       [
+        68,
+        136
+       ],
+       [
+        82,
+        156
+       ],
+       [
+        96,
+        170
+       ],
+       [
+        97,
+        173
+       ],
+       [
+        100,
+        166
+       ],
+       [
+        118,
+        209
+       ],
+       [
+        125,
+        14
+       ],
+       [
+        135,
+        225
+       ],
+       [
+        145,
+        130
+       ],
+       [
+        179,
+        256
+       ],
+       [
+        186,
+        19
+       ],
+       [
+        195,
+        21
+       ],
+       [
+        215,
+        25
+       ],
+       [
+        224,
+        205
+       ],
+       [
+        113,
+        180
+       ],
+       [
+        109,
+        168
+       ],
+       [
+        87,
+        138
+       ],
+       [
+        120,
+        135
+       ],
+       [
+        228,
+        257
+       ],
+       [
+        257,
+        35
+       ],
+       [
+        260,
+        36
+       ],
+       [
+        10,
+        45
+       ],
+       [
+        31,
+        75
+       ],
+       [
+        34,
+        76
+       ],
+       [
+        61,
+        93
+       ],
+       [
+        101,
+        12
+       ],
+       [
+        270,
+        125
+       ],
+       [
+        170,
+        183
+       ],
+       [
+        177,
+        185
+       ],
+       [
+        205,
+        175
+       ],
+       [
+        211,
+        151
+       ],
+       [
+        213,
+        199
+       ],
+       [
+        232,
+        104
+       ],
+       [
+        240,
+        73
+       ],
+       [
+        114,
+        131
+       ],
+       [
+        242,
+        31
+       ],
+       [
+        264,
+        160
+       ],
+       [
+        275,
+        152
+       ],
+       [
+        1,
+        38
+       ],
+       [
+        20,
+        41
+       ],
+       [
+        103,
+        101
+       ],
+       [
+        107,
+        82
+       ],
+       [
+        148,
+        127
+       ],
+       [
+        161,
+        15
+       ],
+       [
+        171,
+        94
+       ],
+       [
+        192,
+        18
+       ],
+       [
+        203,
+        146
+       ],
+       [
+        251,
+        50
+       ],
+       [
+        252,
+        74
+       ],
+       [
+        259,
+        31
+       ],
+       [
+        271,
+        150
+       ],
+       [
+        276,
+        133
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        27,
+        51
+       ],
+       [
+        39,
+        4
+       ],
+       [
+        84,
+        65
+       ],
+       [
+        88,
+        8
+       ],
+       [
+        126,
+        89
+       ],
+       [
+        142,
+        10
+       ],
+       [
+        174,
+        36
+       ],
+       [
+        201,
+        36
+       ],
+       [
+        217,
+        36
+       ],
+       [
+        234,
+        23
+       ],
+       [
+        235,
+        23
+       ],
+       [
+        236,
+        35
+       ],
+       [
+        244,
+        36
+       ],
+       [
+        250,
+        24
+       ],
+       [
+        262,
+        25
+       ],
+       [
+        5,
+        26
+       ],
+       [
+        8,
+        28
+       ],
+       [
+        32,
+        3
+       ],
+       [
+        38,
+        34
+       ],
+       [
+        46,
+        5
+       ],
+       [
+        53,
+        36
+       ],
+       [
+        64,
+        34
+       ],
+       [
+        71,
+        40
+       ],
+       [
+        74,
+        25
+       ],
+       [
+        104,
+        44
+       ],
+       [
+        117,
+        49
+       ],
+       [
+        139,
+        53
+       ],
+       [
+        144,
+        49
+       ],
+       [
+        180,
+        60
+       ],
+       [
+        182,
+        60
+       ],
+       [
+        190,
+        62
+       ],
+       [
+        218,
+        16
+       ],
+       [
+        7,
+        23
+       ],
+       [
+        13,
+        23
+       ],
+       [
+        23,
+        24
+       ],
+       [
+        24,
+        1
+       ],
+       [
+        25,
+        23
+       ],
+       [
+        26,
+        1
+       ],
+       [
+        30,
+        23
+       ],
+       [
+        40,
+        1
+       ],
+       [
+        42,
+        1
+       ],
+       [
+        43,
+        20
+       ],
+       [
+        51,
+        21
+       ],
+       [
+        54,
+        21
+       ],
+       [
+        55,
+        20
+       ],
+       [
+        58,
+        21
+       ],
+       [
+        60,
+        20
+       ],
+       [
+        76,
+        24
+       ],
+       [
+        80,
+        22
+       ],
+       [
+        81,
+        22
+       ],
+       [
+        86,
+        1
+       ],
+       [
+        98,
+        1
+       ],
+       [
+        99,
+        20
+       ],
+       [
+        106,
+        21
+       ],
+       [
+        108,
+        21
+       ],
+       [
+        110,
+        21
+       ],
+       [
+        112,
+        21
+       ],
+       [
+        115,
+        22
+       ],
+       [
+        119,
+        1
+       ],
+       [
+        121,
+        20
+       ],
+       [
+        132,
+        25
+       ],
+       [
+        136,
+        21
+       ],
+       [
+        146,
+        24
+       ],
+       [
+        147,
+        20
+       ],
+       [
+        149,
+        18
+       ],
+       [
+        155,
+        1
+       ],
+       [
+        160,
+        24
+       ],
+       [
+        168,
+        17
+       ],
+       [
+        173,
+        1
+       ],
+       [
+        176,
+        19
+       ],
+       [
+        178,
+        19
+       ],
+       [
+        181,
+        1
+       ],
+       [
+        184,
+        19
+       ],
+       [
+        187,
+        1
+       ],
+       [
+        196,
+        17
+       ],
+       [
+        200,
+        19
+       ],
+       [
+        202,
+        1
+       ],
+       [
+        207,
+        13
+       ],
+       [
+        209,
+        1
+       ],
+       [
+        210,
+        1
+       ],
+       [
+        214,
+        1
+       ],
+       [
+        219,
+        13
+       ],
+       [
+        220,
+        1
+       ],
+       [
+        222,
+        1
+       ],
+       [
+        230,
+        1
+       ],
+       [
+        231,
+        1
+       ],
+       [
+        233,
+        6
+       ],
+       [
+        238,
+        6
+       ],
+       [
+        239,
+        4
+       ],
+       [
+        243,
+        6
+       ],
+       [
+        248,
+        1
+       ],
+       [
+        254,
+        4
+       ],
+       [
+        261,
+        1
+       ],
+       [
+        263,
+        3
+       ],
+       [
+        267,
+        2
+       ],
+       [
+        268,
+        1
+       ]
+      ],
+      "moves_sha256": "e91b80c1913fcc8352f2bb1514bf0fef462e69a225a80d76182b2060f26fee67",
+      "original": {
+       "gens": 276,
+       "length": 2055,
+       "relators": 751
+      },
+      "outcome": "trivial",
+      "presentation_sha256": "7869c629a207458d330dfef6d2406b466428bee6f35be47ce2a75c2064c1e38f",
+      "searched": [],
+      "seconds": 0.002,
+      "simplified": {
+       "gens": 0,
+       "length": 0,
+       "relators": 0
+      },
+      "vertices": 25
+     }
+    ],
+    "construction": "teocalli-edge-path/1: BFS spanning forest from the smallest vertex of each component, neighbours ascending; generators = non-tree edges (u<v) in lexicographic order; relators = triangles a<b<c in lexicographic order, e(ab) e(bc) e(ac)^-1, tree edges deleted, then cyclic reduction, empty and duplicate relators dropped",
+    "date": "2026-12-05T18:26:58+0100",
+    "entry_abelianization": {
+     "free_rank": 0,
+     "torsion": []
+    },
+    "facets_sha256": "5b41e1d92569cf2397d9cfe6266633f9a84b8b0b893e8172f190782746634ad8",
+    "julia_version": "1.12.7",
+    "moves_sha256": "f972c3ab736bd1fc475060a8f4f42518dbefeb41433b5c6f11455625e64fb39a",
+    "outcome": "trivial",
+    "schema": "teocalli-pi1/2",
+    "seconds": 0.003,
+    "space": "rand2_n25",
+    "stem": "rand2_n25_940a06f7",
+    "teocalli_commit": "4e67d5a0e626"
+   },
+   "certificate_sha256": "0e4b853e61d8d18d2424b497cc0eff943ed62a699d7fdb6f9024c3f39af0a2c4",
+   "outcome": "trivial"
+  },
+  "provenance": {
+   "generator": "scripts/homotopy_export.jl",
+   "kenzo_commits": [
+    "7fc399c5198d5f38d0d351c1562476fa8754ba69"
+   ],
+   "runs": [
+    {
+     "end": "killed",
+     "n": 16,
+     "run": "rand2_n25_940a06f7",
+     "started": "2026-12-05T20:10:12"
+    }
+   ],
+   "teocalli": {
+    "budget": {
+     "hard_cap_seconds": 2100,
+     "heap_bytes": 12884901888,
+     "heap_size_hint": "12G",
+     "rss_cap_gib": 18,
+     "seconds": 1800
+    },
+    "commit": "4e67d5a0e62620bb78b4890392ea78501a2d7c31",
+    "gc_threads": 8,
+    "julia": "1.12.7",
+    "machine": {
+     "cpu": "Apple M2 Max",
+     "cpu_threads": 8,
+     "memory_bytes": 68719476736,
+     "os": "Darwin aarch64"
+    },
+    "model": "contractible",
+    "packages": {
+     "AbstractAlgebra": "0.52.0",
+     "FLINT_jll": "301.600.1+0",
+     "JSON3": "1.14.4",
+     "Nemo": "0.58.0",
+     "Teocalli": "0.1.0"
+    },
+    "route": "product",
+    "threads": 8
+   },
+   "values_from": "Teocalli.jl"
+  },
+  "route": {
+   "kind": "computed",
+   "name": "Whitehead tower (Teocalli.jl)"
+  },
+  "schema": "homology-db.homotopy-record/1",
+  "source": {
+   "catalog": "rand2_n25_p0.328",
+   "date_accessed": "2026-09-08",
+   "kind": "lutz",
+   "label": null,
+   "note": "fetch with scripts/fetch_sources.jl; not redistributed here",
+   "url": "https://www3.math.tu-berlin.de/IfM/Nachrufe/Frank_Lutz/stellar/library_of_triangulations/rand2_n25_p0.328.txt"
+  }
+ },
  "id": "random_2_complex:25",
  "kind": "finite",
  "name": "Random 2-complex on 25 vertices",
  "name_tex": "\\mathrm{rand}_{25}",
- "schema_version": "homology-db.corpus-space/1",
+ "schema_version": "homology-db.corpus-space/2",
  "slug": "random-2-complex-25",
  "steenrod": {
   "11": {

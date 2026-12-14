@@ -89,7 +89,7 @@ def build_space(
     )
 
     document = {
-        "schema_version": "homology-db.corpus-space/1",
+        "schema_version": "homology-db.corpus-space/2",
         "id": identifier,
         "slug": _slug(family, n, finite),
         "name": name,

@@ -36,7 +36,7 @@ not fit in one free-tier day.**
 
 **D1 is not a build target.**
 
-- Build and iterate against local SQLite (`scripts/import_v01.py`, `/tmp/...`).
+- Build and iterate against local SQLite (`scripts/import_corpus.py`, `/tmp/...`).
 - D1 receives **deltas**: new tables, new columns, inserted or updated rows.
 - Never re-run the full load to apply a change.
 

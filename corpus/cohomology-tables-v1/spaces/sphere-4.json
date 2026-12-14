@@ -26,11 +26,793 @@
  "dimension": 4,
  "family": "sphere",
  "family_label": "Spheres",
+ "homotopy": {
+  "components": [
+   {
+    "degrees": {
+     "10": {
+      "cost": {
+       "cumulative_seconds": 0,
+       "peak_rss_bytes": 17357045760,
+       "seconds": 0
+      },
+      "reason": "not reached: degree 9 is over budget",
+      "status": "not_computed"
+     },
+     "11": {
+      "cost": {
+       "cumulative_seconds": 0,
+       "peak_rss_bytes": 17357045760,
+       "seconds": 0
+      },
+      "reason": "not reached: degree 9 is over budget",
+      "status": "not_computed"
+     },
+     "12": {
+      "cost": {
+       "cumulative_seconds": 0,
+       "peak_rss_bytes": 17357045760,
+       "seconds": 0
+      },
+      "reason": "not reached: degree 9 is over budget",
+      "status": "not_computed"
+     },
+     "13": {
+      "cost": {
+       "cumulative_seconds": 0,
+       "peak_rss_bytes": 17357045760,
+       "seconds": 0
+      },
+      "reason": "not reached: degree 9 is over budget",
+      "status": "not_computed"
+     },
+     "14": {
+      "cost": {
+       "cumulative_seconds": 0,
+       "peak_rss_bytes": 17357045760,
+       "seconds": 0
+      },
+      "reason": "not reached: degree 9 is over budget",
+      "status": "not_computed"
+     },
+     "15": {
+      "cost": {
+       "cumulative_seconds": 0,
+       "peak_rss_bytes": 17357045760,
+       "seconds": 0
+      },
+      "reason": "not reached: degree 9 is over budget",
+      "status": "not_computed"
+     },
+     "16": {
+      "cost": {
+       "cumulative_seconds": 0,
+       "peak_rss_bytes": 17357045760,
+       "seconds": 0
+      },
+      "reason": "not reached: degree 9 is over budget",
+      "status": "not_computed"
+     },
+     "2": {
+      "checks": {
+       "hurewicz": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "Hurewicz: \u03c0_1 = 1 and H\u0303_i = 0 for i < 4, so \u03c0_k = 0 for k < 4 and \u03c0_4 \u2245 H_4"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "e6c3f70e42fa3a825f97c336d275c35d96ea5d55e58b957aabb5621ab766af44.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "e6c3f70e42fa3a825f97c336d275c35d96ea5d55e58b957aabb5621ab766af44.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       },
+       "toda": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "\u03c0_1 = 1 and H\u0303_* = Z in degree 4 only, so \u2243 S^4; Toda 1962 (data/homotopy/sphere-groups.json)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 0.44,
+       "peak_heap_bytes": 30453856,
+       "peak_rss_bytes": 813645824,
+       "seconds": 0.17
+      },
+      "group": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 1,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       }
+      ],
+      "status": "computed"
+     },
+     "3": {
+      "checks": {
+       "hurewicz": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "Hurewicz: \u03c0_1 = 1 and H\u0303_i = 0 for i < 4, so \u03c0_k = 0 for k < 4 and \u03c0_4 \u2245 H_4"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "e6c3f70e42fa3a825f97c336d275c35d96ea5d55e58b957aabb5621ab766af44.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": []
+          },
+          "golden_file": "e6c3f70e42fa3a825f97c336d275c35d96ea5d55e58b957aabb5621ab766af44.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       },
+       "toda": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "\u03c0_1 = 1 and H\u0303_* = Z in degree 4 only, so \u2243 S^4; Toda 1962 (data/homotopy/sphere-groups.json)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 0.52,
+       "peak_heap_bytes": 30614064,
+       "peak_rss_bytes": 814039040,
+       "seconds": 0
+      },
+      "group": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 1,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       }
+      ],
+      "status": "computed"
+     },
+     "4": {
+      "checks": {
+       "hurewicz": {
+        "expected": {
+         "free_rank": 1,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "Hurewicz: \u03c0_1 = 1 and H\u0303_i = 0 for i < 4, so \u03c0_k = 0 for k < 4 and \u03c0_4 \u2245 H_4"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 1,
+           "torsion": []
+          },
+          "golden_file": "e6c3f70e42fa3a825f97c336d275c35d96ea5d55e58b957aabb5621ab766af44.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 1,
+           "torsion": []
+          },
+          "golden_file": "e6c3f70e42fa3a825f97c336d275c35d96ea5d55e58b957aabb5621ab766af44.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       },
+       "toda": {
+        "expected": {
+         "free_rank": 1,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "\u03c0_1 = 1 and H\u0303_* = Z in degree 4 only, so \u2243 S^4; Toda 1962 (data/homotopy/sphere-groups.json)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 0.59,
+       "peak_heap_bytes": 30673712,
+       "peak_rss_bytes": 814415872,
+       "seconds": 0.04
+      },
+      "group": {
+       "free_rank": 1,
+       "torsion": []
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 1,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 1,
+        "torsion": []
+       }
+      ],
+      "status": "computed"
+     },
+     "5": {
+      "checks": {
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": [
+            2
+           ]
+          },
+          "golden_file": "e6c3f70e42fa3a825f97c336d275c35d96ea5d55e58b957aabb5621ab766af44.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": [
+            2
+           ]
+          },
+          "golden_file": "e6c3f70e42fa3a825f97c336d275c35d96ea5d55e58b957aabb5621ab766af44.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       },
+       "toda": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": [
+          2
+         ]
+        },
+        "result": "pass",
+        "statement": "\u03c0_1 = 1 and H\u0303_* = Z in degree 4 only, so \u2243 S^4; Toda 1962 (data/homotopy/sphere-groups.json)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 9.14,
+       "peak_heap_bytes": 37789472,
+       "peak_rss_bytes": 887062528,
+       "seconds": 8.52
+      },
+      "group": {
+       "free_rank": 0,
+       "torsion": [
+        2
+       ]
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 2,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": [
+         2
+        ]
+       }
+      ],
+      "status": "computed"
+     },
+     "6": {
+      "checks": {
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": [
+            2
+           ]
+          },
+          "golden_file": "e6c3f70e42fa3a825f97c336d275c35d96ea5d55e58b957aabb5621ab766af44.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 0,
+           "torsion": [
+            2
+           ]
+          },
+          "golden_file": "e6c3f70e42fa3a825f97c336d275c35d96ea5d55e58b957aabb5621ab766af44.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       },
+       "toda": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": [
+          2
+         ]
+        },
+        "result": "pass",
+        "statement": "\u03c0_1 = 1 and H\u0303_* = Z in degree 4 only, so \u2243 S^4; Toda 1962 (data/homotopy/sphere-groups.json)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 17.24,
+       "peak_heap_bytes": 46061312,
+       "peak_rss_bytes": 922222592,
+       "seconds": 8.07
+      },
+      "group": {
+       "free_rank": 0,
+       "torsion": [
+        2
+       ]
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 3,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": [
+         2
+        ]
+       }
+      ],
+      "status": "computed"
+     },
+     "7": {
+      "checks": {
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 1,
+           "torsion": [
+            12
+           ]
+          },
+          "golden_file": "e6c3f70e42fa3a825f97c336d275c35d96ea5d55e58b957aabb5621ab766af44.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 1,
+           "torsion": [
+            12
+           ]
+          },
+          "golden_file": "e6c3f70e42fa3a825f97c336d275c35d96ea5d55e58b957aabb5621ab766af44.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       },
+       "toda": {
+        "expected": {
+         "free_rank": 1,
+         "torsion": [
+          12
+         ]
+        },
+        "result": "pass",
+        "statement": "\u03c0_1 = 1 and H\u0303_* = Z in degree 4 only, so \u2243 S^4; Toda 1962 (data/homotopy/sphere-groups.json)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 21.33,
+       "peak_heap_bytes": 87276112,
+       "peak_rss_bytes": 979320832,
+       "seconds": 4.05
+      },
+      "group": {
+       "free_rank": 1,
+       "torsion": [
+        12
+       ]
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 4,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 1,
+        "torsion": [
+         12
+        ]
+       }
+      ],
+      "status": "computed"
+     },
+     "8": {
+      "checks": {
+       "toda": {
+        "expected": {
+         "free_rank": 0,
+         "torsion": [
+          2,
+          2
+         ]
+        },
+        "result": "pass",
+        "statement": "\u03c0_1 = 1 and H\u0303_* = Z in degree 4 only, so \u2243 S^4; Toda 1962 (data/homotopy/sphere-groups.json)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 99.68,
+       "peak_heap_bytes": 3766032736,
+       "peak_rss_bytes": 6763888640,
+       "seconds": 78.31
+      },
+      "group": {
+       "free_rank": 0,
+       "torsion": [
+        2,
+        2
+       ]
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 5,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": [
+         2,
+         2
+        ]
+       }
+      ],
+      "status": "computed"
+     },
+     "9": {
+      "cost": {
+       "cumulative_seconds": 412.97,
+       "peak_rss_bytes": 17357045760,
+       "seconds": 312.98
+      },
+      "limit": "memory",
+      "reason": "more than 12884901888 bytes live in the perturbation series",
+      "status": "over_budget"
+     }
+    },
+    "index": 1
+   }
+  ],
+  "degrees": [
+   2,
+   16
+  ],
+  "model": null,
+  "pi1": {
+   "abelianizations": [
+    {
+     "abelianization": {
+      "free_rank": 0,
+      "torsion": []
+     },
+     "index": 1
+    }
+   ],
+   "certificate": {
+    "components": [
+     {
+      "abelianization": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "index": 1,
+      "kind": "tietze",
+      "moves": [
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        7,
+        1
+       ],
+       [
+        8,
+        1
+       ],
+       [
+        9,
+        1
+       ],
+       [
+        10,
+        1
+       ]
+      ],
+      "moves_sha256": "2d65c0aedc63206f3d0acdc9d9755385c612d8119c3cd9c0fda5be4269d92e3c",
+      "original": {
+       "gens": 10,
+       "length": 40,
+       "relators": 20
+      },
+      "outcome": "trivial",
+      "presentation_sha256": "08c71b2122bcf081e5a96457b3395c710e0138f97d55d21af53dfb4242b5b895",
+      "searched": [],
+      "seconds": 0,
+      "simplified": {
+       "gens": 0,
+       "length": 0,
+       "relators": 0
+      },
+      "vertices": 6
+     }
+    ],
+    "construction": "teocalli-edge-path/1: BFS spanning forest from the smallest vertex of each component, neighbours ascending; generators = non-tree edges (u<v) in lexicographic order; relators = triangles a<b<c in lexicographic order, e(ab) e(bc) e(ac)^-1, tree edges deleted, then cyclic reduction, empty and duplicate relators dropped",
+    "date": "2026-12-05T18:26:58+0100",
+    "entry_abelianization": {
+     "free_rank": 0,
+     "torsion": []
+    },
+    "facets_sha256": "e6c3f70e42fa3a825f97c336d275c35d96ea5d55e58b957aabb5621ab766af44",
+    "julia_version": "1.12.7",
+    "moves_sha256": "e914f3460d1a4dd62a1cbdc384c76574c9ab421750763fe1928aea6157b727e8",
+    "outcome": "trivial",
+    "schema": "teocalli-pi1/2",
+    "seconds": 0,
+    "space": "S^4",
+    "stem": "S_4_994ff0da",
+    "teocalli_commit": "4e67d5a0e626"
+   },
+   "certificate_sha256": "673cd4359aea9c760eb23db356dde69ab11f8fc33fdf38ec59a6d53e6651664b",
+   "outcome": "trivial"
+  },
+  "provenance": {
+   "generator": "scripts/homotopy_export.jl",
+   "kenzo_commits": [
+    "7fc399c5198d5f38d0d351c1562476fa8754ba69"
+   ],
+   "runs": [
+    {
+     "end": "done",
+     "ended": "2026-12-05T18:46:12",
+     "model_counts": [
+      1,
+      0,
+      0,
+      0,
+      1
+     ],
+     "n": 16,
+     "run": "S_4_994ff0da",
+     "started": "2026-12-05T18:39:15"
+    }
+   ],
+   "teocalli": {
+    "budget": {
+     "hard_cap_seconds": 2100,
+     "heap_bytes": 12884901888,
+     "heap_size_hint": "12G",
+     "rss_cap_gib": 18,
+     "seconds": 1800
+    },
+    "commit": "4e67d5a0e62620bb78b4890392ea78501a2d7c31",
+    "gc_threads": 8,
+    "julia": "1.12.7",
+    "machine": {
+     "cpu": "Apple M2 Max",
+     "cpu_threads": 8,
+     "memory_bytes": 68719476736,
+     "os": "Darwin aarch64"
+    },
+    "model": "contractible",
+    "packages": {
+     "AbstractAlgebra": "0.52.0",
+     "FLINT_jll": "301.600.1+0",
+     "JSON3": "1.14.4",
+     "Nemo": "0.58.0",
+     "Teocalli": "0.1.0"
+    },
+    "route": "product",
+    "threads": 8
+   },
+   "values_from": "Teocalli.jl"
+  },
+  "route": {
+   "kind": "computed",
+   "name": "Whitehead tower (Teocalli.jl)"
+  },
+  "schema": "homology-db.homotopy-record/1",
+  "source": {
+   "invocation": "sphere(4)",
+   "kind": "builtin",
+   "note": "constructed by this package; see src/spaces.jl"
+  }
+ },
  "id": "sphere:4",
  "kind": "finite",
  "name": "Sphere S^4",
  "name_tex": "S^{4}",
- "schema_version": "homology-db.corpus-space/1",
+ "schema_version": "homology-db.corpus-space/2",
  "slug": "sphere-4",
  "steenrod": {
   "11": {

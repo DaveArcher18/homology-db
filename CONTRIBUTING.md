@@ -31,7 +31,7 @@ then regenerate:
 
 ```sh
 python3 scripts/project_cohomology_tables.py --gabriel ../cohomology-tables
-python3 scripts/import_v01.py
+python3 scripts/import_corpus.py
 ```
 
 D1 is updated by delta only — a full reload exceeds the free tier's daily write

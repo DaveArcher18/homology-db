@@ -29,7 +29,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from import_v01 import CORPUS, DEFAULT_DB, SCHEMA_VERSION, corpus_sha256
+from import_corpus import CORPUS, DEFAULT_DB, SCHEMA_VERSION, corpus_sha256
 
 DATABASE_NAME = "homology-db"
 REMOTE_QUERY = "SELECT key, value FROM meta"
@@ -158,7 +158,7 @@ def main() -> int:
 
     if not arguments.db.exists():
         print(f"local: FAIL, {arguments.db} does not exist "
-              f"(run python3 scripts/import_v01.py)")
+              f"(run python3 scripts/import_corpus.py)")
         return 1
     try:
         meta = local_meta(arguments.db)

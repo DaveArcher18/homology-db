@@ -47,13 +47,15 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from project_homotopy import attach as attach_homotopy
+
 from classical_name_map import NAME_MAP
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 OUTPUT_DIRECTORY = REPOSITORY_ROOT / "corpus" / "cohomology-tables-v1"
 
-CORPUS_VERSION = "homology-db.corpus-space/1"
-MANIFEST_VERSION = "homology-db.corpus-manifest/1"
+CORPUS_VERSION = "homology-db.corpus-space/2"
+MANIFEST_VERSION = "homology-db.corpus-manifest/2"
 
 THEORIES = {
     "Z": "HZ",
@@ -427,6 +429,11 @@ def main() -> int:
         )
         emitted += 1
 
+    homotopy = {"records": 0, "projected": 0, "degrees": 0, "unmatched": []}
+    records_directory = arguments.gabriel / "records"
+    if records_directory.is_dir():
+        homotopy = attach_homotopy(spaces_directory, records_directory)
+
     manifest = {
         "schema_version": MANIFEST_VERSION,
         "source": {
@@ -435,6 +442,14 @@ def main() -> int:
             "license": "CC0-1.0",
             "catalogue": "dist/atlas.html",
             "catalogue_sha256": hashlib.sha256(arguments.atlas.read_bytes()).hexdigest(),
+            "homotopy": {
+                "commit": upstream_commit(arguments.gabriel),
+                "schema": "cohomology-tables/homotopy-record/1",
+                "records": homotopy["records"],
+                "projected": homotopy["projected"],
+                "degrees": homotopy["degrees"],
+                "unmatched": homotopy["unmatched"],
+            },
         },
         "shapes": {
             "products": ["a_degree", "a_index", "b_degree", "b_index", "coefficients"],
@@ -447,6 +462,7 @@ def main() -> int:
             "matched_by_name": len(by_name),
             "theories": sum(len(item["theories"]) for item in
                             (json.loads(p.read_text()) for p in spaces_directory.glob("*.json"))),
+            "homotopy_records": homotopy["projected"],
         },
         "unmatched_upstream": unmatched_upstream,
         "unmatched_catalogue": sorted(missing),

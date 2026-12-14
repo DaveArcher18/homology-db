@@ -22,7 +22,7 @@ from pathlib import Path
 SCRIPTS = Path(__file__).resolve().parent.parent / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
-from import_v01 import SCHEMA, corpus_sha256, load_document  # noqa: E402
+from import_corpus import SCHEMA, corpus_sha256, load_document  # noqa: E402
 
 
 def document(space_id: str) -> dict:
@@ -61,7 +61,7 @@ class SavepointTests(unittest.TestCase):
     def setUp(self) -> None:
         self.temporary_directory = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary_directory.cleanup)
-        self.database_path = Path(self.temporary_directory.name) / "v0.1.sqlite3"
+        self.database_path = Path(self.temporary_directory.name) / "v0.2.sqlite3"
         self.connection = sqlite3.connect(self.database_path)
         self.addCleanup(self.connection.close)
         self.connection.executescript(SCHEMA.read_text(encoding="utf-8"))

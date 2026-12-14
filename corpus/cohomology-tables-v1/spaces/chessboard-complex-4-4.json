@@ -50,11 +50,525 @@
  "dimension": 3,
  "family": "combinatorial_complex",
  "family_label": "Combinatorial complexes",
+ "homotopy": {
+  "components": [
+   {
+    "degrees": {
+     "10": {
+      "reason": "not reached: degree 4 is over budget",
+      "status": "not_computed"
+     },
+     "11": {
+      "reason": "not reached: degree 4 is over budget",
+      "status": "not_computed"
+     },
+     "12": {
+      "reason": "not reached: degree 4 is over budget",
+      "status": "not_computed"
+     },
+     "13": {
+      "reason": "not reached: degree 4 is over budget",
+      "status": "not_computed"
+     },
+     "14": {
+      "reason": "not reached: degree 4 is over budget",
+      "status": "not_computed"
+     },
+     "15": {
+      "reason": "not reached: degree 4 is over budget",
+      "status": "not_computed"
+     },
+     "16": {
+      "reason": "not reached: degree 4 is over budget",
+      "status": "not_computed"
+     },
+     "2": {
+      "checks": {
+       "hilton_milnor": {
+        "expected": {
+         "free_rank": 15,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "\u03c0_1 = 1 and H\u0303_* free of rank 15 in degree 2 only, so \u2243 \u2228_15 S^2; Hilton\u2013Milnor with Toda 1962 (data/homotopy/sphere-groups.json)"
+       },
+       "hurewicz": {
+        "expected": {
+         "free_rank": 15,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "Hurewicz: \u03c0_1 = 1 and H\u0303_i = 0 for i < 2, so \u03c0_k = 0 for k < 2 and \u03c0_2 \u2245 H_2"
+       },
+       "kenzo_golden": {
+        "references": [
+         {
+          "expected": {
+           "free_rank": 15,
+           "torsion": []
+          },
+          "golden_file": "7c25bcfad260c5d494dc18ef1f382b98f1ec1501df2d4e6d12f759fdc6666912.contractible.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "contractible"
+         },
+         {
+          "expected": {
+           "free_rank": 15,
+           "torsion": []
+          },
+          "golden_file": "7c25bcfad260c5d494dc18ef1f382b98f1ec1501df2d4e6d12f759fdc6666912.json",
+          "kenzo_commit": "7fc399c5198d5f38d0d351c1562476fa8754ba69",
+          "model": "reduce"
+         }
+        ],
+        "result": "pass",
+        "statement": "Kenzo HOMOTOPY-LIST on the same complex (Teocalli.jl/test/golden/kenzo)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 0.48,
+       "peak_heap_bytes": 30604480,
+       "peak_rss_bytes": 807059456,
+       "seconds": 0.21
+      },
+      "group": {
+       "free_rank": 15,
+       "torsion": []
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 1,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 15,
+        "torsion": []
+       }
+      ],
+      "status": "computed"
+     },
+     "3": {
+      "checks": {
+       "hilton_milnor": {
+        "expected": {
+         "free_rank": 120,
+         "torsion": []
+        },
+        "result": "pass",
+        "statement": "\u03c0_1 = 1 and H\u0303_* free of rank 15 in degree 2 only, so \u2243 \u2228_15 S^2; Hilton\u2013Milnor with Toda 1962 (data/homotopy/sphere-groups.json)"
+       }
+      },
+      "cost": {
+       "cumulative_seconds": 13.51,
+       "peak_heap_bytes": 1355341728,
+       "peak_rss_bytes": 3008020480,
+       "seconds": 12.95
+      },
+      "group": {
+       "free_rank": 120,
+       "torsion": []
+      },
+      "method": "Whitehead tower, Teocalli.jl homotopy_groups (product route: one stage per degree), contractible model",
+      "stage": 2,
+      "stage_homology": [
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 0,
+        "torsion": []
+       },
+       {
+        "free_rank": 120,
+        "torsion": []
+       }
+      ],
+      "status": "computed"
+     },
+     "4": {
+      "limit": "memory",
+      "reason": "the resident size of the run reached 18.1 GiB, above the cap of 18.0 GiB",
+      "status": "over_budget"
+     },
+     "5": {
+      "reason": "not reached: degree 4 is over budget",
+      "status": "not_computed"
+     },
+     "6": {
+      "reason": "not reached: degree 4 is over budget",
+      "status": "not_computed"
+     },
+     "7": {
+      "reason": "not reached: degree 4 is over budget",
+      "status": "not_computed"
+     },
+     "8": {
+      "reason": "not reached: degree 4 is over budget",
+      "status": "not_computed"
+     },
+     "9": {
+      "reason": "not reached: degree 4 is over budget",
+      "status": "not_computed"
+     }
+    },
+    "index": 1
+   }
+  ],
+  "degrees": [
+   2,
+   16
+  ],
+  "model": null,
+  "pi1": {
+   "abelianizations": [
+    {
+     "abelianization": {
+      "free_rank": 0,
+      "torsion": []
+     },
+     "index": 1
+    }
+   ],
+   "certificate": {
+    "components": [
+     {
+      "abelianization": {
+       "free_rank": 0,
+       "torsion": []
+      },
+      "index": 1,
+      "kind": "tietze",
+      "moves": [
+       [
+        2,
+        19
+       ],
+       [
+        5,
+        20
+       ],
+       [
+        9,
+        1
+       ],
+       [
+        10,
+        1
+       ],
+       [
+        4,
+        17
+       ],
+       [
+        11,
+        1
+       ],
+       [
+        12,
+        1
+       ],
+       [
+        7,
+        15
+       ],
+       [
+        14,
+        1
+       ],
+       [
+        15,
+        1
+       ],
+       [
+        17,
+        1
+       ],
+       [
+        18,
+        1
+       ],
+       [
+        20,
+        23
+       ],
+       [
+        21,
+        23
+       ],
+       [
+        13,
+        30
+       ],
+       [
+        1,
+        11
+       ],
+       [
+        3,
+        11
+       ],
+       [
+        6,
+        12
+       ],
+       [
+        16,
+        11
+       ],
+       [
+        19,
+        22
+       ],
+       [
+        25,
+        23
+       ],
+       [
+        26,
+        17
+       ],
+       [
+        35,
+        5
+       ],
+       [
+        41,
+        7
+       ],
+       [
+        42,
+        20
+       ],
+       [
+        45,
+        28
+       ],
+       [
+        47,
+        17
+       ],
+       [
+        50,
+        28
+       ],
+       [
+        55,
+        7
+       ],
+       [
+        57,
+        7
+       ],
+       [
+        22,
+        16
+       ],
+       [
+        24,
+        21
+       ],
+       [
+        46,
+        18
+       ],
+       [
+        36,
+        34
+       ],
+       [
+        40,
+        32
+       ],
+       [
+        8,
+        9
+       ],
+       [
+        34,
+        8
+       ],
+       [
+        30,
+        24
+       ],
+       [
+        44,
+        33
+       ],
+       [
+        49,
+        15
+       ],
+       [
+        52,
+        26
+       ],
+       [
+        32,
+        3
+       ],
+       [
+        53,
+        17
+       ],
+       [
+        54,
+        7
+       ],
+       [
+        56,
+        7
+       ],
+       [
+        38,
+        4
+       ],
+       [
+        23,
+        6
+       ],
+       [
+        27,
+        6
+       ],
+       [
+        28,
+        1
+       ],
+       [
+        29,
+        1
+       ],
+       [
+        31,
+        3
+       ],
+       [
+        33,
+        1
+       ],
+       [
+        37,
+        2
+       ],
+       [
+        39,
+        1
+       ],
+       [
+        43,
+        2
+       ],
+       [
+        48,
+        1
+       ],
+       [
+        51,
+        1
+       ]
+      ],
+      "moves_sha256": "5f8a42d4b8fb3dbf1acffdb9c4b931d0771933db228a1ee3344f6310134ce116",
+      "original": {
+       "gens": 57,
+       "length": 228,
+       "relators": 96
+      },
+      "outcome": "trivial",
+      "presentation_sha256": "1bc2b261e13417167a8d8e3ca7df2b2139429a1b7efed98647469fa56450bbc7",
+      "searched": [],
+      "seconds": 0,
+      "simplified": {
+       "gens": 0,
+       "length": 0,
+       "relators": 0
+      },
+      "vertices": 16
+     }
+    ],
+    "construction": "teocalli-edge-path/1: BFS spanning forest from the smallest vertex of each component, neighbours ascending; generators = non-tree edges (u<v) in lexicographic order; relators = triangles a<b<c in lexicographic order, e(ab) e(bc) e(ac)^-1, tree edges deleted, then cyclic reduction, empty and duplicate relators dropped",
+    "date": "2026-12-05T18:26:58+0100",
+    "entry_abelianization": {
+     "free_rank": 0,
+     "torsion": []
+    },
+    "facets_sha256": "7c25bcfad260c5d494dc18ef1f382b98f1ec1501df2d4e6d12f759fdc6666912",
+    "julia_version": "1.12.7",
+    "moves_sha256": "2b8995842124cda3cb4cd96c478d1c2cdcfc607d7947368f1b67a0f419bb62c9",
+    "outcome": "trivial",
+    "schema": "teocalli-pi1/2",
+    "seconds": 0,
+    "space": "Chessboard(4,4)",
+    "stem": "Chessboard_4_4_b8325c1c",
+    "teocalli_commit": "4e67d5a0e626"
+   },
+   "certificate_sha256": "d50f7d52079b959544b973be797a827d25c1cd1df1e32328560e52bef1d6197e",
+   "outcome": "trivial"
+  },
+  "provenance": {
+   "generator": "scripts/homotopy_export.jl",
+   "kenzo_commits": [
+    "7fc399c5198d5f38d0d351c1562476fa8754ba69"
+   ],
+   "runs": [
+    {
+     "end": "killed",
+     "n": 16,
+     "run": "Chessboard_4_4_b8325c1c",
+     "started": "2026-12-05T18:58:04"
+    }
+   ],
+   "teocalli": {
+    "budget": {
+     "hard_cap_seconds": 2100,
+     "heap_bytes": 12884901888,
+     "heap_size_hint": "12G",
+     "rss_cap_gib": 18,
+     "seconds": 1800
+    },
+    "commit": "4e67d5a0e62620bb78b4890392ea78501a2d7c31",
+    "gc_threads": 8,
+    "julia": "1.12.7",
+    "machine": {
+     "cpu": "Apple M2 Max",
+     "cpu_threads": 8,
+     "memory_bytes": 68719476736,
+     "os": "Darwin aarch64"
+    },
+    "model": "contractible",
+    "packages": {
+     "AbstractAlgebra": "0.52.0",
+     "FLINT_jll": "301.600.1+0",
+     "JSON3": "1.14.4",
+     "Nemo": "0.58.0",
+     "Teocalli": "0.1.0"
+    },
+    "route": "product",
+    "threads": 8
+   },
+   "values_from": "Teocalli.jl"
+  },
+  "route": {
+   "kind": "computed",
+   "name": "Whitehead tower (Teocalli.jl)"
+  },
+  "schema": "homology-db.homotopy-record/1",
+  "source": {
+   "invocation": "simplicial_complexes.ChessboardComplex(4,4)",
+   "kind": "sage",
+   "note": "regenerate with scripts/regenerate_sage.jl; Sage example definitions and vertex labellings can change between releases, so the version pin is load-bearing",
+   "reproducible_labelling": true,
+   "sage_version": "SageMath version 10.3, Release Date: 2024-03-19"
+  }
+ },
  "id": "chessboard_complex:4:4",
  "kind": "finite",
  "name": "Chessboard complex M_{4,4}",
  "name_tex": "\\Delta_{4,4}",
- "schema_version": "homology-db.corpus-space/1",
+ "schema_version": "homology-db.corpus-space/2",
  "slug": "chessboard-complex-4-4",
  "steenrod": {
   "11": {

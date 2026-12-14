@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Load corpus/cohomology-tables-v1 into schema/v0.1.sql, then check it.
 
-    python3 scripts/import_v01.py --db /tmp/homology-db-v01.sqlite3
+    python3 scripts/import_corpus.py --db /tmp/homology-db-v01.sqlite3
 
 One derivation the loader performs, stated so it is not a silent assumption:
 
@@ -36,6 +36,8 @@ import sys
 from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
+
+from import_homotopy import load_homotopy
 from collections import defaultdict
 from typing import Any
 
@@ -50,14 +52,14 @@ from checks_v01 import (
 )
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
-SCHEMA = REPOSITORY_ROOT / "schema" / "v0.1.sql"
+SCHEMA = REPOSITORY_ROOT / "schema" / "v0.2.sql"
 CORPUS = REPOSITORY_ROOT / "corpus" / "cohomology-tables-v1"
 
 DEFAULT_DB = Path("/tmp/homology-db-v01.sqlite3")
 SLOT_RULE = "steenrod-slots/1"
-# The version of schema/v0.1.sql, recorded in `meta`. Not the manifest's
+# The version of schema/v0.2.sql, recorded in `meta`. Not the manifest's
 # `schema_version`, which names the shape of the corpus files instead.
-SCHEMA_VERSION = "0.1"
+SCHEMA_VERSION = "0.2"
 
 THEORIES = {
     "HZ": ("Integral homology and cohomology", None),
@@ -349,6 +351,8 @@ def load_space(connection: sqlite3.Connection, document: dict[str, Any], stats: 
                      terms_from_coefficients(entry.get("coefficients", []))),
                 )
                 stats["characteristic_classes"] += 1
+
+    load_homotopy(connection, document, stats)
 
 
 def load_document(

@@ -1,4 +1,4 @@
-"""Exercise `schema/v0.1.sql` against a worked example.
+"""Exercise `schema/v0.2.sql` against a worked example.
 
 The fixture is `RP^4` over `F_2`: one class in each degree `0..4`, so every
 operation is a scalar and the expected values can be written down by hand.
@@ -21,14 +21,14 @@ import unittest
 from contextlib import closing
 from pathlib import Path
 
-SCHEMA = Path(__file__).resolve().parent.parent / "schema" / "v0.1.sql"
+SCHEMA = Path(__file__).resolve().parent.parent / "schema" / "v0.2.sql"
 
 
 class V01SchemaTests(unittest.TestCase):
     def setUp(self) -> None:
         self.temporary_directory = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary_directory.cleanup)
-        self.database_path = Path(self.temporary_directory.name) / "v0.1.sqlite3"
+        self.database_path = Path(self.temporary_directory.name) / "v0.2.sqlite3"
         with closing(sqlite3.connect(self.database_path)) as connection:
             connection.executescript(SCHEMA.read_text(encoding="utf-8"))
             connection.commit()
