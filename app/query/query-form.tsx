@@ -15,6 +15,7 @@ import { EXAMPLE_QUERIES } from "@/lib/examples";
 import { presentationToHtml } from "@/lib/tex";
 import { CharacteristicEditor } from "./characteristic-editor";
 import { GroupEditor } from "./group-editor";
+import { HomotopyEditor } from "./homotopy-editor";
 import { SteenrodEditor } from "./steenrod-editor";
 import { TorsionEditor } from "./torsion-editor";
 
@@ -31,7 +32,13 @@ function slugFor(id: string, slugs: Record<string, string>): string {
   return slugs[id] ?? id.replace(/[_:.]/g, "-").toLowerCase();
 }
 
-export function QueryForm({ slugs }: { slugs: Record<string, string> }) {
+export function QueryForm({
+  slugs,
+  groups,
+}: {
+  slugs: Record<string, string>;
+  groups: { id: string; label: string }[];
+}) {
   const [conditions, setConditions] = useState<Condition[]>([]);
   const [state, setState] = useState<State>({ status: "idle" });
   const started = useRef(false);
@@ -102,6 +109,7 @@ export function QueryForm({ slugs }: { slugs: Record<string, string> }) {
     <>
       <TorsionEditor onAdd={add} />
       <GroupEditor onAdd={add} />
+      <HomotopyEditor groups={groups} onAdd={add} />
       <SteenrodEditor onAdd={add} />
       <CharacteristicEditor onAdd={add} />
 

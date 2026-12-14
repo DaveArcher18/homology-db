@@ -93,3 +93,30 @@ test("a characteristic class condition tests a stored zero or non-zero row", () 
   assert.match(nonzero.sql, /c\.terms <> '\[\]'/);
   assert.deepEqual(nonzero.params, ["wu", 3]);
 });
+
+test("homotopy queries read stored rows, not theorem claims", () => {
+  const zero = conditionSql({
+    kind: "homotopy", degree: 4, state: "zero", groupId: null,
+  });
+  assert.match(zero.sql, /FROM homotopy_degrees h/);
+  assert.match(zero.sql, /h\.free_rank = 0/);
+  assert.match(zero.sql, /group_concat/);
+  assert.deepEqual(zero.params, [4]);
+
+  const nfg = conditionSql({
+    kind: "homotopy", degree: 4, state: "nfg", groupId: null,
+  });
+  assert.match(nfg.sql, /h\.status = 'not_finitely_generated'/);
+
+  const abelian = conditionSql({
+    kind: "homotopy", degree: 4, state: "group", groupId: "abelian:0:2",
+  });
+  assert.match(abelian.sql, /h\.free_rank = \?/);
+  assert.deepEqual(abelian.params, [4, 0, "2"]);
+
+  const named = conditionSql({
+    kind: "homotopy", degree: 1, state: "group", groupId: "named:free-4",
+  });
+  assert.match(named.sql, /h\.group_id = \?/);
+  assert.deepEqual(named.params, [1, "named:free-4"]);
+});

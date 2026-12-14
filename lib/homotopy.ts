@@ -3,6 +3,7 @@ import { groupText } from "./format";
 export type HomotopyDegree = {
   status: string;
   group?: { free_rank: number; torsion: (number | string)[] };
+  group_id?: string | null;
   reason?: string;
   limit?: string;
   source_rows?: {

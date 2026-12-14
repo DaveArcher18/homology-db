@@ -101,6 +101,11 @@
       "summary": "Group condition: coefficient, rank, torsion orders, preview"
     },
     {
+      "path": "app/query/homotopy-editor.tsx",
+      "role": "client",
+      "summary": "Homotopy condition: degree, state and the group picker"
+    },
+    {
       "path": "app/query/page.tsx",
       "role": "server",
       "summary": "Query shell and the build-time id to slug map"

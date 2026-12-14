@@ -47,11 +47,22 @@ export type CharacteristicCondition = {
   state: "zero" | "nonzero";
 };
 
+export type HomotopyState = "group" | "zero" | "nfg";
+
+export type HomotopyCondition = {
+  kind: "homotopy";
+  degree: number;
+  state: HomotopyState;
+  /** `abelian:<rank>:<orders>` or `named:<slug>`; null for zero and nfg. */
+  groupId: string | null;
+};
+
 export type Condition =
   | TorsionCondition
   | GroupCondition
   | SteenrodCondition
-  | CharacteristicCondition;
+  | CharacteristicCondition
+  | HomotopyCondition;
 
 const COEFFICIENTS: Record<Coefficient, string> = {
   Z: "HZ",
@@ -132,6 +143,11 @@ export function encodeCondition(condition: Condition): string {
       "char", condition.field, String(condition.degree), condition.state,
     ].join(",");
   }
+  if (condition.kind === "homotopy") {
+    const parts = ["h", String(condition.degree), condition.state];
+    if (condition.groupId) parts.push(condition.groupId);
+    return parts.join(",");
+  }
   return [
     "steenrod", String(condition.prime), condition.op,
     String(condition.power), condition.degree === null ? "" : String(condition.degree),
@@ -179,6 +195,21 @@ export function parseCondition(raw: string): Condition | null {
     const degree = parseInteger(degreeText, 1);
     if (degree === null) return null;
     return { kind: "characteristic", field, degree, state };
+  }
+
+  if (kind === "h" && (parts.length === 3 || parts.length === 4)) {
+    const degree = parseInteger(parts[1], 1);
+    const state = parts[2];
+    if (degree === null) return null;
+    if (state !== "group" && state !== "zero" && state !== "nfg") return null;
+    if (state === "group") {
+      if (parts.length !== 4) return null;
+      const groupId = canonicalHomotopyGroup(parts[3]);
+      if (groupId === null) return null;
+      return { kind: "homotopy", degree, state, groupId };
+    }
+    if (parts.length !== 3) return null;
+    return { kind: "homotopy", degree, state, groupId: null };
   }
 
   if (kind === "steenrod" && parts.length === 5) {
@@ -236,6 +267,13 @@ export function conditionText(condition: Condition): string {
     return `${groupDisplay(condition)} in ${condition.variant}, ${where}`;
   }
 
+  if (condition.kind === "homotopy") {
+    const pi = `π${subscript(condition.degree)}`;
+    if (condition.state === "zero") return `${pi} = 0`;
+    if (condition.state === "nfg") return `${pi} not finitely generated`;
+    return `${pi} ≅ ${homotopyGroupDisplay(condition.groupId)}`;
+  }
+
   if (condition.kind === "characteristic") {
     const symbol = condition.field === "w" ? "w" : "v";
     return `${symbol}${subscript(condition.degree)} ${
@@ -268,4 +306,36 @@ export function addCondition(conditions: Condition[], addition: Condition): Cond
 
 export function removeCondition(conditions: Condition[], key: string): Condition[] {
   return conditions.filter((condition) => conditionKey(condition) !== key);
+}
+
+
+/** Canonical group ids: abelian from rank and torsion, or a named group. */
+export function canonicalHomotopyGroup(raw: string): string | null {
+  if (raw.startsWith("named:")) {
+    const slug = raw.slice("named:".length);
+    return /^[a-z0-9-]+$/.test(slug) ? `named:${slug}` : null;
+  }
+  const match = /^abelian:(\d+):(.*)$/.exec(raw);
+  if (!match) return null;
+  const rank = Number(match[1]);
+  const orders = match[2] === "" ? [] : match[2].split("+").map(Number);
+  if (!Number.isInteger(rank) || rank < 0) return null;
+  if (!orders.every((order) => Number.isInteger(order) && order >= 2)) return null;
+  orders.sort((a, b) => a - b);
+  return `abelian:${rank}:${orders.join("+")}`;
+}
+
+export function homotopyGroupDisplay(groupId: string | null): string {
+  if (!groupId) return "?";
+  if (groupId.startsWith("named:")) {
+    return groupId.slice("named:".length).replaceAll("-", " ");
+  }
+  const match = /^abelian:(\d+):(.*)$/.exec(groupId);
+  if (!match) return groupId;
+  const rank = Number(match[1]);
+  const orders = match[2] === "" ? [] : match[2].split("+");
+  const parts: string[] = [];
+  if (rank > 0) parts.push(rank === 1 ? "Z" : `Z${superscript(rank)}`);
+  for (const order of orders) parts.push(`Z/${order}`);
+  return parts.length ? parts.join(" ⊕ ") : "0";
 }

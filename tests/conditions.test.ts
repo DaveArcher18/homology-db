@@ -145,3 +145,33 @@ test("a characteristic class condition rejects nonsense", () => {
     assert.equal(parseCondition(raw), null, raw);
   }
 });
+
+test("a homotopy condition round-trips", () => {
+  const group = parseCondition("h,4,group,abelian:0:2");
+  assert.ok(group);
+  assert.equal(encodeCondition(group), "h,4,group,abelian:0:2");
+  assert.equal(conditionText(group), "π₄ ≅ Z/2");
+
+  const zero = parseCondition("h,4,zero");
+  assert.ok(zero);
+  assert.equal(encodeCondition(zero), "h,4,zero");
+  assert.equal(conditionText(zero), "π₄ = 0");
+
+  const nfg = parseCondition("h,4,nfg");
+  assert.ok(nfg);
+  assert.equal(encodeCondition(nfg), "h,4,nfg");
+  assert.equal(conditionText(nfg), "π₄ not finitely generated");
+});
+
+test("a homotopy condition rejects nonsense", () => {
+  for (const raw of [
+    "h,0,zero",
+    "h,4,maybe",
+    "h,4,group",
+    "h,4,zero,abelian:0:2",
+    "h,4,group,abelian:0:1",
+    "h,4,group,named:",
+  ]) {
+    assert.equal(parseCondition(raw), null, raw);
+  }
+});

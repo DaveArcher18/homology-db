@@ -89,6 +89,46 @@ export function conditionSql(condition: Condition): { sql: string; params: unkno
     };
   }
 
+  if (condition.kind === "homotopy") {
+    // Stored rows only: a theorem claim is never a query predicate.
+    const base =
+      "EXISTS (SELECT 1 FROM homotopy_degrees h WHERE h.space_id = s.id " +
+      "AND h.degree = ?";
+    if (condition.state === "nfg") {
+      return {
+        sql: base + " AND h.status = 'not_finitely_generated')",
+        params: [condition.degree],
+      };
+    }
+    if (condition.state === "zero") {
+      return {
+        sql:
+          base +
+          " AND h.status IN ('computed','known_by_theorem','vanishing_by_theorem')" +
+          " AND h.free_rank = 0 AND COALESCE((SELECT group_concat(value, ',')" +
+          " FROM json_each(h.torsion)), '') = '')",
+        params: [condition.degree],
+      };
+    }
+    const groupId = condition.groupId ?? "";
+    if (groupId.startsWith("named:")) {
+      return {
+        sql: base + " AND h.group_id = ?)",
+        params: [condition.degree, groupId],
+      };
+    }
+    const match = /^abelian:(\d+):(.*)$/.exec(groupId);
+    if (!match) return { sql: "0", params: [] };
+    const orders = match[2] === "" ? [] : match[2].split("+");
+    return {
+      sql:
+        base +
+        " AND h.group_id IS NULL AND h.free_rank = ?" +
+        " AND COALESCE((SELECT group_concat(value, ',') FROM json_each(h.torsion)), '') = ?)",
+      params: [condition.degree, Number(match[1]), orders.join(",")],
+    };
+  }
+
   // "There is a class in H^i whose image under this operation is non-zero."
   const params: unknown[] = [
     theoryForPrime(condition.prime),
