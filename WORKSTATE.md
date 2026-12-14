@@ -19,7 +19,7 @@ Live: <https://homology-db.homology-db.workers.dev>
 | Schema | v0.2, 24 tables and 3 views (`schema/v0.2.sql`); v0.1 tables verbatim; ADR 0008, 0009, 0010 |
 | Corpus | 212 spaces, 1,484 theory records, 15.9 MB; 14 derived; 198 homotopy records |
 | D1 | 212 spaces, 2,544 computations, 9,088 Steenrod actions, 1,754 characteristic classes, 2,985 homotopy degrees, 0 dangling; hash `28d46ca4…` |
-| Site | static export, 220 pages; `/trust/` and `/theorems/` live |
+| Site | static export, 219 pages; `/trust/` live |
 | Query | `/api/query`; torsion, group, Steenrod, characteristic class; AND only |
 | Tests | `npm test` (41), `python3 -m unittest` (38), smoke (9 pages) |
 | Write budget | 100,000 rows/day; the projective delta was 12,670 writes; `d1_delta.py` gates |
@@ -89,9 +89,8 @@ history. CI now also runs on push to `main`.
 
 ## Next
 
-1. Continue #57: schema, corpus, import, D1, the homotopy page and `/theorems/`
-   are done. Remaining: the `h` query kind with the group picker and the π₁
-   transcription layer.
+1. Continue #57: the `h` query kind with the group picker is next; then the π₁
+   transcription layer. The theorem page is withdrawn pending #59.
 2. Send Gabriel the corrected odd-primary numbers, the Lean question, and the
    coverage-beyond-16 question from the homotopy map.
 3. #28 stays unscheduled.

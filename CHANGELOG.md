@@ -69,5 +69,6 @@
 - **Homotopy page**: homotopy is the first invariant — π₁, theorem claims, and a
   per-component table of degree, status and group. “Not computed” and “not
   finitely generated” are never zero; statuses link to `/theorems/`.
-- **Theorems page**: every theorem the records cite, with its statement,
-  citation and the spaces it governs.
+- **Theorems page withdrawn**: the first version mirrored the producer's
+  per-route prose (34 entries for 172 routes, with "Carry-over" as a theorem).
+  A curated registry is #59.

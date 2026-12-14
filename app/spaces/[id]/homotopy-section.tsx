@@ -1,21 +1,9 @@
 import Link from "next/link";
 import type { Homotopy, HomotopyDegree } from "@/lib/homotopy";
-import {
-  claimsOf,
-  groupOf,
-  pi1Text,
-  statusText,
-  theoremOf,
-} from "@/lib/homotopy";
+import { claimsOf, groupOf, pi1Text, statusText } from "@/lib/homotopy";
 
-function statusCell(entry: HomotopyDegree, theoremKey: string | null) {
-  const text = statusText(entry.status);
-  const linked =
-    theoremKey &&
-    (entry.status === "known_by_theorem" ||
-      entry.status === "vanishing_by_theorem" ||
-      entry.status === "not_finitely_generated");
-  return linked ? <Link href={`/theorems/#${theoremKey}`}>{text}</Link> : text;
+function statusCell(entry: HomotopyDegree) {
+  return statusText(entry.status);
 }
 
 function claimSentence(
@@ -27,13 +15,7 @@ function claimSentence(
 ) {
   const range =
     to === null ? `for all k ≥ ${from}` : to === from ? `at k = ${from}` : `for ${from} ≤ k ≤ ${to}`;
-  const by = key ? (
-    <>
-      by <Link href={`/theorems/#${key}`}>{name}</Link>
-    </>
-  ) : (
-    "by the recorded theorem"
-  );
+  const by = key ? <>by {name}</> : "by the recorded theorem";
   return (
     <>
       <strong>{label === "Isomorphic to" ? "Carried values" : label}</strong>{" "}
@@ -43,7 +25,6 @@ function claimSentence(
 }
 
 export function HomotopySection({ homotopy }: { homotopy: Homotopy }) {
-  const theorem = theoremOf(homotopy.route);
   const claims = claimsOf(homotopy.route);
 
   return (
@@ -96,7 +77,7 @@ export function HomotopySection({ homotopy }: { homotopy: Homotopy }) {
                   return (
                     <tr key={degree}>
                       <td className="mono">π{degree}</td>
-                      <td>{statusCell(entry, theorem?.key ?? null)}</td>
+                      <td>{statusCell(entry)}</td>
                       <td className="mono">{groupOf(entry) ?? "—"}</td>
                     </tr>
                   );

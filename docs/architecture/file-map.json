@@ -161,11 +161,6 @@
       "summary": "Search by name or alias, filter by family"
     },
     {
-      "path": "app/theorems/page.tsx",
-      "role": "server",
-      "summary": "The theorems the records cite, with statement, source and users"
-    },
-    {
       "path": "app/trust/page.tsx",
       "role": "server",
       "summary": "The trust page: provenance, derivation, coverage, checks and the review status"
