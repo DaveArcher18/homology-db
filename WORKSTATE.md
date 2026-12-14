@@ -89,9 +89,8 @@ history. CI now also runs on push to `main`.
 
 ## Next
 
-1. Work through map #49: only #58 remains before delivery — the canonical π₁
-   groups and the transcription of the 26 prose descriptions. #57 then builds
-   the v0.2 schema, import, page and query.
+1. Work through map #49: every decision is closed. Only #57 remains — build the
+   v0.2 schema, import, homotopy page, query and the π₁ transcription layer.
 2. Send Gabriel the corrected odd-primary numbers, the Lean question, and the
    coverage-beyond-16 question from the homotopy map.
 3. #28 stays unscheduled.
