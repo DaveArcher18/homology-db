@@ -694,7 +694,11 @@
    "citation": "Whitehead's theorem with the Hurewicz theorem (Hatcher, Algebraic Topology, 2002, Thm. 4.5, Cor. 4.33, Prop. 4.1)",
    "kind": "model",
    "name": "universal cover \u2228_3 S^2",
-   "theorem": "\u03c0_1 = Z/4 (the gate's presentation simplifies to \u27e8a | a^4\u27e9). The universal cover of a finite 2-complex X with finite \u03c0_1 = G is a simply connected 2-complex with \u03c7 = |G|\u03c7(X) = 4\u00b71, so H_2 = Z^3 and it is \u2243 \u2228_3 S^2. A covering map induces isomorphisms on \u03c0_n for n \u2265 2 (Hatcher, Algebraic Topology, 2002, Prop. 4.1)."
+   "supporting_theorem_ids": [
+    "hurewicz"
+   ],
+   "theorem": "\u03c0_1 = Z/4 (the gate's presentation simplifies to \u27e8a | a^4\u27e9). The universal cover of a finite 2-complex X with finite \u03c0_1 = G is a simply connected 2-complex with \u03c7 = |G|\u03c7(X) = 4\u00b71, so H_2 = Z^3 and it is \u2243 \u2228_3 S^2. A covering map induces isomorphisms on \u03c0_n for n \u2265 2 (Hatcher, Algebraic Topology, 2002, Prop. 4.1).",
+   "theorem_id": "covering-maps"
   },
   "schema": "homology-db.homotopy-record/1",
   "source": {

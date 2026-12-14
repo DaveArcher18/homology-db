@@ -74,6 +74,7 @@
         "degree": 10,
         "degree_shift": 0,
         "name": "Sphere S^3",
+        "name_tex": "S^{3}",
         "space_id": "sphere:3"
        }
       ],
@@ -94,6 +95,7 @@
         "degree": 11,
         "degree_shift": 0,
         "name": "Sphere S^3",
+        "name_tex": "S^{3}",
         "space_id": "sphere:3"
        }
       ],
@@ -114,6 +116,7 @@
         "degree": 12,
         "degree_shift": 0,
         "name": "Sphere S^3",
+        "name_tex": "S^{3}",
         "space_id": "sphere:3"
        }
       ],
@@ -134,6 +137,7 @@
         "degree": 13,
         "degree_shift": 0,
         "name": "Sphere S^3",
+        "name_tex": "S^{3}",
         "space_id": "sphere:3"
        }
       ],
@@ -154,6 +158,7 @@
         "degree": 14,
         "degree_shift": 0,
         "name": "Sphere S^3",
+        "name_tex": "S^{3}",
         "space_id": "sphere:3"
        }
       ],
@@ -174,6 +179,7 @@
         "degree": 15,
         "degree_shift": 0,
         "name": "Sphere S^3",
+        "name_tex": "S^{3}",
         "space_id": "sphere:3"
        }
       ],
@@ -194,6 +200,7 @@
         "degree": 16,
         "degree_shift": 0,
         "name": "Sphere S^3",
+        "name_tex": "S^{3}",
         "space_id": "sphere:3"
        }
       ],
@@ -223,6 +230,7 @@
         "degree": 2,
         "degree_shift": 0,
         "name": "Sphere S^3",
+        "name_tex": "S^{3}",
         "space_id": "sphere:3"
        }
       ],
@@ -252,6 +260,7 @@
         "degree": 3,
         "degree_shift": 0,
         "name": "Sphere S^3",
+        "name_tex": "S^{3}",
         "space_id": "sphere:3"
        }
       ],
@@ -283,6 +292,7 @@
         "degree": 4,
         "degree_shift": 0,
         "name": "Sphere S^3",
+        "name_tex": "S^{3}",
         "space_id": "sphere:3"
        }
       ],
@@ -314,6 +324,7 @@
         "degree": 5,
         "degree_shift": 0,
         "name": "Sphere S^3",
+        "name_tex": "S^{3}",
         "space_id": "sphere:3"
        }
       ],
@@ -345,6 +356,7 @@
         "degree": 6,
         "degree_shift": 0,
         "name": "Sphere S^3",
+        "name_tex": "S^{3}",
         "space_id": "sphere:3"
        }
       ],
@@ -376,6 +388,7 @@
         "degree": 7,
         "degree_shift": 0,
         "name": "Sphere S^3",
+        "name_tex": "S^{3}",
         "space_id": "sphere:3"
        }
       ],
@@ -397,6 +410,7 @@
         "degree": 8,
         "degree_shift": 0,
         "name": "Sphere S^3",
+        "name_tex": "S^{3}",
         "space_id": "sphere:3"
        }
       ],
@@ -417,6 +431,7 @@
         "degree": 9,
         "degree_shift": 0,
         "name": "Sphere S^3",
+        "name_tex": "S^{3}",
         "space_id": "sphere:3"
        }
       ],
@@ -857,7 +872,9 @@
     "theorem": "The universal cover is S^3 (a spherical 3-manifold is S^3/G with G finite acting freely). A covering map induces isomorphisms on \u03c0_n for n \u2265 2 (Hatcher, Algebraic Topology, 2002, Prop. 4.1)."
    },
    "kind": "carry",
-   "name": "universal cover S^3"
+   "name": "universal cover S^3",
+   "supporting_theorem_ids": [],
+   "theorem_id": "covering-maps"
   },
   "schema": "homology-db.homotopy-record/1",
   "source": {

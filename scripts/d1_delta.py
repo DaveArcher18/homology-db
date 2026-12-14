@@ -123,7 +123,7 @@ def diff_table(
     old: sqlite3.Connection,
     new: sqlite3.Connection,
     table: str,
-) -> tuple[int, int, int, list[str]]:
+) -> tuple[int, int, int, list[str], list[str]]:
     columns = table_columns(new, table)
     key = primary_key(new, table)
     if not key:
@@ -149,6 +149,7 @@ def diff_table(
 
     quoted_columns = ", ".join(f'"{column}"' for column in columns)
     statements = []
+    deletions = []
     for row in inserts:
         values = ", ".join(quote(value) for value in row)
         statements.append(
@@ -173,9 +174,9 @@ def diff_table(
             f'"{column}" = {quote(row[columns.index(column)])}'
             for column in key
         )
-        statements.append(f'DELETE FROM "{table}" WHERE {where};')
+        deletions.append(f'DELETE FROM "{table}" WHERE {where};')
 
-    return len(inserts), len(updates), len(deletes), statements
+    return len(inserts), len(updates), len(deletes), statements, deletions
 
 
 def plan(
@@ -186,10 +187,11 @@ def plan(
     new = sqlite3.connect(new_path)
     try:
         statements: list[tuple[int, str]] = []
+        deletions: list[tuple[int, str]] = []
         counts: dict[str, dict[str, int]] = {}
         total = 0
         for table in TABLE_ORDER:
-            inserts, updates, deletes, table_statements = diff_table(
+            inserts, updates, deletes, table_statements, deleted = diff_table(
                 old, new, table
             )
             if not (inserts or updates or deletes):
@@ -199,10 +201,14 @@ def plan(
                 "inserts": inserts,
                 "updates": updates,
                 "deletes": deletes,
-                "writes": len(table_statements) * cost,
+                "writes": (len(table_statements) + len(deleted)) * cost,
             }
-            total += len(table_statements) * cost
+            total += (len(table_statements) + len(deleted)) * cost
             statements.extend((cost, statement) for statement in table_statements)
+            # Deletes run after every insert and update, in reverse table order,
+            # so a row is never removed while a foreign key still names it.
+            deletions = [(cost, statement) for statement in deleted] + deletions
+        statements.extend(deletions)
         return statements, counts, total
     finally:
         old.close()

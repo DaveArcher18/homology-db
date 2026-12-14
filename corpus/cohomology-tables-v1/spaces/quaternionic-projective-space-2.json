@@ -1178,7 +1178,9 @@
     "theorem": "S^3 \u2192 S^11 \u2192 HP^2 gives \u03c0_k(HP^2) \u2245 \u03c0_{k\u22121}(S^3) for k \u2264 10, since \u03c0_k(S^11) = 0 for k \u2264 10."
    },
    "kind": "computed",
-   "name": "Whitehead tower (Teocalli.jl)"
+   "name": "Whitehead tower (Teocalli.jl)",
+   "supporting_theorem_ids": [],
+   "theorem_id": "fibration-les"
   },
   "schema": "homology-db.homotopy-record/1",
   "source": {

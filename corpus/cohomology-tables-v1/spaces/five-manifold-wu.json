@@ -792,7 +792,9 @@
   },
   "route": {
    "kind": "computed",
-   "name": "Whitehead tower (Teocalli.jl)"
+   "name": "Whitehead tower (Teocalli.jl)",
+   "supporting_theorem_ids": [],
+   "theorem_id": null
   },
   "schema": "homology-db.homotopy-record/1",
   "source": {

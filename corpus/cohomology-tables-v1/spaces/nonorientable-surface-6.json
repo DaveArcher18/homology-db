@@ -486,7 +486,9 @@
    "citation": "Hatcher, Algebraic Topology, 2002, Prop. 4.1",
    "kind": "vanishing",
    "name": "aspherical (surface)",
-   "theorem": "A closed non-orientable surface of genus g \u2265 2 has universal cover R^2."
+   "supporting_theorem_ids": [],
+   "theorem": "A closed non-orientable surface of genus g \u2265 2 has universal cover R^2.",
+   "theorem_id": "covering-maps"
   },
   "schema": "homology-db.homotopy-record/1",
   "source": {

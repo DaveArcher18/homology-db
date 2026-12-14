@@ -48,6 +48,9 @@ from pathlib import Path
 from typing import Any
 
 from project_homotopy import attach as attach_homotopy, attach_pi1
+from project_registry import load as load_registry
+from record_compaction import (compact_operations, compact_products,
+                               complex_block)
 
 from classical_name_map import NAME_MAP
 
@@ -95,43 +98,6 @@ def upstream_commit(directory: Path) -> str:
         ).stdout.strip()
     except (OSError, subprocess.CalledProcessError):
         return "unknown"
-
-
-def complex_block(record: dict[str, Any]) -> dict[str, Any]:
-    block = record.get("complex") or {}
-    return {
-        key: block.get(key)
-        for key in ("facets_sha256", "dimension", "f_vector", "n_vertices", "n_facets")
-    }
-
-
-def compact_products(entries: list[dict[str, Any]]) -> list[list[Any]]:
-    rows = []
-    for entry in entries:
-        left, right = entry["a"], entry["b"]
-        if entry.get("product_degree") != left["degree"] + right["degree"]:
-            raise SystemExit(
-                f"product degree is not the sum of its factors: {entry}"
-            )
-        rows.append(
-            [left["degree"], left["index"], right["degree"], right["index"],
-             entry["coefficients"]]
-        )
-    return rows
-
-
-def compact_operations(entries: list[dict[str, Any]]) -> list[list[Any]]:
-    rows = []
-    for entry in entries:
-        source = entry["a"]
-        if entry["image_degree"] <= source["degree"]:
-            raise SystemExit(f"operation does not raise degree: {entry}")
-        rows.append(
-            [entry["op"], entry.get("k"), source["degree"], source["index"],
-             entry["image_degree"], entry["coefficients"]]
-        )
-    return rows
-
 
 
 def cohomology_from_homology(
@@ -429,10 +395,11 @@ def main() -> int:
         )
         emitted += 1
 
+    registry = load_registry(arguments.output)
     homotopy = {"records": 0, "projected": 0, "degrees": 0, "unmatched": []}
     records_directory = arguments.gabriel / "records"
     if records_directory.is_dir():
-        homotopy = attach_homotopy(spaces_directory, records_directory)
+        homotopy = attach_homotopy(spaces_directory, records_directory, registry)
     pi1 = {"groups": [], "attached": 0}
     annotation = arguments.output / "pi1-transcriptions.json"
     if annotation.is_file():
@@ -468,6 +435,7 @@ def main() -> int:
                             (json.loads(p.read_text()) for p in spaces_directory.glob("*.json"))),
             "homotopy_records": homotopy["projected"],
             "pi1_transcriptions": pi1["attached"],
+            "theorems": len(registry["theorems"]),
         },
         "unmatched_upstream": unmatched_upstream,
         "unmatched_catalogue": sorted(missing),
@@ -483,6 +451,7 @@ def main() -> int:
         "methods": methods,
         "criteria": criteria,
         "pi1_groups": pi1["groups"],
+        "theorems": registry["theorems"],
     }
     (arguments.output / "manifest.json").write_text(
         json.dumps(manifest, sort_keys=True, indent=1) + "\n", encoding="utf-8"

@@ -1080,7 +1080,9 @@
   "route": {
    "kind": "not_computed",
    "name": "not computed",
-   "reason": "\u03c0_1 = Z/2; the universal cover is a simply connected 4-manifold with b_2 = 44 (two copies of the summand), which this release does not compute"
+   "reason": "\u03c0_1 = Z/2; the universal cover is a simply connected 4-manifold with b_2 = 44 (two copies of the summand), which this release does not compute",
+   "supporting_theorem_ids": [],
+   "theorem_id": null
   },
   "schema": "homology-db.homotopy-record/1",
   "source": {

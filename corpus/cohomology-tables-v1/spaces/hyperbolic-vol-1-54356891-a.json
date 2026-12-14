@@ -1221,7 +1221,9 @@
    "citation": "Scott, The geometries of 3-manifolds, Bull. London Math. Soc. 15 (1983) 401\u2013487",
    "kind": "vanishing",
    "name": "aspherical (H^3 geometry)",
-   "theorem": "A closed 3-manifold with H^3 geometry has universal cover R^3."
+   "supporting_theorem_ids": [],
+   "theorem": "A closed 3-manifold with H^3 geometry has universal cover R^3.",
+   "theorem_id": "covering-maps"
   },
   "schema": "homology-db.homotopy-record/1",
   "source": {

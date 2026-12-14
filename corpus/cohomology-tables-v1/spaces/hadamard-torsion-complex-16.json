@@ -3562,7 +3562,9 @@
   "route": {
    "kind": "not_computed",
    "name": "not computed",
-   "reason": "two-complex whose \u03c0_1 the gate reduces neither to \u27e8a | a^q\u27e9 nor to a free group with H_2 = 0 (simplified presentation 15 generators, 15 relators); \u03c0_2 is a module over Z[\u03c0_1] that this release does not compute"
+   "reason": "two-complex whose \u03c0_1 the gate reduces neither to \u27e8a | a^q\u27e9 nor to a free group with H_2 = 0 (simplified presentation 15 generators, 15 relators); \u03c0_2 is a module over Z[\u03c0_1] that this release does not compute",
+   "supporting_theorem_ids": [],
+   "theorem_id": null
   },
   "schema": "homology-db.homotopy-record/1",
   "source": {

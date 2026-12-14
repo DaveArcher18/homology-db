@@ -1,5 +1,5 @@
 import { readFileSync, readdirSync } from "node:fs";
-import type { Homotopy } from "./homotopy";
+import type { Homotopy, TheoremRef } from "./homotopy";
 import { join } from "node:path";
 
 /** The corpus is the display source. D1 is only consulted for structured queries. */
@@ -133,8 +133,9 @@ export type Family = { id: string; label: string; count: number };
 export type Manifest = {
   schema_version: string;
   source: { repository: string; commit: string; license: string; catalogue: string; catalogue_sha256: string };
-  counts: { spaces: number; matched_by_hash: number; matched_by_name: number; theories: number; homotopy_records?: number; pi1_transcriptions?: number };
+  counts: { spaces: number; matched_by_hash: number; matched_by_name: number; theories: number; homotopy_records?: number; pi1_transcriptions?: number; theorems?: number };
   pi1_groups?: { id: string; name: string; kind: string }[];
+  theorems?: TheoremRef[];
   unmatched_upstream: string[];
   unmatched_catalogue: string[];
   methods: Record<string, string>;

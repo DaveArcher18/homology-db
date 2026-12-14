@@ -319,7 +319,11 @@
    "citation": "Bass, Projective modules over free groups are free, J. Algebra 1 (1964) 367\u2013373; Whitehead's theorem with the Hurewicz theorem (Hatcher, Algebraic Topology, 2002, Thm. 4.5 and Cor. 4.33)",
    "kind": "vanishing",
    "name": "aspherical (2-complex, free \u03c0_1)",
-   "theorem": "\u03c0_1 is free of rank 4 (the gate's presentation has no relators) and H_2 = 0. \u03c0_2 = H_2 of the universal cover is a finitely generated projective Z[F]-module, since the cellular chain complex of the cover splits (Z has projective dimension 1 over Z[F]); by Bass it is free, of rank rank H_2(X) = 0 (\u03c7 = 1 \u2212 4). So the universal cover is a contractible 2-complex: \u03c0_n = 0 for n \u2265 2, and X \u2243 \u2228_4 S^1."
+   "supporting_theorem_ids": [
+    "hurewicz"
+   ],
+   "theorem": "\u03c0_1 is free of rank 4 (the gate's presentation has no relators) and H_2 = 0. \u03c0_2 = H_2 of the universal cover is a finitely generated projective Z[F]-module, since the cellular chain complex of the cover splits (Z has projective dimension 1 over Z[F]); by Bass it is free, of rank rank H_2(X) = 0 (\u03c7 = 1 \u2212 4). So the universal cover is a contractible 2-complex: \u03c0_n = 0 for n \u2265 2, and X \u2243 \u2228_4 S^1.",
+   "theorem_id": "bass"
   },
   "schema": "homology-db.homotopy-record/1",
   "source": {

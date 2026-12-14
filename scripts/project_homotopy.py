@@ -12,6 +12,8 @@ import json
 from pathlib import Path
 from typing import Any
 
+from project_registry import attach as attach_registry
+
 HOMOTOPY_SCHEMA = "homology-db.homotopy-record/1"
 
 # The one heavy stub whose space already exists under a different label (#54).
@@ -40,7 +42,11 @@ def _stem_map(records: list[dict[str, Any]], nodes: dict[str, Path],
         path = nodes.get(label) or slugs.get(ALIASES.get(label, ""))
         if path:
             document = json.loads(path.read_text())
-            stems[record["stem"]] = {"id": document["id"], "name": document["name"]}
+            stems[record["stem"]] = {
+                "id": document["id"],
+                "name": document["name"],
+                "name_tex": document.get("name_tex"),
+            }
     return stems
 
 
@@ -59,6 +65,7 @@ def _source_rows(entry: dict[str, Any], stems: dict[str, str]) -> list[dict[str,
                 {
                     "space_id": space["id"],
                     "name": space["name"],
+                    "name_tex": space["name_tex"],
                     "component_index": 1,
                     "degree": int(degree),
                     "degree_shift": int(source.get("degree_shift") or 0),
@@ -73,6 +80,7 @@ def _source_rows(entry: dict[str, Any], stems: dict[str, str]) -> list[dict[str,
                 {
                     "space_id": space["id"],
                     "name": space["name"],
+                    "name_tex": space["name_tex"],
                     "component_index": 1,
                     "degree": int(degree),
                     "degree_shift": 0,
@@ -143,7 +151,8 @@ def block(record: dict[str, Any], stems: dict[str, str]) -> dict[str, Any]:
     }
 
 
-def attach(spaces_directory: Path, records_directory: Path) -> dict[str, Any]:
+def attach(spaces_directory: Path, records_directory: Path,
+           registry: dict[str, Any]) -> dict[str, Any]:
     records = [
         json.loads(path.read_text())
         for path in sorted(records_directory.glob("*.homotopy.json"))
@@ -163,6 +172,7 @@ def attach(spaces_directory: Path, records_directory: Path) -> dict[str, Any]:
             continue
         document = json.loads(path.read_text())
         document["homotopy"] = block(record, stems)
+        attach_registry(document["homotopy"]["route"], registry)
         path.write_text(
             json.dumps(document, sort_keys=True, indent=1) + "\n", encoding="utf-8"
         )

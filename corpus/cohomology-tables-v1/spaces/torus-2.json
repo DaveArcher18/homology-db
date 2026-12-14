@@ -311,7 +311,9 @@
    "citation": "Hatcher, Algebraic Topology, 2002, Prop. 4.1",
    "kind": "vanishing",
    "name": "aspherical (surface)",
-   "theorem": "The universal cover of T^2 is R^2."
+   "supporting_theorem_ids": [],
+   "theorem": "The universal cover of T^2 is R^2.",
+   "theorem_id": "covering-maps"
   },
   "schema": "homology-db.homotopy-record/1",
   "source": {

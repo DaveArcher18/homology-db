@@ -418,6 +418,12 @@ def main() -> int:
             )
 
         manifest = json.loads((arguments.corpus / "manifest.json").read_text())
+        for theorem in manifest.get("theorems", []):
+            connection.execute(
+                "INSERT INTO theorems VALUES (?, ?, ?, ?, NULL, ?)",
+                (theorem["id"], theorem["name"], theorem["statement"],
+                 theorem.get("citation"), theorem.get("locator")),
+            )
         for group in manifest.get("pi1_groups", []):
             connection.execute(
                 "INSERT INTO homotopy_groups VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?)",

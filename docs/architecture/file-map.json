@@ -394,6 +394,26 @@
       "path": "wrangler.jsonc",
       "role": "config",
       "summary": "Worker entry, assets directory, D1 binding"
+    },
+    {
+      "path": "app/theorems/page.tsx",
+      "role": "server",
+      "summary": "The curated theorem page: order, statements, citations, counts and labels"
+    },
+    {
+      "path": "scripts/project_registry.py",
+      "role": "python",
+      "summary": "Reads the curated theorem registry and maps routes to a governing theorem"
+    },
+    {
+      "path": "scripts/record_compaction.py",
+      "role": "python",
+      "summary": "Compacts the producer record shapes for products, operations and complexes"
+    },
+    {
+      "path": "tests/test_theorems.py",
+      "role": "test",
+      "summary": "The registry is ordered, only the projective rule is checked, every claim has a theorem"
     }
   ],
   "areas": [

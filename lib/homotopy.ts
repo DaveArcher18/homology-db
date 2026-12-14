@@ -9,6 +9,7 @@ export type HomotopyDegree = {
   source_rows?: {
     space_id: string;
     name?: string;
+    name_tex?: string | null;
     component_index: number;
     degree: number;
     degree_shift: number;
@@ -24,6 +25,8 @@ export type HomotopyRoute = {
   reason?: string;
   applies?: string;
   degrees?: [number, number];
+  theorem_id?: string | null;
+  supporting_theorem_ids?: string[];
   carry_over?: {
     theorem?: string;
     citation?: string;
@@ -64,10 +67,14 @@ export type Homotopy = {
 };
 
 export type TheoremRef = {
-  key: string;
+  id: string;
   name: string;
   statement: string;
-  citation?: string;
+  citation?: string | null;
+  locator?: string | null;
+  corollary?: string;
+  checked_by_us?: boolean;
+  scope?: string;
 };
 
 export type Claim = {
@@ -77,44 +84,23 @@ export type Claim = {
   theorem: TheoremRef | null;
 };
 
-/** A stable, human-readable anchor. The same function runs on every page. */
-export function theoremKey(statement: string, citation?: string): string {
-  const text = `${statement}\n${citation ?? ""}`;
-  let hash = 2166136261;
-  for (let index = 0; index < text.length; index += 1) {
-    hash ^= text.charCodeAt(index);
-    hash = Math.imul(hash, 16777619);
-  }
-  return `t-${(hash >>> 0).toString(36)}`;
+export function theoremOf(
+  route: HomotopyRoute,
+  theorems: TheoremRef[],
+): TheoremRef | null {
+  if (!route.theorem_id) return null;
+  return theorems.find((theorem) => theorem.id === route.theorem_id) ?? null;
 }
 
-export function theoremOf(route: HomotopyRoute): TheoremRef | null {
-  const carry = route.carry_over;
-  const statement = carry?.theorem ?? route.theorem;
-  if (!statement) return null;
-  const citation = carry?.citation ?? route.citation;
-  return {
-    key: theoremKey(statement, citation),
-    name:
-      carry && route.kind !== "carry"
-        ? "Carry-over"
-        : route.name ?? route.kind ?? "theorem",
-    statement,
-    citation,
-  };
-}
-
-export function claimsOf(route: HomotopyRoute): Claim[] {
-  const theorem = theoremOf(route);
-  const carry = route.carry_over;
-  const bounds = carry?.degrees;
+export function claimsOf(route: HomotopyRoute, theorem: TheoremRef | null): Claim[] {
+  const bounds = route.carry_over?.degrees;
   if (route.kind === "vanishing") {
     return [{ label: "Zero", from: 2, to: null, theorem }];
   }
   if (route.kind === "nfg") {
     return [{ label: "Not finitely generated", from: 2, to: null, theorem }];
   }
-  if (carry || route.kind === "carry" || route.kind === "model") {
+  if (route.carry_over || route.kind === "carry" || route.kind === "model") {
     return [
       {
         label: "Isomorphic to",

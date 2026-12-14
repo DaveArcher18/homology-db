@@ -6,6 +6,7 @@
   "matched_by_name": 53,
   "pi1_transcriptions": 89,
   "spaces": 212,
+  "theorems": 8,
   "theories": 1484
  },
  "criteria": {
@@ -1294,6 +1295,72 @@
   "license": "CC0-1.0",
   "repository": "https://github.com/wgabrielong/cohomology-tables"
  },
+ "theorems": [
+  {
+   "checked_by_us": false,
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "id": "hurewicz",
+   "locator": "Theorem 4.32 and Corollary 4.33",
+   "name": "Hurewicz theorem",
+   "statement": "If X is (n\u22121)-connected with n \u2265 2, the Hurewicz map \u03c0\u2099(X) \u2192 H\u2099(X) is an isomorphism. If X is simply connected and H\u1d62(X) = 0 for 0 < i < n, then \u03c0\u1d62(X) = 0 for i < n and \u03c0\u2099(X) \u2245 H\u2099(X)."
+  },
+  {
+   "checked_by_us": false,
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "corollary": "The contractible-cover consequence is the second sentence; it is not a separate theorem.",
+   "id": "covering-maps",
+   "locator": "Proposition 4.1",
+   "name": "Covering maps and higher homotopy",
+   "statement": "A covering map p: X\u0303 \u2192 X induces an isomorphism p\u2217: \u03c0\u2099(X\u0303) \u2192 \u03c0\u2099(X) for every n \u2265 2. If the cover X\u0303 is contractible, then \u03c0\u2099(X) = 0 for every n \u2265 2."
+  },
+  {
+   "checked_by_us": false,
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "id": "product",
+   "locator": "Proposition 4.2",
+   "name": "Product of spaces",
+   "statement": "For any spaces X and Y and every n \u2265 1, \u03c0\u2099(X \u00d7 Y) \u2245 \u03c0\u2099(X) \u2295 \u03c0\u2099(Y)."
+  },
+  {
+   "checked_by_us": false,
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "id": "fibration-les",
+   "locator": "Theorem 4.41; Examples 4.45 and 4.47",
+   "name": "Fibration long exact sequence",
+   "statement": "A fibration F \u2192 E \u2192 B yields a long exact sequence \u22ef \u2192 \u03c0\u2099(F) \u2192 \u03c0\u2099(E) \u2192 \u03c0\u2099(B) \u2192 \u03c0\u2099\u208b\u2081(F) \u2192 \u22ef. For the Hopf fibrations S\u00b9 \u2192 S\u00b2\u207f\u207a\u00b9 \u2192 CP\u207f and S\u00b3 \u2192 S\u2074\u207f\u207a\u00b3 \u2192 HP\u207f it computes the homotopy groups of projective spaces from those of spheres."
+  },
+  {
+   "checked_by_us": false,
+   "citation": "Duan and Liang, Circle bundles over 4-manifolds, Arch. Math. 85 (2005) 278\u2013282",
+   "id": "duan-liang",
+   "locator": "doi:10.1007/s00013-005-1214-4; arXiv:math/0502469",
+   "name": "Duan\u2013Liang",
+   "statement": "For a simply connected closed 4-manifold M with b\u2082(M) = 2, \u03c0\u2096(M) \u2245 \u03c0\u2096(S\u00b2 \u00d7 S\u00b3) = \u03c0\u2096(S\u00b2) \u2295 \u03c0\u2096(S\u00b3) for every k \u2265 3."
+  },
+  {
+   "checked_by_us": false,
+   "citation": "Hilton, On the homotopy groups of the union of spheres, J. London Math. Soc. 30 (1955) 154\u2013172; Milnor, A unique decomposition theorem for 3-manifolds, Amer. J. Math. 84 (1962) 1\u20137",
+   "id": "hilton-milnor",
+   "name": "Hilton\u2013Milnor",
+   "statement": "Hilton's theorem decomposes \u03c0\u2099(X \u2228 Y) as a direct sum of homotopy groups of spheres indexed by basic products in the wedge summands. For a closed reducible 3-manifold with \u03c0\u2081 = G\u2081 * G\u2082, where each G\u1d62 is nontrivial and not Z/2, the universal cover is homotopy equivalent to a countably infinite wedge of 2-spheres; hence \u03c0\u2099 is not finitely generated for n \u2265 2."
+  },
+  {
+   "checked_by_us": false,
+   "citation": "Bass, Projective modules over free groups are free, J. Algebra 1 (1964) 367\u2013373",
+   "id": "bass",
+   "name": "Bass",
+   "statement": "Finitely generated projective modules over a free group are free. Hence for a finite 2-complex X with \u03c0\u2081 free, \u03c0\u2082(X) \u2245 H\u2082(X\u0303) is free abelian; if H\u2082(X) = 0, the universal cover is a contractible 2-complex and \u03c0\u2099(X) = 0 for every n \u2265 2."
+  },
+  {
+   "checked_by_us": true,
+   "citation": "Hatcher, Algebraic Topology (2002)",
+   "id": "projective-rule",
+   "locator": "Example 0.4; Section 4.2",
+   "name": "Derived projective spaces",
+   "scope": "derived-projective",
+   "statement": "RP\u207f and CP\u207f carry the standard cell structure with one cell in each dimension; their cohomology rings, Steenrod operations and characteristic classes follow from that cell structure. The atlas applies the rule to spaces it derives and checks the rule against the six computed projective records (RP\u00b2\u2013RP\u2075, CP\u00b2\u2013CP\u00b3)."
+  }
+ ],
  "unmatched_catalogue": [],
  "unmatched_upstream": []
 }

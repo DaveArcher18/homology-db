@@ -1,6 +1,6 @@
 # Work state
 
-_Last updated 2026-12-01._
+_Last updated 2026-12-14._
 
 ## What this is
 
@@ -18,10 +18,10 @@ Live: <https://homology-db.homology-db.workers.dev>
 | --- | --- |
 | Schema | v0.2, 24 tables and 3 views (`schema/v0.2.sql`); v0.1 tables verbatim; ADR 0008, 0009, 0010 |
 | Corpus | 212 spaces, 1,484 theory records, 15.9 MB; 14 derived; 198 homotopy records |
-| D1 | 212 spaces, 2,544 computations, 9,088 Steenrod actions, 1,754 characteristic classes, 3,074 homotopy degrees, 52 π₁ groups, 0 dangling; hash `6461b626…` |
+| D1 | 212 spaces, 2,544 computations, 9,088 Steenrod actions, 1,754 characteristic classes, 3,074 homotopy degrees, 52 π₁ groups, 8 curated theorems, 0 dangling; hash `500171ca…` |
 | Site | static export, 219 pages; `/trust/` live |
 | Query | `/api/query`; torsion, group, Steenrod, characteristic class; AND only |
-| Tests | `npm test` (44), `python3 -m unittest` (38), smoke (10 pages) |
+| Tests | `npm test` (44), `python3 -m unittest` (42), smoke (11 pages) |
 | Write budget | 100,000 rows/day; the projective delta was 12,670 writes; `d1_delta.py` gates |
 | Source budget | 500 lines per file, 10,000 total; 7,140 across 53 files; `npm run budget` |
 
@@ -77,7 +77,8 @@ Eight tickets: #50–#57. The review contract and Lean remain fog with Gabriel.
 | #28 | filter set — unblocked and unscheduled; the four shipped conditions are the provisional set |
 
 Closed with ADR 0010 and 0011: #25 (layout and landing) and #35 (periodic
-subjects), and map #17 itself. The tree landed as PR #40 (squash `5a739c8`).
+subjects), and map #17 itself; the tree landed as PR #40 (squash `5a739c8`).
+Map #49 closes with ADR 0012 over #50–#60.
 
 Cleanup, 2026-12-01: #12 and #13 (old family reviews), #27 (practitioner
 research — dropped, not needed now), #29 (JS budget — no framework change
@@ -89,8 +90,8 @@ history. CI now also runs on push to `main`.
 
 ## Next
 
-1. #57's build and #60's display/copy fixes are complete. Next is #59, the
-   curated theorem registry, then the map can close.
+1. #49's destination is met: schema, import, D1, homotopy page, query, π₁ layer,
+   curated theorems, and the display/copy fixes. #57, #59 and #60 close with it.
 2. Send Gabriel the corrected odd-primary numbers, the Lean question, and the
    coverage-beyond-16 question from the homotopy map.
 3. #28 stays unscheduled.

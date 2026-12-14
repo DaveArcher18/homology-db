@@ -1607,7 +1607,9 @@
    "citation": "Milnor, On the 3-dimensional Brieskorn manifolds M(p,q,r), Ann. of Math. Studies 84 (1975) 175\u2013225; Scott, The geometries of 3-manifolds, Bull. London Math. Soc. 15 (1983) 401\u2013487",
    "kind": "vanishing",
    "name": "aspherical (SL_2 geometry)",
-   "theorem": "\u03a3(3,4,7) with 1/3 + 1/4 + 1/7 < 1 has the geometry of the universal cover of SL(2,R), which is R^3."
+   "supporting_theorem_ids": [],
+   "theorem": "\u03a3(3,4,7) with 1/3 + 1/4 + 1/7 < 1 has the geometry of the universal cover of SL(2,R), which is R^3.",
+   "theorem_id": "covering-maps"
   },
   "schema": "homology-db.homotopy-record/1",
   "source": {

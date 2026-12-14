@@ -244,7 +244,9 @@
    "citation": "Hatcher, Algebraic Topology, 2002, Prop. 4.1",
    "kind": "vanishing",
    "name": "aspherical (S^1)",
-   "theorem": "The universal cover of S^1 is R, contractible: \u03c0_n = 0 for n \u2265 2."
+   "supporting_theorem_ids": [],
+   "theorem": "The universal cover of S^1 is R, contractible: \u03c0_n = 0 for n \u2265 2.",
+   "theorem_id": "covering-maps"
   },
   "schema": "homology-db.homotopy-record/1",
   "source": {

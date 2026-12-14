@@ -790,7 +790,9 @@
    "kind": "nfg",
    "name": "not finitely generated",
    "reason": "\u03c0_1 = G_1 * G_2 with both factors nontrivial and not Z/2 * Z/2 (summands S^2twistS^1, S^2twistS^1, S^2twistS^1, S^2twistS^1, S^2twistS^1, S^2twistS^1, S^2twistS^1, S^2twistS^1, S^2twistS^1, none S^3), so the universal cover is \u2243 \u2228_\u221e S^2; by Hilton\u2013Milnor it has infinitely many basic products of weight n \u2212 1, each contributing \u03c0_n(S^n) = Z, so \u03c0_n is not finitely generated for every n \u2265 2.",
-   "theorem": "The universal cover of a closed reducible 3-manifold with \u03c0_1 = G_1 * G_2 (G_i \u2260 1, not Z/2 * Z/2) is homotopy equivalent to a countably infinite wedge of 2-spheres."
+   "supporting_theorem_ids": [],
+   "theorem": "The universal cover of a closed reducible 3-manifold with \u03c0_1 = G_1 * G_2 (G_i \u2260 1, not Z/2 * Z/2) is homotopy equivalent to a countably infinite wedge of 2-spheres.",
+   "theorem_id": "hilton-milnor"
   },
   "schema": "homology-db.homotopy-record/1",
   "source": {

@@ -63,8 +63,8 @@
   carried-value sources; 553 source rows resolved.
 - **D1**: additive DDL, then 10,688 writes; no v0.1 row changed; hash
   `28d46ca4…`; `verify_v01.py --remote` OK.
-- **Still to come**: the homotopy section on space pages, the fifth query kind,
-  the `/theorems/` page, and the transcribed π₁ groups.
+- **Follow-ups** (recorded below): the homotopy section and fifth query kind
+  (#56), the transcribed π₁ groups (#58), and the curated theorems page (#59).
 
 - **Homotopy page**: homotopy is the first invariant — π₁, theorem claims, and a
   per-component table of degree, status and group. “Not computed” and “not
@@ -83,3 +83,14 @@
   separate; coverage is scoped to homology/cohomology under “Invariants”.
   Homotopy degrees are subscripted (π₉); carried values name their source
   (Sphere S⁵) and the theorem expands with its statement and citation.
+
+- **Curated theorems**: one hand-authored registry replaces the withdrawn page's
+  34 prose-hashed entries. Eight entries in order — Hurewicz, covering maps with
+  the contractible-cover corollary, product, fibration sequence, Duan–Liang,
+  Hilton–Milnor, Bass, and the projective rule. Route-name and carry-over
+  citation mapping lives in `theorems.json`; claims name their theorem, and
+  theorem-backed statuses link to `/theorems/`. Only the projective rule is
+  checked here; the rest are labelled as cited, not independently checked.
+- **Space-page copy**: a theorem “covers” a range even where rows are missing;
+  rows appear only where the record stores a value. Source names render as
+  mathematics (S⁵), and π₁ says whether it comes from the gate or a transcription.

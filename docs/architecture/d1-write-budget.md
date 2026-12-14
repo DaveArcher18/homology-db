@@ -144,3 +144,23 @@ stay gate-only). The delta was **499 writes**:
 | `meta` | 2 | 2 |
 
 Corpus hash `6461b626…`; `verify_v01.py --remote` OK.
+
+## The curated-theorem delta, 2026-12-14
+
+The first load created 34 theorem rows by hashing the producer's per-route
+prose. #59 replaced them with the eight curated entries and repointed every
+reference; the delta was **908 writes**:
+
+| table | inserts | updates | deletes | writes |
+| --- | ---: | ---: | ---: | ---: |
+| `theorems` | 8 | 0 | 34 | 42 |
+| `homotopy_records` | 0 | 172 | 0 | 172 |
+| `homotopy_claims` | 173 | 0 | 173 | 692 |
+| `meta` | 0 | 2 | 0 | 2 |
+
+Corpus hash `73e86f03…`; `verify_v01.py --remote` OK. The claims change primary
+key (their theorem id changes), so each one is a delete plus an insert. Deletes
+now run after all inserts and updates, in reverse table order, so no foreign key
+is left pointing at a deleted theorem; the guard's documentation already claimed
+that order. A later display-only change (source space names in claims) cost 2
+meta writes, hash `500171ca…`.

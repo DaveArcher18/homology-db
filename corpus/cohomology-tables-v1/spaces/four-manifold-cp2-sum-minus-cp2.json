@@ -485,6 +485,7 @@
         "degree": 6,
         "degree_shift": 0,
         "name": "Sphere S^2",
+        "name_tex": "S^{2}",
         "space_id": "sphere:2"
        },
        {
@@ -492,6 +493,7 @@
         "degree": 6,
         "degree_shift": 0,
         "name": "Sphere S^3",
+        "name_tex": "S^{3}",
         "space_id": "sphere:3"
        }
       ],
@@ -542,6 +544,7 @@
         "degree": 7,
         "degree_shift": 0,
         "name": "Sphere S^2",
+        "name_tex": "S^{2}",
         "space_id": "sphere:2"
        },
        {
@@ -549,6 +552,7 @@
         "degree": 7,
         "degree_shift": 0,
         "name": "Sphere S^3",
+        "name_tex": "S^{3}",
         "space_id": "sphere:3"
        }
       ],
@@ -902,7 +906,9 @@
     "theorem": "For a simply connected closed 4-manifold M with b_2 = 2, \u03c0_k(M) \u2245 \u03c0_k(S^2 \u00d7 S^3) = \u03c0_k(S^2) \u2295 \u03c0_k(S^3) for k \u2265 3."
    },
    "kind": "computed",
-   "name": "Whitehead tower (Teocalli.jl)"
+   "name": "Whitehead tower (Teocalli.jl)",
+   "supporting_theorem_ids": [],
+   "theorem_id": "duan-liang"
   },
   "schema": "homology-db.homotopy-record/1",
   "source": {

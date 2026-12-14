@@ -239,7 +239,11 @@
    "citation": "Whitehead's theorem with the Hurewicz theorem (Hatcher, Algebraic Topology, 2002, Thm. 4.5 and Cor. 4.33)",
    "kind": "vanishing",
    "name": "contractible",
-   "theorem": "Each component is a single vertex, a point: \u03c0_1 = 1 (the gate) and acyclic, hence contractible; \u03c0_n = 0 for all n."
+   "supporting_theorem_ids": [
+    "hurewicz"
+   ],
+   "theorem": "Each component is a single vertex, a point: \u03c0_1 = 1 (the gate) and acyclic, hence contractible; \u03c0_n = 0 for all n.",
+   "theorem_id": "covering-maps"
   },
   "schema": "homology-db.homotopy-record/1",
   "source": {

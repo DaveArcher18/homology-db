@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { loadSpace, spaceSlugs } from "@/lib/corpus";
+import { loadSpace, manifest, spaceSlugs } from "@/lib/corpus";
 import { NO_REVIEW, coverageLabel, originOf } from "@/lib/derivation";
 import { Math } from "../../components/math";
 import { SpaceView } from "./space-view";
@@ -29,6 +29,7 @@ export default async function SpacePage({
   if (!spaceSlugs().includes(id)) notFound();
   const space = loadSpace(id);
   const origin = originOf(space);
+  const theorems = manifest().theorems ?? [];
 
   return (
     <main className="wrap page">
@@ -57,12 +58,14 @@ export default async function SpacePage({
       </p>
 
       {space.homotopy ? (
-        <HomotopySection homotopy={space.homotopy} />
+        <HomotopySection homotopy={space.homotopy} theorems={theorems} />
       ) : null}
 
       <h2>Invariants</h2>
       <p className="small muted invariants-note">
-        <strong>{origin.label}</strong> — {origin.detail} {" · "}
+        <strong>{origin.label}</strong>
+        {origin.kind === "computed" ? " by " : origin.kind === "catalogue" ? ": " : " "}
+        {origin.detail} {" · "}
         <Link href="/trust/#coverage">Coverage: {coverageLabel(space)}</Link>
       </p>
       <SpaceView theories={space.theories} steenrod={space.steenrod} />

@@ -7,7 +7,6 @@ budget, not computed) inserts NULLs, and the schema CHECK refuses a value.
 
 from __future__ import annotations
 
-import hashlib
 import json
 from pathlib import Path
 from typing import Any
@@ -15,23 +14,9 @@ from typing import Any
 VALUE_STATUSES = {"computed", "known_by_theorem", "vanishing_by_theorem"}
 
 
-def _digest(text: str) -> str:
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:12]
-
-
-def _theorem(connection, route: dict[str, Any]) -> str | None:
-    carry = route.get("carry_over") or {}
-    statement = carry.get("theorem") or route.get("theorem")
-    if not statement:
-        return None
-    citation = carry.get("citation") or route.get("citation")
-    theorem_id = f"route:{_digest(statement + (citation or ''))}"
-    connection.execute(
-        "INSERT OR IGNORE INTO theorems VALUES (?, ?, ?, ?, NULL, NULL)",
-        (theorem_id, route.get("name") or route.get("kind") or "route",
-         statement, citation),
-    )
-    return theorem_id
+def _theorem(route: dict[str, Any]) -> str | None:
+    """The curated registry already named the governing theorem."""
+    return route.get("theorem_id") or None
 
 
 def _claim(route: dict[str, Any]) -> tuple[str, int, int | None] | None:
@@ -72,7 +57,7 @@ def load_homotopy(connection, document: dict[str, Any], stats) -> None:
         return
     space_id = document["id"]
     route = block.get("route") or {}
-    theorem_id = _theorem(connection, route)
+    theorem_id = _theorem(route)
     bounds = block.get("degrees") or [2, 16]
     connection.execute(
         "INSERT INTO homotopy_records VALUES (?, ?, ?, ?, ?, ?, ?, NULL)",

@@ -25,6 +25,10 @@ CHECKS = {
     "spaces/complex-projective-space-2/index.html": [
         "Homotopy groups", "π₁ = 1", "known by theorem",
     ],
+    "theorems/index.html": [
+        "Theorems the atlas cites", "Hurewicz theorem",
+        "not independently checked", "Derived projective spaces",
+    ],
     "spaces/real-projective-space-7/index.html": [
         "Derived", "Cup products", "Real projective spaces",
     ],

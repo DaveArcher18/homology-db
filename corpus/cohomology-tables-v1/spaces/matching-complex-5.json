@@ -287,7 +287,9 @@
    "citation": "Hatcher, Algebraic Topology, 2002, Prop. 1A.2 and 4.1",
    "kind": "vanishing",
    "name": "aspherical (graph)",
-   "theorem": "A connected graph has a tree as universal cover, contractible: \u03c0_n = 0 for n \u2265 2."
+   "supporting_theorem_ids": [],
+   "theorem": "A connected graph has a tree as universal cover, contractible: \u03c0_n = 0 for n \u2265 2.",
+   "theorem_id": "covering-maps"
   },
   "schema": "homology-db.homotopy-record/1",
   "source": {
