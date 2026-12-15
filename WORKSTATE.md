@@ -59,6 +59,16 @@ deleted.
 - D1 receives deltas only; `scripts/d1_delta.py` estimates writes and refuses to
   exceed the daily cap.
 
+## Active map
+
+[#61 wayfinder: human feedback, usage signal, and copy](https://github.com/DaveArcher18/homology-db/issues/61).
+Destination: Cloudflare Web Analytics plus a query-run counter, section-level
+thumbs and a structured feedback form with page context, and one consistent
+human copy pass — live, verified, ready for the maintainer's ALGTOP-L email.
+Execution is carried in the map. Initial frontier: #62 Decide the feedback
+store, API and widgets; #63 Write the copy style guide; #64 Create the
+Cloudflare Web Analytics site token.
+
 ## Maps
 
 Map [#49](https://github.com/DaveArcher18/homology-db/issues/49) — homotopy
@@ -92,8 +102,8 @@ history. CI now also runs on push to `main`.
 
 ## Next
 
-1. No active map. Map #49 closed on 2026-12-14; ADR 0012 records the theorem
-   registry and the delete-ordering fix in the D1 delta guard.
+1. Work the #61 map from the frontier: #62 and #63 are the grilling tickets, #64
+   is the maintainer's Cloudflare Web Analytics site token.
 2. Send Gabriel the corrected odd-primary numbers, the Lean question, and the
    coverage-beyond-16 question from the homotopy map.
 3. #28 stays unscheduled.
