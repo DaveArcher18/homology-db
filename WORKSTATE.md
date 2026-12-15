@@ -65,9 +65,9 @@ deleted.
 Destination: Cloudflare Web Analytics plus a query-run counter, section-level
 thumbs and a structured feedback form with page context, and one consistent
 human copy pass — live, verified, ready for the maintainer's ALGTOP-L email.
-Execution is carried in the map. Initial frontier: #62 Decide the feedback
-store, API and widgets; #63 Write the copy style guide; #64 Create the
-Cloudflare Web Analytics site token.
+Execution is carried in the map. Frontier: #63 Write the copy style guide;
+#64 Create the Cloudflare Web Analytics site token. #62 closed with ADR 0013
+(feedback store, API and widgets).
 
 ## Maps
 
@@ -102,8 +102,8 @@ history. CI now also runs on push to `main`.
 
 ## Next
 
-1. Work the #61 map from the frontier: #62 and #63 are the grilling tickets, #64
-   is the maintainer's Cloudflare Web Analytics site token.
+1. Work the #61 map from the frontier: #63 Write the copy style guide (grilling)
+   and #64 Create the Cloudflare Web Analytics site token (maintainer).
 2. Send Gabriel the corrected odd-primary numbers, the Lean question, and the
    coverage-beyond-16 question from the homotopy map.
 3. #28 stays unscheduled.
