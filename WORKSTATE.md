@@ -23,7 +23,7 @@ Live: <https://homology-db.homology-db.workers.dev>
 | Query | `/api/query`; torsion, group, Steenrod, characteristic class; AND only |
 | Tests | `npm test` (44), `python3 -m unittest` (42), smoke (11 pages) |
 | Write budget | 100,000 rows/day; the projective delta was 12,670 writes; `d1_delta.py` gates |
-| Source budget | 500 lines per file, 10,000 total; 9,175 across 66 files; `npm run budget` |
+| Source budget | 500 lines per file, 10,000 total; 9,267 across 67 files; `npm run budget` |
 
 ## Layout
 
@@ -67,11 +67,11 @@ thumbs and a structured feedback form with page context, and one consistent
 human copy pass — live, verified, ready for the maintainer's ALGTOP-L email.
 Execution is carried in the map. Frontier: #64 Create the Cloudflare Web
 Analytics site token; #65 Create the feedback D1 database and binding; #70
-Write the privacy note; #74 Build the click-to-check disclosure. #62 closed
-with ADR 0013, #63 closed with `docs/architecture/copy-style.md` and the
-2026-12-16 Gabriel meeting, #73 closed with ADR 0014 (values-first space page,
-one native **Provenance & checks** disclosure under the title, `space:sources`
-thumb retired). #71 (copy apply) waits for #74.
+Write the privacy note. #62 closed with ADR 0013, #63 closed with
+`docs/architecture/copy-style.md` and the 2026-12-16 Gabriel meeting, #73
+closed with ADR 0014, #74 closed with the values-first space page and one
+native **Provenance & checks** disclosure (live, deploy `a1150c38`). #71
+(copy apply) waits for #68 and #70.
 
 ## Maps
 
@@ -111,7 +111,7 @@ history. CI now also runs on push to `main`.
 
 1. Work the #61 map from the frontier: #64 Create the Cloudflare Web Analytics
    site token (maintainer), #65 Create the feedback D1 database and binding,
-   #70 Write the privacy note, #74 Build the click-to-check disclosure (ADR 0014).
+   #70 Write the privacy note.
 2. ALGTOP-L announcement target mid-January; David writes it. Bring back the
    name decision, the corrected odd-primary numbers, coverage beyond 16 and the
    review/verification direction.
