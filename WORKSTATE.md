@@ -1,6 +1,6 @@
 # Work state
 
-_Last updated 2026-12-14._
+_Last updated 2026-12-16._
 
 ## What this is
 
@@ -23,7 +23,7 @@ Live: <https://homology-db.homology-db.workers.dev>
 | Query | `/api/query`; torsion, group, Steenrod, characteristic class; AND only |
 | Tests | `npm test` (44), `python3 -m unittest` (42), smoke (11 pages) |
 | Write budget | 100,000 rows/day; the projective delta was 12,670 writes; `d1_delta.py` gates |
-| Source budget | 500 lines per file, 10,000 total; 7,140 across 53 files; `npm run budget` |
+| Source budget | 500 lines per file, 10,000 total; 9,175 across 66 files; `npm run budget` |
 
 ## Layout
 
@@ -65,9 +65,10 @@ deleted.
 Destination: Cloudflare Web Analytics plus a query-run counter, section-level
 thumbs and a structured feedback form with page context, and one consistent
 human copy pass — live, verified, ready for the maintainer's ALGTOP-L email.
-Execution is carried in the map. Frontier: #63 Write the copy style guide;
-#64 Create the Cloudflare Web Analytics site token. #62 closed with ADR 0013
-(feedback store, API and widgets).
+Execution is carried in the map. Frontier: #64 Create the Cloudflare Web
+Analytics site token; #65 Create the feedback D1 database and binding; #70
+Write the privacy note. #62 closed with ADR 0013, #63 closed with
+`docs/architecture/copy-style.md` and the 2026-12-16 Gabriel meeting.
 
 ## Maps
 
@@ -82,8 +83,11 @@ queries did not change. The review contract and Lean remain fog with Gabriel.
 
 | issue | what |
 | --- | --- |
-| — | review contract — what "reviewed" means, whether Lean certificates count, who signs — fog in #41, awaiting Gabriel |
-| — | report the corrected odd-primary `P` finding to Gabriel |
+| — | the name — IHTDB (Invariants of Homotopy Types Database) proposed; Gabriel floated a Latin alternative (Tabula Animae / Tabula Animarium) pending a Latin scholar; current wordmark stays until decided |
+| — | review path — 2026-12-16: Lean is years away; near-term is record-level checks, property-based and mutation testing. Gabriel's memo and check scripts are in `docs/research/verification-homology-db.md` and `docs/research/homology-db-checks/`; decide which become import gates / a map |
+| — | definitions — link definitions to Mathlib where available and Wikipedia, as a reference not a textbook |
+| — | space-page display — show known values first, separate completeness labels for homotopy and homology/cohomology, quieter status column; π₁ policy from the meeting (say non-zero from H₁, otherwise silent) to settle |
+| — | report the corrected odd-primary `P` finding to Gabriel (`docs/architecture/odd-primary-steenrod-audit.md` §6) |
 | — | periodic-aware search and a maximum stored degree (roughly 100) — deferred together |
 | — | request-time D1 page reads — measured, not decided: median 186 rows read per page, ~27k pages/day at the read cap; `docs/architecture/request-time-reads.md` |
 | #28 | filter set — unblocked and unscheduled; the four shipped conditions are the provisional set |
@@ -102,8 +106,10 @@ history. CI now also runs on push to `main`.
 
 ## Next
 
-1. Work the #61 map from the frontier: #63 Write the copy style guide (grilling)
-   and #64 Create the Cloudflare Web Analytics site token (maintainer).
-2. Send Gabriel the corrected odd-primary numbers, the Lean question, and the
-   coverage-beyond-16 question from the homotopy map.
+1. Work the #61 map from the frontier: #64 Create the Cloudflare Web Analytics
+   site token (maintainer), #65 Create the feedback D1 database and binding,
+   #70 Write the privacy note.
+2. ALGTOP-L announcement target mid-January; David writes it. Bring back the
+   name decision, the corrected odd-primary numbers, coverage beyond 16 and the
+   review/verification direction.
 3. #28 stays unscheduled.

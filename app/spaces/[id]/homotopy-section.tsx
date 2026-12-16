@@ -73,11 +73,6 @@ export function HomotopySection({
   return (
     <section id="homotopy">
       <h2>Homotopy groups</h2>
-      <p className="small muted">
-        Gabriel Ong&rsquo;s homotopy record for this space, one row per degree.
-        A theorem may cover a range below; rows appear only where the record
-        stores a value, and a gap is never read as a zero.
-      </p>
 
       {homotopy.pi1 ? (
         <p className="small">
