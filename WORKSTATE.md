@@ -67,7 +67,8 @@ thumbs and a structured feedback form with page context, and one consistent
 human copy pass — live, verified, ready for the maintainer's ALGTOP-L email.
 Execution is carried in the map. Frontier: #64 Create the Cloudflare Web
 Analytics site token; #65 Create the feedback D1 database and binding; #70
-Write the privacy note. #62 closed with ADR 0013, #63 closed with
+Write the privacy note; #75 Rework coverage, per-invariant provenance and math
+typesetting (claimed, grilling). #62 closed with ADR 0013, #63 closed with
 `docs/architecture/copy-style.md` and the 2026-12-16 Gabriel meeting, #73
 closed with ADR 0014, #74 closed with the values-first space page and one
 native **Provenance & checks** disclosure (live, deploy `a1150c38`). #71
@@ -109,10 +110,13 @@ history. CI now also runs on push to `main`.
 
 ## Next
 
-1. Work the #61 map from the frontier: #64 Create the Cloudflare Web Analytics
-   site token (maintainer), #65 Create the feedback D1 database and binding,
-   #70 Write the privacy note.
-2. ALGTOP-L announcement target mid-January; David writes it. Bring back the
+1. Resolve #75 Rework coverage, per-invariant provenance and math typesetting
+   (grilling): coverage up front per invariant, per-invariant provenance behind
+   a click with a trace, hide not-computed groups, typeset all math.
+2. Then the frontier: #64 Create the Cloudflare Web Analytics site token
+   (maintainer), #65 Create the feedback D1 database and binding, #70 Write the
+   privacy note.
+3. ALGTOP-L announcement target mid-January; David writes it. Bring back the
    name decision, the corrected odd-primary numbers, coverage beyond 16 and the
    review/verification direction.
-3. #28 stays unscheduled.
+4. #28 stays unscheduled.
