@@ -153,3 +153,10 @@ browser; it carries nothing identifying.
   in exchange for a clear deletion route.
 - The footer must not become a second Trust page; cautions live where they are
   relevant.
+
+## Amendment, 2026-12-16
+
+ADR 0014 moves section provenance behind a single click and retires the
+`space:sources` thumb slot. The space-page slots are `space:homotopy`,
+`space:groups`, `space:ring`, `space:products`, `space:steenrod` and
+`space:classes`; the disclosure is not a thumb target.
