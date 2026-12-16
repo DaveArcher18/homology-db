@@ -20,10 +20,12 @@ CHECKS = {
         "Cohomology ring", "Cup products", "Ring generators", "Z/2",
     ],
     "spaces/real-projective-space-4/index.html": [
-        "Cup products", "Basis classes", "x2³", "no human review recorded",
+        "Cup products", "Basis classes", "x2³", "No human review yet",
+        "Provenance &amp; checks",
     ],
     "spaces/complex-projective-space-2/index.html": [
         "Homotopy groups", "π₁ = 1", "known by theorem",
+        "Provenance &amp; checks", "Status by degree",
     ],
     "theorems/index.html": [
         "Theorems the atlas cites", "Hurewicz theorem",
@@ -45,6 +47,17 @@ CHECKS = {
     "about/index.html": ["has moved", "Trust"],
 }
 
+# Clutter that moved into the disclosure must not still be on the default page.
+ABSENT = {
+    "spaces/complex-projective-space-2/index.html": [
+        "Gabriel Ong’s homotopy record for this space",
+        'class="small provenance-line"',
+        "Sources, models &amp; provenance",
+        "catalogue derived:projective",
+        "derived by scripts/export_steenrod",
+    ],
+}
+
 
 def main() -> int:
     failures: list[str] = []
@@ -57,6 +70,9 @@ def main() -> int:
         for needle in needles:
             if needle not in text:
                 failures.append(f"{relative}: does not contain {needle!r}")
+        for needle in ABSENT.get(relative, []):
+            if needle in text:
+                failures.append(f"{relative}: still contains removed {needle!r}")
     if failures:
         print("\n".join(failures), file=sys.stderr)
         return 1

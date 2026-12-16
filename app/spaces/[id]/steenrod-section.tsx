@@ -92,7 +92,6 @@ export function SteenrodSection({
         record={record}
         classesByDegree={classesByDegree}
       />
-      <Provenance record={record} />
     </>
   );
 }
@@ -161,25 +160,6 @@ function CharacteristicClasses({
         </tbody>
       </table>
     </>
-  );
-}
-
-function Provenance({ record }: { record: SteenrodRecord }) {
-  const p = record.provenance;
-  return (
-    <p className="small muted">
-      {p.generator ? `derived by ${p.generator}` : `fpkernel ${p.fpkernel_version ?? "—"}`}
-      {p.julia_version ? ` · julia ${p.julia_version}` : ""}
-      {p.git_commit ? (
-        <>
-          {" "}
-          · commit <code>{p.git_commit.slice(0, 8)}</code>
-        </>
-      ) : null}
-      {p.date ? ` · ${p.date}` : ""}
-      {p.git_dirty ? " · dirty tree" : ""}
-      {record.checks.fail > 0 ? ` · ${record.checks.fail} checks failed` : ""}
-    </p>
   );
 }
 

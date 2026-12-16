@@ -204,6 +204,17 @@ details summary::before { content: "▶"; font-size: 0.6rem; margin-right: 0.55r
 details[open] summary::before { content: "▼"; }
 details .details-body { padding: 0 0 0.9rem 1.15rem; }
 
+.provenance-disclosure { margin: 0.2rem 0 1.2rem; }
+.provenance-body { font-size: 0.85rem; }
+.provenance-body h3 {
+  font-family: var(--sans); font-size: 0.68rem; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--text-muted); margin: 1rem 0 0.35rem;
+}
+.provenance-body h3:first-child { margin-top: 0; }
+.provenance-body p { margin: 0 0 0.55rem; }
+.provenance-body ul { margin: 0 0 0.6rem; padding-left: 1.15rem; }
+.provenance-body code { overflow-wrap: anywhere; }
+
 
 select {
   font: inherit; font-size: 0.9rem; padding: 0.38rem 0.5rem;

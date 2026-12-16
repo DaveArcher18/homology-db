@@ -70,7 +70,7 @@ export function derivationSentence(kind: string | undefined): string {
 }
 
 /** The one sentence about review that every page uses, verbatim. */
-export const NO_REVIEW = "no human review recorded";
+export const NO_REVIEW = "No human review yet";
 
 export function coverageLabel(space: Space): string {
   const coverage = space.coverage;

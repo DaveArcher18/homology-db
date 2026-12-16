@@ -94,3 +94,5 @@
 - **Space-page copy**: a theorem “covers” a range even where rows are missing;
   rows appear only where the record stores a value. Source names render as
   mathematics (S⁵), and π₁ says whether it comes from the gate or a transcription.
+
+- **Click-to-check space pages**: values first, with one closed native **Provenance & checks** disclosure under the title holding the no-review line, origin and coverage, homotopy claims/statuses, Steenrod provenance, sources and raw record/check commands. The top trust line, homotopy status column, Steenrod provenance line, Sources section and raw footer move inside it; `space:sources` thumb slot retires (ADR 0014).

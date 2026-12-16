@@ -414,6 +414,11 @@
       "path": "tests/test_theorems.py",
       "role": "test",
       "summary": "The registry is ordered, only the projective rule is checked, every claim has a theorem"
+    },
+    {
+      "path": "app/spaces/[id]/provenance-disclosure.tsx",
+      "role": "server",
+      "summary": "The single Provenance & checks disclosure on a space page: origin, coverage, homotopy claims, computation provenance, sources and raw checks"
     }
   ],
   "areas": [
