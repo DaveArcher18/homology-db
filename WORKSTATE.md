@@ -67,8 +67,10 @@ thumbs and a structured feedback form with page context, and one consistent
 human copy pass — live, verified, ready for the maintainer's ALGTOP-L email.
 Execution is carried in the map. Frontier: #64 Create the Cloudflare Web
 Analytics site token; #65 Create the feedback D1 database and binding; #70
-Write the privacy note. #62 closed with ADR 0013, #63 closed with
-`docs/architecture/copy-style.md` and the 2026-12-16 Gabriel meeting.
+Write the privacy note; #73 Decide the click-to-check disclosure. #62 closed
+with ADR 0013, #63 closed with `docs/architecture/copy-style.md` and the
+2026-12-16 Gabriel meeting. #73/#74 carry the simpler values-first UI with
+provenance and checking behind a click; #71 (copy apply) waits for them.
 
 ## Maps
 
@@ -108,7 +110,7 @@ history. CI now also runs on push to `main`.
 
 1. Work the #61 map from the frontier: #64 Create the Cloudflare Web Analytics
    site token (maintainer), #65 Create the feedback D1 database and binding,
-   #70 Write the privacy note.
+   #70 Write the privacy note, #73 Decide the click-to-check disclosure.
 2. ALGTOP-L announcement target mid-January; David writes it. Bring back the
    name decision, the corrected odd-primary numbers, coverage beyond 16 and the
    review/verification direction.
