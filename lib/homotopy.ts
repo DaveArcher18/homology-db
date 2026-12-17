@@ -1,109 +1,43 @@
 import { groupText, groupToTeX, subscriptDigits } from "./format.ts";
 
 export type HomotopyDegree = {
-  status: string;
-  group?: { free_rank: number; torsion: (number | string)[] };
-  group_id?: string | null;
-  reason?: string;
-  limit?: string;
-  source_rows?: {
-    space_id: string;
-    name?: string;
-    name_tex?: string | null;
-    component_index: number;
-    degree: number;
-    degree_shift: number;
-  }[];
-  detail?: Record<string, unknown>;
-  method?: string;
-  checks?: unknown;
+  status: string; group?: { free_rank: number; torsion: (number | string)[] }; group_id?: string | null;
+  reason?: string; limit?: string; method?: string; detail?: Record<string, unknown>; checks?: unknown;
+  source_rows?: { space_id: string; name?: string; name_tex?: string | null; component_index: number; degree: number; degree_shift: number }[];
 };
 
 export type HomotopyRoute = {
-  kind?: string;
-  name?: string;
-  theorem?: string;
-  citation?: string;
-  reason?: string;
-  applies?: string;
-  degrees?: [number, number];
-  theorem_id?: string | null;
-  supporting_theorem_ids?: string[];
-  carry_over?: {
-    theorem?: string;
-    citation?: string;
-    applies?: string;
-    degrees?: [number, number];
-    degree_shift?: number;
-    sources?: string[];
-  };
+  kind?: string; name?: string; theorem?: string; citation?: string; reason?: string; applies?: string;
+  degrees?: [number, number]; theorem_id?: string | null; supporting_theorem_ids?: string[];
+  carry_over?: { theorem?: string; citation?: string; applies?: string; degrees?: [number, number]; degree_shift?: number; sources?: string[] };
 };
 
-export type HomotopyComponent = {
-  index: number;
-  degrees: Record<string, HomotopyDegree>;
-};
+export type HomotopyComponent = { index: number; degrees: Record<string, HomotopyDegree> };
 
 export type Homotopy = {
-  schema: string;
-  degrees: [number, number];
-  route: HomotopyRoute;
-  components: HomotopyComponent[];
+  schema: string; degrees: [number, number]; route: HomotopyRoute; components: HomotopyComponent[];
   pi1?: {
-    outcome?: string;
-    group_id?: string | null;
+    outcome?: string; group_id?: string | null; certificate_sha256?: string | null;
     group?: {
-      id: string;
-      name: string;
-      kind: string;
-      free_rank?: number | null;
-      torsion?: (number | string)[] | null;
-      generators?: string[] | null;
-      relations?: string[] | null;
-      factors?: string[] | null;
-      citation?: string;
-      locator?: string;
+      id: string; name: string; kind: string; free_rank?: number | null; torsion?: (number | string)[] | null;
+      generators?: string[] | null; relations?: string[] | null; factors?: string[] | null; citation?: string; locator?: string;
     } | null;
-    certificate_sha256?: string | null;
-    abelianizations?: {
-      index: number;
-      abelianization?: { free_rank: number; torsion: (number | string)[] };
-    }[];
+    abelianizations?: { index: number; abelianization?: { free_rank: number; torsion: (number | string)[] } }[];
   } | null;
   model?: { r: number; q: number; facets_sha256: string } | null;
   provenance?: {
-    generator?: string;
-    values_from?: string;
-    kenzo_commits?: string[];
+    generator?: string; values_from?: string; kenzo_commits?: string[];
     runs?: { started?: string; ended?: string; end?: string; run?: string }[];
-    teocalli?: {
-      commit?: string;
-      julia?: string;
-      model?: string;
-      route?: string;
-      packages?: Record<string, string>;
-    };
+    teocalli?: { commit?: string; julia?: string; model?: string; route?: string; packages?: Record<string, string> };
   } | null;
   source?: unknown;
 };
 
 export type TheoremRef = {
-  id: string;
-  name: string;
-  statement: string;
-  citation?: string | null;
-  locator?: string | null;
-  corollary?: string;
-  checked_by_us?: boolean;
-  scope?: string;
+  id: string; name: string; statement: string; citation?: string | null; locator?: string | null;
+  corollary?: string; checked_by_us?: boolean; scope?: string;
 };
-
-export type Claim = {
-  label: "Zero" | "Not finitely generated" | "Isomorphic to";
-  from: number;
-  to: number | null;
-  theorem: TheoremRef | null;
-};
+export type Claim = { label: "Zero" | "Not finitely generated" | "Isomorphic to"; from: number; to: number | null; theorem: TheoremRef | null };
 
 export function theoremOf(
   route: HomotopyRoute,
@@ -191,11 +125,6 @@ export function homotopyCoverage(homotopy: Homotopy): string {
   if (byTheorem.size > 0) parts.push(`known by theorem for ${compressRanges(byTheorem)}`);
   if (parts.length === 0) return "No homotopy groups recorded.";
   return `${parts.join("; ")}.`;
-}
-
-export function groupOf(entry: HomotopyDegree): string | null {
-  if (!entry.group) return null;
-  return groupText(entry.group.free_rank, entry.group.torsion.map(String), "HZ");
 }
 
 export function groupNameToTeX(name: string): string {
