@@ -356,6 +356,11 @@
       "summary": "Every example is multi-part and finds spaces"
     },
     {
+      "path": "tests/feedback.test.ts",
+      "role": "client",
+      "summary": "Feedback validation, honeypot, slot allowlist and FEEDBACK_DB write tests"
+    },
+    {
       "path": "tests/format.test.ts",
       "role": "test",
       "summary": "groupText and imageText"
@@ -409,6 +414,11 @@
       "path": "worker/index.ts",
       "role": "worker",
       "summary": "Condition SQL for four kinds; /api/query and /api/health"
+    },
+    {
+      "path": "worker/feedback.ts",
+      "role": "server",
+      "summary": "Feedback/usage validation and D1 SQL helpers"
     },
     {
       "path": "wrangler.jsonc",

@@ -43,8 +43,16 @@ The result lists `feedback`, `thumbs` and `usage_events`. The canonical
 
 ## Worker API
 
-The routes and payload validation are documented with the endpoints ticket.
-Writes go only to `FEEDBACK_DB`.
+Both routes are same-origin JSON-only `POST`s with no CORS headers. Success is
+`{ "ok": true }`; invalid input or method returns 4xx with `{ "error": "..." }`.
+`DB` is read only for `meta.corpus_sha256` to stamp rows, or `null` if absent.
+
+- `POST /api/feedback`, `kind: "thumb"`: `client_id` (UUID), `page` (1–300),
+  optional `space_id`, allowlisted `slot` (`space:homotopy`, `space:groups`, `space:ring`, `space:products`, `space:steenrod`, `space:classes`, `spaces:search`, `spaces:browse`, `spaces:results`, `query:builder`, `query:results`, `theorem:<id>`, `home:page`, `trust:page`), optional `context` (≤100), and `vote` (`"up"`, `"down"`, or `null` to clear). A vote upserts on `(client_id, page, slot, context)`; `null` deletes the row.
+- `POST /api/feedback`, `kind: "structured"`: `intent` in `correction`, `request`, `review`, `question`; `message` (1–4,000 chars); optional `name` (≤200), `email` (≤254, loose format), `space_id`, allowlisted `slot`, `context` (≤100); `page` (1–300); hidden `website` must be empty. Inserts into `feedback`.
+- `POST /api/usage`, `{ "event": "query_run" }`: inserts one `usage_events` row. No query text or identifiers are accepted or stored.
+
+Thumb deletes and usage events do not read `corpus_sha256`.
 
 ## Read the store
 

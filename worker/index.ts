@@ -12,12 +12,14 @@ import {
   theoryForPrime,
   type Condition,
 } from "../lib/conditions.ts";
+import { handleFeedback } from "./feedback.ts";
 
 /** Minimal D1 surface, so the worker typechecks without the Workers types package. */
 interface D1Statement {
   bind(...values: unknown[]): D1Statement;
   all<T = Record<string, unknown>>(): Promise<{ results: T[] }>;
   first<T = Record<string, unknown>>(): Promise<T | null>;
+  run(): Promise<unknown>;
 }
 interface D1Database {
   prepare(sql: string): D1Statement;
@@ -25,6 +27,7 @@ interface D1Database {
 
 export interface Env {
   DB: D1Database;
+  FEEDBACK_DB: D1Database;
 }
 
 const MAX_LIMIT = 200;
@@ -201,6 +204,10 @@ export default {
         { results },
         { headers: { "Cache-Control": "public, max-age=60" } },
       );
+    }
+
+    if (url.pathname === "/api/feedback" || url.pathname === "/api/usage") {
+      return handleFeedback(request, url.pathname, env);
     }
 
     return new Response("Not found", { status: 404 });
