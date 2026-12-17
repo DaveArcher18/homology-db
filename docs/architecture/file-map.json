@@ -321,6 +321,11 @@
       "summary": "Recompute the corpus hash; compare local and remote"
     },
     {
+      "path": "scripts/feedback_list.py",
+      "role": "python",
+      "summary": "Read-only CLI summary of structured feedback, thumb counts and query-run totals"
+    },
+    {
       "path": "skills-lock.json",
       "role": "config",
       "summary": "Which agent skills are installed, and from where"
@@ -364,6 +369,11 @@
       "path": "tests/test_homotopy.py",
       "role": "test",
       "summary": "Statuses never collapse into zero; the v0.1 core is frozen"
+    },
+    {
+      "path": "tests/test_feedback_list.py",
+      "role": "python",
+      "summary": "Formats and counts for the feedback summary script"
     },
     {
       "path": "tests/test_import_checks.py",

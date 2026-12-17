@@ -45,3 +45,7 @@ The result lists `feedback`, `thumbs` and `usage_events`. The canonical
 
 The routes and payload validation are documented with the endpoints ticket.
 Writes go only to `FEEDBACK_DB`.
+
+## Read the store
+
+List structured feedback newest first, thumb counts by page, slot and context, and query-run totals overall and by day with `python3 scripts/feedback_list.py`. It runs three read-only `SELECT` queries against the remote `homology-db-feedback` database through Wrangler and prints an empty-state line when a table has no rows.
