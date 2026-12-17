@@ -39,13 +39,8 @@ function Citations({ citations }: { citations: Space["citations"] }) {
       <ul className="small">
         {citations.map((citation) => (
           <li key={citation.id + (citation.locator ?? "")}>
-            {citation.url ? (
-              <a href={citation.url}>{citation.title}</a>
-            ) : (
-              citation.title
-            )}
-            {citation.year ? ` (${citation.year})` : ""} —{" "}
-            {citation.locator ?? citation.role}
+            {citation.url ? <a href={citation.url}>{citation.title}</a> : citation.title}
+            {citation.year ? ` (${citation.year})` : ""} — {citation.locator ?? citation.role}
           </li>
         ))}
       </ul>
@@ -59,22 +54,20 @@ function EvidenceFooter({ evidence }: { evidence: SpaceEvidence }) {
       <h3>Record and build</h3>
       <ul className="small">
         <li>
-          Record: <a href={recordHref(evidence)}>spaces/{evidence.slug}.json</a> ·
-          facets <code>{evidence.facets ?? "—"}</code>
+          Record: <a href={recordHref(evidence)}>spaces/{evidence.slug}.json</a> · facets{" "}
+          <code>{evidence.facets ?? "—"}</code>
         </li>
         <li>
-          Catalogue source <code>{evidence.catalogueSource}</code> · upstream
-          label <code>{evidence.upstreamLabel}</code> · match{" "}
-          <code>{evidence.upstreamMatch}</code>
+          Catalogue source <code>{evidence.catalogueSource}</code> · upstream label{" "}
+          <code>{evidence.upstreamLabel}</code> · match <code>{evidence.upstreamMatch}</code>
         </li>
         <li>
-          Corpus identity: <Link href="/api/health">/api/health</Link> · verify
-          with <code>python3 scripts/verify_v01.py --remote</code>
+          Corpus identity: <Link href="/api/health">/api/health</Link> · verify with{" "}
+          <code>python3 scripts/verify_v01.py --remote</code>
         </li>
         <li>
-          <a href={REPO}>Repository</a> ·{" "}
-          <a href={`${REPO}/blob/main/schema/v0.2.sql`}>Schema</a> ·{" "}
-          <a href={`${REPO}/tree/main/corpus/cohomology-tables-v1`}>Corpus</a>
+          <a href={REPO}>Repository</a> · <a href={`${REPO}/blob/main/schema/v0.2.sql`}>Schema</a>{" "}
+          · <a href={`${REPO}/tree/main/corpus/cohomology-tables-v1`}>Corpus</a>
         </li>
       </ul>
     </>
@@ -112,12 +105,10 @@ export function HomologyProvenance({
           Values: <code>theories.{theoryId}.homology.degrees</code> in{" "}
           <a href={recordHref(evidence)}>the space record</a>.
         </li>
+        <li>Computation: {computationSummary(theory.computation, theory.provenance)}.</li>
         <li>
-          Computation: {computationSummary(theory.computation, theory.provenance)}.
-        </li>
-        <li>
-          Model and hashes: <code>upstream.complex.facets_sha256</code> and
-          citations below; record and build links at the end.
+          Model and hashes: <code>upstream.complex.facets_sha256</code> and citations below;
+          record and build links at the end.
         </li>
       </ol>
       <Citations citations={evidence.citations} />
@@ -136,11 +127,7 @@ export function CohomologyProvenance({
   theory: Theory;
 }) {
   const derivations = [
-    ...new Set(
-      (theory.cohomology?.degrees ?? []).map((entry) =>
-        derivationSentence(entry.derivation),
-      ),
-    ),
+    ...new Set((theory.cohomology?.degrees ?? []).map((entry) => derivationSentence(entry.derivation))),
   ];
   return (
     <Provenance>
@@ -156,18 +143,12 @@ export function CohomologyProvenance({
           in <a href={recordHref(evidence)}>the space record</a>.
         </li>
         <li>
-          Derivation:{" "}
-          {derivations.length > 0
-            ? derivations.join("; ")
-            : "derivation not recorded"}
-          .
+          Derivation: {derivations.length > 0 ? derivations.join("; ") : "derivation not recorded"}.
         </li>
+        <li>Computation: {computationSummary(theory.computation, theory.provenance)}.</li>
         <li>
-          Computation: {computationSummary(theory.computation, theory.provenance)}.
-        </li>
-        <li>
-          Model and hashes: <code>upstream.complex.facets_sha256</code> and
-          citations below; record and build links at the end.
+          Model and hashes: <code>upstream.complex.facets_sha256</code> and citations below;
+          record and build links at the end.
         </li>
       </ol>
       <Citations citations={evidence.citations} />
@@ -201,8 +182,8 @@ export function SteenrodProvenance({
       <h3>Trace</h3>
       <ol className="small">
         <li>
-          Values: <code>steenrod.{prime}</code> (operations and characteristic
-          classes) in <a href={recordHref(evidence)}>the space record</a>.
+          Values: <code>steenrod.{prime}</code> (operations and characteristic classes) in{" "}
+          <a href={recordHref(evidence)}>the space record</a>.
         </li>
         <li>
           Status: {record.status}
@@ -211,9 +192,7 @@ export function SteenrodProvenance({
             : ` · closed manifold: ${record.closed_manifold ? "yes" : "no"}`}
           .
         </li>
-        <li>
-          Computation: {bits.length > 0 ? bits.join(" · ") : "not recorded"}.
-        </li>
+        <li>Computation: {bits.length > 0 ? bits.join(" · ") : "not recorded"}.</li>
         <li>
           Checks: {record.checks.pass} pass · {record.checks.fail} fail ·{" "}
           {record.checks.not_applicable} not applicable.
@@ -243,26 +222,19 @@ export function SteenrodProvenance({
 
 function statusSummary(homotopy: Homotopy): string[] {
   return homotopy.components.map((component) => {
-    const degrees = Object.keys(component.degrees)
-      .map(Number)
-      .sort((a, b) => a - b);
+    const degrees = Object.keys(component.degrees).map(Number).sort((a, b) => a - b);
     const parts: string[] = [];
     let start: number | null = null;
     let last: number | null = null;
     let status: string | null = null;
     const flush = () => {
       if (start === null || last === null || status === null) return;
-      const range =
-        start === last ? piLabel(start) : `${piLabel(start)}–${piLabel(last)}`;
+      const range = start === last ? piLabel(start) : `${piLabel(start)}–${piLabel(last)}`;
       parts.push(`${range} ${statusText(status)}`);
     };
     for (const degree of degrees) {
       const current = component.degrees[String(degree)]?.status ?? "";
-      if (
-        status === null ||
-        current !== status ||
-        (last !== null && degree !== last + 1)
-      ) {
+      if (status === null || current !== status || (last !== null && degree !== last + 1)) {
         flush();
         start = degree;
         status = current;
@@ -270,8 +242,7 @@ function statusSummary(homotopy: Homotopy): string[] {
       last = degree;
     }
     flush();
-    const prefix =
-      homotopy.components.length > 1 ? `Component ${component.index}: ` : "";
+    const prefix = homotopy.components.length > 1 ? `Component ${component.index}: ` : "";
     return `${prefix}${parts.join("; ")}.`;
   });
 }
@@ -349,10 +320,7 @@ function HomotopyClaims({
               )}
               {claim.theorem ? (
                 <>
-                  {" "}by{" "}
-                  <Link href={`/theorems/#${claim.theorem.id}`}>
-                    {claim.theorem.name}
-                  </Link>
+                  {" "}by <Link href={`/theorems/#${claim.theorem.id}`}>{claim.theorem.name}</Link>
                 </>
               ) : null}
               .
@@ -452,15 +420,12 @@ export function HomotopyProvenance({
       <h3>Trace</h3>
       <ol className="small">
         <li>
-          Record: <a href={recordHref(evidence)}>spaces/{evidence.slug}.json</a>{" "}
-          → <code>homotopy</code>.
+          Record: <a href={recordHref(evidence)}>spaces/{evidence.slug}.json</a> →{" "}
+          <code>homotopy</code>.
         </li>
         <li>Status by degree: {statusSummary(homotopy).join(" ")}</li>
         <li>
-          Computation:{" "}
-          {computationBits.length > 0
-            ? computationBits.join(" · ")
-            : "not recorded"}
+          Computation: {computationBits.length > 0 ? computationBits.join(" · ") : "not recorded"}
           {method ? ` · method: ${method}` : ""} ·{" "}
           <a href={algorithmHref}>Whitehead tower algorithm notes ↗</a>
         </li>

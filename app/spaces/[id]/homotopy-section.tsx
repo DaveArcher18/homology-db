@@ -75,7 +75,7 @@ export function HomotopySection({
               <tbody>
                 {component.degrees.map(([degree, entry]) => (
                   <tr key={degree}>
-                    <td className="num">{piLabel(degree)}</td>
+                    <td>{piLabel(degree)}</td>
                     <td>{groupCell(entry)}</td>
                   </tr>
                 ))}
