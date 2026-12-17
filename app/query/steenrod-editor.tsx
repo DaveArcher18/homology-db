@@ -33,7 +33,7 @@ export function SteenrodEditor({ onAdd }: { onAdd: (condition: Condition) => voi
     <section className="query-editor" id="steenrod">
       <h2>Steenrod</h2>
       <p className="small muted">
-        Is there a class with a non-zero image under this operation?
+        Finds spaces with a class whose image under this operation is non-zero.
       </p>
       <div className="query-fields">
         <label className="query-field">
@@ -64,7 +64,7 @@ export function SteenrodEditor({ onAdd }: { onAdd: (condition: Condition) => voi
           </select>
         </label>
         <label className="query-field">
-          <span>i</span>
+          <span>Exponent i</span>
           <input
             value={isBeta ? "—" : power}
             onChange={(event) => setPower(event.target.value)}

@@ -2,7 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { loadSpace, manifest, spaceSlugs } from "@/lib/corpus";
 import { NO_REVIEW, coverageClaim } from "@/lib/derivation";
-import { Math } from "../../components/math";
+import { displayTex, texToText } from "@/lib/tex";
+import { Math, MathHtml } from "../../components/math";
 import { HomotopySection } from "./homotopy-section";
 import type { SpaceEvidence } from "./invariant-provenance";
 import { SpaceView } from "./space-view";
@@ -14,7 +15,9 @@ export async function generateMetadata({
 }) {
   const { id } = await params;
   if (!spaceSlugs().includes(id)) return {};
-  return { title: `${loadSpace(id).name} · Homology Atlas` };
+  const space = loadSpace(id);
+  const tex = displayTex(space.name_tex, space.name);
+  return { title: `${tex ? texToText(tex) : space.name} · Homology Atlas` };
 }
 
 export function generateStaticParams() {
@@ -58,7 +61,7 @@ export default async function SpacePage({
         <Math tex={space.name_tex} plain={space.name} />
         {space.dimension !== null ? ` · dimension ${space.dimension}` : ""}
         {space.family_parameter != null ? ` · n = ${space.family_parameter}` : ""}
-        {space.topological_type ? ` · ${space.topological_type}` : ""}
+        {space.topological_type ? <> · <MathHtml text={space.topological_type} /></> : null}
       </p>
       <p className="small muted no-review-line">
         <Link href="/trust/#review">{NO_REVIEW}</Link>

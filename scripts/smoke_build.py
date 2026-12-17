@@ -8,6 +8,7 @@ otherwise ship unnoticed.
 
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 
@@ -15,7 +16,7 @@ OUT = Path(__file__).resolve().parents[1] / "out"
 
 CHECKS = {
     "index.html": [
-        "Homology Atlas", "212 spaces", "Examples",
+        "Homology Atlas", "212 spaces", "browse groups", "Examples",
         "static.cloudflareinsights.com/beacon.min.js",
         "ffacc4aa490a4384b82b56e03a20cb63",
         "Send feedback", "davidmb2018@gmail.com", "Privacy", "cohomology-tables",
@@ -26,9 +27,9 @@ CHECKS = {
         "Offer to review or contribute", "General question", "Message",
         "Name (optional)", "Email (optional, for a reply)", "Corpus hash:",
     ],
-    "spaces/index.html": ["Search spaces", "Hyperbolic 3-manifolds"],
+    "spaces/index.html": ["Search spaces", "Hyperbolic 3-manifolds", "Browse groups"],
     "spaces/real-projective-space-2/index.html": [
-        "Cohomology ring", "Cup products", "Ring generators", "Z/2",
+        "Cohomology ring", "Cup products", "Ring generators", "ℤ/2",
     ],
     "spaces/real-projective-space-4/index.html": [
         "Cup products", "Basis classes", "x<sub>2</sub>", "No human review yet",
@@ -49,13 +50,13 @@ CHECKS = {
     "spaces/real-projective-space-infinity/index.html": [
         "projective-rule/1", "period 2", "Cup products", "Coverage:",
     ],
+    "spaces/brieskorn-sphere-2-3-7/index.html": ["Σ(2,3,7)"], "spaces/point/index.html": ["Point"],
     "query/index.html": [
-        "Find spaces", "Torsion", "Group", "Steenrod", "Characteristic class", "Run query",
+        "Find spaces", "Structured query", "Coefficient theory", "Torsion", "Group", "Steenrod",
+        "Characteristic class", "Run query",
     ],
-    "trust/index.html": [
-        "Why can we trust the results?", "No human review yet",
-        "How to check us", "periodic",
-    ],
+    "trust/index.html": ["Where the values come from", "What coverage means",
+        "How to check the data", "No human review yet", "periodic", "v0.2.sql"],
     "about/index.html": ["has moved", "Trust"],
     "privacy/index.html": [
         "What the atlas records", "Web Analytics", "Feedback and thumbs",
@@ -67,7 +68,7 @@ ABSENT = {
     "index.html": [
         "Unknown, missing and not-computed states are never treated as zero.",
     ],
-    "feedback/index.html": ["withheld", "verified", "reviewed", "trusted", "guaranteed", "error-free"],
+    "query/index.html": ["Structured search", "next dev"],
     "spaces/complex-projective-space-2/index.html": [
         "Gabriel Ong’s homotopy record for this space",
         'class="small provenance-line"',
@@ -94,10 +95,16 @@ def main() -> int:
         for needle in ABSENT.get(relative, []):
             if needle in text:
                 failures.append(f"{relative}: still contains removed {needle!r}")
+    banned = ("verified", "reviewed", "trusted", "guaranteed", "error-free", "withheld")
+    for page in sorted(OUT.rglob("*.html")):
+        text = page.read_text(encoding="utf-8")
+        for word in banned:
+            if re.search(rf"\b{re.escape(word)}\b", text, re.I):
+                failures.append(f"{page.relative_to(OUT)}: contains banned {word!r}")
     if failures:
         print("\n".join(failures), file=sys.stderr)
         return 1
-    print(f"smoke: {len(CHECKS)} pages OK")
+    print(f"smoke: {len(CHECKS)} pages OK, {len(banned)} banned words absent")
     return 0
 
 

@@ -28,7 +28,6 @@ type State =
   | { status: "error"; message: string }
   | { status: "done"; results: Result[] };
 
-
 function slugFor(id: string, slugs: Record<string, string>): string {
   return slugs[id] ?? id.replace(/[_:.]/g, "-").toLowerCase();
 }
@@ -120,7 +119,7 @@ export function QueryForm({
       <CharacteristicEditor onAdd={add} />
 
       <div className="query-examples">
-        <span>Try</span>
+        <span>Examples</span>
         {EXAMPLE_QUERIES.map((example) => (
           <button
             key={example.label}
@@ -134,9 +133,7 @@ export function QueryForm({
 
       <section className="query-conditions" id="query-list" aria-label="Conditions">
         {conditions.length === 0 ? (
-          <p className="empty">
-            No conditions yet. Add one above, or start from an example.
-          </p>
+          <p className="empty">No conditions yet. Add one above, or choose an example.</p>
         ) : (
           <>
             <p className="small muted">Every condition must hold.</p>
@@ -168,7 +165,7 @@ export function QueryForm({
             onClick={() => void run(conditions)}
             disabled={!canRun}
           >
-            {state.status === "loading" ? "Searching…" : "Run query"}
+            {state.status === "loading" ? "Running…" : "Run query"}
           </button>
           {conditions.length > 0 ? (
             <button className="button" type="button" onClick={clearAll}>
@@ -181,12 +178,8 @@ export function QueryForm({
       <section className="query-results" aria-live="polite">
         {state.status === "error" ? (
           <div className="query-error" role="alert">
-            <p>
-              <strong>The query could not be answered.</strong> This form needs the
-              query Worker: <code>/api/query</code> is served by the deployed Worker,
-              not by <code>next dev</code>.
-            </p>
-            <p className="small">Detail: {state.message}</p>
+            <p><strong>The query could not be answered.</strong> Try again.</p>
+            <p className="small muted">Detail: {state.message}</p>
           </div>
         ) : null}
 

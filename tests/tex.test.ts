@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { presentationToHtml, texToHtml } from "../lib/tex.ts";
+import { displayTex, presentationToHtml, presentationToText, texToHtml, texToText } from "../lib/tex.ts";
 
 test("texToHtml renders blackboard letters and superscripts", () => {
   assert.equal(texToHtml("\\mathbb{R}P^{4}"), "ℝP<sup>4</sup>");
@@ -14,6 +14,7 @@ test("texToHtml renders greek letters and operators", () => {
   assert.equal(texToHtml("\\frac{1}{2}"), "1/2");
   assert.equal(texToHtml("\\widetilde{\\times}"), "×̃");
   assert.equal(texToHtml("\\ast"), "∗");
+  assert.equal(texToHtml("\\mathbb{C}P^{2}\\#\\mathbb{C}P^{2}"), "ℂP<sup>2</sup>#ℂP<sup>2</sup>");
 });
 
 test("texToHtml escapes before it inserts tags", () => {
@@ -35,4 +36,18 @@ test("presentationToHtml typesets rings, labels and powers", () => {
 
 test("presentationToHtml escapes untrusted input", () => {
   assert.equal(presentationToHtml("<b>"), "&lt;b&gt;");
+});
+
+test("display names keep parameters and render a point as a word", () => {
+  const name = "Brieskorn homology sphere Sigma(2,3,7)";
+  assert.equal(displayTex("\\Sigma_{\\mathrm{P}}^{3}", name), "\\Sigma(2,3,7)");
+  assert.equal(displayTex("\\ast", "Point"), null);
+  assert.equal(texToText("\\Sigma(2,3,7)"), "Σ(2,3,7)");
+  assert.equal(texToText("\\mathrm{cube\\ space}"), "cube space");
+  assert.equal(presentationToText("H_2 = Z^475"), "H₂ = ℤ⁴⁷⁵");
+  assert.equal(presentationToHtml("H^2 x R 3-manifold"), "H<sup>2</sup> × R 3-manifold");
+});
+
+test("texToText keeps unicode superscripts and subscripts", () => {
+  assert.equal(texToText("S^{2}\\times \\mathrm{Poincare\\ sphere}"), "S²× Poincaré sphere");
 });

@@ -18,10 +18,10 @@ export default function SpacesPage() {
       </nav>
 
       <p className="kicker">
-        {spaces.length} spaces · {families.length} families
+        {spaces.length} spaces · {families.length} browse groups
       </p>
       <h1>Spaces</h1>
-      <p className="lede">Find a space or explore a family.</p>
+      <p className="lede">Search by name or browse by group.</p>
 
       <SpacesIndex spaces={spaces} families={families} />
     </main>

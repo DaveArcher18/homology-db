@@ -44,8 +44,8 @@ export function HomotopyEditor({
     <section className="query-editor" id="homotopy">
       <h2>Homotopy group</h2>
       <p className="small muted">
-        Stored rows only. “Not computed” is not a search, and theorem claims are
-        never query predicates.
+        Stored rows only. “Not computed” is not a query condition, nor are theorem
+        claims.
       </p>
       <div className="query-fields">
         <label className="query-field">

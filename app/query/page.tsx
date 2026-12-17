@@ -26,11 +26,11 @@ export default function QueryPage() {
         <Link href="/query/">Query</Link>
       </nav>
 
-      <p className="kicker">Structured search</p>
+      <p className="kicker">Structured query</p>
       <h1>Find spaces <Thumbs slot="query:builder" /></h1>
       <p className="lede">
-        Add conditions. Every one must hold. The query lives in the URL, so a
-        search can be sent to someone else.
+        Add conditions; every one must hold. The query is in the URL, so it can
+        be shared.
       </p>
 
       <QueryForm slugs={slugs} namedGroups={namedGroups} />

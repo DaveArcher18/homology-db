@@ -16,12 +16,12 @@ export default function Home() {
   const data = manifest();
   return (
     <main className="wrap page">
-      <p className="kicker">A topology reference</p>
+      <p className="kicker">A reference atlas</p>
       <h1>Homology Atlas <Thumbs slot="home:page" /></h1>
       <p className="lede">
-        A reference for the homology and cohomology of topological spaces. Compare
-        coefficients, inspect cohomology rings and cup products, read Steenrod
-        operations, and follow each result to its computation and provenance.
+        A reference for the homology and cohomology of spaces. Compare coefficient
+        theories, inspect cohomology rings and cup products, read Steenrod
+        operations, and follow each value to its computation and provenance.
       </p>
 
       <p style={{ marginTop: "1.4rem" }}>
@@ -41,8 +41,7 @@ export default function Home() {
 
       <p className="small muted">
         {data.counts.spaces} spaces · {data.counts.theories} theory records ·{" "}
-        {data.families.filter((f) => f.id !== "point").length} families. Unavailable results remain
-        explicitly labelled; absence is never presented as zero.
+        {data.families.filter((f) => f.id !== "point").length} browse groups.
       </p>
     </main>
   );

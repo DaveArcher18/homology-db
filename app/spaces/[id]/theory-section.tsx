@@ -19,10 +19,7 @@ export function TheorySection({
   evidence: SpaceEvidence;
 }) {
   const classesByDegree = new Map(
-    (theory.cohomology?.degrees ?? []).map((entry) => [
-      entry.degree,
-      entry.classes,
-    ]),
+    (theory.cohomology?.degrees ?? []).map((entry) => [entry.degree, entry.classes]),
   );
 
   return (
@@ -52,13 +49,7 @@ export function TheorySection({
       />
 
       <h4>Cohomology ring <Thumbs slot="space:ring" context={theoryId} spaceId={evidence.slug} /></h4>
-      <p>
-        {theory.ring?.presentation ? (
-          <MathHtml text={theory.ring.presentation} />
-        ) : (
-          "—"
-        )}
-      </p>
+      <p>{theory.ring?.presentation ? <MathHtml text={theory.ring.presentation} /> : "Not recorded."}</p>
 
       {theory.ring ? (
         <>
@@ -95,7 +86,7 @@ function RingGenerators({ theory }: { theory: Theory }) {
       ))}
       {ring.relations.length > 0 ? (
         <>
-          {" "}· relations:{" "}
+          {" "}· Relations:{" "}
           {ring.relations.map((relation, index) => (
             <span key={relation}>
               {index > 0 ? ", " : null}
@@ -137,8 +128,8 @@ function ProductList({
             <table>
               <thead>
                 <tr>
-                  <th>product</th>
-                  <th>result</th>
+                  <th>Product</th>
+                  <th>Result</th>
                 </tr>
               </thead>
               <tbody>
@@ -184,8 +175,8 @@ function GroupsTable({
     <table>
       <thead>
         <tr>
-          <th className="num">degree</th>
-          <th>{theoryId === "HZ" ? "group" : "dimension"}</th>
+          <th className="num">Degree</th>
+          <th>{theoryId === "HZ" ? "Group" : "Dimension"}</th>
         </tr>
       </thead>
       <tbody>

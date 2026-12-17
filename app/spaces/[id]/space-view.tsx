@@ -30,7 +30,7 @@ export function SpaceView({
     <>
       <div className="theory-picker">
         <label htmlFor="theory" className="small muted">
-          Coefficients
+          Coefficient theory
         </label>
         <select
           id="theory"
@@ -48,7 +48,7 @@ export function SpaceView({
       {theory ? (
         <TheorySection theoryId={selected} theory={theory} evidence={evidence} />
       ) : (
-        <p className="empty">No ordinary cohomology record.</p>
+        <p className="empty">No record.</p>
       )}
 
       {prime && record ? (

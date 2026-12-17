@@ -20,7 +20,7 @@ test("a projective space names the rule and the cell structure", () => {
 test("a catalogue-derived space is not called derived", () => {
   const origin = originOf(loadSpace("n7-xs1"));
   assert.equal(origin.kind, "catalogue");
-  assert.match(origin.detail, /upstream/);
+  assert.match(origin.detail, /cohomology-tables/);
   assert.match(origin.detail, /catalogue entry is ours/);
 });
 

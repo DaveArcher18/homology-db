@@ -16,8 +16,8 @@ export default function AboutPage() {
       <p className="tag">About</p>
       <h1>This page has moved</h1>
       <p>
-        Where the numbers come from, and how to check them, now lives at{" "}
-        <Link href="/trust/">Trust</Link>.
+        The <Link href="/trust/">Trust</Link> page explains where the values come
+        from and how to check the data.
       </p>
     </main>
   );

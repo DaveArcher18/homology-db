@@ -8,7 +8,7 @@ import { corpusSha256, manifest } from "@/lib/corpus";
 
 export const metadata: Metadata = {
   title: "Homology Atlas",
-  description: `Homology, cohomology, cup products and Steenrod operations of ${manifest().counts.spaces} spaces.`,
+  description: `A read-only reference for ${manifest().counts.spaces} spaces: homotopy groups, homology, cohomology, cup products and Steenrod operations.`,
 };
 
 const themeScript = `try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}`;

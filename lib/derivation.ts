@@ -16,18 +16,18 @@ function firstComputation(space: Space): Computation | undefined {
 
 /**
  * The three origins, kept distinct: computed by the kernel, derived by a rule,
- * and catalogue-derived (computed upstream, added here by name). The catalogue
+ * and catalogue-derived (computed in cohomology-tables, added here by name). The catalogue
  * case is deliberately not called "derived": its mathematics was computed.
  */
 export function originOf(space: Space): Origin {
   const computation = firstComputation(space);
 
   if (space.catalogue_source === "derived_from_upstream") {
-    const engine = computation?.engine ?? "the upstream kernel";
+    const engine = computation?.engine ?? "the cohomology-tables kernel";
     return {
       kind: "catalogue",
       label: "Catalogue-derived",
-      detail: `computed by ${engine} upstream; the catalogue entry is ours, matched by name rather than by facet hash.`,
+      detail: `computed by ${engine} in Gabriel Ong’s cohomology-tables; the catalogue entry is ours, matched by name rather than by facet hash.`,
     };
   }
 

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { groupText, groupToTeX, imageText } from "../lib/format.ts";
 import { texToHtml } from "../lib/tex.ts";
-import { homotopyCoverage } from "../lib/homotopy.ts";
+import { homotopyCoverage, groupNameToTeX } from "../lib/homotopy.ts";
 
 test("groupText uses the theory's ring, not Z everywhere", () => {
   assert.equal(groupText(0, [], "HZ"), "0");
@@ -31,6 +31,10 @@ test("imageText reads coefficients 1-based against the target classes", () => {
   assert.equal(imageText(["1"], []), "e1");
 });
 
+test("groupNameToTeX does not corrupt inserted blackboard commands", () => {
+  assert.equal(texToHtml(groupNameToTeX("Z/3 * Z/3")), "ℤ/3 * ℤ/3");
+  assert.equal(texToHtml(groupNameToTeX("Z^10")), "ℤ<sup>10</sup>");
+});
 test("homotopy coverage names computed and theorem-backed degrees only", () => {
   const homotopy = {
     schema: "x",

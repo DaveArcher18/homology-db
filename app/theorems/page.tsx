@@ -45,8 +45,8 @@ export default function TheoremsPage() {
       </p>
       <p className="small muted">
         Only the projective rule is checked by this atlas, against the six
-        computed projective records. Every other entry is cited from the
-        producer and has not been independently checked here.
+        computed projective records. Every other entry is cited from Gabriel
+        Ong’s cohomology-tables and has not been independently checked here.
       </p>
 
       {theorems.map((theorem) => {
@@ -64,7 +64,7 @@ export default function TheoremsPage() {
               {" · "}
               {theorem.checked_by_us
                 ? "checked by this atlas"
-                : "cited from the producer, not independently checked"}
+                : "cited from cohomology-tables, not independently checked"}
             </p>
             <p className="small">
               Applied to {spaces.length}{" "}

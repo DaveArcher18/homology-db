@@ -1,6 +1,7 @@
 "use client";
 
 import { MathHtml } from "../../components/math";
+import { presentationToText } from "@/lib/tex";
 import type { Theory } from "@/lib/corpus";
 import { productSquare } from "@/lib/cup-products";
 
@@ -46,7 +47,7 @@ export function CupProductMatrix({ theory }: { theory: Theory }) {
                   <td
                     key={`${column.degree}:${column.index}`}
                     className={row.degree === 0 || column.degree === 0 ? "unit" : undefined}
-                    title={`${row.label} · ${column.label} = ${cells[i][j]}`}
+                    title={`${presentationToText(row.label)} · ${presentationToText(column.label)} = ${presentationToText(cells[i][j])}`}
                   >
                     <MathHtml text={cells[i][j]} />
                   </td>

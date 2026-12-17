@@ -64,8 +64,8 @@ export function SteenrodSection({
               <table>
                 <thead>
                   <tr>
-                    <th>source</th>
-                    <th>image</th>
+                    <th>Source</th>
+                    <th>Image</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -150,7 +150,7 @@ function CharacteristicClasses({
       <table>
         <thead>
           <tr>
-            <th className="num">degree</th>
+            <th className="num">Degree</th>
             <th>v (Wu)</th>
             <th>w (Stiefel–Whitney)</th>
           </tr>

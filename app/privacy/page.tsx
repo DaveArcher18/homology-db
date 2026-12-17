@@ -12,8 +12,7 @@ export default function PrivacyPage() {
       <h1>What the atlas records</h1>
       <p className="lede">
         The atlas is a read-only reference. It keeps two kinds of usage signal,
-        both separate from the canonical corpus store, and neither is shown
-        publicly.
+        both separate from the canonical store, and neither is shown publicly.
       </p>
 
       <section id="analytics">
@@ -43,11 +42,10 @@ export default function PrivacyPage() {
           id, IP address or user-agent is stored.
         </p>
         <p>
-          To ask for a feedback submission or its contact field to be deleted,
-          email{" "}
+          To ask for a feedback submission or its contact field to be deleted, email{" "}
           <a href={`mailto:${CONTACT}`}>{CONTACT}</a> or open a{" "}
-          <a href={ISSUES}>GitHub issue</a>. A thumb vote is removed by clearing
-          site data in your browser; it carries nothing identifying.
+          <a href={ISSUES}>GitHub issue ↗</a>. A thumb vote is removed by clearing site data in your
+          browser; it carries nothing identifying.
         </p>
       </section>
 

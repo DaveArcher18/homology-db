@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { Math } from "../components/math";
+import { Math, MathHtml } from "../components/math";
 import { Thumbs } from "../components/thumbs";
 import type { Family, SpaceSummary } from "@/lib/corpus";
 
@@ -35,14 +35,11 @@ export function SpacesIndex({
     <>
       <h3 style={{ marginTop: "1.8rem" }}>Search spaces <Thumbs slot="spaces:search" /></h3>
       <input
-        type="search"
-        value={query}
-        onChange={(event) => setQuery(event.target.value)}
-        placeholder='Try "torus", "RP", or "CP"'
-        aria-label="Search spaces"
+        type="search" value={query} onChange={(event) => setQuery(event.target.value)}
+        placeholder="Name, id or alias" aria-label="Search spaces"
       />
       <p className="small muted" style={{ marginTop: "0.5rem" }}>
-        Search {spaces.length} spaces by name, id, or alias.
+        Search {spaces.length} spaces by name, id or alias.
         {family ? (
           <>
             {" "}
@@ -55,13 +52,13 @@ export function SpacesIndex({
                 color: "var(--accent)", font: "inherit",
               }}
             >
-              Clear
+              Clear filter
             </button>
           </>
         ) : null}
       </p>
 
-      <h2>Browse by family <Thumbs slot="spaces:browse" /></h2>
+      <h2>Browse groups <Thumbs slot="spaces:browse" /></h2>
       <div className="card-grid">
         {families.map((item) => (
           <button
@@ -94,9 +91,9 @@ export function SpacesIndex({
               <thead>
                 <tr>
                   <th>Space</th>
-                  <th>Family</th>
-                  <th>Type</th>
-                  <th className="num">Dim</th>
+                  <th>Browse group</th>
+                  <th>Topological type</th>
+                  <th className="num">Dimension</th>
                 </tr>
               </thead>
               <tbody>
@@ -108,7 +105,7 @@ export function SpacesIndex({
                       </Link>
                     </td>
                     <td className="muted">{space.family_label ?? "—"}</td>
-                    <td className="muted">{space.topological_type ?? space.kind}</td>
+                    <td className="muted"><MathHtml text={space.topological_type ?? space.kind} /></td>
                     <td className="num">{space.dimension ?? "—"}</td>
                   </tr>
                 ))}

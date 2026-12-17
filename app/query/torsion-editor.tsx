@@ -17,10 +17,7 @@ export function TorsionEditor({ onAdd }: { onAdd: (condition: Condition) => void
   return (
     <section className="query-editor" id="torsion">
       <h2>Torsion</h2>
-      <p className="small muted">
-        Over ℤ only: over a field every group is a
-        vector space.
-      </p>
+      <p className="small muted">Only over ℤ; over a field there is no torsion.</p>
       <div className="query-fields">
         <label className="query-field">
           <span>Variant</span>

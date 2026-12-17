@@ -130,9 +130,8 @@ export function homotopyCoverage(homotopy: Homotopy): string {
 export function groupNameToTeX(name: string): string {
   let s = name;
   s = s.replace(/F_(\d+)/g, "F_{$1}");
-  s = s.replace(/Z\/(\d+)/g, "\\mathbb{Z}/$1");
-  s = s.replace(/Z\^(\d+)/g, "\\mathbb{Z}^{$1}");
-  s = s.replace(/\bZ\b/g, "\\mathbb{Z}");
+  s = s.replace(/Z\/(\d+)|Z\^(\d+)|\bZ\b/g, (_, frac?: string, power?: string) =>
+    frac ? `\\mathbb{Z}/${frac}` : power ? `\\mathbb{Z}^{${power}}` : "\\mathbb{Z}");
   s = s.replace(/\bQ\b/g, "\\mathbb{Q}");
   s = s.replace(/pi_(\d+)/g, "\\pi_{$1}");
   s = s.replace(/Sigma_(\d+)/g, "\\Sigma_{$1}");

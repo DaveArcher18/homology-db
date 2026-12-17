@@ -40,7 +40,7 @@ function Citations({ citations }: { citations: Space["citations"] }) {
       <ul className="small">
         {citations.map((citation) => (
           <li key={citation.id + (citation.locator ?? "")}>
-            {citation.url ? <a href={citation.url}>{citation.title}</a> : citation.title}
+            {citation.url ? <a href={citation.url}>{citation.title} ↗</a> : citation.title}
             {citation.year ? ` (${citation.year})` : ""} — {citation.locator ?? citation.role}
           </li>
         ))}
@@ -55,7 +55,7 @@ function EvidenceFooter({ evidence }: { evidence: SpaceEvidence }) {
       <h3>Record and build</h3>
       <ul className="small">
         <li>
-          Record: <a href={recordHref(evidence)}>spaces/{evidence.slug}.json</a> · facets{" "}
+          Record: <a href={recordHref(evidence)}>spaces/{evidence.slug}.json ↗</a> · facets{" "}
           <code>{evidence.facets ?? "—"}</code>
         </li>
         <li>
@@ -67,8 +67,8 @@ function EvidenceFooter({ evidence }: { evidence: SpaceEvidence }) {
           <code>python3 scripts/verify_v01.py --remote</code>
         </li>
         <li>
-          <a href={REPO}>Repository</a> · <a href={`${REPO}/blob/main/schema/v0.2.sql`}>Schema</a>{" "}
-          · <a href={`${CORPUS}`}>Corpus</a>
+          <a href={REPO}>Repository ↗</a> · <a href={`${REPO}/blob/main/schema/v0.2.sql`}>Schema ↗</a>{" "}
+          · <a href={`${CORPUS}`}>Corpus ↗</a>
         </li>
       </ul>
     </>
@@ -115,7 +115,7 @@ export function HomologyProvenance({
       <ol className="small">
         <li>
           Values: <code>theories.{theoryId}.homology.degrees</code> in{" "}
-          <a href={recordHref(evidence)}>the space record</a>.
+          <a href={recordHref(evidence)}>the space record ↗</a>.
         </li>
         <li>Computation: {computationSummary(theory.computation, theory.provenance)}.</li>
         <li>
@@ -147,7 +147,7 @@ export function CohomologyProvenance({
         <li>
           Values: <code>theories.{theoryId}.cohomology.degrees</code>
           {theory.ring ? <> and <code>theories.{theoryId}.ring</code></> : null} in{" "}
-          <a href={recordHref(evidence)}>the space record</a>.
+          <a href={recordHref(evidence)}>the space record ↗</a>.
         </li>
         <li>
           Derivation: {derivations.length > 0 ? derivations.join("; ") : "derivation not recorded"}.
@@ -194,7 +194,7 @@ export function SteenrodProvenance({
       <ol className="small">
         <li>
           Values: <code>steenrod.{prime}</code> (operations and characteristic classes) in{" "}
-          <a href={recordHref(evidence)}>the space record</a>.
+          <a href={recordHref(evidence)}>the space record ↗</a>.
         </li>
         <li>
           Status: {record.status}
@@ -308,7 +308,7 @@ function HomotopyClaims({ route, theorems, sources }: {
           {theorem.corollary ? <p className="muted">{theorem.corollary}</p> : null}
           <p className="muted">
             {theorem.citation}{theorem.locator ? `, ${theorem.locator}` : ""} ·{" "}
-            {theorem.checked_by_us ? "checked by this atlas" : "cited from the producer, not independently checked"}
+            {theorem.checked_by_us ? "checked by this atlas" : "cited from cohomology-tables, not independently checked"}
           </p>
         </div>
       ) : null}
@@ -388,7 +388,7 @@ export function HomotopyProvenance({
       <h3>Trace</h3>
       <ol className="small">
         <li>
-          Record: <a href={recordHref(evidence)}>spaces/{evidence.slug}.json</a> → <code>homotopy</code>.
+          Record: <a href={recordHref(evidence)}>spaces/{evidence.slug}.json ↗</a> → <code>homotopy</code>.
         </li>
         <li>Status by degree: {statusSummary(homotopy).join(" ")}</li>
         <li>

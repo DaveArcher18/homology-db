@@ -58,12 +58,12 @@ export function GroupEditor({ onAdd }: { onAdd: (condition: Condition) => void }
     <section className="query-editor" id="group">
       <h2>Group</h2>
       <p className="small muted">
-        A group is its rank plus its torsion orders. Over a field it is just a
+        A group is its rank plus its torsion orders. Over a field the rank is the
         dimension.
       </p>
       <div className="query-fields">
         <label className="query-field">
-          <span>Coefficient</span>
+          <span>Coefficient theory</span>
           <select
             value={coefficient}
             onChange={(event) => {
