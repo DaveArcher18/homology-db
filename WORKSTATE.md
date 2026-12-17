@@ -83,8 +83,14 @@ deleted.
 
 ## Active map
 
-None. Map [#61](https://github.com/DaveArcher18/homology-db/issues/61) —
-human feedback, usage signal, and copy — closed 2026-12-17 with all tickets
+Map [#76](https://github.com/DaveArcher18/homology-db/issues/76) — MCP server
+for the atlas — charted 2026-12-17. Destination: a decision-complete read-only
+spec plus a rough prototype proving real ChatGPT then Claude connections.
+Research tickets #77–#79 are running; the next frontier is #80 (tool-surface
+prototype) and #81 (runtime, transport and abuse limits). The map's settled
+scope, fog and out-of-scope line live on the issue. Map
+[#61](https://github.com/DaveArcher18/homology-db/issues/61) — human feedback,
+usage signal, and copy — closed 2026-12-17 with all tickets
 #64–#72 resolved: Web Analytics token and beacon, `FEEDBACK_DB` D1 store and
 Worker endpoints, query-run counter, thumbs on every agreed slot, `/feedback/`
 form and `/privacy/` note, triage CLI, full copy pass, modern styles, footer
@@ -100,7 +106,10 @@ record-checks import gate and docs-sync test.
 
 ## Maps
 
-Map [#61](https://github.com/DaveArcher18/homology-db/issues/61) — human
+Map [#76](https://github.com/DaveArcher18/homology-db/issues/76) — MCP server
+for the atlas — is **active** (charted 2026-12-17). Tickets #77–#87: three
+research tickets, two prototypes, four grilling decisions, two tasks. Map
+[#61](https://github.com/DaveArcher18/homology-db/issues/61) — human
 feedback, usage signal, and copy — is **closed** (2026-12-17). Map
 [#49](https://github.com/DaveArcher18/homology-db/issues/49) — homotopy
 groups in the v0.2 schema — is **closed** (2026-12-14). All eleven tickets
