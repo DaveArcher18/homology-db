@@ -19,12 +19,12 @@ Live: <https://homology-db.homology-db.workers.dev>
 | Schema | v0.2, 24 tables and 3 views (`schema/v0.2.sql`); v0.1 tables verbatim; ADR 0008, 0009, 0010 |
 | Corpus | 212 spaces, 1,484 theory records, 15.9 MB; 14 derived; 198 homotopy records |
 | D1 | 212 spaces, 2,544 computations, 9,088 Steenrod actions, 1,754 characteristic classes, 3,074 homotopy degrees, 52 π₁ groups, 8 curated theorems, 0 dangling; hash `500171ca…` |
-| Site | static export, 222 pages; `/trust/`, `/privacy/`, `/feedback/` live; footer feedback/contact/Trust/Privacy/attribution |
+| Site | static export, 222 pages; modern styles; `/trust/`, `/privacy/`, `/feedback/` live; footer feedback, obfuscated contact, Trust/Privacy, attribution |
 | Query | `/api/query`; torsion, group, Steenrod, characteristic class; AND only; query runs counted |
 | Feedback | separate D1 `homology-db-feedback` (`FEEDBACK_DB`, `schema/feedback.sql`); `/api/feedback`, `/api/usage`; thumbs on all slots; `/feedback/` structured form; `/privacy/`; `scripts/feedback_list.py` |
-| Tests | `npm test` (50), `python3 -m unittest` (46), smoke (13 pages) |
+| Tests | `npm test` (53), `python3 -m unittest` (46), smoke (15 pages, 6 banned words absent) |
 | Write budget | 100,000 rows/day; the projective delta was 12,670 writes; `d1_delta.py` gates |
-| Source budget | 500 lines per file, 10,000 total; 9,860 across 79 files; `npm run budget` |
+| Source budget | 500 lines per file, 10,000 total; 9,910 across 79 files; `npm run budget` |
 
 ## Layout
 
@@ -55,34 +55,32 @@ deleted.
   do not appear over theories where they are not defined.
 - The cup-product square is over the homogeneous basis, unit included, capped at
   twelve classes; headers carry the degree; the sparse list is the fallback.
-- Families are browse metadata, not data. Math is rendered as unicode at build
-  time, not KaTeX.
+- Browse groups are navigation metadata, not data. Math is rendered as unicode at
+  build time, not KaTeX.
+- Footer contact is shown obfuscated (`davidmb2018 at gmail dot com`) and the
+  mailto is assembled client-side; the repeated author name is removed from
+  reader-facing copy and attribution per request (historical meeting notes,
+  research notes and corpus citation metadata retain provenance).
 - D1 receives deltas only; `scripts/d1_delta.py` estimates writes and refuses to
   exceed the daily cap.
 
 ## Active map
 
-[#61 wayfinder: human feedback, usage signal, and copy](https://github.com/DaveArcher18/homology-db/issues/61).
-Destination: Cloudflare Web Analytics plus a query-run counter, section-level
-thumbs and a structured feedback form with page context, and one consistent
-human copy pass — live, verified, ready for the maintainer's ALGTOP-L email.
-Execution is carried in the map. Closed 2026-12-17: #64 (Web Analytics site
-token `ffacc4aa…`; maintainer dashboard), #65 (`homology-db-feedback` D1 and
-`FEEDBACK_DB` binding, deploy `7f69664d`), #69 (`scripts/feedback_list.py`),
-#70 (`/privacy/` live, footer-only). #62 closed with ADR 0013, #63 closed with
-`docs/architecture/copy-style.md` and the 2026-12-16 collaborator meeting, #73/#74
-closed with ADR 0014, #75 closed with ADR 0015 (coverage up front, per-invariant
-provenance panels, not-computed homotopy rows hidden, blackboard serif math).
-Also closed: #66 feedback/usage Worker endpoints; #67 analytics beacon and
-query-run counter; #68 thumb controls and `/feedback/` structured form (deploy
-`971eea78`, live thumbs/form verified into `FEEDBACK_DB`). In flight: #71 copy
-apply; then #72 final end-to-end verification and map closure. Line budget
-recovered to 9,860/10,000 by compacting `app/globals.css` (393 -> 136 lines),
-`invariant-provenance.tsx`, `conditions.ts` and `homotopy.ts`.
+None. Map [#61](https://github.com/DaveArcher18/homology-db/issues/61) —
+human feedback, usage signal, and copy — closed 2026-12-17 with all tickets
+#64–#72 resolved: Web Analytics token and beacon, `FEEDBACK_DB` D1 store and
+Worker endpoints, query-run counter, thumbs on every agreed slot, `/feedback/`
+form and `/privacy/` note, triage CLI, full copy pass, modern styles, footer
+contact obfuscation and repeat-author-name removal, live deploy `1a52e8e6`.
+Final verification: 53 TS tests, 46 Python tests, build 222 pages, smoke 15
+pages + 6 banned words absent, file map 96 files, line budget 9,910/10,000,
+canonical `verify_v01.py --remote` OK, `FEEDBACK_DB` test rows cleaned.
 
 ## Maps
 
-Map [#49](https://github.com/DaveArcher18/homology-db/issues/49) — homotopy
+Map [#61](https://github.com/DaveArcher18/homology-db/issues/61) — human
+feedback, usage signal, and copy — is **closed** (2026-12-17). Map
+[#49](https://github.com/DaveArcher18/homology-db/issues/49) — homotopy
 groups in the v0.2 schema — is **closed** (2026-12-14). All eleven tickets
 #50–#60 resolved: the additive schema, one importer, the `/2` corpus, ledgered
 D1 deltas, homotopy-first space pages, the `h` query condition, the transcribed
@@ -117,11 +115,11 @@ history. CI now also runs on push to `main`.
 
 ## Next
 
-1. Finish #71 copy apply (in progress in worktree `homology-db-t71`), merge,
-   update file map/tests, deploy.
-2. Run #72 end-to-end verification, clean test rows from `FEEDBACK_DB`, update
-   map/WORKSTATE/CHANGELOG, and close map #61.
-3. ALGTOP-L announcement target mid-January; David writes it. Bring back the
+1. Review the family browse-page prototype at
+   <http://127.0.0.1:8799/spaces/> (back button + family label at top left,
+   dedicated family lists, page transitions); implement in the Next app after
+   approval.
+2. ALGTOP-L announcement target mid-January; David writes it. Bring back the
    name decision, the corrected odd-primary numbers, coverage beyond 16 and the
    review/verification direction.
-4. #28 stays unscheduled.
+3. #28 stays unscheduled.
