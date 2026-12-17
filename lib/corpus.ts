@@ -62,6 +62,7 @@ export type SteenrodRecord = {
   computation?: Computation;
   closed_manifold: boolean | null;
   method_sha256: string | null;
+  criterion_sha256?: string | null;
   checks: { pass: number; fail: number; not_applicable: number };
   slots: {
     op: string;

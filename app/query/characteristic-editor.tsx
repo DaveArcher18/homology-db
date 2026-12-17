@@ -19,7 +19,7 @@ export function CharacteristicEditor({
     <section className="query-editor" id="characteristic">
       <h2>Characteristic class</h2>
       <p className="small muted">
-        Recorded for closed manifolds over F₂. A space with no record is unknown,
+        Recorded for closed manifolds over 𝔽₂. A space with no record is unknown,
         not zero.
       </p>
       <div className="query-fields">

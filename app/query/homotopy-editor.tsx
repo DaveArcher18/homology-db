@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { Condition, HomotopyState } from "@/lib/conditions";
 import { homotopyGroupDisplay } from "@/lib/conditions";
+import { piLabel } from "@/lib/homotopy";
 
 export function HomotopyEditor({
   namedGroups,
@@ -117,7 +118,7 @@ export function HomotopyEditor({
             ? namedGroups.length === 0
               ? "No π₁ groups have been transcribed yet."
               : "Named groups come from the transcribed π₁ layer."
-            : `Preview: π${value || "?"} ≅ ${homotopyGroupDisplay(abelianId)}`}
+            : `Preview: ${piLabel(value || "?")} ≅ ${homotopyGroupDisplay(abelianId)}`}
         </p>
       ) : null}
 

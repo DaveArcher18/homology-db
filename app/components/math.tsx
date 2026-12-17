@@ -1,4 +1,4 @@
-import { texToHtml } from "@/lib/tex";
+import { presentationToHtml, texToHtml } from "@/lib/tex";
 
 /** Renders TeX the way the old atlas did: unicode and <sup>/<sub>, no library. */
 export function Math({
@@ -17,6 +17,26 @@ export function Math({
       role="math"
       aria-label={plain ?? undefined}
       dangerouslySetInnerHTML={{ __html: texToHtml(tex) }}
+    />
+  );
+}
+
+/** Typesets a plain corpus math string (class label, relation, ring presentation). */
+export function MathHtml({
+  text,
+  plain,
+  className = "math",
+}: {
+  text: string;
+  plain?: string;
+  className?: string;
+}) {
+  return (
+    <span
+      className={className}
+      role="math"
+      aria-label={plain ?? text}
+      dangerouslySetInnerHTML={{ __html: presentationToHtml(text) }}
     />
   );
 }

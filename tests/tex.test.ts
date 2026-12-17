@@ -12,6 +12,8 @@ test("texToHtml renders greek letters and operators", () => {
   assert.equal(texToHtml("\\beta"), "β");
   assert.equal(texToHtml("A \\oplus B"), "A ⊕ B");
   assert.equal(texToHtml("\\frac{1}{2}"), "1/2");
+  assert.equal(texToHtml("\\widetilde{\\times}"), "×̃");
+  assert.equal(texToHtml("\\ast"), "∗");
 });
 
 test("texToHtml escapes before it inserts tags", () => {
@@ -19,14 +21,16 @@ test("texToHtml escapes before it inserts tags", () => {
   assert.equal(texToHtml("a & b"), "a &amp; b");
 });
 
-test("presentationToHtml formats a ring without touching identifiers", () => {
+test("presentationToHtml typesets rings, labels and powers", () => {
   assert.equal(
     presentationToHtml("F_2[x1]/(x1^5),  |x1| = 1"),
-    "F<sub>2</sub>[x1]/(x1⁵),  |x1| = 1",
+    "𝔽<sub>2</sub>[x<sub>1</sub>]/(x<sub>1</sub><sup>5</sup>),  |x<sub>1</sub>| = 1",
   );
-  assert.equal(presentationToHtml("2*x2"), "2 · x2");
-  assert.equal(presentationToHtml("x1_1"), "x1_1");
-  assert.equal(presentationToHtml("x1_1^10"), "x1_1^10");
+  assert.equal(presentationToHtml("2*x2"), "2 · x<sub>2</sub>");
+  assert.equal(presentationToHtml("x1_1"), "x<sub>1,1</sub>");
+  assert.equal(presentationToHtml("x1_1^10"), "x<sub>1,1</sub><sup>10</sup>");
+  assert.equal(presentationToHtml("Lambda_F_2(x1_1)"), "Λ<sub>𝔽₂</sub>(x<sub>1,1</sub>)");
+  assert.equal(presentationToHtml("1//2*x2"), "1/2 · x<sub>2</sub>");
 });
 
 test("presentationToHtml escapes untrusted input", () => {

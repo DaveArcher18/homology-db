@@ -1,15 +1,19 @@
 import type { Operation, SteenrodRecord, Theory } from "@/lib/corpus";
-import { Math } from "../../components/math";
+import { Math, MathHtml } from "../../components/math";
 import { imageText } from "@/lib/format";
+import type { SpaceEvidence } from "./invariant-provenance";
+import { SteenrodProvenance } from "./invariant-provenance";
 
 export function SteenrodSection({
   prime,
   record,
   theory,
+  evidence,
 }: {
   prime: string;
   record: SteenrodRecord;
   theory?: Theory;
+  evidence: SpaceEvidence;
 }) {
   const zero = record.slots.filter(
     (slot) => slot.status === "zero_by_degree",
@@ -31,8 +35,14 @@ export function SteenrodSection({
   return (
     <>
       <h3>
-        <span className="tag">F{prime}</span> Steenrod operations
+        <span className="tag">
+          <Math tex={`\\mathbb{F}_{${prime}}`} />
+        </span>{" "}
+        Steenrod operations
       </h3>
+      <p className="small coverage-line">
+        <strong>Coverage:</strong> {evidence.coverage}
+      </p>
       <p className="small muted">
         {computed} computed slots · {zero} zero by degree. Coordinates are taken
         in the basis above; a zero image is written <code>0</code>, not omitted.
@@ -68,15 +78,17 @@ export function SteenrodSection({
                         classesByDegree.get(degree)?.[index - 1] ?? `e${index}`;
                       return (
                         <tr key={`${degree}-${index}`}>
-                          <td className="mono">
-                            {source}{" "}
-                            <span className="muted">(deg {degree})</span>
+                          <td>
+                            <MathHtml text={source} />{" "}
+                            <span className="muted">(degree {degree})</span>
                           </td>
-                          <td className="mono">
-                            {imageText(
-                              coefficients,
-                              classesByDegree.get(imageDegree) ?? [],
-                            )}
+                          <td>
+                            <MathHtml
+                              text={imageText(
+                                coefficients,
+                                classesByDegree.get(imageDegree) ?? [],
+                              )}
+                            />
                           </td>
                         </tr>
                       );
@@ -92,6 +104,7 @@ export function SteenrodSection({
         record={record}
         classesByDegree={classesByDegree}
       />
+      <SteenrodProvenance evidence={evidence} prime={prime} record={record} />
     </>
   );
 }
@@ -148,11 +161,11 @@ function CharacteristicClasses({
             return (
               <tr key={degree}>
                 <td className="num">{degree}</td>
-                <td className="mono">
-                  {v ? imageText(v.coefficients, target) : "—"}
+                <td>
+                  {v ? <MathHtml text={imageText(v.coefficients, target)} /> : "—"}
                 </td>
-                <td className="mono">
-                  {w ? imageText(w.coefficients, target) : "—"}
+                <td>
+                  {w ? <MathHtml text={imageText(w.coefficients, target)} /> : "—"}
                 </td>
               </tr>
             );

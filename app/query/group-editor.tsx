@@ -141,7 +141,7 @@ export function GroupEditor({ onAdd }: { onAdd: (condition: Condition) => void }
         {!valid ? (
           <span className="small muted">
             Rank and orders must be whole numbers; orders are at least 2 and exist
-            only over Z.
+            only over ℤ.
           </span>
         ) : null}
       </div>

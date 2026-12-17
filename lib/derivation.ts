@@ -72,6 +72,22 @@ export function derivationSentence(kind: string | undefined): string {
 /** The one sentence about review that every page uses, verbatim. */
 export const NO_REVIEW = "No human review yet";
 
+/** Full visible coverage wording for a space invariant section. */
+export function coverageClaim(space: Space): string {
+  const coverage = space.coverage;
+  if (!coverage?.kind) return "no coverage claim";
+  if (coverage.kind === "periodic") {
+    return `window 0–${coverage.computed_through_degree ?? "?"}, period ${coverage.period ?? 2}`;
+  }
+  if (coverage.computed_through_degree != null) {
+    const through = coverage.computed_through_degree;
+    return coverage.upper_vanishing_starts_at != null
+      ? `complete through degree ${through}; zero above degree ${through}`
+      : `complete through degree ${through}`;
+  }
+  return coverage.kind.replaceAll("_", " ");
+}
+
 export function coverageLabel(space: Space): string {
   const coverage = space.coverage;
   if (!coverage?.kind) return "no coverage claim";

@@ -52,7 +52,7 @@ test(
   { skip: HAVE_DATABASE ? false : "no /tmp/homology-db-v01.sqlite3; run the importer" },
   () => {
     const example = EXAMPLE_QUERIES.find((entry) =>
-      entry.label.startsWith("Z/2 in H²"),
+      entry.label.startsWith("ℤ/2 in H²"),
     );
     assert.ok(example, "example missing");
     const ids = rowsFor(example.conditions).map((row) => row.id).sort();

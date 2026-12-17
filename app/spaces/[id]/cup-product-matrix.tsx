@@ -1,5 +1,6 @@
 "use client";
 
+import { MathHtml } from "../../components/math";
 import type { Theory } from "@/lib/corpus";
 import { productSquare } from "@/lib/cup-products";
 
@@ -25,7 +26,7 @@ export function CupProductMatrix({ theory }: { theory: Theory }) {
                   scope="col"
                   className={entry.degree === 0 ? "unit" : undefined}
                 >
-                  <span className="mono">{entry.label}</span>
+                  <MathHtml text={entry.label} />
                   <span className="deg">deg {entry.degree}</span>
                 </th>
               ))}
@@ -38,7 +39,7 @@ export function CupProductMatrix({ theory }: { theory: Theory }) {
                   scope="row"
                   className={row.degree === 0 ? "unit" : undefined}
                 >
-                  <span className="mono">{row.label}</span>
+                  <MathHtml text={row.label} />
                   <span className="deg">deg {row.degree}</span>
                 </th>
                 {classes.map((column, j) => (
@@ -47,7 +48,7 @@ export function CupProductMatrix({ theory }: { theory: Theory }) {
                     className={row.degree === 0 || column.degree === 0 ? "unit" : undefined}
                     title={`${row.label} · ${column.label} = ${cells[i][j]}`}
                   >
-                    {cells[i][j]}
+                    <MathHtml text={cells[i][j]} />
                   </td>
                 ))}
               </tr>

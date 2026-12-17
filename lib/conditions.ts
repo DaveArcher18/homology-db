@@ -75,13 +75,13 @@ const COEFFICIENTS: Record<Coefficient, string> = {
 };
 
 const COEFFICIENT_LABELS: Record<Coefficient, string> = {
-  Z: "Z",
-  Q: "Q",
-  F2: "F₂",
-  F3: "F₃",
-  F5: "F₅",
-  F7: "F₇",
-  F11: "F₁₁",
+  Z: "ℤ",
+  Q: "ℚ",
+  F2: "𝔽₂",
+  F3: "𝔽₃",
+  F5: "𝔽₅",
+  F7: "𝔽₇",
+  F11: "𝔽₁₁",
 };
 
 const PRIMES: Prime[] = [2, 3, 5, 7, 11];
@@ -108,7 +108,7 @@ function superscript(value: number): string {
   return String(value).replace(/\d/g, (digit) => SUPERSCRIPT[Number(digit)] ?? digit);
 }
 
-function subscript(value: number): string {
+function subscript(value: number | string): string {
   return String(value).replace(/\d/g, (digit) => SUBSCRIPT[Number(digit)] ?? digit);
 }
 
@@ -292,7 +292,7 @@ export function groupDisplay(condition: GroupCondition): string {
   if (condition.rank > 0) {
     parts.push(condition.rank === 1 ? base : `${base}${superscript(condition.rank)}`);
   }
-  for (const order of condition.orders) parts.push(`Z/${order}`);
+  for (const order of condition.orders) parts.push(`ℤ/${order}`);
   return parts.length ? parts.join(" ⊕ ") : "0";
 }
 
@@ -325,17 +325,39 @@ export function canonicalHomotopyGroup(raw: string): string | null {
   return `abelian:${rank}:${orders.join("+")}`;
 }
 
+function namedGroupDisplay(slug: string): string {
+  const freeGroup = /^free-group-(\d+)$/.exec(slug);
+  if (freeGroup) return `F${subscript(freeGroup[1])}`;
+  const orientable = /^orientable-surface-genus-(\d+)$/.exec(slug);
+  if (orientable) return `π${subscript(1)}(${'Σ'}${subscript(orientable[1])})`;
+  const nonorientable = /^nonorientable-surface-genus-(\d+)$/.exec(slug);
+  if (nonorientable) return `π${subscript(1)}(N${subscript(nonorientable[1])})`;
+  if (slug === "klein-bottle") return "Klein bottle group";
+  if (slug.includes("-star-")) {
+    const factors = slug.split("-star-").map((part) => {
+      const ab = /^abelian-(\d+)(?:-(\d+))?$/.exec(part);
+      if (!ab) return part.replaceAll("-", " ");
+      const rank = Number(ab[1]);
+      const order = ab[2];
+      if (order) return `ℤ/${order}`;
+      return rank === 0 ? "1" : rank === 1 ? "ℤ" : `ℤ${superscript(rank)}`;
+    });
+    return factors.join(" * ");
+  }
+  return slug.replaceAll("-", " ");
+}
+
 export function homotopyGroupDisplay(groupId: string | null): string {
   if (!groupId) return "?";
   if (groupId.startsWith("named:")) {
-    return groupId.slice("named:".length).replaceAll("-", " ");
+    return namedGroupDisplay(groupId.slice("named:".length));
   }
   const match = /^abelian:(\d+):(.*)$/.exec(groupId);
   if (!match) return groupId;
   const rank = Number(match[1]);
   const orders = match[2] === "" ? [] : match[2].split("+");
   const parts: string[] = [];
-  if (rank > 0) parts.push(rank === 1 ? "Z" : `Z${superscript(rank)}`);
-  for (const order of orders) parts.push(`Z/${order}`);
+  if (rank > 0) parts.push(rank === 1 ? "ℤ" : `ℤ${superscript(rank)}`);
+  for (const order of orders) parts.push(`ℤ/${order}`);
   return parts.length ? parts.join(" ⊕ ") : "0";
 }

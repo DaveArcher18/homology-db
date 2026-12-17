@@ -20,22 +20,23 @@ CHECKS = {
         "Cohomology ring", "Cup products", "Ring generators", "Z/2",
     ],
     "spaces/real-projective-space-4/index.html": [
-        "Cup products", "Basis classes", "x2³", "No human review yet",
-        "Provenance &amp; checks",
+        "Cup products", "Basis classes", "x<sub>2</sub>", "No human review yet",
+        "Coverage:", "Provenance",
     ],
     "spaces/complex-projective-space-2/index.html": [
         "Homotopy groups", "π₁ = 1", "known by theorem",
-        "Provenance &amp; checks", "Status by degree",
+        "Coverage:", "computed for π₂–π₈", "Provenance", "Status by degree",
     ],
     "theorems/index.html": [
         "Theorems the atlas cites", "Hurewicz theorem",
         "not independently checked", "Derived projective spaces",
     ],
     "spaces/real-projective-space-7/index.html": [
-        "Derived", "Cup products", "Real projective spaces",
+        "projective-rule/1", "Cup products", "Real projective spaces",
+        "Coverage:", "Provenance",
     ],
     "spaces/real-projective-space-infinity/index.html": [
-        "Derived", "period 2", "Cup products",
+        "projective-rule/1", "period 2", "Cup products", "Coverage:",
     ],
     "query/index.html": [
         "Find spaces", "Torsion", "Group", "Steenrod", "Characteristic class", "Run query",
@@ -54,7 +55,9 @@ ABSENT = {
         'class="small provenance-line"',
         "Sources, models &amp; provenance",
         "catalogue derived:projective",
-        "derived by scripts/export_steenrod",
+        ">not computed</td>",
+        "Provenance &amp; checks",
+        'class="small muted invariants-note"',
     ],
 }
 

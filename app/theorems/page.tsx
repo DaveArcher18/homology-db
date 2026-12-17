@@ -53,7 +53,7 @@ export default function TheoremsPage() {
         return (
           <section key={theorem.id} id={theorem.id}>
             <h2>{theorem.name}</h2>
-            <p>{theorem.statement}</p>
+            <p>{theorem.statement.replace(/\bZ\//g, "ℤ/")}</p>
             {theorem.corollary ? (
               <p className="small muted">{theorem.corollary}</p>
             ) : null}

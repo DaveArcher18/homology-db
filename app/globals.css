@@ -90,6 +90,10 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.01e
 h1 { font-size: 2.6rem; line-height: 1.08; margin: 0 0 0.5rem; }
 h2 { font-size: 1.5rem; margin: 2.6rem 0 0.9rem; }
 h3 { font-size: 1.05rem; margin: 1.6rem 0 0.5rem; }
+h4 {
+  font-family: var(--sans); font-size: 0.74rem; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--text-muted); margin: 1.3rem 0 0.4rem;
+}
 p { margin: 0 0 0.9rem; }
 sup, sub { font-size: 0.66em; line-height: 0; }
 
@@ -214,6 +218,11 @@ details .details-body { padding: 0 0 0.9rem 1.15rem; }
 .provenance-body p { margin: 0 0 0.55rem; }
 .provenance-body ul { margin: 0 0 0.6rem; padding-left: 1.15rem; }
 .provenance-body code { overflow-wrap: anywhere; }
+.provenance-body ol { margin: 0 0 0.7rem; padding-left: 1.25rem; }
+.provenance-body li { margin-bottom: 0.25rem; }
+.coverage-line { margin: -0.3rem 0 0.8rem; color: var(--text-muted); }
+.no-review-line { margin: -0.4rem 0 1rem; }
+.invariant-provenance { margin: 0.4rem 0 1.2rem; }
 
 
 select {

@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { loadSpace, manifest, spaceSlugs } from "@/lib/corpus";
-import { coverageLabel, originOf } from "@/lib/derivation";
+import { NO_REVIEW, coverageClaim } from "@/lib/derivation";
 import { Math } from "../../components/math";
-import { SpaceView } from "./space-view";
 import { HomotopySection } from "./homotopy-section";
-import { ProvenanceDisclosure } from "./provenance-disclosure";
+import type { SpaceEvidence } from "./invariant-provenance";
+import { SpaceView } from "./space-view";
 
 export async function generateMetadata({
   params,
@@ -29,8 +29,17 @@ export default async function SpacePage({
   const { id } = await params;
   if (!spaceSlugs().includes(id)) notFound();
   const space = loadSpace(id);
-  const origin = originOf(space);
   const theorems = manifest().theorems ?? [];
+  const evidence: SpaceEvidence = {
+    slug: space.slug,
+    commit: manifest().source.commit,
+    facets: space.upstream.complex?.facets_sha256 ?? null,
+    catalogueSource: space.catalogue_source,
+    upstreamLabel: space.upstream.label,
+    upstreamMatch: space.upstream.match,
+    citations: space.citations,
+    coverage: coverageClaim(space),
+  };
 
   return (
     <main className="wrap page">
@@ -51,16 +60,24 @@ export default async function SpacePage({
         {space.family_parameter != null ? ` · n = ${space.family_parameter}` : ""}
         {space.topological_type ? ` · ${space.topological_type}` : ""}
       </p>
+      <p className="small muted no-review-line">
+        <Link href="/trust/#review">{NO_REVIEW}</Link>
+      </p>
 
-      <ProvenanceDisclosure space={space} origin={origin} theorems={theorems} />
-
-      {space.homotopy ? <HomotopySection homotopy={space.homotopy} /> : null}
+      {space.homotopy ? (
+        <HomotopySection
+          homotopy={space.homotopy}
+          theorems={theorems}
+          evidence={evidence}
+        />
+      ) : null}
 
       <h2>Invariants</h2>
-      <p className="small muted invariants-note">
-        <Link href="/trust/#coverage">Coverage: {coverageLabel(space)}</Link>
-      </p>
-      <SpaceView theories={space.theories} steenrod={space.steenrod} />
+      <SpaceView
+        theories={space.theories}
+        steenrod={space.steenrod}
+        evidence={evidence}
+      />
     </main>
   );
 }

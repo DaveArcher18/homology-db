@@ -103,7 +103,7 @@ test("the sentence says what each kind of condition asks", () => {
       kind: "group", coefficient: "Z", variant: "homology", degree: 1,
       rank: 1, orders: [2],
     }),
-    "Z ⊕ Z/2 in homology, in degree 1",
+    "ℤ ⊕ ℤ/2 in homology, in degree 1",
   );
   assert.equal(
     conditionText({ kind: "steenrod", prime: 2, op: "Sq", power: 2, degree: 2 }),
@@ -150,7 +150,7 @@ test("a homotopy condition round-trips", () => {
   const group = parseCondition("h,4,group,abelian:0:2");
   assert.ok(group);
   assert.equal(encodeCondition(group), "h,4,group,abelian:0:2");
-  assert.equal(conditionText(group), "π₄ ≅ Z/2");
+  assert.equal(conditionText(group), "π₄ ≅ ℤ/2");
 
   const zero = parseCondition("h,4,zero");
   assert.ok(zero);

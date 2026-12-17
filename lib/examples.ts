@@ -12,7 +12,7 @@ export const EXAMPLE_QUERIES: ExampleQuery[] = [
     ],
   },
   {
-    label: "Z/2 in H² with Sq² ≠ 0",
+    label: "ℤ/2 in H² with Sq² ≠ 0",
     conditions: [
       {
         kind: "group", coefficient: "Z", variant: "cohomology",
@@ -22,7 +22,7 @@ export const EXAMPLE_QUERIES: ExampleQuery[] = [
     ],
   },
   {
-    label: "Z ⊕ Z/2 in H₁ and 2-torsion in H²",
+    label: "ℤ ⊕ ℤ/2 in H₁ and 2-torsion in H²",
     conditions: [
       {
         kind: "group", coefficient: "Z", variant: "homology",

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { manifest, spaceIndex } from "@/lib/corpus";
+import { groupNameToPlain } from "@/lib/homotopy";
 import { QueryForm } from "./query-form";
 
 export const metadata = { title: "Query · Homology Atlas" };
@@ -13,7 +14,7 @@ export default function QueryPage() {
   }
   const namedGroups = (manifest().pi1_groups ?? []).map((group) => ({
     id: group.id,
-    label: group.name,
+    label: groupNameToPlain(group.name),
   }));
 
   return (

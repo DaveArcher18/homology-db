@@ -1,17 +1,21 @@
 "use client";
 
-import { groupText, imageText } from "@/lib/format";
-import { presentationToHtml } from "@/lib/tex";
+import { Math, MathHtml } from "../../components/math";
+import { groupText, groupToTeX, imageText } from "@/lib/format";
 import type { Theory } from "@/lib/corpus";
 import { basisClasses, hasMatrix, MATRIX_LIMIT } from "@/lib/cup-products";
 import { CupProductMatrix } from "./cup-product-matrix";
+import type { SpaceEvidence } from "./invariant-provenance";
+import { CohomologyProvenance, HomologyProvenance } from "./invariant-provenance";
 
 export function TheorySection({
   theoryId,
   theory,
+  evidence,
 }: {
   theoryId: string;
   theory: Theory;
+  evidence: SpaceEvidence;
 }) {
   const classesByDegree = new Map(
     (theory.cohomology?.degrees ?? []).map((entry) => [
@@ -22,36 +26,34 @@ export function TheorySection({
 
   return (
     <>
-      <h3>Groups</h3>
-      <div className="pair">
-        <section>
-          <h4>Homology</h4>
-          <GroupsTable rows={theory.homology?.degrees ?? []} theoryId={theoryId} />
-        </section>
-        <section>
-          <h4>Cohomology</h4>
-          <GroupsTable
-            rows={(theory.cohomology?.degrees ?? []).map((entry) => ({
-              degree: entry.degree,
-              rank: entry.rank,
-              torsion: entry.torsion,
-            }))}
-            theoryId={theoryId}
-          />
-        </section>
-      </div>
+      <h3>Homology</h3>
+      <p className="small coverage-line">
+        <strong>Coverage:</strong> {evidence.coverage}
+      </p>
+      <GroupsTable rows={theory.homology?.degrees ?? []} theoryId={theoryId} />
+      <HomologyProvenance
+        evidence={evidence}
+        theoryId={theoryId}
+        theory={theory}
+      />
 
-      <h3>Cohomology ring</h3>
+      <h3>Cohomology</h3>
+      <p className="small coverage-line">
+        <strong>Coverage:</strong> {evidence.coverage}
+      </p>
+      <GroupsTable
+        rows={(theory.cohomology?.degrees ?? []).map((entry) => ({
+          degree: entry.degree,
+          rank: entry.rank,
+          torsion: entry.torsion,
+        }))}
+        theoryId={theoryId}
+      />
+
+      <h4>Cohomology ring</h4>
       <p>
         {theory.ring?.presentation ? (
-          <span
-            className="math"
-            role="math"
-            aria-label={theory.ring.presentation}
-            dangerouslySetInnerHTML={{
-              __html: presentationToHtml(theory.ring.presentation),
-            }}
-          />
+          <MathHtml text={theory.ring.presentation} />
         ) : (
           "—"
         )}
@@ -59,7 +61,7 @@ export function TheorySection({
 
       {theory.ring ? (
         <>
-          <h3>Cup products</h3>
+          <h4>Cup products</h4>
           {hasMatrix(theory) ? (
             <CupProductMatrix theory={theory} />
           ) : (
@@ -68,6 +70,12 @@ export function TheorySection({
           <RingGenerators theory={theory} />
         </>
       ) : null}
+
+      <CohomologyProvenance
+        evidence={evidence}
+        theoryId={theoryId}
+        theory={theory}
+      />
     </>
   );
 }
@@ -78,12 +86,23 @@ function RingGenerators({ theory }: { theory: Theory }) {
   return (
     <p className="small muted">
       Ring generators:{" "}
-      {ring.algebra_generators
-        .map((generator) => `${generator.label} (deg ${generator.degree})`)
-        .join(", ")}
-      {ring.relations.length > 0
-        ? ` · relations: ${ring.relations.join(", ")}`
-        : ""}
+      {ring.algebra_generators.map((generator, index) => (
+        <span key={generator.label}>
+          {index > 0 ? ", " : null}
+          <MathHtml text={generator.label} /> (degree {generator.degree})
+        </span>
+      ))}
+      {ring.relations.length > 0 ? (
+        <>
+          {" "}· relations:{" "}
+          {ring.relations.map((relation, index) => (
+            <span key={relation}>
+              {index > 0 ? ", " : null}
+              <MathHtml text={relation} />
+            </span>
+          ))}
+        </>
+      ) : null}
       . The table above is indexed by the whole homogeneous basis, which can
       include classes that are not generators.
     </p>
@@ -129,11 +148,11 @@ function ProductList({
                   const target = classesByDegree.get(aDegree + bDegree) ?? [];
                   return (
                     <tr key={index}>
-                      <td className="mono">
-                        {left} · {right}
+                      <td>
+                        <MathHtml text={left} /> · <MathHtml text={right} />
                       </td>
-                      <td className="mono">
-                        {imageText(coefficients, target)}
+                      <td>
+                        <MathHtml text={imageText(coefficients, target)} />
                       </td>
                     </tr>
                   );
@@ -164,7 +183,7 @@ function GroupsTable({
     <table>
       <thead>
         <tr>
-          <th className="num">n</th>
+          <th className="num">degree</th>
           <th>{theoryId === "HZ" ? "group" : "dimension"}</th>
         </tr>
       </thead>
@@ -172,7 +191,12 @@ function GroupsTable({
         {rows.map((row) => (
           <tr key={row.degree}>
             <td className="num">{row.degree}</td>
-            <td className="mono">{groupText(row.rank, row.torsion, theoryId)}</td>
+            <td>
+              <Math
+                tex={groupToTeX(row.rank, row.torsion, theoryId)}
+                plain={groupText(row.rank, row.torsion, theoryId)}
+              />
+            </td>
           </tr>
         ))}
       </tbody>

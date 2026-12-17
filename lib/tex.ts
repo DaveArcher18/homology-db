@@ -4,6 +4,8 @@
  * Input is our own corpus, and it is HTML-escaped before anything is inserted.
  */
 
+import { subscriptDigits } from "./format.ts";
+
 const BLACKBOARD: Record<string, string> = {
   R: "ℝ", C: "ℂ", Q: "ℚ", Z: "ℤ", N: "ℕ", P: "ℙ", F: "𝔽", H: "ℍ",
 };
@@ -12,6 +14,7 @@ const SYMBOLS: Record<string, string> = {
   oplus: "⊕", otimes: "⊗", times: "×", wedge: "∧", cong: "≅", simeq: "≃",
   to: "→", mapsto: "↦", cup: "∪", cap: "∩", partial: "∂", infty: "∞",
   cdot: "·", pm: "±", equiv: "≡", subset: "⊂", in: "∈", sum: "∑", prod: "∏",
+  neq: "≠", le: "≤", leq: "≤", ge: "≥", geq: "≥", ast: "∗",
   Sigma: "Σ", Lambda: "Λ", Omega: "Ω", Pi: "Π", Delta: "Δ", Gamma: "Γ",
   alpha: "α", beta: "β", gamma: "γ", delta: "δ", epsilon: "ε", lambda: "λ",
   mu: "μ", nu: "ν", pi: "π", rho: "ρ", sigma: "σ", tau: "τ", phi: "φ",
@@ -20,12 +23,17 @@ const SYMBOLS: Record<string, string> = {
   right: "", quad: " ", qquad: "  ",
 };
 
-export function texToHtml(tex: string): string {
-  let s = tex
+function escapeHtml(text: string): string {
+  return text
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;");
+}
 
+export function texToHtml(tex: string): string {
+  let s = escapeHtml(tex);
+
+  s = s.replace(/\\widetilde\s*\{\s*\\times\s*\}/g, "×̃");
   s = s.replace(/\\mathbb\s*\{([A-Za-z])\}/g, (_, letter: string) => BLACKBOARD[letter] ?? letter);
   s = s.replace(/\\(?:mathrm|operatorname|text|mathit|mathbf)\s*\{([^{}]*)\}/g, "$1");
   s = s.replace(/\\frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, "$1/$2");
@@ -34,7 +42,7 @@ export function texToHtml(tex: string): string {
   s = s.replace(/_\{([^{}]*)\}/g, "<sub>$1</sub>");
 
   s = s.replace(/\\([A-Za-z]+)/g, (_, name: string) => SYMBOLS[name] ?? name);
-  s = s.replace(/\\[,;!]/g, "");
+  s = s.replace(/\\[,;!#]/g, "");
 
   s = s.replace(/\^(\S)/g, "<sup>$1</sup>");
   s = s.replace(/_(\S)/g, "<sub>$1</sub>");
@@ -44,33 +52,26 @@ export function texToHtml(tex: string): string {
 }
 
 export function plainToHtml(text: string): string {
-  return text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
+  return escapeHtml(text);
 }
 
-const SUPERSCRIPTS: Record<string, string> = {
-  "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴",
-  "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹",
-};
-
 /**
- * Upstream ring presentations are plain strings such as
- * `Z[x2]/(2*x2, x2^3)` or `F_2[x1_1,x1_2]/(x1_1*x1_2)`.
- * This only changes how they are displayed; the string itself is untouched.
- * Escaping happens first, and only the generated <sub> tags are inserted after.
+ * Typesets the plain mathematical expressions in the corpus: ring
+ * presentations, generator/class labels, relations and image coordinates.
+ * Only display changes; the stored strings are untouched.
  */
-export function presentationToHtml(presentation: string): string {
-  let s = presentation
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
+export function presentationToHtml(source: string): string {
+  let s = escapeHtml(source);
 
-  // Coefficient rings only: F_2, F_11, Z_2. Identifiers such as x1_1 stay as-is.
-  s = s.replace(/\b([FZ])_(\d+)/g, "$1<sub>$2</sub>");
-  // One digit after ^; leave longer exponents alone rather than mangle them.
-  s = s.replace(/\^([0-9])(?![0-9])/g, (_, digit: string) => SUPERSCRIPTS[digit] ?? digit);
+  s = s.replace(/\bLambda_F_(\d+)\b/g, (_, n: string) => `Λ<sub>𝔽${subscriptDigits(n)}</sub>`);
+  s = s.replace(/\bLambda_([ZQ])\b/g, (_, letter: string) => `Λ<sub>${BLACKBOARD[letter]}</sub>`);
+  s = s.replace(/\bF_(\d+)\b/g, (_, n: string) => `𝔽<sub>${n}</sub>`);
+  s = s.replace(/\bZ\b/g, "ℤ").replace(/\bQ\b/g, "ℚ");
+  s = s.replace(/\bx(\d+)_(\d+)\b/g, (_, a: string, b: string) => `x<sub>${a},${b}</sub>`);
+  s = s.replace(/\bx(\d+)\b/g, (_, a: string) => `x<sub>${a}</sub>`);
+  s = s.replace(/\be(\d+)\b/g, (_, a: string) => `e<sub>${a}</sub>`);
+  s = s.replace(/(\d+)\/\/(\d+)/g, "$1/$2");
+  s = s.replace(/\^(-?\d+)/g, "<sup>$1</sup>");
   s = s.replace(/\*/g, " · ");
 
   return s;

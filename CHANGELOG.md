@@ -96,3 +96,5 @@
   mathematics (S⁵), and π₁ says whether it comes from the gate or a transcription.
 
 - **Click-to-check space pages**: values first, with one closed native **Provenance & checks** disclosure under the title holding the no-review line, origin and coverage, homotopy claims/statuses, Steenrod provenance, sources and raw record/check commands. The top trust line, homotopy status column, Steenrod provenance line, Sources section and raw footer move inside it; `space:sources` thumb slot retires (ADR 0014).
+
+- **Coverage, provenance and typesetting rework**: space pages now show a visible coverage line under each of Homotopy, Homology, Cohomology and Steenrod operations; the homotopy table shows only known groups and names computed vs theorem-backed degrees in its coverage line; each invariant has its own closed **Provenance** disclosure with a trace chain, homotopy computation/algorithm link included; the page-level disclosure is gone and “No human review yet” is one small line under the title. Groups, rings, classes, steenrod images, query labels and theorems render as serif blackboard math (ℤ, ℚ, 𝔽ₚ, superscripts/subscripts) instead of ASCII monospace (ADR 0015).

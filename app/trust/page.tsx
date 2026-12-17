@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { loadSpace, manifest, spaceSlugs } from "@/lib/corpus";
 import { NO_REVIEW, originOf } from "@/lib/derivation";
+import { Math } from "../components/math";
 
 export const metadata = { title: "Trust · Homology Atlas" };
 
@@ -62,7 +63,7 @@ export default function TrustPage() {
           prose.
         </p>
         <p className="small muted">
-          <em>{example.name}</em> — {exampleOrigin.label}: {exampleOrigin.detail}{" "}
+          <Math tex={example.name_tex} plain={example.name} /> — {exampleOrigin.label}: {exampleOrigin.detail}{" "}
           Its model is recorded by the SHA-256 of its facet list,{" "}
           <code>{facets.slice(0, 12)}</code>, and its citation is Hatcher,{" "}
           <em>Algebraic Topology</em>, Example 2.42.
@@ -89,7 +90,7 @@ export default function TrustPage() {
           <Link href="/spaces/real-projective-space-6/">derived</Link> from the
           standard cell structure by <code>projective-rule/1</code>, with Hatcher
           as the citation. The rule is checked against the six computed projective
-          records (RP²–RP⁵, CP²–CP³) in the test suite; that check is evidence for
+          records (ℝP²–ℝP⁵, ℂP²–ℂP³) in the test suite; that check is evidence for
           the rule, not a review of each derived space.
         </p>
         <p>
@@ -101,7 +102,7 @@ export default function TrustPage() {
         </p>
         <p>
           Cohomology is itself derived from homology: by universal coefficients
-          over Z, and by duality over a field. Every cohomology row records which,
+          over ℤ, and by duality over a field. Every cohomology row records which,
           so a derived group is never presented as a computation.
         </p>
       </section>
@@ -132,7 +133,7 @@ export default function TrustPage() {
               <td>periodic, window 0–N</td>
               <td>
                 <Link href="/spaces/complex-projective-space-infinity/">
-                  CP^∞
+                  <Math tex="\mathbb{C}P^{\infty}" />
                 </Link>
                 , 0–20, period 2
               </td>
@@ -161,7 +162,7 @@ export default function TrustPage() {
         <h3>What is not here</h3>
         <ul>
           <li>
-            Coefficients beyond the primes 2, 3, 5, 7 and 11, and beyond Z and Q.
+            Coefficients beyond the primes 2, 3, 5, 7 and 11, and beyond ℤ and ℚ.
           </li>
           <li>
             Models and triangulations: the facet hash and the citation are stored,

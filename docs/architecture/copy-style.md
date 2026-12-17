@@ -52,9 +52,10 @@ rules follow `GLOSSARY.md`; the non-negotiables follow the trust decisions.
 - Never show raw TeX commands, braces, backslashes, control words, source
   strings or script names to readers. A macro the renderer does not know is a
   bug, not output.
-- Use plain `Z`, `Q`, `F₂` (not blackboard ℤ/ℚ/𝔽) in body copy and data; Unicode
-  superscripts and subscripts in visible names and prose: `CP²`, `RP⁶`, `S⁵`,
-  `T²`, `πₙ`, `π₂`, `M₃,₃`, `Z/2`, `β` (never `\beta` or `/beta`).
+- Use blackboard `ℤ`, `ℚ`, `𝔽ₚ` (and `ℂPⁿ` / `ℝPⁿ` where that is the name) in
+  body copy and data; serif math with real superscripts and subscripts in
+  visible names and prose: `ℤ²`, `ℤ/2`, `𝔽₂`, `ℂP²`, `ℝP⁶`, `S⁵`, `T²`, `πₙ`,
+  `π₂`, `M₃,₃`, `β` (never `\beta`, `/beta`, raw `^` or `_`).
 - Twisted products and connected sums must read as mathematics: `S² ×̃ S¹` and
   `#`, not `\widetilde{\times}` or `\#`. A point is “Point”, not `\ast`.
 - TeX source stays in the corpus and `aria-label`s; the visible page uses the
@@ -135,7 +136,7 @@ rules follow `GLOSSARY.md`; the non-negotiables follow the trust decisions.
 | no human review recorded | No human review yet |
 | Why can we trust the results? | Where the values come from |
 | Structured search / Searching… | Structured query / Running… |
-| F2, F3, F5 in the coefficient picker | F₂, F₃, F₅ |
+| F2, F3, F5 in the coefficient picker | 𝔽₂, 𝔽₃, 𝔽₅ |
 | \beta, \widetilde{\times}, \ast | β, ×̃, Point |
 | Facets — · catalogue derived:projective · upstream label derived:RP6 | Provenance (collapsed): derived from the standard cell structure by projective-rule/1 |
 | Unknown, missing and not-computed states are never treated as zero. (footer) | (only on Trust, and a local note where needed) |
