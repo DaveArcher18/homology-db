@@ -66,6 +66,11 @@
       "summary": "Math: TeX to unicode inline, with an accessible label"
     },
     {
+      "path": "app/components/footer.tsx",
+      "role": "client",
+      "summary": "Site footer with feedback context link, contact, repository, Trust and Privacy"
+    },
+    {
       "path": "app/components/tabs.tsx",
       "role": "client",
       "summary": "Section nav with the active tab"
@@ -74,6 +79,21 @@
       "path": "app/components/theme-toggle.tsx",
       "role": "client",
       "summary": "Cycles system, light and dark, saved in localStorage"
+    },
+    {
+      "path": "app/feedback/page.tsx",
+      "role": "server",
+      "summary": "Feedback page hosting the structured feedback form"
+    },
+    {
+      "path": "app/feedback/feedback-form.tsx",
+      "role": "client",
+      "summary": "Structured feedback form with prefilled context, honeypot and inline states"
+    },
+    {
+      "path": "app/components/thumbs.tsx",
+      "role": "client",
+      "summary": "Binary helpful/not-helpful thumb controls with localStorage vote memory"
     },
     {
       "path": "app/globals.css",
@@ -199,6 +219,11 @@
       "path": "lib/examples.ts",
       "role": "shared",
       "summary": "Named multi-part example queries, checked against the corpus"
+    },
+    {
+      "path": "lib/feedback.ts",
+      "role": "shared",
+      "summary": "Client-safe feedback intents, path/section helpers and feedback link builder"
     },
     {
       "path": "lib/format.ts",
@@ -357,8 +382,13 @@
     },
     {
       "path": "tests/feedback.test.ts",
-      "role": "client",
+      "role": "test",
       "summary": "Feedback validation, honeypot, slot allowlist and FEEDBACK_DB write tests"
+    },
+    {
+      "path": "tests/feedback-ui.test.ts",
+      "role": "test",
+      "summary": "Feedback link context, path helpers and intent allowlist tests"
     },
     {
       "path": "tests/format.test.ts",
@@ -377,7 +407,7 @@
     },
     {
       "path": "tests/test_feedback_list.py",
-      "role": "python",
+      "role": "test",
       "summary": "Formats and counts for the feedback summary script"
     },
     {
