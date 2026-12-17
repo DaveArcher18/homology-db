@@ -236,6 +236,11 @@
       "summary": "24 tables and 3 views: v0.1 verbatim plus the homotopy tables"
     },
     {
+      "path": "schema/feedback.sql",
+      "role": "schema",
+      "summary": "Separate feedback D1 store: feedback, thumbs and usage_events (ADR 0013)"
+    },
+    {
       "path": "scripts/checks_v01.py",
       "role": "python",
       "summary": "The import checks: slots, ledger, coverage, dangling coordinates"

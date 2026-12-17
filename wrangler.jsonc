@@ -11,6 +11,11 @@
       "binding": "DB",
       "database_name": "homology-db",
       "database_id": "afe5e531-46ac-41c1-bcdb-a60230c57692"
+    },
+    {
+      "binding": "FEEDBACK_DB",
+      "database_name": "homology-db-feedback",
+      "database_id": "a2b620c0-1368-4c59-a8ed-c7a2c3e61e22"
     }
   ]
 }
