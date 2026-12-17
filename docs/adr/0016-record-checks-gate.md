@@ -46,6 +46,7 @@ facets, certify correctness, or claim human review.
 
 The two modules and their test add about 970 lines across three files, and were
 split to keep every file at or below 500 lines. The total budget becomes
-11,500 lines; the per-file 500-line limit is unchanged. The budget still covers
-only shared source code: corpus JSON, the static `out/` export and the one
-dynamic space route are outside or counted once as before.
+11,500 lines; the per-file 500-line limit is unchanged. The budget counts only
+shared source code: the 212 space JSON files and the 241 exported pages are
+outside it, and the space UI is the single dynamic route plus its shared
+components, counted once as before.

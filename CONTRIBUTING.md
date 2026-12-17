@@ -17,12 +17,14 @@ npm ci
 npm test          # formatting, TeX, query grammar
 npm run build     # static export; fails on type errors
 
-python3 -m unittest discover -s tests -p "test_*.py"   # schema fixture
+python3 -m unittest discover -s tests -p "test_*.py"   # schema fixture and checks
+python3 scripts/record_checks.py                        # record consistency gate
 python3 scripts/line_budget.py                          # 500 lines per file
 ```
 
-Hand-written source stays under 500 lines per file and 10,000 lines in total; ADR
-0011 says what the budget covers.
+Hand-written source stays under 500 lines per file and 11,500 lines in total; ADR
+0011 and ADR 0016 say what the budget covers. Record consistency checks also run
+at import and in CI.
 
 ## Data changes
 
