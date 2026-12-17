@@ -24,7 +24,7 @@ Live: <https://homology-db.homology-db.workers.dev>
 | Feedback | separate D1 `homology-db-feedback` (`FEEDBACK_DB`, `schema/feedback.sql`); `/api/feedback`, `/api/usage`; thumbs on all slots; `/feedback/` structured form; `/privacy/`; `scripts/feedback_list.py` |
 | Tests | `npm test` (54), `python3 -m unittest` (46), smoke (19 pages, 6 banned words absent, raw math absent) |
 | Write budget | 100,000 rows/day; the projective delta was 12,670 writes; `d1_delta.py` gates |
-| Source budget | 500 lines per file, 10,000 total; 9,997 across 80 files; `npm run budget` |
+| Source budget | 500 lines per file, 10,000 total; 9,997 across 80 files; 3 lines headroom — raise the limit or compact before further code changes; `npm run budget` |
 
 ## Layout
 
@@ -78,10 +78,14 @@ human feedback, usage signal, and copy — closed 2026-12-17 with all tickets
 #64–#72 resolved: Web Analytics token and beacon, `FEEDBACK_DB` D1 store and
 Worker endpoints, query-run counter, thumbs on every agreed slot, `/feedback/`
 form and `/privacy/` note, triage CLI, full copy pass, modern styles, footer
-contact obfuscation and repeat-author-name removal, live deploy `1a52e8e6`.
-Final verification: 53 TS tests, 46 Python tests, build 222 pages, smoke 15
-pages + 6 banned words absent, file map 96 files, line budget 9,910/10,000,
-canonical `verify_v01.py --remote` OK, `FEEDBACK_DB` test rows cleaned.
+contact obfuscation and repeat-author-name removal (initial closure deploy
+`1a52e8e6`). Final verification: 54 TS tests, 46 Python tests, build 241 pages,
+smoke 19
+pages + 6 banned words absent + raw math absent, file map 97 files, line budget
+9,997/10,000, canonical `verify_v01.py --remote` OK, `FEEDBACK_DB` test rows
+cleaned. Live deploy `133cb78d-4de8-4088-9c03-7cef5d4b21a7` from commit
+`76b4526`; CI run `50031602038` succeeded. Awaiting maintainer confirmation that
+Cloudflare Web Analytics shows page views.
 
 ## Maps
 
@@ -119,7 +123,10 @@ planned) and #36 (Z/Q rings — self-resolving, note in ADR 0008) are closed;
 #28 is unblocked but unscheduled. PRs #15 and #7 are closed as superseded — both
 patched files that no longer exist. The four spike worktrees and every
 superseded local and remote branch are removed; `spike/session-1` remains as
-history. CI now also runs on push to `main`.
+history. CI now also runs on push to `main`. Cleanup, 2026-12-17: the remaining
+ticket worktrees and branches (`map-sprint`, `ticket-66`, `ticket-68`,
+`ticket-69`, `ticket-71`) were removed after confirming they were clean and
+patch-equivalent or behind `main`.
 
 ## Next
 
