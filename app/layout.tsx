@@ -49,7 +49,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </span>
             <span>
               <Link href="/spaces/">Browse spaces</Link> ·{" "}
-              <Link href="/trust/">Trust</Link>
+              <Link href="/trust/">Trust</Link> ·{" "}
+              <Link href="/privacy/">Privacy</Link>
             </span>
           </div>
         </footer>

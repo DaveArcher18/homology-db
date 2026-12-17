@@ -166,6 +166,11 @@
       "summary": "Search by name or alias, filter by family"
     },
     {
+      "path": "app/privacy/page.tsx",
+      "role": "server",
+      "summary": "Privacy note: analytics, feedback, thumbs, query-run counts and deletion route"
+    },
+    {
       "path": "app/trust/page.tsx",
       "role": "server",
       "summary": "The trust page: provenance, derivation, coverage, checks and the review status"

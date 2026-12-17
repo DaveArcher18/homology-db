@@ -46,6 +46,9 @@ CHECKS = {
         "How to check us", "periodic",
     ],
     "about/index.html": ["has moved", "Trust"],
+    "privacy/index.html": [
+        "What the atlas records", "Web Analytics", "Feedback and thumbs",
+    ],
 }
 
 # Clutter that moved into the disclosure must not still be on the default page.
