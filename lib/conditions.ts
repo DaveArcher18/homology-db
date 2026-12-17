@@ -13,104 +13,41 @@ export type Coefficient = "Z" | "Q" | "F2" | "F3" | "F5" | "F7" | "F11";
 
 export type Prime = 2 | 3 | 5 | 7 | 11;
 
-export type TorsionCondition = {
-  kind: "torsion";
-  coefficient: "Z";
-  variant: Variant;
-  degree: number | null;
-  n: number;
-};
+export type TorsionCondition = { kind: "torsion"; coefficient: "Z"; variant: Variant; degree: number | null; n: number };
 
 export type GroupCondition = {
-  kind: "group";
-  coefficient: Coefficient;
-  variant: Variant;
-  degree: number | null;
-  rank: number;
+  kind: "group"; coefficient: Coefficient; variant: Variant; degree: number | null; rank: number;
   /** Sorted, ascending; empty over a field and for a free group. */
   orders: number[];
 };
 
 export type SteenrodCondition = {
-  kind: "steenrod";
-  prime: Prime;
-  op: "Sq" | "P" | "beta";
+  kind: "steenrod"; prime: Prime; op: "Sq" | "P" | "beta";
   /** 0 for β, which has no exponent. */
-  power: number;
-  degree: number | null;
+  power: number; degree: number | null;
 };
-
-export type CharacteristicCondition = {
-  kind: "characteristic";
-  field: "w" | "v";
-  degree: number;
-  state: "zero" | "nonzero";
-};
-
+export type CharacteristicCondition = { kind: "characteristic"; field: "w" | "v"; degree: number; state: "zero" | "nonzero" };
 export type HomotopyState = "group" | "zero" | "nfg";
-
 export type HomotopyCondition = {
-  kind: "homotopy";
-  degree: number;
-  state: HomotopyState;
+  kind: "homotopy"; degree: number; state: HomotopyState;
   /** `abelian:<rank>:<orders>` or `named:<slug>`; null for zero and nfg. */
   groupId: string | null;
 };
+export type Condition = TorsionCondition | GroupCondition | SteenrodCondition | CharacteristicCondition | HomotopyCondition;
 
-export type Condition =
-  | TorsionCondition
-  | GroupCondition
-  | SteenrodCondition
-  | CharacteristicCondition
-  | HomotopyCondition;
-
-const COEFFICIENTS: Record<Coefficient, string> = {
-  Z: "HZ",
-  Q: "HQ",
-  F2: "HF_2",
-  F3: "HF_3",
-  F5: "HF_5",
-  F7: "HF_7",
-  F11: "HF_11",
-};
-
-const COEFFICIENT_LABELS: Record<Coefficient, string> = {
-  Z: "ℤ",
-  Q: "ℚ",
-  F2: "𝔽₂",
-  F3: "𝔽₃",
-  F5: "𝔽₅",
-  F7: "𝔽₇",
-  F11: "𝔽₁₁",
-};
+const COEFFICIENTS: Record<Coefficient, string> = { Z: "HZ", Q: "HQ", F2: "HF_2", F3: "HF_3", F5: "HF_5", F7: "HF_7", F11: "HF_11" };
+const COEFFICIENT_LABELS: Record<Coefficient, string> = { Z: "ℤ", Q: "ℚ", F2: "𝔽₂", F3: "𝔽₃", F5: "𝔽₅", F7: "𝔽₇", F11: "𝔽₁₁" };
 
 const PRIMES: Prime[] = [2, 3, 5, 7, 11];
 const SUPERSCRIPT = ["⁰", "¹", "²", "³", "⁴", "⁵", "⁶", "⁷", "⁸", "⁹"];
 const SUBSCRIPT = ["₀", "₁", "₂", "₃", "₄", "₅", "₆", "₇", "₈", "₉"];
 
-export function theoryForCoefficient(coefficient: Coefficient): string {
-  return COEFFICIENTS[coefficient];
-}
-
-export function theoryForPrime(prime: Prime): string {
-  return `HF_${prime}`;
-}
-
-export function coefficientLabel(coefficient: Coefficient): string {
-  return COEFFICIENT_LABELS[coefficient];
-}
-
-export function isCoefficient(value: string): value is Coefficient {
-  return value in COEFFICIENTS;
-}
-
-function superscript(value: number): string {
-  return String(value).replace(/\d/g, (digit) => SUPERSCRIPT[Number(digit)] ?? digit);
-}
-
-function subscript(value: number | string): string {
-  return String(value).replace(/\d/g, (digit) => SUBSCRIPT[Number(digit)] ?? digit);
-}
+export function theoryForCoefficient(coefficient: Coefficient): string { return COEFFICIENTS[coefficient]; }
+export function theoryForPrime(prime: Prime): string { return `HF_${prime}`; }
+export function coefficientLabel(coefficient: Coefficient): string { return COEFFICIENT_LABELS[coefficient]; }
+export function isCoefficient(value: string): value is Coefficient { return value in COEFFICIENTS; }
+function superscript(value: number): string { return String(value).replace(/\d/g, (digit) => SUPERSCRIPT[Number(digit)] ?? digit); }
+function subscript(value: number | string): string { return String(value).replace(/\d/g, (digit) => SUBSCRIPT[Number(digit)] ?? digit); }
 
 function parseInteger(text: string, minimum: number): number | null {
   if (!/^-?\d+$/.test(text.trim())) return null;
@@ -250,9 +187,7 @@ export function paramsFromConditions(conditions: Condition[]): URLSearchParams {
   return params;
 }
 
-export function conditionKey(condition: Condition): string {
-  return encodeCondition(condition);
-}
+export function conditionKey(condition: Condition): string { return encodeCondition(condition); }
 
 /** What the condition asks, in the order a reader needs it. */
 export function conditionText(condition: Condition): string {
@@ -298,10 +233,7 @@ export function groupDisplay(condition: GroupCondition): string {
 
 export function addCondition(conditions: Condition[], addition: Condition): Condition[] {
   const key = conditionKey(addition);
-  if (conditions.some((condition) => conditionKey(condition) === key)) {
-    return conditions;
-  }
-  return [...conditions, addition];
+  return conditions.some((condition) => conditionKey(condition) === key) ? conditions : [...conditions, addition];
 }
 
 export function removeCondition(conditions: Condition[], key: string): Condition[] {
