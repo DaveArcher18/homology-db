@@ -91,24 +91,12 @@ def check_ledger(connection: sqlite3.Connection, failures: list[str], stats: dic
         "SELECT space_id, theory_id FROM steenrod_modules ORDER BY space_id, theory_id"
     ):
         prime = int(theory_id.split("_")[1])
-        expected: set[tuple[str, int, int]] = set()
         dimension = connection.execute(
             "SELECT MAX(degree) FROM groups WHERE space_id = ? AND theory_id = ? "
             "AND variant = 'cohomology'",
             (space_id, theory_id),
         ).fetchone()[0]
-        if prime == 2:
-            for k in range(1, dimension + 1):
-                for n in range(0, dimension - k + 1):
-                    expected.add(("Sq", k, n))
-        else:
-            for n in range(0, dimension):
-                expected.add(("beta", 1, n))
-            k = 1
-            while 2 * k * (prime - 1) <= dimension:
-                for n in range(0, dimension - 2 * k * (prime - 1) + 1):
-                    expected.add(("P", k, n))
-                k += 1
+        expected = enumerate_slots(dimension, prime)
 
         # A slot can legitimately have no rows: its source group may be zero, and a
         # zero image has no terms. Row counts are checked separately, so this only

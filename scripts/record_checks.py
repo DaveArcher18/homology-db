@@ -19,28 +19,22 @@ from math import comb
 from pathlib import Path
 
 from ring_checks import (RingRecord, betti, check_associativity, check_graded_commutativity,
-                         check_hilbert, check_poincare, check_relations,
-                         check_torsion_annihilation, det_int, mu_ranks, signature,
-                         tensor_mu_ranks)
+                         check_hilbert, check_poincare, check_relations, check_torsion_annihilation,
+                         det_int, mu_ranks, signature, tensor_mu_ranks)
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CORPUS = ROOT / "corpus" / "cohomology-tables-v1"
 THEORY_COEFFICIENTS = {
-    "HZ": "Z", "HQ": "Q", "HF_2": "F_2", "HF_3": "F_3",
-    "HF_5": "F_5", "HF_7": "F_7", "HF_11": "F_11",
+    "HZ": "Z", "HQ": "Q", "HF_2": "F_2", "HF_3": "F_3", "HF_5": "F_5", "HF_7": "F_7", "HF_11": "F_11",
 }
 COEFFICIENTS = ["Z", "Q", "F_2", "F_3", "F_5", "F_7", "F_11"]
 CHECK_NAMES = (
-    "graded_commutativity", "associativity", "torsion_annihilation",
-    "relations_hold", "presentation_hilbert_function", "poincare_duality_pairing",
-    "euler_char_vs_f_vector", "uct_cohomology_dims", "uct_integral",
-    "kunneth_betti", "kunneth_cup_rank_profile", "connected_sum_betti",
-    "connected_sum_cup_ranks_below_top", "intersection_form_symmetric_unimodular",
-    "even_form_iff_wu_v2_zero (Z ring vs FpKernel)", "rokhlin_sigma_0_mod_16",
-    "van_der_blij_cc_eq_sigma_mod_8", "signature_Z_vs_Q_records",
-    "literature_b2_signature_parity", "lens_linking_form_p5",
-    "modC_vanishing_below_connectivity", "modC_hurewicz_at_connectivity",
-    "rational_rank_4manifold",
+    "graded_commutativity", "associativity", "torsion_annihilation", "relations_hold", "presentation_hilbert_function",
+    "poincare_duality_pairing", "euler_char_vs_f_vector", "uct_cohomology_dims", "uct_integral", "kunneth_betti",
+    "kunneth_cup_rank_profile", "connected_sum_betti", "connected_sum_cup_ranks_below_top",
+    "intersection_form_symmetric_unimodular", "even_form_iff_wu_v2_zero (Z ring vs FpKernel)", "rokhlin_sigma_0_mod_16",
+    "van_der_blij_cc_eq_sigma_mod_8", "signature_Z_vs_Q_records", "literature_b2_signature_parity", "lens_linking_form_p5",
+    "modC_vanishing_below_connectivity", "modC_hurewicz_at_connectivity", "rational_rank_4manifold",
 )
 
 
@@ -115,15 +109,13 @@ def check_lens_linking(report, rings, steenrod):
     p = 5
     squares = {pow(a, 2, p) for a in range(1, p)}
     for (space, coeff), X in sorted(rings.items()):
-        if coeff != "F_5":
-            continue
+        if coeff != "F_5": continue
         match = re.fullmatch(r"L\((\d+),(\d+)\)", space)
         if not match or int(match.group(1)) % p:
             continue
         n, q = int(match.group(1)), int(match.group(2))
         record = steenrod.get((space, 5))
-        if record is None:
-            continue
+        if record is None: continue
         beta = next((o for o in record.get("operations", []) if o[0] == "beta" and o[2] == 1), None)
         product = X.mul_basis(1, 0, 2, 0)
         if beta is None or not product:
@@ -151,8 +143,7 @@ def check_homotopy(report, documents, homology):
         for p in [0, 2, 3, 5, 7, 11, 13]:
             m = next((i for i in range(1, D + 1) if _red_hom(homology[space], i, p)), None)
             for n, group in groups.items():
-                if n < 1:
-                    continue
+                if n < 1: continue
                 fr, tors = _plocal(group, p)
                 if m is None or n < m:
                     ok = (fr == 0) if p == 0 else (not tors)
@@ -170,8 +161,7 @@ def check_homotopy(report, documents, homology):
             if b >= 2:
                 ranks = _lie_ranks(b, 16)
                 for n, group in groups.items():
-                    if n < 1:
-                        continue
+                    if n < 1: continue
                     ok = group["free_rank"] == ranks[n - 1]
                     report.note("rational_rank_4manifold", ok, (space, n), (group["free_rank"], ranks[n - 1]))
 
@@ -188,8 +178,7 @@ def check_documents(documents, failures=None, require_all=False):
         f_vector = cx.get("f_vector") or []
         for theory_id, section in doc.get("theories", {}).items():
             coeff = THEORY_COEFFICIENTS.get(theory_id)
-            if coeff is None:
-                continue
+            if coeff is None: continue
             ring = section.get("ring") or {}
             presentation = ring.get("presentation")
             has_presentation = presentation is not None and bool(ring.get("algebra_generators") or ring.get("relations"))
@@ -271,8 +260,7 @@ def check_documents(documents, failures=None, require_all=False):
     expected_4 = {
         "CP^2": (1, 1, False), "S^2xS^2": (2, 0, True), "CP^2#CP^2": (2, 2, False),
         "CP^2#-CP^2": (2, 0, False), "CP^2#(S^2xS^2)": (3, 1, False),
-        "(S^2xS^2)#(S^2xS^2)": (4, 0, True), "K3": (22, 16, True),
-        "S^3xS^1": (0, 0, True), "S^4": (0, 0, True),
+        "(S^2xS^2)#(S^2xS^2)": (4, 0, True), "K3": (22, 16, True), "S^3xS^1": (0, 0, True), "S^4": (0, 0, True),
     }
     for s in spaces:
         X = rings.get((s, "Z"))

@@ -7,14 +7,8 @@ import type { Homotopy, HomotopyRoute, TheoremRef } from "@/lib/homotopy";
 import { claimsOf, piLabel, statusText, theoremOf } from "@/lib/homotopy";
 
 export type SpaceEvidence = {
-  slug: string;
-  commit: string;
-  facets: string | null;
-  catalogueSource: string;
-  upstreamLabel: string;
-  upstreamMatch: string;
-  citations: Space["citations"];
-  coverage: string;
+  slug: string; commit: string; facets: string | null; catalogueSource: string;
+  upstreamLabel: string; upstreamMatch: string; citations: Space["citations"]; coverage: string;
 };
 
 const REPO = "https://github.com/DaveArcher18/homology-db";
@@ -31,6 +25,10 @@ function ProvenanceDetails({ children }: { children: React.ReactNode }) {
       <div className="details-body provenance-body">{children}</div>
     </details>
   );
+}
+
+function Trace({ children }: { children: React.ReactNode }) {
+  return <><h3>Trace</h3><ol className="small">{children}</ol></>;
 }
 
 function Citations({ citations }: { citations: Space["citations"] }) {
@@ -100,20 +98,13 @@ function computationSummary(
   return parts.length > 0 ? parts.join(" · ") : "computation provenance not recorded";
 }
 
-export function HomologyProvenance({
-  evidence,
-  theoryId,
-  theory,
-}: {
-  evidence: SpaceEvidence;
-  theoryId: string;
-  theory: Theory;
+export function HomologyProvenance({ evidence, theoryId, theory }: {
+  evidence: SpaceEvidence; theoryId: string; theory: Theory;
 }) {
   return withEvidence(
     evidence,
     <>
-      <h3>Trace</h3>
-      <ol className="small">
+      <Trace>
         <li>
           Values: <code>theories.{theoryId}.homology.degrees</code> in{" "}
           <a href={recordHref(evidence)}>the space record ↗</a>.
@@ -123,19 +114,13 @@ export function HomologyProvenance({
           Model and hashes: <code>upstream.complex.facets_sha256</code> and citations below;
           record and build links at the end.
         </li>
-      </ol>
+      </Trace>
     </>,
   );
 }
 
-export function CohomologyProvenance({
-  evidence,
-  theoryId,
-  theory,
-}: {
-  evidence: SpaceEvidence;
-  theoryId: string;
-  theory: Theory;
+export function CohomologyProvenance({ evidence, theoryId, theory }: {
+  evidence: SpaceEvidence; theoryId: string; theory: Theory;
 }) {
   const derivations = [
     ...new Set((theory.cohomology?.degrees ?? []).map((entry) => derivationSentence(entry.derivation))),
@@ -143,8 +128,7 @@ export function CohomologyProvenance({
   return withEvidence(
     evidence,
     <>
-      <h3>Trace</h3>
-      <ol className="small">
+      <Trace>
         <li>
           Values: <code>theories.{theoryId}.cohomology.degrees</code>
           {theory.ring ? <> and <code>theories.{theoryId}.ring</code></> : null} in{" "}
@@ -158,19 +142,13 @@ export function CohomologyProvenance({
           Model and hashes: <code>upstream.complex.facets_sha256</code> and citations below;
           record and build links at the end.
         </li>
-      </ol>
+      </Trace>
     </>,
   );
 }
 
-export function SteenrodProvenance({
-  evidence,
-  prime,
-  record,
-}: {
-  evidence: SpaceEvidence;
-  prime: string;
-  record: SteenrodRecord;
+export function SteenrodProvenance({ evidence, prime, record }: {
+  evidence: SpaceEvidence; prime: string; record: SteenrodRecord;
 }) {
   const c = record.computation;
   const p = record.provenance;
@@ -191,8 +169,7 @@ export function SteenrodProvenance({
   return withEvidence(
     evidence,
     <>
-      <h3>Trace</h3>
-      <ol className="small">
+      <Trace>
         <li>
           Values: <code>steenrod.{prime}</code> (operations and characteristic classes) in{" "}
           <a href={recordHref(evidence)}>the space record ↗</a>.
@@ -207,7 +184,7 @@ export function SteenrodProvenance({
           {record.checks.not_applicable} not applicable.
         </li>
         {hashes.length > 0 ? <li>Hashes: {hashes.map((item, i) => <span key={i}>{i > 0 ? " " : null}{item}</span>)}.</li> : null}
-      </ol>
+      </Trace>
     </>,
   );
 }
@@ -264,9 +241,7 @@ function sourceNames(homotopy: Homotopy): Source[] {
 }
 
 function HomotopyClaims({ route, theorems, sources }: {
-  route: HomotopyRoute;
-  theorems: TheoremRef[];
-  sources: Source[];
+  route: HomotopyRoute; theorems: TheoremRef[]; sources: Source[];
 }) {
   const theorem = theoremOf(route, theorems);
   const claims = claimsOf(route, theorem);
@@ -347,14 +322,8 @@ function checkSummary(homotopy: Homotopy): string {
     .join(" · ");
 }
 
-export function HomotopyProvenance({
-  evidence,
-  homotopy,
-  theorems,
-}: {
-  evidence: SpaceEvidence;
-  homotopy: Homotopy;
-  theorems: TheoremRef[];
+export function HomotopyProvenance({ evidence, homotopy, theorems }: {
+  evidence: SpaceEvidence; homotopy: Homotopy; theorems: TheoremRef[];
 }) {
   const pi1 = homotopy.pi1;
   const prov = homotopy.provenance;
@@ -386,8 +355,7 @@ export function HomotopyProvenance({
   return withEvidence(
     evidence,
     <>
-      <h3>Trace</h3>
-      <ol className="small">
+      <Trace>
         <li>
           Record: <a href={recordHref(evidence)}>spaces/{evidence.slug}.json ↗</a> → <code>homotopy</code>.
         </li>
@@ -398,7 +366,7 @@ export function HomotopyProvenance({
           <a href={algorithmHref}>Whitehead tower algorithm notes ↗</a>
         </li>
         <li>Machine checks: {checkSummary(homotopy)}.</li>
-      </ol>
+      </Trace>
       {pi1Text ? <p className="small">{typesetText(pi1Text)}</p> : null}
       <HomotopyClaims route={homotopy.route} theorems={theorems} sources={sourceNames(homotopy)} />
     </>,

@@ -27,62 +27,19 @@ DEFAULT_LEDGER = ROOT / ".wrangler" / "d1-delta-ledger.json"
 DAILY_CAP = 90_000
 BATCH_CAP = 30_000
 
-# Secondary indexes per table, from docs/architecture/d1-write-budget.md.
-SECONDARY_INDEXES = {
-    "spaces": 0,
-    "theories": 0,
-    "groups": 2,
-    "group_torsion": 0,
-    "rings": 0,
-    "cohomology_generators": 1,
-    "coverage": 1,
-    "citations": 0,
-    "computations": 1,
-    "space_citations": 0,
-    "steenrod_modules": 0,
-    "steenrod_actions": 2,
-    "characteristic_classes": 0,
-    "computation_provenance": 0,
-    "theorems": 0,
-    "homotopy_groups": 0,
-    "homotopy_records": 0,
-    "homotopy_components": 0,
-    "homotopy_degrees": 2,
-    "homotopy_degree_sources": 0,
-    "homotopy_claims": 1,
-    "homotopy_pi1": 1,
-    "homotopy_models": 0,
-    "meta": 0,
-}
-
-# Inserts must follow foreign keys; deletes run in reverse.
-TABLE_ORDER = [
-    "theories",
-    "spaces",
-    "groups",
-    "group_torsion",
-    "rings",
-    "cohomology_generators",
-    "coverage",
-    "citations",
-    "computations",
-    "space_citations",
-    "steenrod_modules",
-    "steenrod_actions",
-    "characteristic_classes",
-    "computation_provenance",
-    "theorems",
-    "homotopy_groups",
-    "homotopy_records",
-    "homotopy_components",
-    "homotopy_degrees",
-    "homotopy_degree_sources",
-    "homotopy_claims",
-    "homotopy_pi1",
-    "homotopy_models",
-    "meta",
+# Secondary indexes per table (docs/architecture/d1-write-budget.md), in
+# insert/dependency order. Deletes run in reverse.
+TABLES = [
+    ("theories", 0), ("spaces", 0), ("groups", 2), ("group_torsion", 0),
+    ("rings", 0), ("cohomology_generators", 1), ("coverage", 1), ("citations", 0),
+    ("computations", 1), ("space_citations", 0), ("steenrod_modules", 0),
+    ("steenrod_actions", 2), ("characteristic_classes", 0), ("computation_provenance", 0),
+    ("theorems", 0), ("homotopy_groups", 0), ("homotopy_records", 0),
+    ("homotopy_components", 0), ("homotopy_degrees", 2), ("homotopy_degree_sources", 0),
+    ("homotopy_claims", 1), ("homotopy_pi1", 1), ("homotopy_models", 0), ("meta", 0),
 ]
-
+TABLE_ORDER = [name for name, _ in TABLES]
+SECONDARY_INDEXES = dict(TABLES)
 
 def quote(value: object) -> str:
     if value is None:

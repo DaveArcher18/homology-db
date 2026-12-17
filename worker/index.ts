@@ -46,8 +46,6 @@ export function parseLimit(value: string | null): number {
  */
 export function conditionSql(condition: Condition): { sql: string; params: unknown[] } {
   if (condition.kind === "torsion") {
-    // "Has an element of order n" is `n` dividing the exponent, not `n` dividing
-    // one summand order: for Z/2 ⊕ Z/3 those differ at n = 6.
     const params: unknown[] = ["HZ", condition.variant, condition.n];
     let sql =
       "EXISTS (SELECT 1 FROM groups g WHERE g.space_id = s.id " +

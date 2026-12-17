@@ -15,10 +15,6 @@ PRIMES = (2, 3, 5, 7, 11)
 WINDOW = {"rp": 10, "cp": 20}
 
 
-def is_field(theory: str) -> bool:
-    return theory.startswith("HF_")
-
-
 def field_name(theory: str) -> str:
     return "Q" if theory == "HQ" else f"F_{theory.split('_')[1]}"
 
@@ -27,16 +23,15 @@ def top_dimension(family: str, n: int) -> int:
     return n if family == "rp" else 2 * n
 
 
+def _degrees(family: str, n: int | None) -> range:
+    upper = WINDOW[family] if n is None else top_dimension(family, n)
+    return range(0, upper + 1)
+
+
 def cohomology(family: str, theory: str, n: int | None) -> list[dict]:
     """One row per degree, with the chosen basis label where the group is non-zero."""
-    if n is None:
-        window = WINDOW[family]
-        degrees = range(0, window + 1)
-    else:
-        degrees = range(0, top_dimension(family, n) + 1)
-
     rows = []
-    for degree in degrees:
+    for degree in _degrees(family, n):
         rank, torsion, label = _cohomology_entry(family, theory, n, degree)
         rows.append(
             {
@@ -93,14 +88,8 @@ def _cohomology_entry(
 
 
 def homology(family: str, theory: str, n: int | None) -> list[dict]:
-    if n is None:
-        window = WINDOW[family]
-        degrees = range(0, window + 1)
-    else:
-        degrees = range(0, top_dimension(family, n) + 1)
-
     rows = []
-    for degree in degrees:
+    for degree in _degrees(family, n):
         rank, torsion = _homology_entry(family, theory, n, degree)
         rows.append({"degree": degree, "rank": rank, "torsion": torsion})
     return rows

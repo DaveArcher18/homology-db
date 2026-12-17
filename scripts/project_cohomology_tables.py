@@ -60,17 +60,8 @@ OUTPUT_DIRECTORY = REPOSITORY_ROOT / "corpus" / "cohomology-tables-v1"
 CORPUS_VERSION = "homology-db.corpus-space/2"
 MANIFEST_VERSION = "homology-db.corpus-manifest/2"
 
-THEORIES = {
-    "Z": "HZ",
-    "Q": "HQ",
-    "F_2": "HF_2",
-    "F_3": "HF_3",
-    "F_5": "HF_5",
-    "F_7": "HF_7",
-    "F_11": "HF_11",
-}
-
-PRIMES = {"F_2": 2, "F_3": 3, "F_5": 5, "F_7": 7, "F_11": 11}
+THEORIES = {"Z": "HZ", "Q": "HQ", **{f"F_{p}": f"HF_{p}" for p in (2, 3, 5, 7, 11)}}
+PRIMES = {f"F_{p}": p for p in (2, 3, 5, 7, 11)}
 
 def digest(value: Any) -> str:
     return hashlib.sha256(
@@ -125,18 +116,9 @@ def cohomology_from_homology(
             torsion = (previous.get("torsion") or []) if is_integral else []
             derivation = "uct" if is_integral else "dual"
             if not is_integral and len(classes) != rank:
-                raise SystemExit(
-                    f"degree {degree}: {len(classes)} classes but homology rank {rank}"
-                )
-        degrees.append(
-            {
-                "degree": degree,
-                "classes": classes,
-                "rank": rank,
-                "torsion": torsion,
-                "derivation": derivation,
-            }
-        )
+                raise SystemExit(f"degree {degree}: {len(classes)} classes but homology rank {rank}")
+        degrees.append({"degree": degree, "classes": classes, "rank": rank,
+                        "torsion": torsion, "derivation": derivation})
     return degrees
 
 
@@ -397,7 +379,6 @@ def main() -> int:
 
     registry = load_registry(arguments.output)
     homotopy = {"records": 0, "projected": 0, "degrees": 0, "unmatched": []}
-    records_directory = arguments.gabriel / "records"
     if records_directory.is_dir():
         homotopy = attach_homotopy(spaces_directory, records_directory, registry)
     pi1 = {"groups": [], "attached": 0}
@@ -405,16 +386,17 @@ def main() -> int:
     if annotation.is_file():
         pi1 = attach_pi1(spaces_directory, annotation)
 
+    commit = upstream_commit(arguments.gabriel)
     manifest = {
         "schema_version": MANIFEST_VERSION,
         "source": {
             "repository": "https://github.com/wgabrielong/cohomology-tables",
-            "commit": upstream_commit(arguments.gabriel),
+            "commit": commit,
             "license": "CC0-1.0",
             "catalogue": "dist/atlas.html",
             "catalogue_sha256": hashlib.sha256(arguments.atlas.read_bytes()).hexdigest(),
             "homotopy": {
-                "commit": upstream_commit(arguments.gabriel),
+                "commit": commit,
                 "schema": "cohomology-tables/homotopy-record/1",
                 "records": homotopy["records"],
                 "projected": homotopy["projected"],

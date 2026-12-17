@@ -10,10 +10,7 @@ export default function TrustPage() {
   const data = manifest();
   const spaces = spaceSlugs().map(loadSpace);
 
-  const computations = spaces.reduce(
-    (total, space) => total + Object.keys(space.theories).length + Object.keys(space.steenrod).length,
-    0,
-  );
+  const computations = spaces.reduce((total, space) => total + Object.keys(space.theories).length + Object.keys(space.steenrod).length, 0);
   const derived = spaces.filter((space) => space.catalogue_source.startsWith("derived:"));
   const catalogue = spaces.filter((space) => space.catalogue_source === "derived_from_upstream");
   const coverage = { complete: 0, periodic: 0, none: 0 };

@@ -6,57 +6,39 @@ import { join } from "node:path";
 /** The corpus is the display source. D1 is only consulted for structured queries. */
 const ROOT = join(process.cwd(), "corpus", "cohomology-tables-v1");
 
-export type GroupRow = {
-  degree: number;
-  group: string;
-  rank: number;
-  torsion: string[];
-};
+export type GroupRow = { degree: number; group: string; rank: number; torsion: string[] };
 
 export type Computation = {
-  engine: string;
-  algorithm_id: string;
-  model_source: string | null;
-  citation: string | null;
-  date: string | null;
-  version: string | null;
-  generator?: string;
-  git_commit?: string | null;
-  git_dirty?: boolean | null;
-  tools?: Record<string, string> | null;
+  engine: string; algorithm_id: string; model_source: string | null; citation: string | null;
+  date: string | null; version: string | null; generator?: string; git_commit?: string | null;
+  git_dirty?: boolean | null; tools?: Record<string, string> | null;
 };
+
+type AlgebraGenerator = { degree: number; label: string; order: string };
+type CoefficientClass = { degree: number; classes: string[]; rank: number; torsion: string[]; derivation: string };
+type RingProduct = [number, number, number, number, string[]];
 
 export type Theory = {
   provenance?: string;
   computation?: Computation;
   homology?: { euler_characteristic: number | null; degrees: GroupRow[] };
-  cohomology?: {
-    complete: boolean | null;
-    degrees: {
-      degree: number;
-      classes: string[];
-      rank: number;
-      torsion: string[];
-      derivation: string;
-    }[];
-  };
+  cohomology?: { complete: boolean | null; degrees: CoefficientClass[] };
   ring?: {
     presentation: string | null;
-    algebra_generators: { degree: number; label: string; order: string }[];
+    algebra_generators: AlgebraGenerator[];
     relations: string[];
     /** [a_degree, a_index, b_degree, b_index, coefficients] */
-    products: [number, number, number, number, string[]][];
+    products: RingProduct[];
   };
 };
 
 export type Operation = [
-  op: string,
-  k: number | null,
-  source_degree: number,
-  source_index: number,
-  image_degree: number,
-  coefficients: string[],
+  op: string, k: number | null, source_degree: number, source_index: number,
+  image_degree: number, coefficients: string[],
 ];
+
+type OperationSlot = { op: string; k: number | null; degree: number; image_degree: number; status: string; reason?: string };
+type CharacteristicRow = { degree: number; coefficients: string[] };
 
 export type SteenrodRecord = {
   status: string;
@@ -65,27 +47,18 @@ export type SteenrodRecord = {
   method_sha256: string | null;
   criterion_sha256?: string | null;
   checks: { pass: number; fail: number; not_applicable: number };
-  slots: {
-    op: string;
-    k: number | null;
-    degree: number;
-    image_degree: number;
-    status: string;
-    reason?: string;
-  }[];
+  slots: OperationSlot[];
   operations: Operation[];
-  wu: { degree: number; coefficients: string[] }[] | "not_applicable" | null;
-  stiefel_whitney: { degree: number; coefficients: string[] }[] | "not_applicable" | null;
+  wu: CharacteristicRow[] | "not_applicable" | null;
+  stiefel_whitney: CharacteristicRow[] | "not_applicable" | null;
   provenance: {
-    date?: string;
-    fpkernel_version?: string;
-    julia_version?: string;
-    git_commit?: string;
-    git_dirty?: boolean;
-    generator?: string;
+    date?: string; fpkernel_version?: string; julia_version?: string;
+    git_commit?: string; git_dirty?: boolean; generator?: string;
   };
   upstream_hashes: { ring: string | null; homology: string | null };
 };
+
+type Citation = { id: string; title: string; authors?: string[]; year?: number; url?: string; role?: string; locator?: string };
 
 export type Space = {
   schema_version: string;
@@ -110,21 +83,10 @@ export type Space = {
     source?: unknown;
   };
   coverage: {
-    computed_through_degree?: number;
-    upper_vanishing_starts_at?: number;
-    kind?: string;
-    period?: number;
-    detail?: string;
+    computed_through_degree?: number; upper_vanishing_starts_at?: number;
+    kind?: string; period?: number; detail?: string;
   } | null;
-  citations: {
-    id: string;
-    title: string;
-    authors?: string[];
-    year?: number;
-    url?: string;
-    role?: string;
-    locator?: string;
-  }[];
+  citations: Citation[];
   theories: Record<string, Theory>;
   steenrod: Record<string, SteenrodRecord>;
   homotopy?: Homotopy;
@@ -146,16 +108,9 @@ export type Manifest = {
 };
 
 export type SpaceSummary = {
-  slug: string;
-  id: string;
-  name: string;
-  name_tex: string | null;
-  family: string | null;
-  family_label: string | null;
-  aliases: string[];
-  kind: string;
-  topological_type: string | null;
-  dimension: number | null;
+  slug: string; id: string; name: string; name_tex: string | null;
+  family: string | null; family_label: string | null; aliases: string[];
+  kind: string; topological_type: string | null; dimension: number | null;
 };
 
 let manifestCache: Manifest | null = null;

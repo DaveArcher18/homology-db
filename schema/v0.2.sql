@@ -384,11 +384,7 @@ CREATE INDEX steenrod_by_target ON steenrod_actions(target_degree);
 -- ================================================================ homotopy
 -- v0.2: one record per space the producer supplies homotopy data for.
 
-CREATE TABLE theorems (
-  id TEXT PRIMARY KEY, name TEXT NOT NULL, statement TEXT NOT NULL,
-  citation TEXT, citation_id TEXT REFERENCES citations(id), locator TEXT
-);
-
+CREATE TABLE theorems (id TEXT PRIMARY KEY, name TEXT NOT NULL, statement TEXT NOT NULL, citation TEXT, citation_id TEXT REFERENCES citations(id), locator TEXT);
 CREATE TABLE homotopy_records (
   space_id TEXT PRIMARY KEY REFERENCES spaces(id) ON DELETE CASCADE,
   schema_version TEXT NOT NULL, degree_min INTEGER NOT NULL CHECK (degree_min >= 1),
@@ -396,13 +392,11 @@ CREATE TABLE homotopy_records (
   route_kind TEXT NOT NULL, route_name TEXT, theorem_id TEXT REFERENCES theorems(id),
   computation_id TEXT REFERENCES computations(id)
 );
-
 CREATE TABLE homotopy_components (
   space_id TEXT NOT NULL REFERENCES spaces(id) ON DELETE CASCADE,
   component_index INTEGER NOT NULL CHECK (component_index >= 1),
   PRIMARY KEY (space_id, component_index)
 );
-
 -- Canonical groups: abelian, a named presentation, or an ordered free product.
 CREATE TABLE homotopy_groups (
   id TEXT PRIMARY KEY, name TEXT NOT NULL,
@@ -420,7 +414,6 @@ CREATE TABLE homotopy_groups (
       OR (kind='free_product' AND factors IS NOT NULL AND free_rank IS NULL
           AND torsion IS NULL AND generators IS NULL))
 );
-
 -- Status decides which value columns exist. The CHECK is the anti-collapse rule.
 CREATE TABLE homotopy_degrees (
   space_id TEXT NOT NULL, component_index INTEGER NOT NULL,
@@ -441,7 +434,6 @@ CREATE TABLE homotopy_degrees (
       OR (status IN ('not_finitely_generated','over_budget','not_computed')
           AND free_rank IS NULL AND torsion IS NULL AND group_id IS NULL))
 );
-
 -- A carried value names its source.
 CREATE TABLE homotopy_degree_sources (
   space_id TEXT NOT NULL, component_index INTEGER NOT NULL, degree INTEGER NOT NULL,
@@ -453,7 +445,6 @@ CREATE TABLE homotopy_degree_sources (
   FOREIGN KEY (space_id, component_index, degree)
     REFERENCES homotopy_degrees(space_id, component_index, degree) ON DELETE CASCADE
 );
-
 -- Theorem statements about a range; to_degree NULL means all above from_degree.
 CREATE TABLE homotopy_claims (
   space_id TEXT NOT NULL, component_index INTEGER NOT NULL,
@@ -466,7 +457,6 @@ CREATE TABLE homotopy_claims (
   FOREIGN KEY (space_id, component_index)
     REFERENCES homotopy_components(space_id, component_index) ON DELETE CASCADE
 );
-
 -- The pi1 gate: outcome and evidence, not a group. group_id is a transcription.
 CREATE TABLE homotopy_pi1 (
   space_id TEXT NOT NULL, component_index INTEGER NOT NULL,
@@ -481,13 +471,11 @@ CREATE TABLE homotopy_pi1 (
   FOREIGN KEY (space_id, component_index)
     REFERENCES homotopy_components(space_id, component_index) ON DELETE CASCADE
 );
-
 CREATE TABLE homotopy_models (
   space_id TEXT PRIMARY KEY REFERENCES spaces(id) ON DELETE CASCADE,
   r INTEGER NOT NULL, q INTEGER NOT NULL, facets_sha256 TEXT NOT NULL,
   model_degrees TEXT CHECK (model_degrees IS NULL OR json_valid(model_degrees))
 );
-
 CREATE INDEX homotopy_degrees_by_status ON homotopy_degrees(status, degree);
 CREATE INDEX homotopy_degrees_by_group ON homotopy_degrees(group_id);
 CREATE INDEX homotopy_claims_by_theorem ON homotopy_claims(theorem_id);

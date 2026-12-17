@@ -19,12 +19,7 @@ class Ring:
 
     def __init__(self, name: str):
         self.name = name
-        if name == "Z":
-            self.p = None
-        elif name == "Q":
-            self.p = 0
-        else:
-            self.p = int(name.split("_")[1])
+        self.p = None if name == "Z" else 0 if name == "Q" else int(name.split("_")[1])
 
     def parse(self, value):
         if self.name == "Q":
@@ -48,8 +43,7 @@ class Ring:
 
 def rank_mod(rows, q):
     """Rank of an integer matrix modulo a prime q."""
-    if not rows or not rows[0]:
-        return 0
+    if not rows or not rows[0]: return 0
     m = [[int(x) % q for x in row] for row in rows]
     nrows, ncols = len(m), len(m[0])
     rank = 0
@@ -73,8 +67,7 @@ def rank_mod(rows, q):
 def det_int(mat):
     """Exact integer determinant (Bareiss)."""
     n = len(mat)
-    if n == 0:
-        return 1
+    if n == 0: return 1
     a = [list(map(int, row)) for row in mat]
     sign, prev = 1, 1
     for k in range(n - 1):
@@ -126,12 +119,9 @@ def signature(mat):
 class RingRecord:
     def __init__(self, space, coefficient, dimension, complete, cohomology, products,
                  generators=None, relations=None):
-        self.space = space
-        self.R = Ring(coefficient)
-        self.dim = dimension
-        self.complete = complete
-        self.orders = {}
-        self.labels = {}
+        self.space, self.R = space, Ring(coefficient)
+        self.dim, self.complete = dimension, complete
+        self.orders, self.labels = {}, {}
         for entry in cohomology:
             degree = entry["degree"]
             labels = entry.get("classes") or []
@@ -147,8 +137,7 @@ class RingRecord:
         self.table = {}
         for a_degree, a_index, b_degree, b_index, coefficients in products:
             self.table[(a_degree, a_index - 1, b_degree, b_index - 1)] = tuple(self.R.parse(x) for x in coefficients)
-        self.gens = generators
-        self.rels = relations
+        self.gens, self.rels = generators, relations
 
     def dimvec(self, k):
         return len(self.orders.get(k, []))
@@ -158,9 +147,7 @@ class RingRecord:
 
     def mul_basis(self, a, i, b, j):
         k = a + b
-        if self.dimvec(k) == 0:
-            return ()
-        return self.table.get((a, i, b, j), self.zero(k))
+        return () if self.dimvec(k) == 0 else self.table.get((a, i, b, j), self.zero(k))
 
     def mul(self, a, u, b, v):
         k = a + b
@@ -184,9 +171,7 @@ class RingRecord:
         return tuple(1 if t == i else 0 for t in range(self.dimvec(k)))
 
     def basis(self):
-        for k in sorted(self.orders):
-            for i in range(self.dimvec(k)):
-                yield k, i
+        return ((k, i) for k in sorted(self.orders) for i in range(self.dimvec(k)))
 
 
 def check_associativity(X, limit=None):
@@ -252,9 +237,7 @@ def top_pairing(X, k, free_only=False):
 def check_poincare(X):
     """Closed manifold, H^D one-dimensional: every pairing H^k x H^(D-k) -> H^D is perfect."""
     D = X.dim
-    if X.dimvec(D) != 1:
-        return None
-    if X.R.name == "Z" and X.orders[D][0] != 0:
+    if X.dimvec(D) != 1 or (X.R.name == "Z" and X.orders[D][0] != 0):
         return None
     out = []
     for k in range(0, D + 1):
@@ -333,10 +316,7 @@ def eval_poly(X, poly, gen_pos):
 def check_relations(X):
     if X.rels is None:
         return None
-    gen_pos = {}
-    for g in X.gens:
-        k = g["degree"]
-        gen_pos[g["label"]] = (k, X.labels[k].index(g["label"]))
+    gen_pos = {g["label"]: (g["degree"], X.labels[g["degree"]].index(g["label"])) for g in X.gens}
     fails = []
     for relation in X.rels:
         deg, val = eval_poly(X, parse_poly(relation), gen_pos)

@@ -82,6 +82,10 @@ class V01SchemaTests(unittest.TestCase):
         )
         self.connection.commit()
 
+    def assert_refused(self, sql: str, params: tuple = ()) -> None:
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.connection.execute(sql, params)
+
     # ------------------------------------------------------------ queries
 
     def test_named_query_finds_sq2_on_degree_two(self) -> None:
@@ -120,34 +124,18 @@ class V01SchemaTests(unittest.TestCase):
     # ------------------------------------------------------------ refusals
 
     def test_refuses_bad_source_position(self) -> None:
-        with self.assertRaises(sqlite3.IntegrityError):
-            self.connection.execute(
-                "INSERT INTO steenrod_actions VALUES "
-                "('rp4','HF_2','Sq',3,1,9,4,'[]')"
-            )
+        self.assert_refused("INSERT INTO steenrod_actions VALUES ('rp4','HF_2','Sq',3,1,9,4,'[]')")
 
     def test_refuses_malformed_terms(self) -> None:
         for bad in ("nope", "{}", "3"):
-            with self.subTest(terms=bad), self.assertRaises(sqlite3.IntegrityError):
-                self.connection.execute(
-                    "INSERT INTO steenrod_actions VALUES "
-                    "('rp4','HF_2','Sq',3,1,1,4,?)",
-                    (bad,),
-                )
+            with self.subTest(terms=bad):
+                self.assert_refused("INSERT INTO steenrod_actions VALUES ('rp4','HF_2','Sq',3,1,1,4,?)", (bad,))
 
     def test_refuses_power_on_beta(self) -> None:
-        with self.assertRaises(sqlite3.IntegrityError):
-            self.connection.execute(
-                "INSERT INTO steenrod_actions VALUES "
-                "('rp4','HF_2','beta',2,0,1,1,'[]')"
-            )
+        self.assert_refused("INSERT INTO steenrod_actions VALUES ('rp4','HF_2','beta',2,0,1,1,'[]')")
 
     def test_refuses_target_not_above_source(self) -> None:
-        with self.assertRaises(sqlite3.IntegrityError):
-            self.connection.execute(
-                "INSERT INTO steenrod_actions VALUES "
-                "('rp4','HF_2','Sq',1,2,1,2,'[]')"
-            )
+        self.assert_refused("INSERT INTO steenrod_actions VALUES ('rp4','HF_2','Sq',1,2,1,2,'[]')")
 
     # ------------------------------------------------- the documented gap
 
@@ -205,11 +193,7 @@ class V01SchemaTests(unittest.TestCase):
 
     def test_source_class_refuses_to_vanish(self) -> None:
         """A class an operation acts on is protected by a foreign key."""
-        with self.assertRaises(sqlite3.IntegrityError):
-            self.connection.execute(
-                "DELETE FROM cohomology_generators "
-                "WHERE space_id = 'rp4' AND degree = 2"
-            )
+        self.assert_refused("DELETE FROM cohomology_generators WHERE space_id = 'rp4' AND degree = 2")
 
     def test_target_only_class_can_vanish_and_the_view_catches_it(self) -> None:
         """A class only ever *hit* has no foreign key, so the view is the guard.
@@ -227,16 +211,10 @@ class V01SchemaTests(unittest.TestCase):
         self.assertEqual(rows, [(4, 1)])
 
     def test_basis_label_is_unique_within_a_degree(self) -> None:
-        with self.assertRaises(sqlite3.IntegrityError):
-            self.connection.execute(
-                "INSERT INTO cohomology_generators VALUES ('rp4','HF_2',1,2,'x1')"
-            )
+        self.assert_refused("INSERT INTO cohomology_generators VALUES ('rp4','HF_2',1,2,'x1')")
 
     def test_ring_requires_complete_to_declare_zero(self) -> None:
-        with self.assertRaises(sqlite3.IntegrityError):
-            self.connection.execute(
-                "INSERT INTO rings VALUES ('rp4','HF_2','{}',1,'unknown','human_reviewed')"
-            )
+        self.assert_refused("INSERT INTO rings VALUES ('rp4','HF_2','{}',1,'unknown','human_reviewed')")
 
     # ------------------------------------------------------------ meta
 
@@ -250,8 +228,7 @@ class V01SchemaTests(unittest.TestCase):
 
     def test_meta_refuses_a_null_value(self) -> None:
         """A present key always says something; absent means absent."""
-        with self.assertRaises(sqlite3.IntegrityError):
-            self.connection.execute("INSERT INTO meta VALUES ('spaces', NULL)")
+        self.assert_refused("INSERT INTO meta VALUES ('spaces', NULL)")
 
     # ------------------------------------------------- ring products
 

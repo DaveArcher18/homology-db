@@ -24,7 +24,7 @@ Live: <https://homology-db.homology-db.workers.dev>
 | Feedback | separate D1 `homology-db-feedback` (`FEEDBACK_DB`, `schema/feedback.sql`); `/api/feedback`, `/api/usage`; thumbs on all slots; `/feedback/` structured form; `/privacy/`; `scripts/feedback_list.py` |
 | Tests | `npm test` (54), `python3 -m unittest` (52), smoke (19 pages, 6 banned words absent, raw math absent) |
 | Write budget | 100,000 rows/day; the projective delta was 12,670 writes; `d1_delta.py` gates |
-| Source budget | 500 lines per file, 11,500 total (ADR 0016); 11,014 across 83 files; `npm run budget` |
+| Source budget | 500 lines per file, 11,500 total (ADR 0016); 10,759 across 83 files; `npm run budget` |
 
 ## Layout
 
@@ -97,12 +97,13 @@ form and `/privacy/` note, triage CLI, full copy pass, modern styles, footer
 contact obfuscation and repeat-author-name removal (initial closure deploy
 `1a52e8e6`). Final verification: 54 TS tests, 52 Python tests, build 241 pages, smoke 19
 pages + 6 banned words absent + raw math absent, file map 100 files, line budget
-11,014/11,500, canonical `verify_v01.py --remote` OK, `FEEDBACK_DB` test rows
-cleaned. Record-level gate (ADR 0016): 23 named checks, 14,170 passing instances
-over the 198 computed spaces, 0 failures. Cloudflare Web Analytics dashboard page
-views confirmed by maintainer. Live deploy `ede0e37a-db48-48cd-9a0e-78f4f99ec19b`
-from commit `81ef582`; CI run `50049621751` succeeded, including the
-record-checks import gate and docs-sync test.
+10,759/11,500 (compaction pass recovered 255 lines; largest file 482/500),
+canonical `verify_v01.py --remote` OK, `FEEDBACK_DB` test rows cleaned.
+Record-level gate (ADR 0016): 23 named checks, 14,170 passing instances over the
+198 computed spaces, 0 failures. Cloudflare Web Analytics dashboard page views
+confirmed by maintainer. Live deploy `ede0e37a-db48-48cd-9a0e-78f4f99ec19b` from
+commit `81ef582`; CI run `50049621751` succeeded, including the record-checks
+import gate and docs-sync test.
 
 ## Maps
 

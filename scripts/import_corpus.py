@@ -65,11 +65,7 @@ SCHEMA_VERSION = "0.2"
 THEORIES = {
     "HZ": ("Integral homology and cohomology", None),
     "HQ": ("Rational homology and cohomology", None),
-    "HF_2": ("mod 2 homology and cohomology", 2),
-    "HF_3": ("mod 3 homology and cohomology", 3),
-    "HF_5": ("mod 5 homology and cohomology", 5),
-    "HF_7": ("mod 7 homology and cohomology", 7),
-    "HF_11": ("mod 11 homology and cohomology", 11),
+    **{f"HF_{p}": (f"mod {p} homology and cohomology", p) for p in (2, 3, 5, 7, 11)},
 }
 
 
@@ -119,6 +115,23 @@ def torsion_order(value: Any) -> int:
     if not digits:
         raise ValueError(f"cannot read a torsion order from {value!r}")
     return int(digits)
+
+
+def insert_group(connection: sqlite3.Connection, stats: dict[str, int], space_id: str,
+                 theory_id: str, variant: str, degree: int, entry: dict[str, Any]) -> None:
+    rank = entry.get("rank") or 0
+    orders = [torsion_order(value) for value in entry.get("torsion", [])]
+    connection.execute(
+        "INSERT INTO groups VALUES (?, ?, ?, ?, ?, ?, ?)",
+        (space_id, theory_id, variant, degree, rank, math.lcm(*orders) if orders else 0,
+         ",".join(str(order) for order in sorted(orders))),
+    )
+    for position, order in enumerate(orders, start=1):
+        connection.execute(
+            "INSERT INTO group_torsion VALUES (?, ?, ?, ?, ?, ?)",
+            (space_id, theory_id, variant, degree, position, order),
+        )
+    stats["groups"] += 1
 
 
 def terms_from_coefficients(coefficients: list[Any]) -> str:
@@ -233,41 +246,13 @@ def load_space(connection: sqlite3.Connection, document: dict[str, Any], stats: 
             )
             stats["computations"] += 1
 
-        # ---- homology groups
+        # ---- homology and cohomology groups
         for entry in homology:
-            degree = entry["degree"]
-            rank = entry.get("rank") or 0
-            orders = [torsion_order(value) for value in entry.get("torsion", [])]
-            connection.execute(
-                "INSERT INTO groups VALUES (?, ?, 'homology', ?, ?, ?, ?)",
-                (space_id, theory_id, degree, rank, math.lcm(*orders) if orders else 0,
-                    ",".join(str(order) for order in sorted(orders))),
-            )
-            for position, order in enumerate(orders, start=1):
-                connection.execute(
-                    "INSERT INTO group_torsion VALUES (?, ?, 'homology', ?, ?, ?)",
-                    (space_id, theory_id, degree, position, order),
-                )
-            stats["groups"] += 1
-
-        # ---- cohomology groups, as the projection computed them
+            insert_group(connection, stats, space_id, theory_id, "homology", entry["degree"], entry)
         for entry in cohomology:
             degree = entry["degree"]
-            labels = entry.get("classes", [])
-            rank = entry.get("rank") or 0
-            orders = [torsion_order(value) for value in entry.get("torsion", [])]
-            connection.execute(
-                "INSERT INTO groups VALUES (?, ?, 'cohomology', ?, ?, ?, ?)",
-                (space_id, theory_id, degree, rank, math.lcm(*orders) if orders else 0,
-                    ",".join(str(order) for order in sorted(orders))),
-            )
-            for position, order in enumerate(orders, start=1):
-                connection.execute(
-                    "INSERT INTO group_torsion VALUES (?, ?, 'cohomology', ?, ?, ?)",
-                    (space_id, theory_id, degree, position, order),
-                )
-            stats["groups"] += 1
-            for position, label in enumerate(labels, start=1):
+            insert_group(connection, stats, space_id, theory_id, "cohomology", degree, entry)
+            for position, label in enumerate(entry.get("classes", []), start=1):
                 connection.execute(
                     "INSERT INTO cohomology_generators VALUES (?, ?, ?, ?, ?)",
                     (space_id, theory_id, degree, position, label),
@@ -454,18 +439,11 @@ def main() -> int:
 
         load_homotopy_sources(connection, arguments.corpus, stats)
 
-        connection.execute(
-            "INSERT INTO meta VALUES ('schema_version', ?)", (SCHEMA_VERSION,)
-        )
-        connection.execute(
-            "INSERT INTO meta VALUES ('corpus_sha256', ?)", (corpus_hash,)
-        )
-        connection.execute(
-            "INSERT INTO meta VALUES ('loaded_at', ?)", (loaded_at,)
-        )
-        connection.execute(
-            "INSERT INTO meta VALUES ('spaces', ?)", (str(stats["spaces"]),)
-        )
+        for key, value in (
+            ("schema_version", SCHEMA_VERSION), ("corpus_sha256", corpus_hash),
+            ("loaded_at", loaded_at), ("spaces", str(stats["spaces"])),
+        ):
+            connection.execute("INSERT INTO meta VALUES (?, ?)", (key, value))
         connection.commit()
 
         check_dangling(connection, failures)
