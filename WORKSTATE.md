@@ -23,7 +23,7 @@ Live: <https://homology-db.homology-db.workers.dev>
 | Query | `/api/query`; torsion, group, Steenrod, characteristic class; AND only |
 | Tests | `npm test` (44), `python3 -m unittest` (42), smoke (11 pages) |
 | Write budget | 100,000 rows/day; the projective delta was 12,670 writes; `d1_delta.py` gates |
-| Source budget | 500 lines per file, 10,000 total; 9,267 across 67 files; `npm run budget` |
+| Source budget | 500 lines per file, 10,000 total; 9,789 across 67 files; `npm run budget` |
 
 ## Layout
 
@@ -67,12 +67,14 @@ thumbs and a structured feedback form with page context, and one consistent
 human copy pass — live, verified, ready for the maintainer's ALGTOP-L email.
 Execution is carried in the map. Frontier: #64 Create the Cloudflare Web
 Analytics site token; #65 Create the feedback D1 database and binding; #70
-Write the privacy note; #75 Rework coverage, per-invariant provenance and math
-typesetting (claimed, grilling). #62 closed with ADR 0013, #63 closed with
-`docs/architecture/copy-style.md` and the 2026-12-16 Gabriel meeting, #73
-closed with ADR 0014, #74 closed with the values-first space page and one
-native **Provenance & checks** disclosure (live, deploy `a1150c38`). #71
-(copy apply) waits for #68 and #70.
+Write the privacy note. #62 closed with ADR 0013, #63 closed with
+`docs/architecture/copy-style.md` and the 2026-12-16 Gabriel meeting, #73/#74
+closed with ADR 0014, #75 closed with ADR 0015 (coverage up front, per-invariant
+provenance panels, not-computed homotopy rows hidden, blackboard serif math).
+Live deploy `c5b18218`. A parallel map-sprint worktree is carrying #65/#70;
+line budget is 9,789/10,000 with only 211 lines left for the rest of the map —
+record a budget decision or compact before #66–#72. #71 (copy apply) waits for
+#68 and #70.
 
 ## Maps
 
@@ -90,7 +92,7 @@ queries did not change. The review contract and Lean remain fog with Gabriel.
 | — | the name — IHTDB (Invariants of Homotopy Types Database) proposed; Gabriel floated a Latin alternative (Tabula Animae / Tabula Animarium) pending a Latin scholar; current wordmark stays until decided |
 | — | review path — 2026-12-16: Lean is years away; near-term is record-level checks, property-based and mutation testing. Gabriel's memo and check scripts are in `docs/research/verification-homology-db.md` and `docs/research/homology-db-checks/`; decide which become import gates / a map |
 | — | definitions — link definitions to Mathlib where available and Wikipedia, as a reference not a textbook |
-| — | space-page display — show known values first, separate completeness labels for homotopy and homology/cohomology, quieter status column; π₁ policy from the meeting (say non-zero from H₁, otherwise silent) to settle |
+| — | π₁ display policy — from the meeting: say non-zero from H₁, otherwise silent; the known-values/completeness display is now in #75 |
 | — | report the corrected odd-primary `P` finding to Gabriel (`docs/architecture/odd-primary-steenrod-audit.md` §6) |
 | — | periodic-aware search and a maximum stored degree (roughly 100) — deferred together |
 | — | request-time D1 page reads — measured, not decided: median 186 rows read per page, ~27k pages/day at the read cap; `docs/architecture/request-time-reads.md` |
@@ -110,12 +112,11 @@ history. CI now also runs on push to `main`.
 
 ## Next
 
-1. Resolve #75 Rework coverage, per-invariant provenance and math typesetting
-   (grilling): coverage up front per invariant, per-invariant provenance behind
-   a click with a trace, hide not-computed groups, typeset all math.
-2. Then the frontier: #64 Create the Cloudflare Web Analytics site token
-   (maintainer), #65 Create the feedback D1 database and binding, #70 Write the
-   privacy note.
+1. Frontier: #64 Create the Cloudflare Web Analytics site token (maintainer);
+   #65 Create the feedback D1 database and binding and #70 Write the privacy
+   note (parallel map-sprint worktree).
+2. Before #66–#72: resolve the line budget — only 211 lines remain under the
+   10,000 cap after #65/#70 land; compact further or record a budget decision.
 3. ALGTOP-L announcement target mid-January; David writes it. Bring back the
    name decision, the corrected odd-primary numbers, coverage beyond 16 and the
    review/verification direction.
