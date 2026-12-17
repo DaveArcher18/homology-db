@@ -22,9 +22,9 @@ Live: <https://homology-db.homology-db.workers.dev>
 | Site | static export, 241 pages; modern styles; `/spaces/family/<id>/` browse pages; `/trust/`, `/privacy/`, `/feedback/` live; footer feedback, obfuscated contact, Trust/Privacy, attribution |
 | Query | `/api/query`; torsion, group, Steenrod, characteristic class; AND only; query runs counted |
 | Feedback | separate D1 `homology-db-feedback` (`FEEDBACK_DB`, `schema/feedback.sql`); `/api/feedback`, `/api/usage`; thumbs on all slots; `/feedback/` structured form; `/privacy/`; `scripts/feedback_list.py` |
-| Tests | `npm test` (54), `python3 -m unittest` (50), smoke (19 pages, 6 banned words absent, raw math absent) |
+| Tests | `npm test` (54), `python3 -m unittest` (52), smoke (19 pages, 6 banned words absent, raw math absent) |
 | Write budget | 100,000 rows/day; the projective delta was 12,670 writes; `d1_delta.py` gates |
-| Source budget | 500 lines per file, 11,500 total (ADR 0016); 10,977 across 83 files; `npm run budget` |
+| Source budget | 500 lines per file, 11,500 total (ADR 0016); 11,014 across 83 files; `npm run budget` |
 
 ## Layout
 
@@ -75,7 +75,11 @@ deleted.
   passing instances over the 198 computed spaces; 14 derived projective spaces
   remain on the rule test). The Trust page presents them as consistency checks,
   not recomputation or review. Total line budget raised to 11,500; corpus JSON,
-  `out/` and the one dynamic space route stay outside the budget.
+  `out/` and the one dynamic space route stay outside the budget. The named
+  checks and their scope/limits are documented in
+  `docs/architecture/record-checks.md`; `CHECK_NAMES`, a unit test and the import
+  gate keep that table in sync, and `AGENTS.md`/`CONTRIBUTING.md` state the
+  update rule.
 
 ## Active map
 
@@ -85,14 +89,14 @@ human feedback, usage signal, and copy — closed 2026-12-17 with all tickets
 Worker endpoints, query-run counter, thumbs on every agreed slot, `/feedback/`
 form and `/privacy/` note, triage CLI, full copy pass, modern styles, footer
 contact obfuscation and repeat-author-name removal (initial closure deploy
-`1a52e8e6`). Final verification: 54 TS tests, 50 Python tests, build 241 pages, smoke 19
+`1a52e8e6`). Final verification: 54 TS tests, 52 Python tests, build 241 pages, smoke 19
 pages + 6 banned words absent + raw math absent, file map 100 files, line budget
-10,977/11,500, canonical `verify_v01.py --remote` OK, `FEEDBACK_DB` test rows
+11,014/11,500, canonical `verify_v01.py --remote` OK, `FEEDBACK_DB` test rows
 cleaned. Record-level gate (ADR 0016): 23 named checks, 14,170 passing instances
 over the 198 computed spaces, 0 failures. Cloudflare Web Analytics dashboard page
-views confirmed by maintainer. Live deploy `0eaba46c-72c9-438c-90e0-9c68f3b1a8a0`
-from commit `77c6264`; CI run `50046826456` succeeded, including the
-record-checks import gate.
+views confirmed by maintainer. Live deploy `ede0e37a-db48-48cd-9a0e-78f4f99ec19b`
+from commit `81ef582`; CI run `50049621751` succeeded, including the
+record-checks import gate and docs-sync test.
 
 ## Maps
 
