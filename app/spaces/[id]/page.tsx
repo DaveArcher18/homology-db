@@ -47,9 +47,13 @@ export default async function SpacePage({
   return (
     <main className="wrap page">
       <nav className="breadcrumb" aria-label="Breadcrumb">
-        <Link href="/">Home</Link>
-        <span>/</span>
-        <Link href="/spaces/">{space.family_label ?? "Spaces"}</Link>
+        <Link href="/spaces/">All spaces</Link>
+        {space.family && space.family_label && space.family !== "point" ? (
+          <>
+            <span>/</span>
+            <Link href={`/spaces/family/${space.family}/`}>{space.family_label}</Link>
+          </>
+        ) : null}
         <span>/</span>
         <Math tex={space.name_tex} plain={space.name} />
       </nav>

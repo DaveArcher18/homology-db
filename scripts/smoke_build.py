@@ -28,6 +28,9 @@ CHECKS = {
         "Name (optional)", "Email (optional, for a reply)", "Corpus hash:",
     ],
     "spaces/index.html": ["Search spaces", "Hyperbolic 3-manifolds", "Browse groups"],
+    "spaces/family/surface/index.html": ["Surfaces", "All spaces", "13 spaces"],
+    "spaces/family/prism_polyhedral_3manifold/index.html": ["Prism and polyhedral 3-manifolds", "All spaces", "cube space", "11 spaces"],
+    "spaces/connected-sum-l31-sum-l31/index.html": ["All spaces", "/spaces/family/connected_sum_3manifold/"],
     "spaces/real-projective-space-2/index.html": [
         "Cohomology ring", "Cup products", "Ring generators", "ℤ/2",
     ],

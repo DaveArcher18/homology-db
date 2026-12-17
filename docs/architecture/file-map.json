@@ -166,6 +166,11 @@
       "summary": "The one coefficient picker; renders the selected theory's invariants"
     },
     {
+      "path": "app/spaces/family/[family]/page.tsx",
+      "role": "server",
+      "summary": "Family browse page: back link, family label and count, list of that group's spaces"
+    },
+    {
       "path": "app/spaces/[id]/steenrod-section.tsx",
       "role": "client",
       "summary": "Steenrod operations and characteristic classes for one prime"

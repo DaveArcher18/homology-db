@@ -14,22 +14,16 @@ export function SpacesIndex({
   families: Family[];
 }) {
   const [query, setQuery] = useState("");
-  const [family, setFamily] = useState<string | null>(null);
-
   const results = useMemo(() => {
     const needle = query.trim().toLowerCase();
-    return spaces.filter((space) => {
-      if (family && space.family !== family) return false;
-      if (!needle) return true;
-      return (
-        space.name.toLowerCase().includes(needle) ||
-        space.id.toLowerCase().includes(needle) ||
-        space.aliases.some((alias) => alias.toLowerCase().includes(needle))
-      );
-    });
-  }, [spaces, query, family]);
-
-  const active = query.trim().length > 0 || family !== null;
+    if (!needle) return [];
+    return spaces.filter((space) =>
+      space.name.toLowerCase().includes(needle) ||
+      space.id.toLowerCase().includes(needle) ||
+      space.aliases.some((alias) => alias.toLowerCase().includes(needle)),
+    );
+  }, [spaces, query]);
+  const active = query.trim().length > 0;
 
   return (
     <>
@@ -40,44 +34,15 @@ export function SpacesIndex({
       />
       <p className="small muted" style={{ marginTop: "0.5rem" }}>
         Search {spaces.length} spaces by name, id or alias.
-        {family ? (
-          <>
-            {" "}
-            Filtered to <strong>{families.find((f) => f.id === family)?.label}</strong>.{" "}
-            <button
-              type="button"
-              onClick={() => setFamily(null)}
-              style={{
-                background: "none", border: "none", padding: 0, cursor: "pointer",
-                color: "var(--accent)", font: "inherit",
-              }}
-            >
-              Clear filter
-            </button>
-          </>
-        ) : null}
       </p>
 
       <h2>Browse groups <Thumbs slot="spaces:browse" /></h2>
       <div className="card-grid">
         {families.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            className="card"
-            onClick={() => setFamily(family === item.id ? null : item.id)}
-            aria-pressed={family === item.id}
-            style={{
-              font: "inherit",
-              textAlign: "left",
-              cursor: "pointer",
-              borderColor: family === item.id ? "var(--accent)" : undefined,
-              background: family === item.id ? "var(--accent-soft)" : undefined,
-            }}
-          >
+          <Link key={item.id} className="card" href={`/spaces/family/${item.id}/`}>
             <span>{item.label}</span>
             <span className="count">{item.count}</span>
-          </button>
+          </Link>
         ))}
       </div>
 

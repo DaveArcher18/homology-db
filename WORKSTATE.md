@@ -19,12 +19,12 @@ Live: <https://homology-db.homology-db.workers.dev>
 | Schema | v0.2, 24 tables and 3 views (`schema/v0.2.sql`); v0.1 tables verbatim; ADR 0008, 0009, 0010 |
 | Corpus | 212 spaces, 1,484 theory records, 15.9 MB; 14 derived; 198 homotopy records |
 | D1 | 212 spaces, 2,544 computations, 9,088 Steenrod actions, 1,754 characteristic classes, 3,074 homotopy degrees, 52 π₁ groups, 8 curated theorems, 0 dangling; hash `500171ca…` |
-| Site | static export, 222 pages; modern styles; `/trust/`, `/privacy/`, `/feedback/` live; footer feedback, obfuscated contact, Trust/Privacy, attribution |
+| Site | static export, 241 pages; modern styles; `/spaces/family/<id>/` browse pages; `/trust/`, `/privacy/`, `/feedback/` live; footer feedback, obfuscated contact, Trust/Privacy, attribution |
 | Query | `/api/query`; torsion, group, Steenrod, characteristic class; AND only; query runs counted |
 | Feedback | separate D1 `homology-db-feedback` (`FEEDBACK_DB`, `schema/feedback.sql`); `/api/feedback`, `/api/usage`; thumbs on all slots; `/feedback/` structured form; `/privacy/`; `scripts/feedback_list.py` |
-| Tests | `npm test` (53), `python3 -m unittest` (46), smoke (15 pages, 6 banned words absent) |
+| Tests | `npm test` (53), `python3 -m unittest` (46), smoke (18 pages, 6 banned words absent) |
 | Write budget | 100,000 rows/day; the projective delta was 12,670 writes; `d1_delta.py` gates |
-| Source budget | 500 lines per file, 10,000 total; 9,910 across 79 files; `npm run budget` |
+| Source budget | 500 lines per file, 10,000 total; 9,945 across 80 files; `npm run budget` |
 
 ## Layout
 
@@ -55,8 +55,10 @@ deleted.
   do not appear over theories where they are not defined.
 - The cup-product square is over the homogeneous basis, unit included, capped at
   twelve classes; headers carry the degree; the sparse list is the fallback.
-- Browse groups are navigation metadata, not data. Math is rendered as unicode at
-  build time, not KaTeX.
+- Browse groups are navigation metadata, not data. Each browse-group card opens
+  its own family page (`/spaces/family/<id>/`) with a back link and family space
+  list; a space page breadcrumb links both All spaces and its family page. Math is
+  rendered as unicode at build time, not KaTeX.
 - Footer contact is shown obfuscated (`davidmb2018 at gmail dot com`) and the
   mailto is assembled client-side; the repeated author name is removed from
   reader-facing copy and attribution per request (historical meeting notes,
@@ -115,11 +117,7 @@ history. CI now also runs on push to `main`.
 
 ## Next
 
-1. Review the family browse-page prototype at
-   <http://127.0.0.1:8799/spaces/> (back button + family label at top left,
-   dedicated family lists, page transitions); implement in the Next app after
-   approval.
-2. ALGTOP-L announcement target mid-January; David writes it. Bring back the
+1. ALGTOP-L announcement target mid-January; David writes it. Bring back the
    name decision, the corrected odd-primary numbers, coverage beyond 16 and the
    review/verification direction.
-3. #28 stays unscheduled.
+2. #28 stays unscheduled.
