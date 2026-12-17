@@ -60,7 +60,7 @@ CHECKS = {
         "Characteristic class", "Run query",
     ],
     "trust/index.html": ["Where the values come from", "What coverage means",
-        "How to check the data", "No human review yet", "periodic", "v0.2.sql"],
+        "How to check the data", "No human review yet", "Record consistency checks", "periodic", "v0.2.sql"],
     "about/index.html": ["has moved", "Trust"],
     "privacy/index.html": [
         "What the atlas records", "Web Analytics", "Feedback and thumbs",

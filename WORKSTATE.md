@@ -22,9 +22,9 @@ Live: <https://homology-db.homology-db.workers.dev>
 | Site | static export, 241 pages; modern styles; `/spaces/family/<id>/` browse pages; `/trust/`, `/privacy/`, `/feedback/` live; footer feedback, obfuscated contact, Trust/Privacy, attribution |
 | Query | `/api/query`; torsion, group, Steenrod, characteristic class; AND only; query runs counted |
 | Feedback | separate D1 `homology-db-feedback` (`FEEDBACK_DB`, `schema/feedback.sql`); `/api/feedback`, `/api/usage`; thumbs on all slots; `/feedback/` structured form; `/privacy/`; `scripts/feedback_list.py` |
-| Tests | `npm test` (54), `python3 -m unittest` (46), smoke (19 pages, 6 banned words absent, raw math absent) |
+| Tests | `npm test` (54), `python3 -m unittest` (50), smoke (19 pages, 6 banned words absent, raw math absent) |
 | Write budget | 100,000 rows/day; the projective delta was 12,670 writes; `d1_delta.py` gates |
-| Source budget | 500 lines per file, 10,000 total; 9,997 across 80 files; 3 lines headroom — raise the limit or compact before further code changes; `npm run budget` |
+| Source budget | 500 lines per file, 11,500 total (ADR 0016); 10,977 across 83 files; `npm run budget` |
 
 ## Layout
 
@@ -49,7 +49,7 @@ deleted.
 - ADR 0011: the culled layout and the landing — a fresh `v0.1` branch from
   `main` with the final tree as one commit and one PR; the spikes deleted;
   `dist/atlas.html` kept because the corpus records it as `catalogue_source`;
-  the 500-line and 10,000-line budget enforced by `scripts/line_budget.py`.
+  the 500-line and 11,500-line budget enforced by `scripts/line_budget.py`.
 - A space page has one coefficient picker; the ring, product square, Steenrod
   and characteristic classes all follow it. Steenrod and characteristic classes
   do not appear over theories where they are not defined.
@@ -70,6 +70,12 @@ deleted.
   research notes and corpus citation metadata retain provenance).
 - D1 receives deltas only; `scripts/d1_delta.py` estimates writes and refuses to
   exceed the daily cap.
+- ADR 0016: record-level consistency checks are a pure-Python import and CI gate
+  (`scripts/ring_checks.py`, `scripts/record_checks.py`; 23 named checks, 14,170
+  passing instances over the 198 computed spaces; 14 derived projective spaces
+  remain on the rule test). The Trust page presents them as consistency checks,
+  not recomputation or review. Total line budget raised to 11,500; corpus JSON,
+  `out/` and the one dynamic space route stay outside the budget.
 
 ## Active map
 
@@ -79,12 +85,13 @@ human feedback, usage signal, and copy — closed 2026-12-17 with all tickets
 Worker endpoints, query-run counter, thumbs on every agreed slot, `/feedback/`
 form and `/privacy/` note, triage CLI, full copy pass, modern styles, footer
 contact obfuscation and repeat-author-name removal (initial closure deploy
-`1a52e8e6`). Final verification: 54 TS tests, 46 Python tests, build 241 pages,
-smoke 19 pages + 6 banned words absent + raw math absent, file map 97 files,
-line budget 9,997/10,000, canonical `verify_v01.py --remote` OK, `FEEDBACK_DB`
-test rows cleaned. Live deploy `133cb78d-4de8-4088-9c03-7cef5d4b21a7` from
-commit `76b4526`; CI run `50031602038` succeeded. Awaiting maintainer
-confirmation that Cloudflare Web Analytics shows page views.
+`1a52e8e6`). Final verification: 54 TS tests, 50 Python tests, build 241 pages, smoke 19
+pages + 6 banned words absent + raw math absent, file map 100 files, line budget
+10,977/11,500, canonical `verify_v01.py --remote` OK, `FEEDBACK_DB` test rows
+cleaned. Record-level gate (ADR 0016): 23 named checks, 14,170 passing instances
+over the 198 computed spaces, 0 failures. Cloudflare Web Analytics dashboard page
+views confirmed by maintainer. Live deploy `133cb78d-4de8-4088-9c03-7cef5d4b21a7`
+from commit `76b4526`; CI run `50031602038` succeeded.
 
 ## Maps
 
@@ -103,7 +110,7 @@ queries did not change. The review contract and Lean remain fog with the
 | issue | what |
 | --- | --- |
 | — | the name — IHTDB (Invariants of Homotopy Types Database) proposed; a Latin alternative (Tabula Animae / Tabula Animarium) floated pending a Latin scholar; current wordmark stays until decided |
-| — | review path — 2026-12-16: Lean is years away; near-term is record-level checks, property-based and mutation testing. The `cohomology-tables` maintainer's memo and check scripts are in `docs/research/verification-homology-db.md` and `docs/research/homology-db-checks/`; decide which become import gates / a map |
+| — | review path — 2026-12-16: Lean is years away; near-term is record-level checks, property-based and mutation testing. Record-level checks are now the import/CI gate (ADR 0016, 23 named checks, 14,170 instances); next from the memo: per-record verdicts on pages/schema, property-based/mutation tests, and literature invariants for the 53 matched spaces |
 | — | definitions — link definitions to Mathlib where available and Wikipedia, as a reference not a textbook |
 | — | construction notes — space pages show the corpus summary and model citation; 22 summaries are family-level, 4 spaces (`n7-xs1`–`n10-xs1`) lack a summary/citation and use the upstream catalogue fallback; curated per-space mathematical construction notes (e.g. the exact spherical quotient for `cube_space`) are still to be supplied and cited |
 | — | π₁ display policy — from the meeting: say non-zero from H₁, otherwise silent; the known-values/completeness display is now in #75 |

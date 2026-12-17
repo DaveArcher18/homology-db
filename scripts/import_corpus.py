@@ -50,6 +50,7 @@ from checks_v01 import (
     check_ring_products,
     check_slots,
 )
+from record_checks import check_documents
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = REPOSITORY_ROOT / "schema" / "v0.2.sql"
@@ -441,6 +442,7 @@ def main() -> int:
             json.loads(path.read_text(encoding="utf-8"))
             for path in sorted((arguments.corpus / "spaces").glob("*.json"))
         ]
+        check_documents(documents, failures)
         corpus_hash = corpus_sha256(arguments.corpus)
         loaded_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 

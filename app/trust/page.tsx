@@ -169,12 +169,20 @@ export default function TrustPage() {
             commit; cohomology-tables is public. Derived spaces name the rule and its citation
             instead.
           </li>
+          <li>
+            <strong>Record consistency checks.</strong> Every import and CI run checks the computed
+            records for associativity, graded commutativity, Poincaré duality, universal
+            coefficients, Euler characteristic, presentation relations and Hilbert functions,
+            Künneth and connected-sum profiles, 4-manifold intersection forms, the p = 5 lens
+            linking form, and the mod-C Hurewicz and rational-rank homotopy constraints. These are
+            checks on the stored records, not a recomputation from the facets.
+          </li>
         </ol>
         <p className="small muted">
           What this does not prove: that the mathematics is correct. It proves that this page, the
           corpus in git and the deployed canonical store are the same build. Correctness evidence is
-          separate — the rule check for the derived projective spaces, and human review when it
-          exists.
+          separate — the rule check for the derived projective spaces, the record consistency checks
+          above, and human review when it exists.
         </p>
       </section>
 

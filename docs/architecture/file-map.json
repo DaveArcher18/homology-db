@@ -8,7 +8,7 @@
     {
       "path": ".github/workflows/test.yml",
       "role": "config",
-      "summary": "CI: install, unit tests, build and smoke; schema tests, line budget, file map"
+      "summary": "CI: install, unit tests, record-checked import, build and smoke; schema tests, line budget, file map"
     },
     {
       "path": ".gitignore",
@@ -303,7 +303,7 @@
     {
       "path": "scripts/import_corpus.py",
       "role": "python",
-      "summary": "Loads the corpus with savepoints, periodic coverage and derived provenance"
+      "summary": "Loads the corpus with savepoints, record checks, periodic coverage and derived provenance"
     },
     {
       "path": "scripts/import_homotopy.py",
@@ -313,7 +313,7 @@
     {
       "path": "scripts/line_budget.py",
       "role": "python",
-      "summary": "The 500-line file and 10,000-line total budget check"
+      "summary": "The 500-line file and 11,500-line total budget check"
     },
     {
       "path": "scripts/project_cohomology_tables.py",
@@ -484,6 +484,21 @@
       "path": "app/spaces/[id]/invariant-provenance.tsx",
       "role": "shared",
       "summary": "Per-invariant closed Provenance disclosures: trace chains, citations and shared record/build checks"
+    },
+    {
+      "path": "scripts/record_checks.py",
+      "role": "python",
+      "summary": "Record consistency gate: cross-record checks, lens linking and homotopy checks"
+    },
+    {
+      "path": "scripts/ring_checks.py",
+      "role": "python",
+      "summary": "Ring arithmetic and ring-internal consistency checks over projected corpus records"
+    },
+    {
+      "path": "tests/test_record_checks.py",
+      "role": "test",
+      "summary": "Record checks pass on valid spaces and catch a forged cup product"
     }
   ],
   "areas": [
@@ -493,7 +508,7 @@
     },
     {
       "path": "docs/adr/",
-      "summary": "Nine decisions. 0006 hosting, 0007 store, 0008 schema, 0009 Steenrod."
+      "summary": "Ten decisions. 0006 hosting, 0007 store, 0008 schema, 0009 Steenrod, 0016 record checks."
     },
     {
       "path": "docs/architecture/",
