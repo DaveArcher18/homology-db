@@ -24,7 +24,7 @@ Live: <https://homology-db.homology-db.workers.dev>
 | Feedback | separate D1 `homology-db-feedback` (`FEEDBACK_DB`, `schema/feedback.sql`); `/api/feedback`, `/api/usage`; thumbs on all slots; `/feedback/` structured form; `/privacy/`; `scripts/feedback_list.py` |
 | Tests | `npm test` (54), `python3 -m unittest` (52), smoke (19 pages, 6 banned words absent, raw math absent) |
 | Write budget | 100,000 rows/day; the projective delta was 12,670 writes; `d1_delta.py` gates |
-| Source budget | 500 lines per file, 11,500 total (ADR 0016); 10,759 across 83 files; `npm run budget` |
+| Source budget | 500 lines per file, 15,000 total (ADR 0017); 10,759 across 83 files; `npm run budget` |
 
 ## Layout
 
@@ -49,7 +49,7 @@ deleted.
 - ADR 0011: the culled layout and the landing — a fresh `v0.1` branch from
   `main` with the final tree as one commit and one PR; the spikes deleted;
   `dist/atlas.html` kept because the corpus records it as `catalogue_source`;
-  the 500-line and 11,500-line budget enforced by `scripts/line_budget.py`.
+  the 500-line and 15,000-line budget enforced by `scripts/line_budget.py`.
 - A space page has one coefficient picker; the ring, product square, Steenrod
   and characteristic classes all follow it. Steenrod and characteristic classes
   do not appear over theories where they are not defined.
@@ -74,8 +74,9 @@ deleted.
   (`scripts/ring_checks.py`, `scripts/record_checks.py`; 23 named checks, 14,170
   passing instances over the 198 computed spaces; 14 derived projective spaces
   remain on the rule test). The Trust page presents them as consistency checks,
-  not recomputation or review. Total line budget raised to 11,500; corpus JSON,
-  `out/` and the one dynamic space route stay outside the budget. The named
+  not recomputation or review. Total line budget raised to 11,500 by ADR 0016,
+  then to 15,000 by ADR 0017; corpus JSON, `out/` and the one dynamic space
+  route stay outside the budget. The named
   checks and their scope/limits are documented in
   `docs/architecture/record-checks.md`; `CHECK_NAMES`, a unit test and the import
   gate keep that table in sync, and `AGENTS.md`/`CONTRIBUTING.md` state the
@@ -88,7 +89,9 @@ for the atlas — charted 2026-12-17. Destination: a decision-complete read-only
 spec plus a rough prototype proving real ChatGPT then Claude connections.
 Research tickets #77–#79 are resolved and indexed on the map; the frontier is
 #80 (tool-surface prototype) and #81 (runtime, transport and abuse limits). The
-map's settled scope, fog and out-of-scope line live on the issue. Map
+map's settled scope, fog and out-of-scope line live on the issue. Main and the
+three research branches are consolidated on `mcp-project`; their local
+worktrees and superseded research branches are pruned. Map
 [#61](https://github.com/DaveArcher18/homology-db/issues/61) — human feedback,
 usage signal, and copy — closed 2026-12-17 with all tickets
 #64–#72 resolved: Web Analytics token and beacon, `FEEDBACK_DB` D1 store and
@@ -97,7 +100,7 @@ form and `/privacy/` note, triage CLI, full copy pass, modern styles, footer
 contact obfuscation and repeat-author-name removal (initial closure deploy
 `1a52e8e6`). Final verification: 54 TS tests, 52 Python tests, build 241 pages, smoke 19
 pages + 6 banned words absent + raw math absent, file map 100 files, line budget
-10,759/11,500 (compaction pass recovered 255 lines; largest file 482/500),
+10,759/15,000 (compaction pass recovered 255 lines; largest file 482/500),
 canonical `verify_v01.py --remote` OK, `FEEDBACK_DB` test rows cleaned.
 Record-level gate (ADR 0016): 23 named checks, 14,170 passing instances over the
 198 computed spaces, 0 failures. Cloudflare Web Analytics dashboard page views

@@ -508,7 +508,7 @@
     },
     {
       "path": "docs/adr/",
-      "summary": "Ten decisions. 0006 hosting, 0007 store, 0008 schema, 0009 Steenrod, 0016 record checks."
+      "summary": "Eleven decisions. 0006 hosting, 0007 store, 0008 schema, 0009 Steenrod, 0016 record checks, 0017 15k budget."
     },
     {
       "path": "docs/architecture/",
