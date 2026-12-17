@@ -22,9 +22,9 @@ Live: <https://homology-db.homology-db.workers.dev>
 | Site | static export, 241 pages; modern styles; `/spaces/family/<id>/` browse pages; `/trust/`, `/privacy/`, `/feedback/` live; footer feedback, obfuscated contact, Trust/Privacy, attribution |
 | Query | `/api/query`; torsion, group, Steenrod, characteristic class; AND only; query runs counted |
 | Feedback | separate D1 `homology-db-feedback` (`FEEDBACK_DB`, `schema/feedback.sql`); `/api/feedback`, `/api/usage`; thumbs on all slots; `/feedback/` structured form; `/privacy/`; `scripts/feedback_list.py` |
-| Tests | `npm test` (53), `python3 -m unittest` (46), smoke (18 pages, 6 banned words absent) |
+| Tests | `npm test` (54), `python3 -m unittest` (46), smoke (19 pages, 6 banned words absent, raw math absent) |
 | Write budget | 100,000 rows/day; the projective delta was 12,670 writes; `d1_delta.py` gates |
-| Source budget | 500 lines per file, 10,000 total; 9,945 across 80 files; `npm run budget` |
+| Source budget | 500 lines per file, 10,000 total; 9,997 across 80 files; `npm run budget` |
 
 ## Layout
 
@@ -59,6 +59,11 @@ deleted.
   its own family page (`/spaces/family/<id>/`) with a back link and family space
   list; a space page breadcrumb links both All spaces and its family page. Math is
   rendered as unicode at build time, not KaTeX.
+- Space pages show the corpus summary and a visible **Construction and model**
+  citation (model / model-and-homology / attaching-map roles; upstream model
+  catalogue fallback for the four `derived_from_upstream` spaces with no
+  citations). Summaries and inline mathematics are typeset as Unicode; smoke
+  rejects raw TeX/ASCII math tokens across all rendered pages.
 - Footer contact is shown obfuscated (`davidmb2018 at gmail dot com`) and the
   mailto is assembled client-side; the repeated author name is removed from
   reader-facing copy and attribution per request (historical meeting notes,
@@ -97,6 +102,7 @@ queries did not change. The review contract and Lean remain fog with the
 | — | the name — IHTDB (Invariants of Homotopy Types Database) proposed; a Latin alternative (Tabula Animae / Tabula Animarium) floated pending a Latin scholar; current wordmark stays until decided |
 | — | review path — 2026-12-16: Lean is years away; near-term is record-level checks, property-based and mutation testing. The `cohomology-tables` maintainer's memo and check scripts are in `docs/research/verification-homology-db.md` and `docs/research/homology-db-checks/`; decide which become import gates / a map |
 | — | definitions — link definitions to Mathlib where available and Wikipedia, as a reference not a textbook |
+| — | construction notes — space pages show the corpus summary and model citation; 22 summaries are family-level, 4 spaces (`n7-xs1`–`n10-xs1`) lack a summary/citation and use the upstream catalogue fallback; curated per-space mathematical construction notes (e.g. the exact spherical quotient for `cube_space`) are still to be supplied and cited |
 | — | π₁ display policy — from the meeting: say non-zero from H₁, otherwise silent; the known-values/completeness display is now in #75 |
 | — | report the corrected odd-primary `P` finding to the `cohomology-tables` maintainer (`docs/architecture/odd-primary-steenrod-audit.md` §6) |
 | — | periodic-aware search and a maximum stored degree (roughly 100) — deferred together |

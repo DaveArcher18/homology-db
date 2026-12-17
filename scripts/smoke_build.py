@@ -31,11 +31,12 @@ CHECKS = {
     "spaces/family/surface/index.html": ["Surfaces", "All spaces", "13 spaces"],
     "spaces/family/prism_polyhedral_3manifold/index.html": ["Prism and polyhedral 3-manifolds", "All spaces", "cube space", "11 spaces"],
     "spaces/connected-sum-l31-sum-l31/index.html": ["All spaces", "/spaces/family/connected_sum_3manifold/"],
+    "spaces/polyhedral-cube-space/index.html": ["spherical 3-manifold", "spherical_3manifolds.txt: cube_space"],
     "spaces/real-projective-space-2/index.html": [
         "Cohomology ring", "Cup products", "Ring generators", "ℤ/2",
     ],
     "spaces/real-projective-space-4/index.html": [
-        "Cup products", "Basis classes", "x<sub>2</sub>", "No human review yet",
+        "Cup products", "Basis classes", "x<sub>2</sub>", "No human review yet", "Construction and model:",
         "Coverage:", "Provenance",
     ],
     "spaces/complex-projective-space-2/index.html": [
@@ -100,6 +101,7 @@ def main() -> int:
             if needle in text:
                 failures.append(f"{relative}: still contains removed {needle!r}")
     banned = ("verified", "reviewed", "trusted", "guaranteed", "error-free", "withheld")
+    raw_math = re.compile(r"\\|[{}]|\$|\^|\bpi_\d|\bb_\d|\bZ/\d|\bF\d\b|\b(?:mathbb|mathrm)\b")
     forbidden = ("davidmb2018@gmail.com",)
     for page in sorted(OUT.rglob("*.html")):
         text = page.read_text(encoding="utf-8")
@@ -109,10 +111,13 @@ def main() -> int:
         for needle in forbidden:
             if needle in text:
                 failures.append(f"{page.relative_to(OUT)}: contains {needle!r}")
+        visible = re.sub(r"<[^>]+>", " ", re.sub(r"<(?:script|style|code|pre)\b.*?</(?:script|style|code|pre)>", " ", text, flags=re.S))
+        if raw_math.search(visible):
+            failures.append(f"{page.relative_to(OUT)}: raw math token {raw_math.search(visible).group(0)!r}")
     if failures:
         print("\n".join(failures), file=sys.stderr)
         return 1
-    print(f"smoke: {len(CHECKS)} pages OK, {len(banned)} banned words absent")
+    print(f"smoke: {len(CHECKS)} pages OK, {len(banned)} banned words absent, raw math absent")
     return 0
 
 

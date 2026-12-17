@@ -107,6 +107,8 @@ details .details-body { padding: .1rem 0 .9rem 1.1rem; }
 .provenance-body li { margin-bottom: .25rem; }
 .coverage-line { margin: .15rem 0 .85rem; color: var(--text-muted); }
 .no-review-line { margin: -.4rem 0 1rem; }
+.space-summary { max-width: var(--measure); margin: 0 0 .8rem; }
+.space-construction { max-width: var(--measure); margin: 0 0 1.2rem; overflow-wrap: anywhere; }
 .invariant-provenance { margin: .4rem 0 1.2rem; }
 .empty { color: var(--text-muted); font-size: .9rem; padding: .85rem 1rem; border: 1px dashed var(--border); border-radius: .65rem; background: color-mix(in srgb, var(--surface) 55%, transparent); }
 select { font: inherit; font-size: .9rem; padding: .38rem .5rem; background: var(--surface); color: var(--text); border: 1px solid var(--control-border); border-radius: var(--radius); }

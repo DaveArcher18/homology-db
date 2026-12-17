@@ -75,6 +75,33 @@ function htmlToText(html: string): string {
 
 export const texToText = (tex: string): string => htmlToText(texToHtml(tex));
 
+
+const SUPER_LETTER: Record<string, string> = { a: "ᵃ", b: "ᵇ", c: "ᶜ", d: "ᵈ", e: "ᵉ", f: "ᶠ", g: "ᵍ", h: "ʰ", i: "ⁱ", j: "ʲ", k: "ᵏ", l: "ˡ", m: "ᵐ", n: "ⁿ", o: "ᵒ", p: "ᵖ", r: "ʳ", s: "ˢ", t: "ᵗ", u: "ᵘ", v: "ᵛ", w: "ʷ", x: "ˣ", y: "ʸ", z: "ᶻ" };
+const SUB_LETTER: Record<string, string> = { a: "ₐ", e: "ₑ", h: "ₕ", i: "ᵢ", j: "ⱼ", k: "ₖ", l: "ₗ", m: "ₘ", n: "ₙ", o: "ₒ", p: "ₚ", r: "ᵣ", s: "ₛ", t: "ₜ", u: "ᵤ", v: "ᵥ", x: "ₓ" };
+
+/** Typeset inline mathematics in plain prose strings as Unicode text. */
+export function typesetText(text: string): string {
+  let s = text;
+  s = s.replace(/S\^(\d+)twistS\^1/g, (_, n: string) => `S${superscriptDigits(n)} ×̃ S¹`);
+  s = s.replace(/\bSigma_(\d+)_(\d+)_(\d+)\b/g, (_, a: string, b: string, c: string) => `Σ(${a},${b},${c})`);
+  s = s.replace(/\bpi_(\d+)/g, (_, n: string) => `π${subscriptDigits(n)}`);
+  s = s.replace(/\bF_(\d+)\b/g, (_, n: string) => `𝔽${subscriptDigits(n)}`);
+  s = s.replace(/\bF(\d+)\b/g, (_, n: string) => `𝔽${subscriptDigits(n)}`);
+  s = s.replace(/_([0-9]+)/g, (_, n: string) => subscriptDigits(n));
+  s = s.replace(/\b([A-Za-z])_([A-Za-z])\b/g, (_, a: string, b: string) => a + (SUB_LETTER[b] ?? b));
+  s = s.replace(/\^(-?[0-9]+)/g, (_, n: string) => n.replace("-", "⁻").replace(/[0-9]/g, (d: string) => superscriptDigits(d)));
+  s = s.replace(/\^([A-Za-z])/g, (_, c: string) => SUPER_LETTER[c] ?? c);
+  s = s.replace(/\bZ\b/g, "ℤ").replace(/\bQ\b/g, "ℚ").replace(/\bR\b/g, "ℝ");
+  s = s.replace(/Poincare/g, "Poincaré").replace(/\bchi\b/g, "χ").replace(/\bnu\b/g, "ν").replace(/\bsigma\b/g, "σ");
+  return s.replace(/ x /g, " × ").replace(/->/g, "→").replace(/>=/g, "≥").replace(/<=/g, "≤");
+}
+
+/** Keep a catalogue filename intact and typeset the locator after ": ". */
+export function typesetLocator(locator: string): string {
+  const i = locator.indexOf(": ");
+  return i < 0 ? typesetText(locator) : `${locator.slice(0, i + 2)}${typesetText(locator.slice(i + 2))}`;
+}
+
 /**
  * Typesets the plain mathematical expressions in the corpus: ring
  * presentations, generator/class labels, relations and image coordinates.

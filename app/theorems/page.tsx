@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Math } from "../components/math";
 import { loadSpace, manifest, spaceSlugs } from "@/lib/corpus";
+import { typesetText } from "@/lib/tex";
 import { Thumbs } from "../components/thumbs";
 import type { TheoremRef } from "@/lib/homotopy";
 
@@ -54,7 +55,7 @@ export default function TheoremsPage() {
         return (
           <section key={theorem.id} id={theorem.id}>
             <h2>{theorem.name} <Thumbs slot={`theorem:${theorem.id}`} /></h2>
-            <p>{theorem.statement.replace(/\bZ\//g, "ℤ/")}</p>
+            <p>{typesetText(theorem.statement)}</p>
             {theorem.corollary ? (
               <p className="small muted">{theorem.corollary}</p>
             ) : null}

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { loadSpace, manifest, spaceSlugs } from "@/lib/corpus";
 import { NO_REVIEW, coverageClaim } from "@/lib/derivation";
-import { displayTex, texToText } from "@/lib/tex";
+import { displayTex, texToText, typesetLocator, typesetText } from "@/lib/tex";
 import { Math, MathHtml } from "../../components/math";
 import { HomotopySection } from "./homotopy-section";
 import type { SpaceEvidence } from "./invariant-provenance";
@@ -43,6 +43,7 @@ export default async function SpacePage({
     citations: space.citations,
     coverage: coverageClaim(space),
   };
+  const models = space.citations.filter((c) => ["model", "model_and_homology", "attaching_maps"].includes(c.role ?? "")), source = space.upstream.source as { url?: string; catalog?: string; label?: string } | null;
 
   return (
     <main className="wrap page">
@@ -70,6 +71,23 @@ export default async function SpacePage({
       <p className="small muted no-review-line">
         <Link href="/trust/#review">{NO_REVIEW}</Link>
       </p>
+      {space.summary ? <p className="space-summary">{typesetText(space.summary)}</p> : null}
+      {models.length > 0 || source?.url ? (
+        <p className="small muted space-construction">
+          <strong>Construction and model:</strong>{" "}
+          {models.length > 0 ? models.map((citation, index) => (
+            <span key={citation.id + (citation.locator ?? "")}>
+              {index > 0 ? "; " : null}
+              {citation.authors?.length ? `${citation.authors.join(", ")}, ` : ""}
+              {citation.url ? <a href={citation.url}>{citation.title} ↗</a> : citation.title}
+              {citation.year ? ` (${citation.year})` : ""}
+              {citation.locator ? ` — ${typesetLocator(citation.locator)}` : ""}
+            </span>
+          )) : source?.url ? (
+            <a href={source.url}>Model catalogue — {source.catalog}.txt: {source.label} ↗</a>
+          ) : null}
+        </p>
+      ) : null}
 
       {space.homotopy ? (
         <HomotopySection

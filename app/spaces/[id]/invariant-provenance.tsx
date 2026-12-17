@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Math } from "../../components/math";
 import type { Space, SteenrodRecord, Theory } from "@/lib/corpus";
 import { derivationSentence } from "@/lib/derivation";
+import { typesetLocator, typesetText } from "@/lib/tex";
 import type { Homotopy, HomotopyRoute, TheoremRef } from "@/lib/homotopy";
 import { claimsOf, piLabel, statusText, theoremOf } from "@/lib/homotopy";
 
@@ -41,7 +42,7 @@ function Citations({ citations }: { citations: Space["citations"] }) {
         {citations.map((citation) => (
           <li key={citation.id + (citation.locator ?? "")}>
             {citation.url ? <a href={citation.url}>{citation.title} ↗</a> : citation.title}
-            {citation.year ? ` (${citation.year})` : ""} — {citation.locator ?? citation.role}
+            {citation.year ? ` (${citation.year})` : ""} — {typesetLocator(citation.locator ?? citation.role ?? "")}
           </li>
         ))}
       </ul>
@@ -303,9 +304,9 @@ function HomotopyClaims({ route, theorems, sources }: {
         <div className="small">
           <p>
             <strong><Link href={`/theorems/#${theorem.id}`}>{theorem.name}</Link>.</strong>{" "}
-            {theorem.statement}
+            {typesetText(theorem.statement)}
           </p>
-          {theorem.corollary ? <p className="muted">{theorem.corollary}</p> : null}
+          {theorem.corollary ? <p className="muted">{typesetText(theorem.corollary)}</p> : null}
           <p className="muted">
             {theorem.citation}{theorem.locator ? `, ${theorem.locator}` : ""} ·{" "}
             {theorem.checked_by_us ? "checked by this atlas" : "cited from cohomology-tables, not independently checked"}
@@ -398,7 +399,7 @@ export function HomotopyProvenance({
         </li>
         <li>Machine checks: {checkSummary(homotopy)}.</li>
       </ol>
-      {pi1Text ? <p className="small">{pi1Text}</p> : null}
+      {pi1Text ? <p className="small">{typesetText(pi1Text)}</p> : null}
       <HomotopyClaims route={homotopy.route} theorems={theorems} sources={sourceNames(homotopy)} />
     </>,
   );

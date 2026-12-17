@@ -33,11 +33,7 @@ export default function TrustPage() {
       <h1>What this is, and how to check it <Thumbs slot="trust:page" /></h1>
 
       <section id="what">
-        <p>
-          A read-only atlas of {data.counts.spaces} spaces: homology, cohomology, cup-product rings,
-          Steenrod operations and characteristic classes, each over seven coefficient theories, with a
-          structured query over the same data.
-        </p>
+        <p>A read-only atlas of {data.counts.spaces} spaces: homology, cohomology, cup-product rings, Steenrod operations and characteristic classes, each over seven coefficient theories, with a structured query over the same data.</p>
         <p className="small muted">
           {data.counts.spaces} spaces · {data.counts.theories} theory records ·{" "}
           {computations} computations · {derived.length} derived ·{" "}
@@ -49,11 +45,7 @@ export default function TrustPage() {
 
       <section id="origin">
         <h3>Nothing is hand-typed</h3>
-        <p>
-          Every value is computed by a named engine from a recorded presentation, or derived by a
-          named rule from a citation. The corpus records which, per theory and per prime, and the
-          pages are rendered from that record rather than from prose.
-        </p>
+        <p>Every value is computed by a named engine from a recorded presentation, or derived by a named rule from a citation. The corpus records which, per theory and per prime, and the pages are rendered from that record rather than from prose.</p>
         <p className="small muted">
           <Math tex={example.name_tex} plain={example.name} /> — {exampleOrigin.label}:{" "}
           {exampleOrigin.detail} Its presentation is recorded by the SHA-256 of its facet list,{" "}

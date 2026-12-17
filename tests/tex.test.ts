@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { displayTex, presentationToHtml, presentationToText, texToHtml, texToText } from "../lib/tex.ts";
+import { displayTex, presentationToHtml, presentationToText, texToHtml, texToText, typesetLocator, typesetText } from "../lib/tex.ts";
 
 test("texToHtml renders blackboard letters and superscripts", () => {
   assert.equal(texToHtml("\\mathbb{R}P^{4}"), "ℝP<sup>4</sup>");
@@ -32,6 +32,12 @@ test("presentationToHtml typesets rings, labels and powers", () => {
   assert.equal(presentationToHtml("x1_1^10"), "x<sub>1,1</sub><sup>10</sup>");
   assert.equal(presentationToHtml("Lambda_F_2(x1_1)"), "Λ<sub>𝔽₂</sub>(x<sub>1,1</sub>)");
   assert.equal(presentationToHtml("1//2*x2"), "1/2 · x<sub>2</sub>");
+});
+
+test("typesetText renders inline prose mathematics", () => {
+  assert.equal(typesetText("H^2 x H^2 -> H^4"), "H² × H² → H⁴"); assert.equal(typesetText("pi_1 = G_1 * G_2 and not Z/2"), "π₁ = G₁ * G₂ and not ℤ/2");
+  assert.equal(typesetText("S^2 x R and M(Z/11,2), F11"), "S² × ℝ and M(ℤ/11,2), 𝔽₁₁");
+  assert.equal(typesetLocator("connected_sums_3d.txt: (S^2twistS^1)#5"), "connected_sums_3d.txt: (S² ×̃ S¹)#5"); assert.equal(typesetLocator("spherical_3manifolds.txt: P_9"), "spherical_3manifolds.txt: P₉");
 });
 
 test("presentationToHtml escapes untrusted input", () => {
