@@ -26,6 +26,11 @@ Hand-written source stays under 500 lines per file and 11,500 lines in total; AD
 0011 and ADR 0016 say what the budget covers. Record consistency checks also run
 at import and in CI.
 
+Every named record check is registered in `CHECK_NAMES` and documented in
+[`docs/architecture/record-checks.md`](docs/architecture/record-checks.md). The
+unit tests fail when that table and the registry drift; update both, the Trust
+page summary and ADR 0016 if the scope changes when adding or removing checks.
+
 ## Data changes
 
 `corpus/` is generated, never hand-edited. Change the projection or the importer,

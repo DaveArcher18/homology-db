@@ -1,5 +1,11 @@
 # Verifying the data in homology-db
 
+> **Implemented 2026-12-17.** These record-level checks are now ported into
+> the import/CI gate (`scripts/record_checks.py`, `scripts/ring_checks.py`;
+> ADR 0016). The authoritative list of implemented checks, their scope and
+> limits is `docs/architecture/record-checks.md`. This page remains the
+> original research memo.
+
 December 2026. Checked against the cohomology-tables release at `4b3f807` (the atlas's pinned corpus) and its `homotopy-v1.1` branch at `5c0da40`. Companion files: `verification-cohomology-tables.md` and `verification-teocalli.md`.
 
 ## Summary

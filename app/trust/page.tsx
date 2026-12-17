@@ -204,6 +204,12 @@ export default function TrustPage() {
             the schema, Steenrod storage, derived spaces and the landing page.
           </li>
           <li>
+            <a href="https://github.com/DaveArcher18/homology-db/blob/main/docs/architecture/record-checks.md">
+              Record consistency checks ↗
+            </a>{" "}
+            — every named check, its scope and its limits.
+          </li>
+          <li>
             <a href="https://github.com/DaveArcher18/homology-db/blob/main/schema/v0.2.sql">The schema ↗</a>{" "}
             and{" "}
             <a href="https://github.com/DaveArcher18/homology-db/tree/main/corpus/cohomology-tables-v1">

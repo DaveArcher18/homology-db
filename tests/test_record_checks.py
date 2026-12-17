@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import copy
 import json
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -10,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from record_checks import check_documents  # noqa: E402
+from record_checks import CHECK_NAMES, check_documents  # noqa: E402
 
 SPACES = ROOT / "corpus" / "cohomology-tables-v1" / "spaces"
 
@@ -46,6 +47,16 @@ class RecordCheckTests(unittest.TestCase):
         report = check_documents([document], failures)
         self.assertIn("fail", report.tally["poincare_duality_pairing"])
         self.assertTrue(any("poincare_duality_pairing" in line for line in failures))
+
+    def test_every_implemented_check_is_documented(self) -> None:
+        documentation = (ROOT / "docs" / "architecture" / "record-checks.md").read_text(encoding="utf-8")
+        documented = re.findall(r"^\| `([^`]+)` \|", documentation, re.M)
+        self.assertEqual(documented, list(CHECK_NAMES))
+
+    def test_gate_requires_all_registered_checks_on_a_full_run(self) -> None:
+        failures: list[str] = []
+        check_documents([load("real-projective-space-4")], failures, require_all=True)
+        self.assertTrue(any("missing check(s)" in line for line in failures))
 
 
 if __name__ == "__main__":

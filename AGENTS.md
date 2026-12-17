@@ -11,6 +11,16 @@ as deferred unless a current ticket explicitly brings them into scope.
 Read `GLOSSARY.md`, `WORKSTATE.md`, and `docs/agents/resume-protocol.md` before
 goal work. If `WORKSTATE.md` names an active Wayfinder map, read that too.
 
+## Record checks
+
+The import/CI record consistency checks live in `scripts/ring_checks.py` and
+`scripts/record_checks.py`; every named check is registered in `CHECK_NAMES`
+and documented in `docs/architecture/record-checks.md`.
+`tests/test_record_checks.py` fails if the registry and that table drift, and
+the import gate rejects an unknown check. When adding, renaming or removing a
+check, update `CHECK_NAMES`, the table in `docs/architecture/record-checks.md`,
+and the Trust page summary (and ADR 0016 if scope changes).
+
 ## Agent skills
 
 ### Issue tracker

@@ -442,7 +442,7 @@ def main() -> int:
             json.loads(path.read_text(encoding="utf-8"))
             for path in sorted((arguments.corpus / "spaces").glob("*.json"))
         ]
-        check_documents(documents, failures)
+        check_documents(documents, failures, require_all=True)
         corpus_hash = corpus_sha256(arguments.corpus)
         loaded_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 

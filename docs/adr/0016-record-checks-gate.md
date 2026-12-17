@@ -16,7 +16,9 @@ library Python in `scripts/ring_checks.py` and `scripts/record_checks.py`:
   remain covered by the projective-rule test in `tests/test_projective.py`.
 - No schema, corpus or D1 data changes.
 
-The runner reports 23 named checks over 14,170 passing instances:
+The runner reports 23 named checks over 14,170 passing instances; the complete
+definitions, scope and limits live in `docs/architecture/record-checks.md`,
+and `CHECK_NAMES` plus a unit test keep that table and the registry in sync:
 
 - 19 ring/homology/Steenrod checks (13,528 instances): graded commutativity,
   associativity, torsion annihilation (over Z), presentations relations and

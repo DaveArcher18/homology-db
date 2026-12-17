@@ -30,6 +30,18 @@ THEORY_COEFFICIENTS = {
     "HF_5": "F_5", "HF_7": "F_7", "HF_11": "F_11",
 }
 COEFFICIENTS = ["Z", "Q", "F_2", "F_3", "F_5", "F_7", "F_11"]
+CHECK_NAMES = (
+    "graded_commutativity", "associativity", "torsion_annihilation",
+    "relations_hold", "presentation_hilbert_function", "poincare_duality_pairing",
+    "euler_char_vs_f_vector", "uct_cohomology_dims", "uct_integral",
+    "kunneth_betti", "kunneth_cup_rank_profile", "connected_sum_betti",
+    "connected_sum_cup_ranks_below_top", "intersection_form_symmetric_unimodular",
+    "even_form_iff_wu_v2_zero (Z ring vs FpKernel)", "rokhlin_sigma_0_mod_16",
+    "van_der_blij_cc_eq_sigma_mod_8", "signature_Z_vs_Q_records",
+    "literature_b2_signature_parity", "lens_linking_form_p5",
+    "modC_vanishing_below_connectivity", "modC_hurewicz_at_connectivity",
+    "rational_rank_4manifold",
+)
 
 
 class Report:
@@ -37,6 +49,7 @@ class Report:
         self.tally = defaultdict(Counter)
         self.problems = defaultdict(list)
         self.skipped = Counter()
+        self.registry_errors = []
 
     def note(self, check, ok, where, detail=None):
         self.tally[check]["pass" if ok else "fail"] += 1
@@ -44,7 +57,7 @@ class Report:
             self.problems[check].append((where, detail))
 
     def failure_lines(self):
-        lines = []
+        lines = list(self.registry_errors)
         for check in sorted(self.problems):
             items = self.problems[check]
             lines.append(f"record check {check}: {len(items)} failure(s)")
@@ -163,7 +176,7 @@ def check_homotopy(report, documents, homology):
                     report.note("rational_rank_4manifold", ok, (space, n), (group["free_rank"], ranks[n - 1]))
 
 
-def check_documents(documents, failures=None):
+def check_documents(documents, failures=None, require_all=False):
     """Run all record checks on corpus documents and return a Report."""
     report = Report()
     computed = [doc for doc in documents if doc.get("catalogue_source") != "derived:projective"]
@@ -386,6 +399,13 @@ def check_documents(documents, failures=None):
                 for e in degrees
             }
     check_homotopy(report, documents, homology)
+    unknown = sorted(set(report.tally) - set(CHECK_NAMES))
+    if unknown:
+        report.registry_errors.append(f"record check registry: unknown check(s) {unknown}")
+    if require_all:
+        missing = sorted(set(CHECK_NAMES) - set(report.tally))
+        if missing:
+            report.registry_errors.append(f"record check registry: missing check(s) {missing}")
     if failures is not None:
         failures.extend(report.failure_lines())
     return report
@@ -397,7 +417,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     documents = [json.loads(path.read_text(encoding="utf-8"))
                  for path in sorted((args.corpus / "spaces").glob("*.json"))]
-    report = check_documents(documents)
+    report = check_documents(documents, require_all=True)
     total_pass = total_fail = 0
     for check in sorted(report.tally):
         counts = report.tally[check]
@@ -406,10 +426,10 @@ def main(argv=None):
         print(f"{check}: {counts.get('pass', 0)} pass, {counts.get('fail', 0)} fail")
     if report.skipped:
         print("skipped incomplete tables: " + ", ".join(f"{k}={v}" for k, v in sorted(report.skipped.items())))
-    if total_fail:
+    if total_fail or report.registry_errors:
         for line in report.failure_lines():
             print(line, file=sys.stderr)
-        print(f"record checks: FAIL ({total_fail} failures)", file=sys.stderr)
+        print(f"record checks: FAIL ({total_fail} failures, {len(report.registry_errors)} registry errors)", file=sys.stderr)
         return 1
     print(f"record checks: {total_pass} passes across {len(report.tally)} checks")
     return 0

@@ -1,5 +1,10 @@
 # Record-level checks for cohomology-tables / homology-db
 
+Implemented as the import/CI gate in `scripts/ring_checks.py` and
+`scripts/record_checks.py`; see `docs/architecture/record-checks.md` for the
+authoritative list, scope and limits. The research commands below remain as
+originally written.
+
 Pure Python 3 plus numpy. Reads only the JSON records: no facets, OSCAR, FpKernel or Teocalli.
 
     R=path/to/cohomology-tables/records          # main at 4b3f807
