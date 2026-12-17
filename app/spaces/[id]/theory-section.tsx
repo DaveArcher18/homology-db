@@ -1,6 +1,7 @@
 "use client";
 
 import { Math, MathHtml } from "../../components/math";
+import { Thumbs } from "../../components/thumbs";
 import { groupText, groupToTeX, imageText } from "@/lib/format";
 import type { Theory } from "@/lib/corpus";
 import { basisClasses, hasMatrix, MATRIX_LIMIT } from "@/lib/cup-products";
@@ -26,7 +27,7 @@ export function TheorySection({
 
   return (
     <>
-      <h3>Homology</h3>
+      <h3>Homology <Thumbs slot="space:groups" context={theoryId} spaceId={evidence.slug} /></h3>
       <p className="small coverage-line">
         <strong>Coverage:</strong> {evidence.coverage}
       </p>
@@ -50,7 +51,7 @@ export function TheorySection({
         theoryId={theoryId}
       />
 
-      <h4>Cohomology ring</h4>
+      <h4>Cohomology ring <Thumbs slot="space:ring" context={theoryId} spaceId={evidence.slug} /></h4>
       <p>
         {theory.ring?.presentation ? (
           <MathHtml text={theory.ring.presentation} />
@@ -61,7 +62,7 @@ export function TheorySection({
 
       {theory.ring ? (
         <>
-          <h4>Cup products</h4>
+          <h4>Cup products <Thumbs slot="space:products" context={theoryId} spaceId={evidence.slug} /></h4>
           {hasMatrix(theory) ? (
             <CupProductMatrix theory={theory} />
           ) : (

@@ -3,6 +3,7 @@ import { manifest } from "@/lib/corpus";
 
 export const metadata = { title: "Homology Atlas" };
 import { Math } from "./components/math";
+import { Thumbs } from "./components/thumbs";
 
 const EXAMPLES = [
   { slug: "torus-2", tex: "T^{2}" },
@@ -16,7 +17,7 @@ export default function Home() {
   return (
     <main className="wrap page">
       <p className="kicker">A topology reference</p>
-      <h1>Homology Atlas</h1>
+      <h1>Homology Atlas <Thumbs slot="home:page" /></h1>
       <p className="lede">
         A reference for the homology and cohomology of topological spaces. Compare
         coefficients, inspect cohomology rings and cup products, read Steenrod
@@ -40,7 +41,7 @@ export default function Home() {
 
       <p className="small muted">
         {data.counts.spaces} spaces · {data.counts.theories} theory records ·{" "}
-        {data.families.filter((f) => f.id !== "point").length} families. Unavailable and withheld results remain
+        {data.families.filter((f) => f.id !== "point").length} families. Unavailable results remain
         explicitly labelled; absence is never presented as zero.
       </p>
     </main>

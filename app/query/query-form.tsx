@@ -12,6 +12,7 @@ import {
   type Condition,
 } from "@/lib/conditions";
 import { EXAMPLE_QUERIES } from "@/lib/examples";
+import { Thumbs } from "../components/thumbs";
 import { presentationToHtml } from "@/lib/tex";
 import { CharacteristicEditor } from "./characteristic-editor";
 import { GroupEditor } from "./group-editor";
@@ -191,11 +192,11 @@ export function QueryForm({
 
         {state.status === "done" ? (
           state.results.length === 0 ? (
-            <p className="empty">Nothing recorded satisfies every condition.</p>
+            <p className="empty">Nothing recorded satisfies every condition. <Thumbs slot="query:results" /></p>
           ) : (
             <>
               <h2>
-                {state.results.length === 1 ? "1 space" : `${state.results.length} spaces`}
+                {state.results.length === 1 ? "1 space" : `${state.results.length} spaces`} <Thumbs slot="query:results" />
               </h2>
               <ul className="query-result-list">
                 {state.results.map((result) => (

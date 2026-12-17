@@ -3,7 +3,8 @@ import Link from "next/link";
 import "./globals.css";
 import { Tabs } from "./components/tabs";
 import { ThemeToggle } from "./components/theme-toggle";
-import { manifest } from "@/lib/corpus";
+import { Footer } from "./components/footer";
+import { corpusSha256, manifest } from "@/lib/corpus";
 
 export const metadata: Metadata = {
   title: "Homology Atlas",
@@ -43,18 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Tabs />
         {children}
 
-        <footer className="site-footer">
-          <div className="wrap">
-            <span>
-              Unknown, missing and not-computed states are never treated as zero.
-            </span>
-            <span>
-              <Link href="/spaces/">Browse spaces</Link> ·{" "}
-              <Link href="/trust/">Trust</Link> ·{" "}
-              <Link href="/privacy/">Privacy</Link>
-            </span>
-          </div>
-        </footer>
+        <Footer corpusSha256={corpusSha256()} />
         <script
           type="module"
           src="https://static.cloudflareinsights.com/beacon.min.js"

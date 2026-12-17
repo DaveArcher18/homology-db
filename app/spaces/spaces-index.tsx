@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Math } from "../components/math";
+import { Thumbs } from "../components/thumbs";
 import type { Family, SpaceSummary } from "@/lib/corpus";
 
 export function SpacesIndex({
@@ -32,7 +33,7 @@ export function SpacesIndex({
 
   return (
     <>
-      <h3 style={{ marginTop: "1.8rem" }}>Search spaces</h3>
+      <h3 style={{ marginTop: "1.8rem" }}>Search spaces <Thumbs slot="spaces:search" /></h3>
       <input
         type="search"
         value={query}
@@ -60,7 +61,7 @@ export function SpacesIndex({
         ) : null}
       </p>
 
-      <h2>Browse by family</h2>
+      <h2>Browse by family <Thumbs slot="spaces:browse" /></h2>
       <div className="card-grid">
         {families.map((item) => (
           <button
@@ -85,7 +86,7 @@ export function SpacesIndex({
 
       {active ? (
         <>
-          <h2>{results.length === 1 ? "1 space" : `${results.length} spaces`}</h2>
+          <h2>{results.length === 1 ? "1 space" : `${results.length} spaces`} <Thumbs slot="spaces:results" /></h2>
           {results.length === 0 ? (
             <p className="empty">Nothing matches that search.</p>
           ) : (

@@ -134,3 +134,18 @@ h4 { font-family: var(--serif); font-size: 0.95rem; font-weight: 600; margin: 1.
 .cup-matrix tr:last-child td, .cup-matrix tr:last-child th { border-bottom: 1px solid var(--border);}
 .cup-matrix th.corner { font-size: 0.95rem;}
 .provenance-line { margin: 0.35rem 0 1.1rem;}
+.thumbs { float: right; display: inline-flex; gap: .15rem; }
+.thumbs .thumb-btn { display: inline-flex; align-items: center; justify-content: center; padding: .18rem; border: 0; background: none; color: var(--text-muted); border-radius: var(--radius); cursor: pointer; }
+.thumbs .thumb-btn:hover { color: var(--accent); }
+.thumbs svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.thumbs .down svg { transform: rotate(180deg); }
+.thumbs .thumb-btn[data-active] { color: var(--accent-strong); }
+.thumbs .thumb-btn[data-active] svg { fill: currentColor; fill-opacity: .25; }
+.feedback-context { margin: .5rem 0 1rem; overflow-wrap: anywhere; }
+.feedback-form { max-width: 42rem; display: grid; gap: .85rem; margin-top: 1rem; }
+.feedback-form label { display: grid; gap: .25rem; font-size: .85rem; font-weight: 600; color: var(--text-muted); }
+.feedback-form input, .feedback-form select, .feedback-form textarea { font: inherit; font-size: .9rem; padding: .45rem .55rem; background: var(--surface); color: var(--text); border: 1px solid var(--control-border); border-radius: var(--radius); }
+.feedback-form textarea { min-height: 9rem; resize: vertical; }
+.feedback-form .honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.feedback-status { margin: .2rem 0 0; font-size: .88rem; }
+.feedback-ok { color: var(--success); } .feedback-error { color: var(--danger); }

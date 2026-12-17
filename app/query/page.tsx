@@ -2,6 +2,7 @@ import Link from "next/link";
 import { manifest, spaceIndex } from "@/lib/corpus";
 import { groupNameToPlain } from "@/lib/homotopy";
 import { QueryForm } from "./query-form";
+import { Thumbs } from "../components/thumbs";
 
 export const metadata = { title: "Query · Homology Atlas" };
 
@@ -26,7 +27,7 @@ export default function QueryPage() {
       </nav>
 
       <p className="kicker">Structured search</p>
-      <h1>Find spaces</h1>
+      <h1>Find spaces <Thumbs slot="query:builder" /></h1>
       <p className="lede">
         Add conditions. Every one must hold. The query lives in the URL, so a
         search can be sent to someone else.

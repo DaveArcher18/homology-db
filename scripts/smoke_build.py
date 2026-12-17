@@ -18,6 +18,13 @@ CHECKS = {
         "Homology Atlas", "212 spaces", "Examples",
         "static.cloudflareinsights.com/beacon.min.js",
         "ffacc4aa490a4384b82b56e03a20cb63",
+        "Send feedback", "davidmb2018@gmail.com", "Privacy", "cohomology-tables",
+        "CC0-1.0", "code MIT",
+    ],
+    "feedback/index.html": [
+        "Send feedback", "Correct a value or provenance", "Request a space or feature",
+        "Offer to review or contribute", "General question", "Message",
+        "Name (optional)", "Email (optional, for a reply)", "Corpus hash:",
     ],
     "spaces/index.html": ["Search spaces", "Hyperbolic 3-manifolds"],
     "spaces/real-projective-space-2/index.html": [
@@ -57,6 +64,10 @@ CHECKS = {
 
 # Clutter that moved into the disclosure must not still be on the default page.
 ABSENT = {
+    "index.html": [
+        "Unknown, missing and not-computed states are never treated as zero.",
+    ],
+    "feedback/index.html": ["withheld", "verified", "reviewed", "trusted", "guaranteed", "error-free"],
     "spaces/complex-projective-space-2/index.html": [
         "Gabriel Ong’s homotopy record for this space",
         'class="small provenance-line"',

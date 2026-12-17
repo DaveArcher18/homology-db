@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
 import type { Homotopy, TheoremRef } from "./homotopy";
 import { join } from "node:path";
@@ -159,11 +160,21 @@ export type SpaceSummary = {
 
 let manifestCache: Manifest | null = null;
 let slugCache: string[] | null = null;
+let corpusHashCache: string | null = null;
 const spaceCache = new Map<string, Space>();
 
 export function manifest(): Manifest {
   manifestCache ??= JSON.parse(readFileSync(join(ROOT, "manifest.json"), "utf8")) as Manifest;
   return manifestCache;
+}
+
+export function corpusSha256(): string {
+  if (corpusHashCache) return corpusHashCache;
+  const digest = createHash("sha256");
+  const spaces = join(ROOT, "spaces");
+  for (const name of readdirSync(spaces).filter((entry) => entry.endsWith(".json")).sort()) digest.update(`${name.slice(0, -5)}\n${createHash("sha256").update(readFileSync(join(spaces, name))).digest("hex")}\n`);
+  digest.update(readFileSync(join(ROOT, "manifest.json")));
+  return (corpusHashCache = digest.digest("hex"));
 }
 
 export function spaceSlugs(): string[] {

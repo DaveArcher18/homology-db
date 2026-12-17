@@ -1,4 +1,5 @@
 import { Math } from "../../components/math";
+import { Thumbs } from "../../components/thumbs";
 import { groupText, groupToTeX } from "@/lib/format";
 import type { Homotopy, HomotopyDegree, TheoremRef } from "@/lib/homotopy";
 import {
@@ -48,7 +49,7 @@ export function HomotopySection({
 
   return (
     <section id="homotopy">
-      <h2>Homotopy groups</h2>
+      <h2>Homotopy groups <Thumbs slot="space:homotopy" spaceId={evidence.slug} /></h2>
       <p className="small coverage-line">
         <strong>Coverage:</strong> {homotopyCoverage(homotopy)}
       </p>

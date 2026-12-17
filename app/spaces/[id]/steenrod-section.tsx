@@ -1,5 +1,6 @@
 import type { Operation, SteenrodRecord, Theory } from "@/lib/corpus";
 import { Math, MathHtml } from "../../components/math";
+import { Thumbs } from "../../components/thumbs";
 import { imageText } from "@/lib/format";
 import type { SpaceEvidence } from "./invariant-provenance";
 import { SteenrodProvenance } from "./invariant-provenance";
@@ -38,7 +39,7 @@ export function SteenrodSection({
         <span className="tag">
           <Math tex={`\\mathbb{F}_{${prime}}`} />
         </span>{" "}
-        Steenrod operations
+        Steenrod operations <Thumbs slot="space:steenrod" context={`HF_${prime}`} spaceId={evidence.slug} />
       </h3>
       <p className="small coverage-line">
         <strong>Coverage:</strong> {evidence.coverage}
@@ -100,10 +101,7 @@ export function SteenrodSection({
         ))
       )}
 
-      <CharacteristicClasses
-        record={record}
-        classesByDegree={classesByDegree}
-      />
+      <CharacteristicClasses record={record} classesByDegree={classesByDegree} context={`HF_${prime}`} spaceId={evidence.slug} />
       <SteenrodProvenance evidence={evidence} prime={prime} record={record} />
     </>
   );
@@ -112,9 +110,13 @@ export function SteenrodSection({
 function CharacteristicClasses({
   record,
   classesByDegree,
+  context,
+  spaceId,
 }: {
   record: SteenrodRecord;
   classesByDegree: Map<number, string[]>;
+  context: string;
+  spaceId: string;
 }) {
   const wu = Array.isArray(record.wu) ? record.wu : [];
   const sw = Array.isArray(record.stiefel_whitney) ? record.stiefel_whitney : [];
@@ -123,7 +125,7 @@ function CharacteristicClasses({
     if (record.closed_manifold === true) {
       return (
         <>
-          <h4>Characteristic classes</h4>
+          <h4>Characteristic classes <Thumbs slot="space:classes" context={context} spaceId={spaceId} /></h4>
           <p className="empty">Not recorded.</p>
         </>
       );
@@ -139,7 +141,7 @@ function CharacteristicClasses({
 
   return (
     <>
-      <h4>Characteristic classes</h4>
+      <h4>Characteristic classes <Thumbs slot="space:classes" context={context} spaceId={spaceId} /></h4>
       <p className="small muted">
         Wu classes <span className="math">v</span> and Stiefel–Whitney classes{" "}
         <span className="math">w</span>, related by{" "}

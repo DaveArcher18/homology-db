@@ -2,6 +2,7 @@ import Link from "next/link";
 import { loadSpace, manifest, spaceSlugs } from "@/lib/corpus";
 import { NO_REVIEW, originOf } from "@/lib/derivation";
 import { Math } from "../components/math";
+import { Thumbs } from "../components/thumbs";
 
 export const metadata = { title: "Trust · Homology Atlas" };
 
@@ -36,7 +37,7 @@ export default function TrustPage() {
   return (
     <main className="wrap page">
       <p className="tag">Trust</p>
-      <h1>What this is, and why you can check it</h1>
+      <h1>What this is, and why you can check it <Thumbs slot="trust:page" /></h1>
 
       <section id="what">
         <p>
