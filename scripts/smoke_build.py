@@ -14,7 +14,11 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parents[1] / "out"
 
 CHECKS = {
-    "index.html": ["Homology Atlas", "212 spaces", "Examples"],
+    "index.html": [
+        "Homology Atlas", "212 spaces", "Examples",
+        "static.cloudflareinsights.com/beacon.min.js",
+        "ffacc4aa490a4384b82b56e03a20cb63",
+    ],
     "spaces/index.html": ["Search spaces", "Hyperbolic 3-manifolds"],
     "spaces/real-projective-space-2/index.html": [
         "Cohomology ring", "Cup products", "Ring generators", "Z/2",

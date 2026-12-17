@@ -60,6 +60,11 @@ export function QueryForm({
     const query = paramsFromConditions(list).toString().replace(/%2C/g, ",");
     window.history.replaceState(null, "", `${window.location.pathname}?${query}`);
     setState({ status: "loading" });
+    void fetch("/api/usage", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ event: "query_run" }),
+    }).catch(() => {});
     try {
       const response = await fetch(`/api/query?${query}`, {
         headers: { Accept: "application/json" },
