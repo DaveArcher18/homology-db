@@ -101,9 +101,9 @@ pages + 6 banned words absent + raw math absent, file map 100 files, line budget
 canonical `verify_v01.py --remote` OK, `FEEDBACK_DB` test rows cleaned.
 Record-level gate (ADR 0016): 23 named checks, 14,170 passing instances over the
 198 computed spaces, 0 failures. Cloudflare Web Analytics dashboard page views
-confirmed by maintainer. Live deploy `ede0e37a-db48-48cd-9a0e-78f4f99ec19b` from
-commit `81ef582`; CI run `50049621751` succeeded, including the record-checks
-import gate and docs-sync test.
+confirmed by maintainer. Live deploy `83683287-ed90-4f85-840e-e66f914c1c09` from
+commit `3b68a9e`; CI run `50052231044` succeeded, including the record-checks
+gate, compaction tests and build.
 
 ## Maps
 
