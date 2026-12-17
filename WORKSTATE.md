@@ -80,12 +80,11 @@ Worker endpoints, query-run counter, thumbs on every agreed slot, `/feedback/`
 form and `/privacy/` note, triage CLI, full copy pass, modern styles, footer
 contact obfuscation and repeat-author-name removal (initial closure deploy
 `1a52e8e6`). Final verification: 54 TS tests, 46 Python tests, build 241 pages,
-smoke 19
-pages + 6 banned words absent + raw math absent, file map 97 files, line budget
-9,997/10,000, canonical `verify_v01.py --remote` OK, `FEEDBACK_DB` test rows
-cleaned. Live deploy `133cb78d-4de8-4088-9c03-7cef5d4b21a7` from commit
-`76b4526`; CI run `50031602038` succeeded. Awaiting maintainer confirmation that
-Cloudflare Web Analytics shows page views.
+smoke 19 pages + 6 banned words absent + raw math absent, file map 97 files,
+line budget 9,997/10,000, canonical `verify_v01.py --remote` OK, `FEEDBACK_DB`
+test rows cleaned. Live deploy `133cb78d-4de8-4088-9c03-7cef5d4b21a7` from
+commit `76b4526`; CI run `50031602038` succeeded. Awaiting maintainer
+confirmation that Cloudflare Web Analytics shows page views.
 
 ## Maps
 
