@@ -10,5 +10,5 @@ Current usage is 10,759 lines across 83 files, leaving room for the active MCP
 project work (map #76) without changing the per-file limit.
 
 The record-check gate and documentation rule in ADR 0016 remain in force; the
-budget still counts only `app/`, `lib/`, `worker/`, `scripts/`, `tests/`,
-`schema/` and `.github/` source files, not corpus JSON, exported pages or docs.
+budget still counts only `app/`, `lib/`, `worker/`, `scripts/`, `tests/` and
+`schema/` source files, not corpus JSON, exported pages or docs.
