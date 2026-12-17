@@ -86,9 +86,9 @@ deleted.
 Map [#76](https://github.com/DaveArcher18/homology-db/issues/76) — MCP server
 for the atlas — charted 2026-12-17. Destination: a decision-complete read-only
 spec plus a rough prototype proving real ChatGPT then Claude connections.
-Research tickets #77–#79 are running; the next frontier is #80 (tool-surface
-prototype) and #81 (runtime, transport and abuse limits). The map's settled
-scope, fog and out-of-scope line live on the issue. Map
+Research tickets #77–#79 are resolved and indexed on the map; the frontier is
+#80 (tool-surface prototype) and #81 (runtime, transport and abuse limits). The
+map's settled scope, fog and out-of-scope line live on the issue. Map
 [#61](https://github.com/DaveArcher18/homology-db/issues/61) — human feedback,
 usage signal, and copy — closed 2026-12-17 with all tickets
 #64–#72 resolved: Web Analytics token and beacon, `FEEDBACK_DB` D1 store and
