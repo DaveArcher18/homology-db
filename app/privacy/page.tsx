@@ -1,8 +1,8 @@
 import Link from "next/link";
+import { ContactEmail } from "../components/footer";
 
 export const metadata = { title: "Privacy · Homology Atlas" };
 
-const CONTACT = "davidmb2018@gmail.com";
 const ISSUES = "https://github.com/DaveArcher18/homology-db/issues/new";
 
 export default function PrivacyPage() {
@@ -43,9 +43,8 @@ export default function PrivacyPage() {
         </p>
         <p>
           To ask for a feedback submission or its contact field to be deleted, email{" "}
-          <a href={`mailto:${CONTACT}`}>{CONTACT}</a> or open a{" "}
-          <a href={ISSUES}>GitHub issue ↗</a>. A thumb vote is removed by clearing site data in your
-          browser; it carries nothing identifying.
+          <ContactEmail /> or open a <a href={ISSUES}>GitHub issue ↗</a>. A thumb vote is
+          removed by clearing site data in your browser; it carries nothing identifying.
         </p>
       </section>
 

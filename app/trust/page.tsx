@@ -65,7 +65,7 @@ export default function TrustPage() {
       <section id="workflow">
         <h3>From record to page</h3>
         <p>
-          The path is the same for every space. Gabriel Ong’s{" "}
+          The path is the same for every space. The{" "}
           <a href={data.source.repository}>cohomology-tables ↗</a> repository, at commit{" "}
           <code>{data.source.commit.slice(0, 12)}</code>, computes the invariants. The projection
           keeps each value with its facet hash and citation in <code>corpus/</code>, committed to

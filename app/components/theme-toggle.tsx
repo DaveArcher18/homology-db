@@ -37,11 +37,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={cycle}
-      className="mono"
-      style={{
-        background: "none", border: "none", color: "var(--text-muted)",
-        cursor: "pointer", font: "inherit", fontSize: "0.82rem", padding: 0,
-      }}
+      className="theme-toggle"
       title="Cycle theme: system, light, dark"
     >
       ◐ {LABEL[theme]}

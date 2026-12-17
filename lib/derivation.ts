@@ -27,7 +27,7 @@ export function originOf(space: Space): Origin {
     return {
       kind: "catalogue",
       label: "Catalogue-derived",
-      detail: `computed by ${engine} in Gabriel Ong’s cohomology-tables; the catalogue entry is ours, matched by name rather than by facet hash.`,
+      detail: `computed by ${engine} in cohomology-tables; the catalogue entry is ours, matched by name rather than by facet hash.`,
     };
   }
 

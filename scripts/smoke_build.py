@@ -19,7 +19,7 @@ CHECKS = {
         "Homology Atlas", "212 spaces", "browse groups", "Examples",
         "static.cloudflareinsights.com/beacon.min.js",
         "ffacc4aa490a4384b82b56e03a20cb63",
-        "Send feedback", "davidmb2018@gmail.com", "Privacy", "cohomology-tables",
+        "Send feedback", "davidmb2018 at gmail dot com", "Privacy", "cohomology-tables",
         "CC0-1.0", "code MIT",
     ],
     "feedback/index.html": [
@@ -67,6 +67,7 @@ CHECKS = {
 ABSENT = {
     "index.html": [
         "Unknown, missing and not-computed states are never treated as zero.",
+        "Data from Gabriel",
     ],
     "query/index.html": ["Structured search", "next dev"],
     "spaces/complex-projective-space-2/index.html": [
@@ -96,11 +97,15 @@ def main() -> int:
             if needle in text:
                 failures.append(f"{relative}: still contains removed {needle!r}")
     banned = ("verified", "reviewed", "trusted", "guaranteed", "error-free", "withheld")
+    forbidden = ("davidmb2018@gmail.com",)
     for page in sorted(OUT.rglob("*.html")):
         text = page.read_text(encoding="utf-8")
         for word in banned:
             if re.search(rf"\b{re.escape(word)}\b", text, re.I):
                 failures.append(f"{page.relative_to(OUT)}: contains banned {word!r}")
+        for needle in forbidden:
+            if needle in text:
+                failures.append(f"{page.relative_to(OUT)}: contains {needle!r}")
     if failures:
         print("\n".join(failures), file=sys.stderr)
         return 1

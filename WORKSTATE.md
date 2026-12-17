@@ -5,7 +5,7 @@ _Last updated 2026-12-17._
 ## What this is
 
 A read-only atlas of 212 spaces: homology, cohomology, cup-product rings,
-Steenrod operations and characteristic classes, computed by Gabriel Ong's
+Steenrod operations and characteristic classes, computed by
 `cohomology-tables` (CC0-1.0) and published as a static site with a D1-backed
 query form. Fourteen spaces are derived projective spaces, marked as derived on
 the page and in the corpus.
@@ -70,7 +70,7 @@ Execution is carried in the map. Closed 2026-12-17: #64 (Web Analytics site
 token `ffacc4aa…`; maintainer dashboard), #65 (`homology-db-feedback` D1 and
 `FEEDBACK_DB` binding, deploy `7f69664d`), #69 (`scripts/feedback_list.py`),
 #70 (`/privacy/` live, footer-only). #62 closed with ADR 0013, #63 closed with
-`docs/architecture/copy-style.md` and the 2026-12-16 Gabriel meeting, #73/#74
+`docs/architecture/copy-style.md` and the 2026-12-16 collaborator meeting, #73/#74
 closed with ADR 0014, #75 closed with ADR 0015 (coverage up front, per-invariant
 provenance panels, not-computed homotopy rows hidden, blackboard serif math).
 Also closed: #66 feedback/usage Worker endpoints; #67 analytics beacon and
@@ -87,17 +87,18 @@ groups in the v0.2 schema — is **closed** (2026-12-14). All eleven tickets
 #50–#60 resolved: the additive schema, one importer, the `/2` corpus, ledgered
 D1 deltas, homotopy-first space pages, the `h` query condition, the transcribed
 π₁ layer, and the curated theorem registry under ADR 0012. The v0.1 pages and
-queries did not change. The review contract and Lean remain fog with Gabriel.
+queries did not change. The review contract and Lean remain fog with the
+`cohomology-tables` maintainer.
 
 ## Open work
 
 | issue | what |
 | --- | --- |
-| — | the name — IHTDB (Invariants of Homotopy Types Database) proposed; Gabriel floated a Latin alternative (Tabula Animae / Tabula Animarium) pending a Latin scholar; current wordmark stays until decided |
-| — | review path — 2026-12-16: Lean is years away; near-term is record-level checks, property-based and mutation testing. Gabriel's memo and check scripts are in `docs/research/verification-homology-db.md` and `docs/research/homology-db-checks/`; decide which become import gates / a map |
+| — | the name — IHTDB (Invariants of Homotopy Types Database) proposed; a Latin alternative (Tabula Animae / Tabula Animarium) floated pending a Latin scholar; current wordmark stays until decided |
+| — | review path — 2026-12-16: Lean is years away; near-term is record-level checks, property-based and mutation testing. The `cohomology-tables` maintainer's memo and check scripts are in `docs/research/verification-homology-db.md` and `docs/research/homology-db-checks/`; decide which become import gates / a map |
 | — | definitions — link definitions to Mathlib where available and Wikipedia, as a reference not a textbook |
 | — | π₁ display policy — from the meeting: say non-zero from H₁, otherwise silent; the known-values/completeness display is now in #75 |
-| — | report the corrected odd-primary `P` finding to Gabriel (`docs/architecture/odd-primary-steenrod-audit.md` §6) |
+| — | report the corrected odd-primary `P` finding to the `cohomology-tables` maintainer (`docs/architecture/odd-primary-steenrod-audit.md` §6) |
 | — | periodic-aware search and a maximum stored degree (roughly 100) — deferred together |
 | — | request-time D1 page reads — measured, not decided: median 186 rows read per page, ~27k pages/day at the read cap; `docs/architecture/request-time-reads.md` |
 | #28 | filter set — unblocked and unscheduled; the four shipped conditions are the provisional set |

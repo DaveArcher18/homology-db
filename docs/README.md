@@ -15,7 +15,7 @@ is in [WORKSTATE.md](../WORKSTATE.md); the vocabulary is [GLOSSARY.md](../GLOSSA
 ## Evidence
 
 - [research/](research/) — five notes that fed v0.1: computing homology and Steenrod
-  operations, Gabriel's record format, D1 limits, GPU acceleration, and knowls.
+  operations, the `cohomology-tables` record format, D1 limits, GPU acceleration, and knowls.
 - [meetings/](meetings/) — dated notes from the collaborator meetings.
 - [ui-reference/](ui-reference/) — screenshots of the old atlas and the new pages.
 

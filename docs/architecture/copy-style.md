@@ -1,6 +1,6 @@
 # Copy style guide
 
-Accepted 2026-12-16 with Gabriel, under ticket #63. Applies to every
+Accepted 2026-12-16, under ticket #63. Applies to every
 reader-facing word on the site: page copy, headings, labels, buttons, empty and
 error states, citations, metadata and the feedback surfaces. The terminology
 rules follow `GLOSSARY.md`; the non-negotiables follow the trust decisions.
@@ -26,9 +26,8 @@ rules follow `GLOSSARY.md`; the non-negotiables follow the trust decisions.
 - **The platform name is not settled yet** (IHTDB and a Latin alternative are
   both live candidates). Until it is decided, running copy says “the atlas” and
   the existing wordmark is not changed in code. Do not invent a new brand here.
-- **The source of the data:** first mention “Gabriel Ong’s `cohomology-tables`”;
-  later, “`cohomology-tables`”. Do not call it “upstream” or “the source” on its
-  own. Credit is joint work.
+- **The source of the data:** “`cohomology-tables`”. Do not call it “upstream” or
+  “the source” on its own.
 - **Use `GLOSSARY.md` terms.**
   - *space* / *homotopy type* for the object; avoid “object”, “subject”.
   - *query* for a structured request; *search* for text matching. Never call
@@ -118,8 +117,9 @@ rules follow `GLOSSARY.md`; the non-negotiables follow the trust decisions.
 
 ## 7. Governance
 
-- The maintainer owns this guide; Gabriel is consulted on mathematical
-  terminology and claims. Changes are small, recorded in the repository.
+- The maintainer owns this guide; the `cohomology-tables` maintainer is consulted
+  on mathematical terminology and claims. Changes are small, recorded in the
+  repository.
 - Apply the guide across all surfaces in one pass, then keep new copy within
   it. A short checklist for every copy change:
   1. Is it plain, precise and free of hype?
