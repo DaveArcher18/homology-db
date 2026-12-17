@@ -19,12 +19,12 @@ Live: <https://homology-db.homology-db.workers.dev>
 | Schema | v0.2, 24 tables and 3 views (`schema/v0.2.sql`); v0.1 tables verbatim; ADR 0008, 0009, 0010 |
 | Corpus | 212 spaces, 1,484 theory records, 15.9 MB; 14 derived; 198 homotopy records |
 | D1 | 212 spaces, 2,544 computations, 9,088 Steenrod actions, 1,754 characteristic classes, 3,074 homotopy degrees, 52 π₁ groups, 8 curated theorems, 0 dangling; hash `500171ca…` |
-| Site | static export, 221 pages; `/trust/`, `/privacy/` live; footer Privacy link |
+| Site | static export, 222 pages; `/trust/`, `/privacy/`, `/feedback/` live; footer feedback/contact/Trust/Privacy/attribution |
 | Query | `/api/query`; torsion, group, Steenrod, characteristic class; AND only; query runs counted |
-| Feedback | separate D1 `homology-db-feedback` (`FEEDBACK_DB`, `schema/feedback.sql`); `/privacy/`; `scripts/feedback_list.py`; thumb/form UI and `/api/feedback` in progress |
-| Tests | `npm test` (46), `python3 -m unittest` (46), smoke (12 pages) |
+| Feedback | separate D1 `homology-db-feedback` (`FEEDBACK_DB`, `schema/feedback.sql`); `/api/feedback`, `/api/usage`; thumbs on all slots; `/feedback/` structured form; `/privacy/`; `scripts/feedback_list.py` |
+| Tests | `npm test` (50), `python3 -m unittest` (46), smoke (13 pages) |
 | Write budget | 100,000 rows/day; the projective delta was 12,670 writes; `d1_delta.py` gates |
-| Source budget | 500 lines per file, 10,000 total; 9,698 across 71 files after compacting `globals.css`; `npm run budget` |
+| Source budget | 500 lines per file, 10,000 total; 9,860 across 79 files; `npm run budget` |
 
 ## Layout
 
@@ -73,11 +73,12 @@ token `ffacc4aa…`; maintainer dashboard), #65 (`homology-db-feedback` D1 and
 `docs/architecture/copy-style.md` and the 2026-12-16 Gabriel meeting, #73/#74
 closed with ADR 0014, #75 closed with ADR 0015 (coverage up front, per-invariant
 provenance panels, not-computed homotopy rows hidden, blackboard serif math).
-In flight: #66 feedback/usage Worker endpoints; #67 beacon and query-run counter
-implemented on main awaiting deploy; #68 thumb controls and feedback form.
-#71 (copy apply) waits for #68; #72 is final end-to-end verification. Line
-budget recovered to 9,698/10,000 by compacting `app/globals.css` (393 -> 136
-lines) and `invariant-provenance.tsx`.
+Also closed: #66 feedback/usage Worker endpoints; #67 analytics beacon and
+query-run counter; #68 thumb controls and `/feedback/` structured form (deploy
+`971eea78`, live thumbs/form verified into `FEEDBACK_DB`). In flight: #71 copy
+apply; then #72 final end-to-end verification and map closure. Line budget
+recovered to 9,860/10,000 by compacting `app/globals.css` (393 -> 136 lines),
+`invariant-provenance.tsx`, `conditions.ts` and `homotopy.ts`.
 
 ## Maps
 
@@ -115,10 +116,10 @@ history. CI now also runs on push to `main`.
 
 ## Next
 
-1. Merge #66 endpoints and #68 thumbs/form, deploy #67 beacon + query counter,
-   verify live writes in `FEEDBACK_DB` with `scripts/feedback_list.py`.
-2. Run #71 copy apply once #68 lands (update smoke/test expectations); then #72
-   end-to-end verification and map closure.
+1. Finish #71 copy apply (in progress in worktree `homology-db-t71`), merge,
+   update file map/tests, deploy.
+2. Run #72 end-to-end verification, clean test rows from `FEEDBACK_DB`, update
+   map/WORKSTATE/CHANGELOG, and close map #61.
 3. ALGTOP-L announcement target mid-January; David writes it. Bring back the
    name decision, the corrected odd-primary numbers, coverage beyond 16 and the
    review/verification direction.
