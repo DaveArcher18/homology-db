@@ -1,6 +1,6 @@
 # Work state
 
-_Last updated 2026-12-16._
+_Last updated 2026-12-17._
 
 ## What this is
 
@@ -19,11 +19,12 @@ Live: <https://homology-db.homology-db.workers.dev>
 | Schema | v0.2, 24 tables and 3 views (`schema/v0.2.sql`); v0.1 tables verbatim; ADR 0008, 0009, 0010 |
 | Corpus | 212 spaces, 1,484 theory records, 15.9 MB; 14 derived; 198 homotopy records |
 | D1 | 212 spaces, 2,544 computations, 9,088 Steenrod actions, 1,754 characteristic classes, 3,074 homotopy degrees, 52 π₁ groups, 8 curated theorems, 0 dangling; hash `500171ca…` |
-| Site | static export, 219 pages; `/trust/` live |
-| Query | `/api/query`; torsion, group, Steenrod, characteristic class; AND only |
-| Tests | `npm test` (44), `python3 -m unittest` (42), smoke (11 pages) |
+| Site | static export, 221 pages; `/trust/`, `/privacy/` live; footer Privacy link |
+| Query | `/api/query`; torsion, group, Steenrod, characteristic class; AND only; query runs counted |
+| Feedback | separate D1 `homology-db-feedback` (`FEEDBACK_DB`, `schema/feedback.sql`); `/privacy/`; `scripts/feedback_list.py`; thumb/form UI and `/api/feedback` in progress |
+| Tests | `npm test` (46), `python3 -m unittest` (46), smoke (12 pages) |
 | Write budget | 100,000 rows/day; the projective delta was 12,670 writes; `d1_delta.py` gates |
-| Source budget | 500 lines per file, 10,000 total; 9,789 across 67 files; `npm run budget` |
+| Source budget | 500 lines per file, 10,000 total; 9,698 across 71 files after compacting `globals.css`; `npm run budget` |
 
 ## Layout
 
@@ -65,16 +66,18 @@ deleted.
 Destination: Cloudflare Web Analytics plus a query-run counter, section-level
 thumbs and a structured feedback form with page context, and one consistent
 human copy pass — live, verified, ready for the maintainer's ALGTOP-L email.
-Execution is carried in the map. Frontier: #64 Create the Cloudflare Web
-Analytics site token; #65 Create the feedback D1 database and binding; #70
-Write the privacy note. #62 closed with ADR 0013, #63 closed with
+Execution is carried in the map. Closed 2026-12-17: #64 (Web Analytics site
+token `ffacc4aa…`; maintainer dashboard), #65 (`homology-db-feedback` D1 and
+`FEEDBACK_DB` binding, deploy `7f69664d`), #69 (`scripts/feedback_list.py`),
+#70 (`/privacy/` live, footer-only). #62 closed with ADR 0013, #63 closed with
 `docs/architecture/copy-style.md` and the 2026-12-16 Gabriel meeting, #73/#74
 closed with ADR 0014, #75 closed with ADR 0015 (coverage up front, per-invariant
 provenance panels, not-computed homotopy rows hidden, blackboard serif math).
-Live deploy `c5b18218`. A parallel map-sprint worktree is carrying #65/#70;
-line budget is 9,789/10,000 with only 211 lines left for the rest of the map —
-record a budget decision or compact before #66–#72. #71 (copy apply) waits for
-#68 and #70.
+In flight: #66 feedback/usage Worker endpoints; #67 beacon and query-run counter
+implemented on main awaiting deploy; #68 thumb controls and feedback form.
+#71 (copy apply) waits for #68; #72 is final end-to-end verification. Line
+budget recovered to 9,698/10,000 by compacting `app/globals.css` (393 -> 136
+lines) and `invariant-provenance.tsx`.
 
 ## Maps
 
@@ -112,11 +115,10 @@ history. CI now also runs on push to `main`.
 
 ## Next
 
-1. Frontier: #64 Create the Cloudflare Web Analytics site token (maintainer);
-   #65 Create the feedback D1 database and binding and #70 Write the privacy
-   note (parallel map-sprint worktree).
-2. Before #66–#72: resolve the line budget — only 211 lines remain under the
-   10,000 cap after #65/#70 land; compact further or record a budget decision.
+1. Merge #66 endpoints and #68 thumbs/form, deploy #67 beacon + query counter,
+   verify live writes in `FEEDBACK_DB` with `scripts/feedback_list.py`.
+2. Run #71 copy apply once #68 lands (update smoke/test expectations); then #72
+   end-to-end verification and map closure.
 3. ALGTOP-L announcement target mid-January; David writes it. Bring back the
    name decision, the corrected odd-primary numbers, coverage beyond 16 and the
    review/verification direction.
