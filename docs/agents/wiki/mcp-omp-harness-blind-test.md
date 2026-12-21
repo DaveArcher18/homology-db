@@ -34,8 +34,17 @@ Exercised calls, as recorded on [#83](https://github.com/DaveArcher18/homology-d
 - The prototype tool is fixed to HZ cohomology of `torus:2`, so this check does not exercise the final tool surface, the 256 KiB cap, or the 2-second target (see [MCP runtime, transport, and abuse limits](mcp-runtime-limits.md)).
 - Invalid-argument checks happened client-side at the harness schema, so they did not test server-side validation.
 
+## Update (2026-12-21, later same day)
+
+- The owner accepted this omp-harness evidence in place of real paid ChatGPT/Claude connector runs; [#82](https://github.com/DaveArcher18/homology-db/issues/82) and [#83](https://github.com/DaveArcher18/homology-db/issues/83) were closed, and the scratch Worker `homology-db-mcp-connection-prototype` was deleted (remote HTTP 404; wrangler reports the Worker absent). Map [#76](https://github.com/DaveArcher18/homology-db/issues/76) closed the same day; see [MCP spec and handoff state](mcp-spec-handoff.md).
+
+## Superseded
+
+- The first limits bullet above ("#83 remains open for real ChatGPT/Claude connector runs or an owner decision that the omp check suffices") is superseded by the 2026-12-21 closure update: the owner decision was made in favor of the omp evidence and #83 is closed.
+
 ## Related
 
+- [MCP spec and handoff state](mcp-spec-handoff.md)
 - [MCP map decisions and handoff state](mcp-map-decisions.md)
 - [MCP runtime, transport, and abuse limits](mcp-runtime-limits.md)
 - [MCP shared read seam and D1 projection](mcp-shared-read-seam.md)
