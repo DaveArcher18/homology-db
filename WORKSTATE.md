@@ -89,8 +89,9 @@ for the atlas — charted 2026-12-17. Destination: a decision-complete read-only
 spec plus a rough prototype proving real ChatGPT then Claude connections.
 Research tickets #77–#79 are resolved, and #80, #81 and #84 are resolved and
 indexed on the map: #81 records stateless `/mcp` on `workers.dev` with no
-Durable Object/session/OAuth or shared cache, a Rate Limiting binding to verify
-in-account, Workers Logs plus aggregate `FEEDBACK_DB` analytics, and a 256 KiB
+Durable Object/session/OAuth or shared cache, a Rate Limiting binding verified
+deployable on the account (approximate, eventually consistent enforcement),
+Workers Logs plus aggregate `FEEDBACK_DB` analytics, and a 256 KiB
 response cap retained with a 2-second soft target to validate; #84 records the
 domain-shaped core plus aspect-specific typed reads (no four-tool parity),
 stable-ID-first resolver policy, one D1/glossary response grammar with inline
