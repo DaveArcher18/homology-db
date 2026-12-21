@@ -221,6 +221,61 @@
       "summary": "Origin and derivation sentences, shared by the page and space pages"
     },
     {
+      "path": "lib/domain/adapters/corpus-evidence.ts",
+      "role": "shared",
+      "summary": "Corpus adapter evidence: citations, computations, derivations, source locators and homotopy evidence"
+    },
+    {
+      "path": "lib/domain/adapters/corpus-homotopy.ts",
+      "role": "shared",
+      "summary": "Corpus adapter homotopy: degrees, statuses, named groups, pi1, claims and coverage"
+    },
+    {
+      "path": "lib/domain/adapters/corpus-query.ts",
+      "role": "shared",
+      "summary": "Corpus adapter in-memory condition matching for structured queries"
+    },
+    {
+      "path": "lib/domain/adapters/corpus.ts",
+      "role": "shared",
+      "summary": "Node-only corpus adapter implementing the domain AtlasAdapter for build and tests"
+    },
+    {
+      "path": "lib/domain/adapters/d1.ts",
+      "role": "shared",
+      "summary": "D1 adapter implementing the domain AtlasAdapter with parameterized SQL over canonical and projection tables, plus rows-read counters"
+    },
+    {
+      "path": "lib/domain/aspects.ts",
+      "role": "shared",
+      "summary": "Groups, homotopy, ring, Steenrod and characteristic-class read operations"
+    },
+    {
+      "path": "lib/domain/coverage.ts",
+      "role": "shared",
+      "summary": "Pure canonical status and coverage rules: groups, ring completeness, homotopy and Steenrod slots"
+    },
+    {
+      "path": "lib/domain/reads.ts",
+      "role": "shared",
+      "summary": "Shared domain read module exposing the thirteen MCP read operations and evidence assembly"
+    },
+    {
+      "path": "lib/domain/resolve.ts",
+      "role": "shared",
+      "summary": "Subject resolver: exact id, conservative normalization, name/alias precedence and ambiguity"
+    },
+    {
+      "path": "lib/domain/types.ts",
+      "role": "shared",
+      "summary": "Domain types, constants, canonical URLs, DomainError and the narrow AtlasAdapter seam"
+    },
+    {
+      "path": "lib/domain/validate.ts",
+      "role": "shared",
+      "summary": "Input validation, degree selectors, paging, byte cap and query condition normalization"
+    },
+    {
       "path": "lib/examples.ts",
       "role": "shared",
       "summary": "Named multi-part example queries, checked against the corpus"
@@ -404,6 +459,26 @@
       "path": "tests/derivation.test.ts",
       "role": "test",
       "summary": "Origin sentences, derivation kinds and coverage labels"
+    },
+    {
+      "path": "tests/domain-boundary.test.ts",
+      "role": "test",
+      "summary": "Import-boundary scan: no Node, corpus, UI or app imports in worker and domain outside corpus adapters; D1 and domain exports exist"
+    },
+    {
+      "path": "tests/domain-corpus.test.ts",
+      "role": "test",
+      "summary": "Corpus adapter reads: groups, homotopy, Steenrod, rings, classes, resolver, query, evidence"
+    },
+    {
+      "path": "tests/domain-d1.test.ts",
+      "role": "test",
+      "summary": "D1 adapter behavior and corpus/D1 parity reads against the local database"
+    },
+    {
+      "path": "tests/domain-rules.test.ts",
+      "role": "test",
+      "summary": "Coverage/status matrices, resolver precedence, bounds, paging, byte cap and trust checks"
     },
     {
       "path": "tests/examples.test.ts",
