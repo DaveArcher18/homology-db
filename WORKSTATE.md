@@ -24,7 +24,7 @@ Live: <https://homology-db.homology-db.workers.dev>
 | Feedback | separate D1 `homology-db-feedback` (`FEEDBACK_DB`, `schema/feedback.sql`); `/api/feedback`, `/api/usage`; thumbs on all slots; `/feedback/` structured form; `/privacy/`; `scripts/feedback_list.py` |
 | Tests | `npm test` (54), `python3 -m unittest` (52), smoke (19 pages, 6 banned words absent, raw math absent) |
 | Write budget | 100,000 rows/day; the projective delta was 12,670 writes; `d1_delta.py` gates |
-| Source budget | 500 lines per file, 15,000 total (ADR 0017); 10,759 across 83 files; `npm run budget` |
+| Source budget | 500 lines per file, 18,000 total (ADR 0018); 14,894 across 104 files; `npm run budget` |
 
 ## Layout
 
@@ -49,7 +49,7 @@ deleted.
 - ADR 0011: the culled layout and the landing — a fresh `v0.1` branch from
   `main` with the final tree as one commit and one PR; the spikes deleted;
   `dist/atlas.html` kept because the corpus records it as `catalogue_source`;
-  the 500-line and 15,000-line budget enforced by `scripts/line_budget.py`.
+  the 500-line and 18,000-line budget enforced by `scripts/line_budget.py`.
 - A space page has one coefficient picker; the ring, product square, Steenrod
   and characteristic classes all follow it. Steenrod and characteristic classes
   do not appear over theories where they are not defined.
@@ -75,7 +75,7 @@ deleted.
   passing instances over the 198 computed spaces; 14 derived projective spaces
   remain on the rule test). The Trust page presents them as consistency checks,
   not recomputation or review. Total line budget raised to 11,500 by ADR 0016,
-  then to 15,000 by ADR 0017; corpus JSON, `out/` and the one dynamic space
+  then to 15,000 by ADR 0017 and 18,000 by ADR 0018; corpus JSON, `out/` and the one dynamic space
   route stay outside the budget. The named
   checks and their scope/limits are documented in
   `docs/architecture/record-checks.md`; `CHECK_NAMES`, a unit test and the import

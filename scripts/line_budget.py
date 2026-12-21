@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The line budget: no hand-written source file over 500 lines, 15,000 total.
+"""The line budget: no hand-written source file over 500 lines, 18,000 total.
 
     python3 scripts/line_budget.py          # fail on a violation
     python3 scripts/line_budget.py --list   # the largest files and the headroom
@@ -22,7 +22,7 @@ EXTENSIONS = (".ts", ".tsx", ".py", ".sql", ".css")
 SKIP_PARTS = ("__pycache__", "node_modules", ".next", "out")
 
 FILE_LIMIT = 500
-TOTAL_LIMIT = 15_000
+TOTAL_LIMIT = 18_000
 
 
 def source_files() -> list[Path]:

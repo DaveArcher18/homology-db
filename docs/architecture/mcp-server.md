@@ -2020,9 +2020,10 @@ MCP budget targets and verification:
   boundary violation); `npm run smoke` (19 pages, banned words absent, raw math
   absent, plus new `/privacy/` MCP phrases); `python3 -m unittest discover -s
   tests -p "test_*.py" -v`; `python3 scripts/line_budget.py` — current baseline
-  **10,759 / 15,000 lines across 83 files, largest 482/500** (ADR 0017). New
-  implementation must stay under 500 lines per file and within the 4,241-line
-  headroom; split modules before hitting limits. Update the generated file map
+  **10,759 / 15,000 lines across 83 files, largest 482/500** (ADR 0017); ADR 0018
+  raises the total to 18,000 (14,894 used after slice 3). New implementation must
+  stay under 500 lines per file and within the total headroom; split modules
+  before hitting limits. Update the generated file map
   with `python3 scripts/file_map.py --write` and pass `--check` (CI runs both
   and diffs `docs/architecture/file-map.html`). `npx wrangler deploy --dry-run`
   must succeed and report bundle size/startup acceptable; `npm ls` must show
