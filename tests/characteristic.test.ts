@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import test from "node:test";
 import { DatabaseSync } from "node:sqlite";
-import { buildQuery } from "../worker/index.ts";
+import { buildQuery } from "../lib/query.ts";
 import type { Condition } from "../lib/conditions.ts";
 
 const DATABASE = "/tmp/homology-db-v01.sqlite3";
@@ -11,7 +11,7 @@ const HAVE_DATABASE = existsSync(DATABASE);
 function ids(conditions: Condition[]): string[] {
   const db = new DatabaseSync(DATABASE);
   try {
-    const { sql, params } = buildQuery(conditions, 1000);
+    const { sql, params } = buildQuery(conditions, 1000, 0);
     return (db.prepare(sql).all(...(params as (string | number)[])) as { id: string }[])
       .map((row) => row.id);
   } finally {

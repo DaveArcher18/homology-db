@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { buildQuery, conditionSql, parseLimit } from "../worker/index.ts";
+import { buildQuery, conditionSql, parseLimit } from "../lib/query.ts";
 import type { TorsionCondition } from "../lib/conditions.ts";
+import worker, { type Env } from "../worker/index.ts";
 
 const torsion: TorsionCondition = {
   kind: "torsion",
@@ -31,11 +32,12 @@ test("conditions are ANDed into one statement", () => {
   const { sql, params } = buildQuery(
     [torsion, { ...torsion, variant: "homology", degree: 4, n: 3 }],
     50,
+    0,
   );
   assert.equal((sql.match(/EXISTS/g) ?? []).length, 2);
   assert.match(sql, /AND EXISTS/);
-  assert.match(sql, /ORDER BY s\.name, s\.id LIMIT \?/);
-  assert.equal(params.at(-1), 50);
+  assert.match(sql, /ORDER BY s\.name, s\.id LIMIT \? OFFSET \?/);
+  assert.deepEqual(params.slice(-2), [50, 0]);
   assert.deepEqual(params.slice(0, 4), ["HZ", "cohomology", 2, 2]);
   assert.deepEqual(params.slice(4, 8), ["HZ", "homology", 3, 4]);
 });
@@ -64,9 +66,15 @@ test("a Steenrod condition asks for a non-zero image", () => {
 });
 
 test("an empty query matches nothing rather than everything", () => {
-  const { sql, params } = buildQuery([], 50);
+  const { sql, params } = buildQuery([], 50, 0);
   assert.match(sql, /WHERE 0/);
-  assert.deepEqual(params, [50]);
+  assert.deepEqual(params, [50, 0]);
+});
+
+test("a non-zero offset appears in the statement and params", () => {
+  const { sql, params } = buildQuery([torsion], 25, 75);
+  assert.match(sql, /LIMIT \? OFFSET \?/);
+  assert.deepEqual(params.slice(-2), [25, 75]);
 });
 
 test("a missing limit is the default, not one", () => {
@@ -119,4 +127,50 @@ test("homotopy queries read stored rows, not theorem claims", () => {
   });
   assert.match(named.sql, /h\.group_id = \?/);
   assert.deepEqual(named.params, [1, "named:free-4"]);
+});
+
+test("the query route runs the shared statement and keeps its response", async () => {
+  const calls: { sql: string; params: unknown[] }[] = [];
+  const row = { id: 7, name: "CP^2", kind: "space" };
+  const db = {
+    prepare: (sql: string) => ({
+      bind: (...params: unknown[]) => ({
+        all: async () => {
+          calls.push({ sql, params });
+          return { results: [row] };
+        },
+      }),
+    }),
+  };
+  const response = await worker.fetch(
+    new Request("https://example.test/api/query?c=torsion,Z,cohomology,2,2"),
+    { DB: db } as unknown as Env,
+  );
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("Cache-Control"), "public, max-age=60");
+  assert.deepEqual(await response.json(), { results: [row] });
+  assert.equal(calls.length, 1);
+  assert.match(calls[0].sql, /LIMIT \? OFFSET \?/);
+  assert.deepEqual(calls[0].params.slice(-2), [200, 0]);
+});
+
+test("an empty or invalid query is rejected before the database is read", async () => {
+  let touched = 0;
+  const env = {
+    DB: {
+      prepare: () => {
+        touched += 1;
+        throw new Error("DB read");
+      },
+    },
+  } as unknown as Env;
+  for (const path of ["/api/query", "/api/query?c=bad,thing"]) {
+    const response = await worker.fetch(
+      new Request(`https://example.test${path}`),
+      env,
+    );
+    assert.equal(response.status, 400);
+    assert.ok("error" in (await response.json()));
+  }
+  assert.equal(touched, 0);
 });

@@ -4,7 +4,7 @@ import test from "node:test";
 import { DatabaseSync } from "node:sqlite";
 import { encodeCondition, parseCondition } from "../lib/conditions.ts";
 import { EXAMPLE_QUERIES } from "../lib/examples.ts";
-import { buildQuery } from "../worker/index.ts";
+import { buildQuery } from "../lib/query.ts";
 
 const DATABASE = "/tmp/homology-db-v01.sqlite3";
 const HAVE_DATABASE = existsSync(DATABASE);
@@ -14,7 +14,7 @@ type Row = { id: string };
 function rowsFor(conditions: (typeof EXAMPLE_QUERIES)[number]["conditions"]): Row[] {
   const db = new DatabaseSync(DATABASE);
   try {
-    const { sql, params } = buildQuery(conditions, 200);
+    const { sql, params } = buildQuery(conditions, 200, 0);
     return db.prepare(sql).all(...(params as (string | number)[])) as Row[];
   } finally {
     db.close();

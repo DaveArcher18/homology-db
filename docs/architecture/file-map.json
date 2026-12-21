@@ -246,6 +246,11 @@
       "summary": "theoryLabel; split out so clients avoid node:fs"
     },
     {
+      "path": "lib/query.ts",
+      "role": "shared",
+      "summary": "Shared condition-to-SQL: parseLimit, conditionSql and paged buildQuery"
+    },
+    {
       "path": "lib/tex.ts",
       "role": "shared",
       "summary": "texToHtml and presentationToHtml; escaping first"
@@ -448,7 +453,7 @@
     {
       "path": "worker/index.ts",
       "role": "worker",
-      "summary": "Condition SQL for four kinds; /api/query and /api/health"
+      "summary": "/api/query and /api/health using the shared query module"
     },
     {
       "path": "worker/feedback.ts",
