@@ -16,15 +16,16 @@ Live: <https://homology-db.homology-db.workers.dev>
 
 | | |
 | --- | --- |
-| Schema | v0.2, 24 tables and 3 views (`schema/v0.2.sql`); v0.1 tables verbatim; ADR 0008, 0009, 0010 |
+| Schema | v0.2, 24 tables and 3 views (`schema/v0.2.sql`); v0.1 tables verbatim; `schema/projection.sql` derived MCP projection awaiting remote apply; ADR 0008, 0009, 0010 |
 | Corpus | 212 spaces, 1,484 theory records, 15.9 MB; 14 derived; 198 homotopy records |
-| D1 | 212 spaces, 2,544 computations, 9,088 Steenrod actions, 1,754 characteristic classes, 3,074 homotopy degrees, 52 π₁ groups, 8 curated theorems, 0 dangling; hash `500171ca…` |
-| Site | static export, 241 pages; modern styles; `/spaces/family/<id>/` browse pages; `/trust/`, `/privacy/`, `/feedback/` live; footer feedback, obfuscated contact, Trust/Privacy, attribution |
-| Query | `/api/query`; torsion, group, Steenrod, characteristic class; AND only; query runs counted |
-| Feedback | separate D1 `homology-db-feedback` (`FEEDBACK_DB`, `schema/feedback.sql`); `/api/feedback`, `/api/usage`; thumbs on all slots; `/feedback/` structured form; `/privacy/`; `scripts/feedback_list.py` |
-| Tests | `npm test` (54), `python3 -m unittest` (52), smoke (19 pages, 6 banned words absent, raw math absent) |
-| Write budget | 100,000 rows/day; the projective delta was 12,670 writes; `d1_delta.py` gates |
-| Source budget | 500 lines per file, 18,000 total (ADR 0018); 14,894 across 104 files; `npm run budget` |
+| D1 | production canonical data unchanged: 212 spaces, 2,544 computations, 9,088 Steenrod actions, 1,754 characteristic classes, 3,074 homotopy degrees, 52 π₁ groups, 8 curated theorems, 0 dangling; hash `500171ca…`; local import includes projection (212 / 272 aliases / 1,069 tags / 19 families / 6,853 derivations / 5,997 slots / 8 theorem metadata / 193 applications / 198 homotopy evidence / 23 trust checks) |
+| Site | static export, 241 pages; `/spaces/family/<id>/` browse pages; `/trust/`, `/privacy/`, `/feedback/`; 2026-12-21 implementation branch adds `/privacy/` MCP disclosure, not yet deployed |
+| Query | `/api/query`; torsion, group, homology, Steenrod, characteristic class, homotopy; AND only; query runs counted through shared `lib/query.ts` |
+| Feedback | separate D1 `homology-db-feedback` (`FEEDBACK_DB`, `schema/feedback.sql`); unified `usage_events`; `/api/feedback`, `/api/usage`; thumbs on all slots; `/feedback/` structured form; `/privacy/`; `scripts/feedback_list.py` splits query runs and MCP calls; remote migration pending |
+| MCP | `worker/mcp.ts`, `worker/mcp-tools.ts`, `worker/mcp-schemas.ts`, 13 typed read tools on stateless `/mcp`; domain seam with corpus/D1 adapters; local D1 + omp-harness verified; production deploy pending owner authorization |
+| Tests | `npm test` (100), `python3 -m unittest` (82), smoke (19 pages, 6 banned words absent, raw math absent) |
+| Write budget | 100,000 rows/day; the projective delta was 12,670 writes; MCP projection delta planned at 18,319 writes (unapplied); `d1_delta.py` gates |
+| Source budget | 500 lines per file, 18,000 total (ADR 0018); 16,902 across 114 files; `npm run budget` |
 
 ## Layout
 
@@ -70,6 +71,7 @@ deleted.
   research notes and corpus citation metadata retain provenance).
 - D1 receives deltas only; `scripts/d1_delta.py` estimates writes and refuses to
   exceed the daily cap.
+- MCP server (2026-12-21): stateless `/mcp` on the existing Worker with no Durable Object/KV/cache; 13 typed read tools over a shared domain seam with corpus and D1 adapters; derived D1 projection; unified `usage_events` analytics; `/privacy/` disclosure; owner accepted omp-harness evidence in place of paid connector runs.
 - ADR 0016: record-level consistency checks are a pure-Python import and CI gate
   (`scripts/ring_checks.py`, `scripts/record_checks.py`; 23 named checks, 14,170
   passing instances over the 198 computed spaces; 14 derived projective spaces
@@ -84,65 +86,36 @@ deleted.
 
 ## Active map
 
-Map [#76](https://github.com/DaveArcher18/homology-db/issues/76) — MCP server
-for the atlas — charted 2026-12-17. Destination: a decision-complete read-only
-spec plus a rough prototype proving real ChatGPT then Claude connections.
-Research tickets #77–#79 are resolved, and #80, #81, #84, #85 and #86 are
-resolved and indexed on the map: #81 records stateless `/mcp` on `workers.dev`
-with no Durable Object/session/OAuth or shared cache, a Rate Limiting binding
-verified deployable on the account (approximate, eventually consistent),
-Workers Logs plus aggregate `FEEDBACK_DB` analytics, and a 256 KiB
-response cap retained with a 2-second soft target to validate; #84 records the
-domain-shaped core plus aspect-specific typed reads (no four-tool parity),
-stable-ID-first resolver policy, one D1/glossary response grammar with inline
-status/coverage, explicit theory/variant and bounded degrees, paged queries and
-structured output schemas; #85 records the storage-agnostic domain seam with
-corpus/D1 adapters, shared condition-to-SQL querying and a derived D1
-metadata/search projection; #86 records unified `usage_events` with
-channel/action/client-family/timestamp, one row per MCP tool call, the
-`feedback_list.py` split and the `/privacy/` update. Scratch connector
-prototype deployed at
-`https://homology-db-mcp-connection-prototype.homology-db.workers.dev/mcp`
-(public, unauthenticated, one `read_homology` tool over production D1); real
-ChatGPT/Claude steps remain #83 and cleanup #82. #87 is blocked only by
-#82/#83. The map's settled scope, fog and out-of-scope line live on the issue.
-Main and the three research branches are consolidated on `mcp-project`; their
-local worktrees and superseded research branches are pruned. Map
-[#61](https://github.com/DaveArcher18/homology-db/issues/61) — human feedback,
-usage signal, and copy — closed 2026-12-17 with all tickets
-#64–#72 resolved: Web Analytics token and beacon, `FEEDBACK_DB` D1 store and
-Worker endpoints, query-run counter, thumbs on every agreed slot, `/feedback/`
-form and `/privacy/` note, triage CLI, full copy pass, modern styles, footer
-contact obfuscation and repeat-author-name removal (initial closure deploy
-`1a52e8e6`). Final verification: 54 TS tests, 52 Python tests, build 241 pages, smoke 19
-pages + 6 banned words absent + raw math absent, file map 100 files, line budget
-10,759/15,000 (compaction pass recovered 255 lines; largest file 482/500),
-canonical `verify_v01.py --remote` OK, `FEEDBACK_DB` test rows cleaned.
-Record-level gate (ADR 0016): 23 named checks, 14,170 passing instances over the
-198 computed spaces, 0 failures. Cloudflare Web Analytics dashboard page views
-confirmed by maintainer. Live deploy `83683287-ed90-4f85-840e-e66f914c1c09` from
-commit `3b68a9e`; CI run `50052231044` succeeded, including the record-checks
-gate, compaction tests and build.
+No active map. Map #76 closed 2026-12-21 with tickets #77–#87 resolved; the
+scratch connector Worker was deleted. The decision-complete spec is
+`docs/architecture/mcp-server.md`; the implementation is on
+`impl/mcp-server` (from `spec/mcp-server`), with slices 1–6 committed. Remote
+D1 projection apply, `FEEDBACK_DB` migration and production Worker deploy
+remain pending owner authorization.
 
 ## Maps
 
 Map [#76](https://github.com/DaveArcher18/homology-db/issues/76) — MCP server
-for the atlas — is **active** (charted 2026-12-17). Tickets #77–#87: three
-research tickets, two prototypes, four grilling decisions, two tasks. Map
+for the atlas — is **closed** (2026-12-21). Tickets #77–#87: three research
+tickets, two prototypes, four grilling decisions, two tasks; all resolved. The
+spec `docs/architecture/mcp-server.md` records the settled contract: stateless
+`/mcp` on `workers.dev` with no DO/session/OAuth/cache; 13 typed read tools
+over a shared domain seam with corpus/D1 adapters; derived D1 projection;
+unified `usage_events` analytics; `/privacy/` disclosure; 256 KiB response cap
+retained with a 2-second soft target; omp-harness evidence accepted by the
+owner in place of paid ChatGPT/Claude runs. Map
 [#61](https://github.com/DaveArcher18/homology-db/issues/61) — human
 feedback, usage signal, and copy — is **closed** (2026-12-17). Map
 [#49](https://github.com/DaveArcher18/homology-db/issues/49) — homotopy
-groups in the v0.2 schema — is **closed** (2026-12-14). All eleven tickets
-#50–#60 resolved: the additive schema, one importer, the `/2` corpus, ledgered
-D1 deltas, homotopy-first space pages, the `h` query condition, the transcribed
-π₁ layer, and the curated theorem registry under ADR 0012. The v0.1 pages and
-queries did not change. The review contract and Lean remain fog with the
+groups in the v0.2 schema — is **closed** (2026-12-14): all eleven tickets
+#50–#60 resolved; the review contract and Lean remain fog with the
 `cohomology-tables` maintainer.
 
 ## Open work
 
 | issue | what |
 | --- | --- |
+| — | MCP implementation — `impl/mcp-server` is locally verified; needs owner authorization for the 18,319-write `DB` projection delta, `FEEDBACK_DB` migration, production deploy, and post-deploy remote `rows_read` measurement |
 | — | the name — IHTDB (Invariants of Homotopy Types Database) proposed; a Latin alternative (Tabula Animae / Tabula Animarium) floated pending a Latin scholar; current wordmark stays until decided |
 | — | review path — 2026-12-16: Lean is years away; near-term is record-level checks, property-based and mutation testing. Record-level checks are now the import/CI gate (ADR 0016, 23 named checks, 14,170 instances); next from the memo: per-record verdicts on pages/schema, property-based/mutation tests, and literature invariants for the 53 matched spaces |
 | — | definitions — link definitions to Mathlib where available and Wikipedia, as a reference not a textbook |
