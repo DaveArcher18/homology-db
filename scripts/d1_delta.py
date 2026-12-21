@@ -35,8 +35,12 @@ TABLES = [
     ("computations", 1), ("space_citations", 0), ("steenrod_modules", 0),
     ("steenrod_actions", 2), ("characteristic_classes", 0), ("computation_provenance", 0),
     ("theorems", 0), ("homotopy_groups", 0), ("homotopy_records", 0),
-    ("homotopy_components", 0), ("homotopy_degrees", 2), ("homotopy_degree_sources", 0),
-    ("homotopy_claims", 1), ("homotopy_pi1", 1), ("homotopy_models", 0), ("meta", 0),
+    ("homotopy_components", 0), ("homotopy_degrees", 3), ("homotopy_degree_sources", 0),
+    ("homotopy_claims", 1), ("homotopy_pi1", 1), ("homotopy_models", 0),
+    ("families", 0), ("space_metadata", 2), ("space_aliases", 1), ("space_tags", 1),
+    ("group_derivations", 0), ("steenrod_slots", 0), ("theorem_metadata", 0),
+    ("theorem_applications", 1), ("homotopy_evidence", 0), ("trust_checks", 0),
+    ("meta", 0),
 ]
 TABLE_ORDER = [name for name, _ in TABLES]
 SECONDARY_INDEXES = dict(TABLES)
@@ -51,6 +55,12 @@ def quote(value: object) -> str:
     if isinstance(value, bytes):
         return "X'" + value.hex() + "'"
     return "'" + str(value).replace("'", "''") + "'"
+
+
+def table_exists(connection: sqlite3.Connection, table: str) -> bool:
+    return connection.execute(
+        "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?", (table,)
+    ).fetchone() is not None
 
 
 def table_columns(connection: sqlite3.Connection, table: str) -> list[str]:
@@ -89,7 +99,7 @@ def diff_table(
 
     old_rows = {
         tuple(row[position] for position in positions): row
-        for row in read_rows(old, table, columns)
+        for row in (read_rows(old, table, columns) if table_exists(old, table) else [])
     }
     new_rows = {
         tuple(row[position] for position in positions): row

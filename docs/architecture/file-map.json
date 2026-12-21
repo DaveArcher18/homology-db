@@ -248,7 +248,7 @@
     {
       "path": "lib/query.ts",
       "role": "shared",
-      "summary": "Shared condition-to-SQL: parseLimit, conditionSql and paged buildQuery"
+      "summary": "Shared condition-to-SQL: parseLimit, conditionSql and paged buildQuery with metadata slug"
     },
     {
       "path": "lib/tex.ts",
@@ -281,6 +281,16 @@
       "summary": "Separate feedback D1 store: feedback, thumbs and usage_events (ADR 0013)"
     },
     {
+      "path": "schema/projection.sql",
+      "role": "schema",
+      "summary": "Derived MCP projection: metadata, aliases, tags, derivations, slots, theorems, homotopy evidence and trust checks"
+    },
+    {
+      "path": "scripts/check_metadata.py",
+      "role": "python",
+      "summary": "Human-readable group, description, scope and limits for the 23 record checks"
+    },
+    {
       "path": "scripts/checks_v01.py",
       "role": "python",
       "summary": "The import checks: slots, ledger, coverage, dangling coordinates"
@@ -293,7 +303,7 @@
     {
       "path": "scripts/d1_delta.py",
       "role": "python",
-      "summary": "Plans and applies a D1 delta under the daily write cap"
+      "summary": "Plans and applies a D1 delta under the daily write cap, including projection tables"
     },
     {
       "path": "scripts/derive_projective.py",
@@ -308,12 +318,17 @@
     {
       "path": "scripts/import_corpus.py",
       "role": "python",
-      "summary": "Loads the corpus with savepoints, record checks, periodic coverage and derived provenance"
+      "summary": "Loads canonical and projection schemas with savepoints, record checks, ring completeness and computation provenance"
     },
     {
       "path": "scripts/import_homotopy.py",
       "role": "python",
       "summary": "Loads the homotopy block: statuses, sources, claims, pi1 and models"
+    },
+    {
+      "path": "scripts/import_projection.py",
+      "role": "python",
+      "summary": "Loads the derived projection inside a savepoint and rolls back on failure"
     },
     {
       "path": "scripts/line_budget.py",
@@ -324,6 +339,11 @@
       "path": "scripts/project_cohomology_tables.py",
       "role": "python",
       "summary": "Upstream to corpus: matching, trimming, UCT once, families"
+    },
+    {
+      "path": "scripts/projection_validation.py",
+      "role": "python",
+      "summary": "Projection validation gates: normalized metadata, counts, slots, theorem applications, evidence and trust checks"
     },
     {
       "path": "scripts/project_homotopy.py",
@@ -408,7 +428,7 @@
     {
       "path": "tests/query.test.ts",
       "role": "test",
-      "summary": "buildQuery, conditionSql and parseLimit"
+      "summary": "buildQuery SQL and response, conditionSql and parseLimit"
     },
     {
       "path": "tests/test_homotopy.py",
@@ -429,6 +449,11 @@
       "path": "tests/test_projection.py",
       "role": "python",
       "summary": "The UCT rule: torsion moves up one degree"
+    },
+    {
+      "path": "tests/test_projection_import.py",
+      "role": "python",
+      "summary": "Projection validation, rollback, schema refusals, full-corpus counts and query plan"
     },
     {
       "path": "tests/test_projective.py",
@@ -453,7 +478,7 @@
     {
       "path": "worker/index.ts",
       "role": "worker",
-      "summary": "/api/query and /api/health using the shared query module"
+      "summary": "/api/query and /api/health using the shared query module; query rows keep id, name and kind"
     },
     {
       "path": "worker/feedback.ts",
@@ -493,7 +518,7 @@
     {
       "path": "scripts/record_checks.py",
       "role": "python",
-      "summary": "Record consistency gate: cross-record checks, lens linking and homotopy checks"
+      "summary": "Record consistency gate re-exporting CHECK_METADATA: cross-record checks, lens linking and homotopy checks"
     },
     {
       "path": "scripts/ring_checks.py",

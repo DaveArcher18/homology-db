@@ -59,7 +59,9 @@ export default {
       const { sql, params } = buildQuery(conditions, limit, 0);
       const { results } = await env.DB.prepare(sql).bind(...params).all();
       return Response.json(
-        { results },
+        {
+          results: results.map(({ id, name, kind }) => ({ id, name, kind })),
+        },
         { headers: { "Cache-Control": "public, max-age=60" } },
       );
     }

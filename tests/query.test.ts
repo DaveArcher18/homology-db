@@ -36,6 +36,8 @@ test("conditions are ANDed into one statement", () => {
   );
   assert.equal((sql.match(/EXISTS/g) ?? []).length, 2);
   assert.match(sql, /AND EXISTS/);
+  assert.match(sql, /SELECT DISTINCT s\.id, s\.name, s\.kind, m\.slug FROM spaces s/);
+  assert.match(sql, /LEFT JOIN space_metadata m ON m\.space_id = s\.id/);
   assert.match(sql, /ORDER BY s\.name, s\.id LIMIT \? OFFSET \?/);
   assert.deepEqual(params.slice(-2), [50, 0]);
   assert.deepEqual(params.slice(0, 4), ["HZ", "cohomology", 2, 2]);
@@ -131,7 +133,7 @@ test("homotopy queries read stored rows, not theorem claims", () => {
 
 test("the query route runs the shared statement and keeps its response", async () => {
   const calls: { sql: string; params: unknown[] }[] = [];
-  const row = { id: 7, name: "CP^2", kind: "space" };
+  const row = { id: 7, name: "CP^2", kind: "space", slug: "cp-2" };
   const db = {
     prepare: (sql: string) => ({
       bind: (...params: unknown[]) => ({
@@ -148,7 +150,9 @@ test("the query route runs the shared statement and keeps its response", async (
   );
   assert.equal(response.status, 200);
   assert.equal(response.headers.get("Cache-Control"), "public, max-age=60");
-  assert.deepEqual(await response.json(), { results: [row] });
+  assert.deepEqual(await response.json(), {
+    results: [{ id: 7, name: "CP^2", kind: "space" }],
+  });
   assert.equal(calls.length, 1);
   assert.match(calls[0].sql, /LIMIT \? OFFSET \?/);
   assert.deepEqual(calls[0].params.slice(-2), [200, 0]);

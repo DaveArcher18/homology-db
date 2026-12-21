@@ -142,8 +142,9 @@ export function buildQuery(
   });
   const where = clauses.length ? `WHERE ${clauses.join(" AND ")}` : "WHERE 0";
   const sql =
-    `SELECT DISTINCT s.id, s.name, s.kind FROM spaces s ${where} ` +
-    "ORDER BY s.name, s.id LIMIT ? OFFSET ?";
+    `SELECT DISTINCT s.id, s.name, s.kind, m.slug FROM spaces s ` +
+    "LEFT JOIN space_metadata m ON m.space_id = s.id " +
+    `${where} ORDER BY s.name, s.id LIMIT ? OFFSET ?`;
   params.push(limit, offset);
   return { sql, params };
 }
