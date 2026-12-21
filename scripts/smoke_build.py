@@ -64,6 +64,7 @@ CHECKS = {
     "about/index.html": ["has moved", "Trust"],
     "privacy/index.html": [
         "What the atlas records", "Web Analytics", "Feedback and thumbs",
+        "MCP server", "aggregate call counts", "self-reported client family",
     ],
 }
 

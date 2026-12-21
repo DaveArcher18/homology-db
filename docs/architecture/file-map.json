@@ -193,7 +193,7 @@
     {
       "path": "app/privacy/page.tsx",
       "role": "server",
-      "summary": "Privacy note: analytics, feedback, thumbs, query-run counts and deletion route"
+      "summary": "Privacy note: analytics, feedback, thumbs, query-run and MCP call counts, deletion route"
     },
     {
       "path": "app/trust/page.tsx",
@@ -333,7 +333,12 @@
     {
       "path": "schema/feedback.sql",
       "role": "schema",
-      "summary": "Separate feedback D1 store: feedback, thumbs and usage_events (ADR 0013)"
+      "summary": "Separate feedback D1 store: feedback, thumbs and unified usage_events (ADR 0013)"
+    },
+    {
+      "path": "schema/feedback-migration-mcp.sql",
+      "role": "schema",
+      "summary": "Migration rebuilding usage_events with channel, action and client_family while preserving old query-run rows"
     },
     {
       "path": "schema/projection.sql",
@@ -433,7 +438,7 @@
     {
       "path": "scripts/feedback_list.py",
       "role": "python",
-      "summary": "Read-only CLI summary of structured feedback, thumb counts and query-run totals"
+      "summary": "Read-only CLI summary of structured feedback, thumbs, web query runs and MCP tool calls"
     },
     {
       "path": "skills-lock.json",
@@ -488,7 +493,7 @@
     {
       "path": "tests/feedback.test.ts",
       "role": "test",
-      "summary": "Feedback validation, honeypot, slot allowlist and FEEDBACK_DB write tests"
+      "summary": "Feedback validation, honeypot, slot allowlist and FEEDBACK_DB write tests, including unified usage insert"
     },
     {
       "path": "tests/feedback-ui.test.ts",
@@ -513,7 +518,12 @@
     {
       "path": "tests/test_feedback_list.py",
       "role": "test",
-      "summary": "Formats and counts for the feedback summary script"
+      "summary": "Formats, counts, channel separation and headings for the feedback summary script"
+    },
+    {
+      "path": "tests/test_feedback_schema.py",
+      "role": "test",
+      "summary": "SQLite tests for the unified usage_events migration and CHECK constraints"
     },
     {
       "path": "tests/test_import_checks.py",

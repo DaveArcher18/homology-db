@@ -43,7 +43,7 @@ export function thumbSql(r: Thumb, sha: string | null, now: string): Q {
 export function feedbackSql(r: Structured, sha: string | null, now: string): Q {
   return { sql: "INSERT INTO feedback (intent, message, name, email, page, space_id, slot, context, corpus_sha256, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", params: [r.intent, r.message, r.name, r.email, r.page, r.space_id, r.slot, r.context, sha, now] };
 }
-export const usageSql = (now: string): Q => ({ sql: "INSERT INTO usage_events (event, created_at) VALUES ('query_run', ?)", params: [now] });
+export const usageSql = (now: string): Q => ({ sql: "INSERT INTO usage_events (channel, action, client_family, created_at) VALUES ('web_human', 'query_run', NULL, ?)", params: [now] });
 
 interface FeedbackEnv {
   DB: { prepare(sql: string): { first<T>(): Promise<T | null> } };

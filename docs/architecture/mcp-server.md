@@ -1690,6 +1690,7 @@ CREATE TABLE IF NOT EXISTS usage_events (
         'read_characteristic_classes', 'read_coverage', 'read_theorems',
         'read_trust_checks', 'list_families', 'expand_evidence'
       )
+      AND client_family IS NOT NULL
       AND client_family IN ('claude', 'chatgpt', 'other', 'unknown'))
   )
 );
@@ -1720,6 +1721,7 @@ CREATE TABLE usage_events_new (
         'read_characteristic_classes', 'read_coverage', 'read_theorems',
         'read_trust_checks', 'list_families', 'expand_evidence'
       )
+      AND client_family IS NOT NULL
       AND client_family IN ('claude', 'chatgpt', 'other', 'unknown'))
   )
 );

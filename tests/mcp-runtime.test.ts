@@ -171,7 +171,7 @@ test("existing API routes keep their behavior", async () => {
     method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ event: "query_run" }),
   }), env);
   assert.equal(usage.status, 200); assert.deepEqual(await usage.json(), { ok: true });
-  assert.match(feedback.writes.at(-1)!.sql, /^INSERT INTO usage_events \(event, created_at\)/);
+  assert.equal(feedback.writes.at(-1)!.sql, "INSERT INTO usage_events (channel, action, client_family, created_at) VALUES ('web_human', 'query_run', NULL, ?)");
   const thumb = {
     kind: "thumb", client_id: "123e4567-e89b-42d3-a456-426614174000", page: "/spaces/S1/", space_id: "S1",
     slot: "space:groups", context: "HZ", vote: "up",

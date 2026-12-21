@@ -31,6 +31,23 @@ CREATE TABLE IF NOT EXISTS thumbs (
 
 CREATE TABLE IF NOT EXISTS usage_events (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
-  event TEXT NOT NULL CHECK (event IN ('query_run')),
-  created_at TEXT NOT NULL
+  channel TEXT NOT NULL CHECK (channel IN ('mcp_agent', 'web_human')),
+  action TEXT NOT NULL,
+  client_family TEXT CHECK (
+    client_family IS NULL OR client_family IN ('claude', 'chatgpt', 'other', 'unknown')
+  ),
+  created_at TEXT NOT NULL,
+  CHECK (
+    (channel = 'web_human' AND action = 'query_run' AND client_family IS NULL)
+    OR
+    (channel = 'mcp_agent'
+      AND action IN (
+        'resolve_subject', 'search_spaces', 'query_spaces', 'read_groups',
+        'read_homotopy', 'read_ring', 'read_steenrod',
+        'read_characteristic_classes', 'read_coverage', 'read_theorems',
+        'read_trust_checks', 'list_families', 'expand_evidence'
+      )
+      AND client_family IS NOT NULL
+      AND client_family IN ('claude', 'chatgpt', 'other', 'unknown'))
+  )
 );

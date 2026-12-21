@@ -23,6 +23,10 @@ export default function PrivacyPage() {
           beacon may be blocked by an ad blocker. Cloudflare keeps unsampled
           dashboard data for seven days, then a roughly 10% rollup for six months.
         </p>
+        <p>
+          Human page views and visits remain with Cloudflare Web Analytics and are
+          not copied into the feedback store.
+        </p>
       </section>
 
       <section id="feedback">
@@ -31,7 +35,7 @@ export default function PrivacyPage() {
           The structured feedback form sends the intent, message, optional name
           and email, page path and any space, section and context carried by the
           link. Thumbs send the page, slot, context, vote and timestamps. The
-          feedback store also counts query runs; those events hold only the event
+          feedback store also counts query runs. Those events hold only the event
           name and timestamp, never query text or identifiers.
         </p>
         <p>
@@ -45,6 +49,18 @@ export default function PrivacyPage() {
           To ask for a feedback submission or its contact field to be deleted, email{" "}
           <ContactEmail /> or open a <a href={ISSUES}>GitHub issue ↗</a>. A thumb vote is
           removed by clearing site data in your browser; it carries nothing identifying.
+        </p>
+      </section>
+
+      <section id="mcp">
+        <h2>MCP server</h2>
+        <p>
+          The MCP endpoint at <code>/mcp</code> records aggregate call counts only:
+          the channel, the tool name, a coarse self-reported client family (Claude,
+          ChatGPT, other or unknown) and a timestamp. It stores no query arguments,
+          prompts, outputs, IP addresses or persistent identifiers. Human page views
+          remain with Cloudflare Web Analytics and are not copied into the feedback
+          store.
         </p>
       </section>
 
