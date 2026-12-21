@@ -1,6 +1,6 @@
 # Work state
 
-_Last updated 2026-12-17._
+_Last updated 2026-12-21._
 
 ## What this is
 
@@ -87,11 +87,22 @@ deleted.
 Map [#76](https://github.com/DaveArcher18/homology-db/issues/76) — MCP server
 for the atlas — charted 2026-12-17. Destination: a decision-complete read-only
 spec plus a rough prototype proving real ChatGPT then Claude connections.
-Research tickets #77–#79 are resolved and indexed on the map; the frontier is
-#80 (tool-surface prototype) and #81 (runtime, transport and abuse limits). The
-map's settled scope, fog and out-of-scope line live on the issue. Main and the
-three research branches are consolidated on `mcp-project`; their local
-worktrees and superseded research branches are pruned. Map
+Research tickets #77–#79 are resolved, and #80, #81 and #84 are resolved and
+indexed on the map: #81 records stateless `/mcp` on `workers.dev` with no
+Durable Object/session/OAuth or shared cache, a Rate Limiting binding to verify
+in-account, Workers Logs plus aggregate `FEEDBACK_DB` analytics, and a 256 KiB
+response cap retained with a 2-second soft target to validate; #84 records the
+domain-shaped core plus aspect-specific typed reads (no four-tool parity),
+stable-ID-first resolver policy, one D1/glossary response grammar with inline
+status/coverage, explicit theory/variant and bounded degrees, paged queries and
+structured output schemas. Scratch connector prototype deployed at
+`https://homology-db-mcp-connection-prototype.homology-db.workers.dev/mcp`
+(public, unauthenticated, one `read_homology` tool over production D1); real
+ChatGPT/Claude steps remain #83 and cleanup #82. Next frontier is #85 (shared
+deep-module seam) and #86 (analytics schema/privacy). The map's settled scope,
+fog and out-of-scope line live on the issue. Main and the three research
+branches are consolidated on `mcp-project`; their local worktrees and
+superseded research branches are pruned. Map
 [#61](https://github.com/DaveArcher18/homology-db/issues/61) — human feedback,
 usage signal, and copy — closed 2026-12-17 with all tickets
 #64–#72 resolved: Web Analytics token and beacon, `FEEDBACK_DB` D1 store and
