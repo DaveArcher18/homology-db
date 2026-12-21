@@ -61,6 +61,16 @@
       "summary": "Redirects to the trust page"
     },
     {
+      "path": "app/connect/page.tsx",
+      "role": "server",
+      "summary": "MCP connection preview: endpoint, client setup, example prompt and tool summary"
+    },
+    {
+      "path": "app/connect/copy-endpoint.tsx",
+      "role": "client",
+      "summary": "Copy-to-clipboard control for the MCP endpoint URL"
+    },
+    {
       "path": "app/components/math.tsx",
       "role": "shared",
       "summary": "Math: TeX to unicode inline, with an accessible label"

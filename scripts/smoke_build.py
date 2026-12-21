@@ -66,6 +66,11 @@ CHECKS = {
         "What the atlas records", "Web Analytics", "Feedback and thumbs",
         "MCP server", "aggregate call counts", "self-reported client family",
     ],
+    "connect/index.html": [
+        "Connect an agent to the atlas", "No account, API key or signup",
+        "https://homology-db.homology-db.workers.dev/mcp", "No authentication",
+        "resolve_subject", "read_steenrod", "query_spaces", "Copy endpoint",
+    ],
 }
 
 # Clutter that moved into the disclosure must not still be on the default page.
