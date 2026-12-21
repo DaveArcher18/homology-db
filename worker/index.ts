@@ -8,6 +8,7 @@
 import { conditionsFromParams } from "../lib/conditions.ts";
 import { buildQuery, parseLimit } from "../lib/query.ts";
 import { handleFeedback } from "./feedback.ts";
+import { handleMcp, type ExecutionContextLike, type RateLimiter } from "./mcp.ts";
 
 /** Minimal D1 surface, so the worker typechecks without the Workers types package. */
 interface D1Statement {
@@ -23,11 +24,15 @@ interface D1Database {
 export interface Env {
   DB: D1Database;
   FEEDBACK_DB: D1Database;
+  LIMITER_IP?: RateLimiter;
+  LIMITER_ALL?: RateLimiter;
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx?: ExecutionContextLike): Promise<Response> {
     const url = new URL(request.url);
+
+    if (url.pathname === "/mcp") return handleMcp(request, env, ctx);
 
     if (url.pathname === "/api/health") {
       try {

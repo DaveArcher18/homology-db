@@ -148,7 +148,7 @@
     {
       "path": "app/spaces/[id]/cup-product-matrix.tsx",
       "role": "client",
-      "summary": "Basis \u00d7 basis cup-product square with degree labels"
+      "summary": "Basis × basis cup-product square with degree labels"
     },
     {
       "path": "app/spaces/[id]/homotopy-section.tsx",
@@ -323,7 +323,7 @@
     {
       "path": "package.json",
       "role": "config",
-      "summary": "Scripts and dependencies"
+      "summary": "Scripts and dependencies (including MCP server/agents/zod)"
     },
     {
       "path": "schema/v0.2.sql",
@@ -553,7 +553,7 @@
     {
       "path": "worker/index.ts",
       "role": "worker",
-      "summary": "/api/query and /api/health using the shared query module; query rows keep id, name and kind"
+      "summary": "/api/health, /api/query, /api/feedback, /api/usage and /mcp routing via the stateless MCP handler"
     },
     {
       "path": "worker/feedback.ts",
@@ -563,7 +563,7 @@
     {
       "path": "wrangler.jsonc",
       "role": "config",
-      "summary": "Worker entry, assets directory, D1 binding"
+      "summary": "Worker entry, assets directory, D1 bindings, MCP rate-limit bindings and observability"
     },
     {
       "path": "app/theorems/page.tsx",
@@ -604,6 +604,46 @@
       "path": "tests/test_record_checks.py",
       "role": "test",
       "summary": "Record checks pass on valid spaces and catch a forged cup product"
+    },
+    {
+      "path": "worker/analytics.ts",
+      "role": "server",
+      "summary": "MCP client-family derivation and parameterized usage_events insert helpers"
+    },
+    {
+      "path": "worker/mcp-schemas.ts",
+      "role": "server",
+      "summary": "Zod input and output schemas for the 13 MCP tools and shared error envelope"
+    },
+    {
+      "path": "worker/mcp-tools.ts",
+      "role": "server",
+      "summary": "MCP server factory registering 13 annotated tools with structured success/error results"
+    },
+    {
+      "path": "worker/mcp.ts",
+      "role": "server",
+      "summary": "Stateless /mcp route: rate limiting, request metadata, per-request server, analytics and structured logs"
+    },
+    {
+      "path": "tests/mcp-analytics.test.ts",
+      "role": "test",
+      "summary": "MCP client-family classification and usage_events analytics tests"
+    },
+    {
+      "path": "tests/mcp-runtime.test.ts",
+      "role": "test",
+      "summary": "MCP protocol, origin, method, routing, rate-limit, logging and byte-cap tests"
+    },
+    {
+      "path": "tests/mcp-test-utils.ts",
+      "role": "test",
+      "summary": "Shared SQLite D1 wrapper, fake feedback/limiter and MCP request helpers for tests"
+    },
+    {
+      "path": "tests/mcp-tools.test.ts",
+      "role": "test",
+      "summary": "End-to-end MCP tool call tests for all 13 tools, schemas and error envelopes"
     }
   ],
   "areas": [
