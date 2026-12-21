@@ -16,15 +16,15 @@ Live: <https://homology-db.homology-db.workers.dev>
 
 | | |
 | --- | --- |
-| Schema | v0.2, 24 tables and 3 views (`schema/v0.2.sql`); v0.1 tables verbatim; `schema/projection.sql` derived MCP projection awaiting remote apply; ADR 0008, 0009, 0010 |
+| Schema | v0.2, 24 tables and 3 views (`schema/v0.2.sql`); v0.1 tables verbatim; `schema/projection.sql` derived MCP projection applied remotely 2026-12-21; ADR 0008, 0009, 0010 |
 | Corpus | 212 spaces, 1,484 theory records, 15.9 MB; 14 derived; 198 homotopy records |
-| D1 | production canonical data unchanged: 212 spaces, 2,544 computations, 9,088 Steenrod actions, 1,754 characteristic classes, 3,074 homotopy degrees, 52 π₁ groups, 8 curated theorems, 0 dangling; hash `500171ca…`; local import includes projection (212 / 272 aliases / 1,069 tags / 19 families / 6,853 derivations / 5,997 slots / 8 theorem metadata / 193 applications / 198 homotopy evidence / 23 trust checks) |
-| Site | static export, 241 pages; `/spaces/family/<id>/` browse pages; `/trust/`, `/privacy/`, `/feedback/`; 2026-12-21 implementation branch adds `/privacy/` MCP disclosure, not yet deployed |
+| D1 | production canonical data and projection at `mcp-projection/1`: 212 spaces, 2,544 computations, 9,088 Steenrod actions, 1,754 characteristic classes, 3,074 homotopy degrees, 52 π₁ groups, 8 curated theorems, 0 dangling; hash `500171ca…`; projection 212 metadata / 272 aliases / 1,069 tags / 19 families / 6,853 derivations / 5,997 slots / 8 theorem metadata / 193 applications / 198 homotopy evidence / 23 trust checks; 31 incomplete rings recorded |
+| Site | static export, 241 pages; `/spaces/family/<id>/` browse pages; `/trust/`, `/privacy/`, `/feedback/`; `/privacy/` MCP disclosure deployed 2026-12-21 |
 | Query | `/api/query`; torsion, group, homology, Steenrod, characteristic class, homotopy; AND only; query runs counted through shared `lib/query.ts` |
-| Feedback | separate D1 `homology-db-feedback` (`FEEDBACK_DB`, `schema/feedback.sql`); unified `usage_events`; `/api/feedback`, `/api/usage`; thumbs on all slots; `/feedback/` structured form; `/privacy/`; `scripts/feedback_list.py` splits query runs and MCP calls; remote migration pending |
-| MCP | `worker/mcp.ts`, `worker/mcp-tools.ts`, `worker/mcp-schemas.ts`, 13 typed read tools on stateless `/mcp`; domain seam with corpus/D1 adapters; local D1 + omp-harness verified; production deploy pending owner authorization |
+| Feedback | separate D1 `homology-db-feedback` (`FEEDBACK_DB`, `schema/feedback.sql`); unified `usage_events` migrated 2026-12-21; `/api/feedback`, `/api/usage`; thumbs on all slots; `/feedback/` structured form; `/privacy/`; `scripts/feedback_list.py` splits query runs and MCP calls |
+| MCP | `worker/mcp.ts`, `worker/mcp-tools.ts`, `worker/mcp-schemas.ts`, 13 typed read tools on stateless `/mcp`; domain seam with corpus/D1 adapters; deployed 2026-12-21 as version `30d6f911-5b2c-4b66-889e-e7d9c143f0ef`; verified via direct calls and omp harness |
 | Tests | `npm test` (100), `python3 -m unittest` (82), smoke (19 pages, 6 banned words absent, raw math absent) |
-| Write budget | 100,000 rows/day; the projective delta was 12,670 writes; MCP projection delta planned at 18,319 writes (unapplied); `d1_delta.py` gates |
+| Write budget | 100,000 rows/day; the projective delta was 12,670 writes; MCP projection delta applied 2026-12-21 at 18,319 writes (plus D1-reported 3,114 DDL rows); `d1_delta.py` gates |
 | Source budget | 500 lines per file, 18,000 total (ADR 0018); 16,902 across 114 files; `npm run budget` |
 
 ## Layout
@@ -89,9 +89,11 @@ deleted.
 No active map. Map #76 closed 2026-12-21 with tickets #77–#87 resolved; the
 scratch connector Worker was deleted. The decision-complete spec is
 `docs/architecture/mcp-server.md`; the implementation is on
-`impl/mcp-server` (from `spec/mcp-server`), with slices 1–6 committed. Remote
-D1 projection apply, `FEEDBACK_DB` migration and production Worker deploy
-remain pending owner authorization.
+`impl/mcp-server` (from `spec/mcp-server`), with slices 1–6 committed. On
+2026-12-21 the remote projection DDL and 18,319-write delta were applied,
+`homology-db-feedback` migrated to unified `usage_events`, and the Worker
+deployed as version `30d6f911-5b2c-4b66-889e-e7d9c143f0ef` at
+`https://homology-db.homology-db.workers.dev/mcp`.
 
 ## Maps
 
@@ -115,7 +117,7 @@ groups in the v0.2 schema — is **closed** (2026-12-14): all eleven tickets
 
 | issue | what |
 | --- | --- |
-| — | MCP implementation — `impl/mcp-server` is locally verified; needs owner authorization for the 18,319-write `DB` projection delta, `FEEDBACK_DB` migration, production deploy, and post-deploy remote `rows_read` measurement |
+| — | MCP follow-ups — production `/mcp` is live; measure real ChatGPT/Claude connectors when accounts are available, review remote `rows_read` over time, and open/merge the `impl/mcp-server` PR |
 | — | the name — IHTDB (Invariants of Homotopy Types Database) proposed; a Latin alternative (Tabula Animae / Tabula Animarium) floated pending a Latin scholar; current wordmark stays until decided |
 | — | review path — 2026-12-16: Lean is years away; near-term is record-level checks, property-based and mutation testing. Record-level checks are now the import/CI gate (ADR 0016, 23 named checks, 14,170 instances); next from the memo: per-record verdicts on pages/schema, property-based/mutation tests, and literature invariants for the 53 matched spaces |
 | — | definitions — link definitions to Mathlib where available and Wikipedia, as a reference not a textbook |

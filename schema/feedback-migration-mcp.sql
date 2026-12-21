@@ -1,4 +1,5 @@
-BEGIN;
+-- Wrangler D1 remote --file rejects explicit BEGIN/COMMIT statements; run these
+-- statements in sequence on the single remote database.
 CREATE TABLE usage_events_new (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   channel TEXT NOT NULL CHECK (channel IN ('mcp_agent', 'web_human')),
@@ -25,4 +26,3 @@ INSERT INTO usage_events_new (id, channel, action, client_family, created_at)
   SELECT id, 'web_human', 'query_run', NULL, created_at FROM usage_events;
 DROP TABLE usage_events;
 ALTER TABLE usage_events_new RENAME TO usage_events;
-COMMIT;

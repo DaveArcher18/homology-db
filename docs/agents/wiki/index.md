@@ -9,6 +9,7 @@ Shared project wiki for durable, dated knowledge. Pages are a historical record:
 - [MCP shared read seam and D1 projection](mcp-shared-read-seam.md) — Storage-agnostic domain read module with corpus and D1 adapters, shared condition-to-SQL querying, and the derived D1 metadata/search projection.
 - [MCP analytics and privacy](mcp-analytics-privacy.md) — Unified `usage_events` schema, client-family enum, MCP-versus-web counting rules, the `feedback_list.py` split, and the `/privacy/` disclosure.
 - [MCP omp-harness blind test](mcp-omp-harness-blind-test.md) — Recipe, observed results, and limits of the 2026-12-21 blind MCP mount against the scratch connection prototype.
+- [MCP production deployment](mcp-production-deployment.md) — 2026-12-21 production D1 projection/feedback migration, Worker version, omp-harness path, remote rows_read measurements and WAF User-Agent finding.
 
 ## Conventions
 

@@ -1702,7 +1702,6 @@ Migration for the existing remote/local `homology-db-feedback` database
 local test):
 
 ```sql
-BEGIN;
 CREATE TABLE usage_events_new (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   channel TEXT NOT NULL CHECK (channel IN ('mcp_agent', 'web_human')),
@@ -1729,8 +1728,12 @@ INSERT INTO usage_events_new (id, channel, action, client_family, created_at)
   SELECT id, 'web_human', 'query_run', NULL, created_at FROM usage_events;
 DROP TABLE usage_events;
 ALTER TABLE usage_events_new RENAME TO usage_events;
-COMMIT;
 ```
+
+Wrangler's remote `d1 execute --file` rejects explicit `BEGIN`/`COMMIT`
+statements (it directs callers to Durable Object storage transactions); the
+migration therefore runs the four statements in sequence. Verify the table
+shape and row counts immediately after applying.
 
 `worker/feedback.ts` changes `usageSql` to insert
 `(channel, action, client_family, created_at) = ('web_human', 'query_run',

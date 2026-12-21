@@ -45,11 +45,13 @@ leaves `feedback` and `thumbs` untouched:
 npx wrangler d1 execute homology-db-feedback --remote --file=schema/feedback-migration-mcp.sql
 ```
 
-Apply the migration immediately before, or in the same change window as,
-deploying the Worker that writes the unified schema. The previous Worker's
-`/api/usage` insert names the removed `event` column, so the window should be
-short. Test the migration locally against a copy first; see
-`tests/test_feedback_schema.py`.
+Wrangler's remote `d1 execute --file` rejects explicit `BEGIN`/`COMMIT`
+statements, so the migration file runs its four statements in sequence. Check
+the table shape and counts immediately after applying. Apply it immediately
+before, or in the same change window as, deploying the Worker that writes the
+unified schema. The previous Worker's `/api/usage` insert names the removed
+`event` column, so the window should be short. Test the migration locally
+against a copy first; see `tests/test_feedback_schema.py`.
 
 For local development:
 
