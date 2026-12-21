@@ -23,6 +23,7 @@ From [#85](https://github.com/DaveArcher18/homology-db/issues/85):
 
 ## Related
 
+- [MCP spec and handoff state](mcp-spec-handoff.md)
 - [MCP map decisions and handoff state](mcp-map-decisions.md)
 - [MCP runtime, transport, and abuse limits](mcp-runtime-limits.md)
 - [MCP analytics and privacy](mcp-analytics-privacy.md)

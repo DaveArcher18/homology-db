@@ -84,11 +84,34 @@ deleted.
 
 ## Active map
 
-Map [#76](https://github.com/DaveArcher18/homology-db/issues/76) — MCP server
-for the atlas — charted 2026-12-17. Destination: a decision-complete read-only
-spec plus a rough prototype proving real ChatGPT then Claude connections.
-Research tickets #77–#79 are resolved, and #80, #81, #84, #85 and #86 are
-resolved and indexed on the map: #81 records stateless `/mcp` on `workers.dev`
+No active map.
+
+## Map history
+
+### Map #76 — MCP server for the atlas (closed 2026-12-21)
+
+Map [#76](https://github.com/DaveArcher18/homology-db/issues/76) was charted
+2026-12-17 and closed 2026-12-21 with every child ticket #77–#87 resolved.
+Destination: a decision-complete read-only spec plus a rough prototype proving
+connections. Outcome: the spec is committed on branch `spec/mcp-server` at
+`fc27de0` as `docs/architecture/mcp-server.md` (2,256 lines); it records the
+13-tool contract, response grammar and worked examples, shared domain seam and
+D1 projection, runtime/transport/rate limits and 256 KiB cap, analytics and
+exact privacy copy, client compatibility/prototype evidence, verification plan,
+and flagged implementation risks. Durable wiki knowledge is at
+`docs/agents/wiki/` (initial commit `1e4d15b`; closure in
+`mcp-spec-handoff.md`). Tickets #82 and #83 closed with owner acceptance of the
+blind omp-harness evidence in place of real paid ChatGPT/Claude runs; scratch
+Worker `homology-db-mcp-connection-prototype` was deleted (remote HTTP 404;
+wrangler reports the Worker absent). Verification run by main:
+`python3 scripts/line_budget.py` -> 10,759 lines across 83 files, largest
+482/500; `python3 scripts/file_map.py --check` -> 100 files, all mapped;
+`python3 scripts/smoke_build.py` -> 19 pages OK, 6 banned words absent, raw math
+absent. Implementation beyond the prototype is handed off via the spec.
+
+Recorded decisions from the map: research tickets #77–#79 and decision tickets
+#80, #81, #84, #85 and #86 are resolved and indexed on the map: #81 records
+stateless `/mcp` on `workers.dev`
 with no Durable Object/session/OAuth or shared cache, a Rate Limiting binding
 verified deployable on the account (approximate, eventually consistent),
 Workers Logs plus aggregate `FEEDBACK_DB` analytics, and a 256 KiB
@@ -100,12 +123,12 @@ structured output schemas; #85 records the storage-agnostic domain seam with
 corpus/D1 adapters, shared condition-to-SQL querying and a derived D1
 metadata/search projection; #86 records unified `usage_events` with
 channel/action/client-family/timestamp, one row per MCP tool call, the
-`feedback_list.py` split and the `/privacy/` update. Scratch connector
-prototype deployed at
-`https://homology-db-mcp-connection-prototype.homology-db.workers.dev/mcp`
-(public, unauthenticated, one `read_homology` tool over production D1); real
-ChatGPT/Claude steps remain #83 and cleanup #82. #87 is blocked only by
-#82/#83. The map's settled scope, fog and out-of-scope line live on the issue.
+`feedback_list.py` split and the `/privacy/` update. The scratch connection
+prototype (`https://homology-db-mcp-connection-prototype.homology-db.workers.dev/mcp`,
+public, unauthenticated, one `read_homology` tool over production D1) was
+deployed and later deleted; real paid ChatGPT/Claude runs were waived by the
+owner in favor of the blind omp-harness evidence, and #82, #83 and #87 closed.
+The map's settled scope, fog and out-of-scope line live on the issue.
 Main and the three research branches are consolidated on `mcp-project`; their
 local worktrees and superseded research branches are pruned. Map
 [#61](https://github.com/DaveArcher18/homology-db/issues/61) — human feedback,
@@ -127,8 +150,9 @@ gate, compaction tests and build.
 ## Maps
 
 Map [#76](https://github.com/DaveArcher18/homology-db/issues/76) — MCP server
-for the atlas — is **active** (charted 2026-12-17). Tickets #77–#87: three
-research tickets, two prototypes, four grilling decisions, two tasks. Map
+for the atlas — is **closed** (2026-12-21). Tickets #77–#87: three
+research tickets, two prototypes, four grilling decisions, two tasks, spec
+handoff; all resolved. Map
 [#61](https://github.com/DaveArcher18/homology-db/issues/61) — human
 feedback, usage signal, and copy — is **closed** (2026-12-17). Map
 [#49](https://github.com/DaveArcher18/homology-db/issues/49) — homotopy

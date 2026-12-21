@@ -24,8 +24,11 @@ From [#81](https://github.com/DaveArcher18/homology-db/issues/81):
 
 **Verification (2026-12-21, follow-up comment on [#81](https://github.com/DaveArcher18/homology-db/issues/81), recorded in `WORKSTATE.md` at commit `20bab9e`):** the Cloudflare account subscription API showed a Free Plan zone subscription. A temporary scratch Worker deployment added a `ratelimits` binding (`LIMITER`, limit 2 per 60 s) under the same scratch Worker name. Deployment succeeded, Wrangler reported the Rate Limit binding, and handler calls returned JSON without runtime errors. Three immediate calls with the same key all returned `success: true`. Because the binding is approximate, eventually consistent, and per-location, this confirms availability/configuration on the account, **not** strict enforcement. The scratch Worker was then restored to the connection prototype (version `4308d27f-9919-456b-a34d-88f162312e43`) and `/mcp` re-probed successfully; no Durable Object or new Worker resource remains.
 
+**Closure (2026-12-21):** the scratch Worker `homology-db-mcp-connection-prototype` was deleted after map [#76](https://github.com/DaveArcher18/homology-db/issues/76) closed (remote HTTP 404; wrangler reports the Worker absent); see [MCP spec and handoff state](mcp-spec-handoff.md).
+
 ## Related
 
+- [MCP spec and handoff state](mcp-spec-handoff.md)
 - [MCP map decisions and handoff state](mcp-map-decisions.md)
 - [MCP shared read seam and D1 projection](mcp-shared-read-seam.md)
 - [MCP analytics and privacy](mcp-analytics-privacy.md)

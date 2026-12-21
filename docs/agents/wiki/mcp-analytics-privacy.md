@@ -26,6 +26,7 @@ From [#86](https://github.com/DaveArcher18/homology-db/issues/86):
 
 ## Related
 
+- [MCP spec and handoff state](mcp-spec-handoff.md)
 - [MCP runtime, transport, and abuse limits](mcp-runtime-limits.md)
 - [MCP shared read seam and D1 projection](mcp-shared-read-seam.md)
 - [MCP map decisions and handoff state](mcp-map-decisions.md)

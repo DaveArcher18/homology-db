@@ -33,8 +33,19 @@ Recorded in `WORKSTATE.md` commits `7f592ce` (runtime/tool-surface), `20bab9e` (
 - Still open: [#83](https://github.com/DaveArcher18/homology-db/issues/83) real ChatGPT/Claude connector runs (the 2026-12-21 omp-harness blind check is additional evidence only; see [MCP omp-harness blind test](mcp-omp-harness-blind-test.md)); [#82](https://github.com/DaveArcher18/homology-db/issues/82) cleanup includes deleting the scratch Worker after connector checks (`npx wrangler delete --name homology-db-mcp-connection-prototype --config wrangler.jsonc` from `prototype/mcp-connection` on branch `prototype/mcp-connection`).
 - [#87](https://github.com/DaveArcher18/homology-db/issues/87) is blocked only by #82 and #83. Implementation beyond the prototype is handed off once the map clears.
 
+## Closure (recorded 2026-12-21, later same day)
+
+- [#82](https://github.com/DaveArcher18/homology-db/issues/82) and [#83](https://github.com/DaveArcher18/homology-db/issues/83) closed with owner acceptance of the blind omp-harness evidence; the scratch Worker `homology-db-mcp-connection-prototype` was deleted (remote HTTP 404; wrangler reports the Worker absent).
+- The decision-complete spec was committed on branch `spec/mcp-server` at `fc27de0` in `docs/architecture/mcp-server.md` (2,256 lines), and [#87](https://github.com/DaveArcher18/homology-db/issues/87) was resolved with the spec pointer, verification checks, and flagged risks.
+- Map [#76](https://github.com/DaveArcher18/homology-db/issues/76) closed 2026-12-21 with every child ticket #77–#87 resolved; implementation beyond the prototype is handed off via the spec. See [MCP spec and handoff state](mcp-spec-handoff.md) for the spec pointer and flagged risks.
+
+## Superseded
+
+- The handoff-state statements above that [#83](https://github.com/DaveArcher18/homology-db/issues/83) and [#82](https://github.com/DaveArcher18/homology-db/issues/82) were "still open", and that [#87](https://github.com/DaveArcher18/homology-db/issues/87) "is blocked only by #82 and #83", are superseded by the 2026-12-21 closure note.
+
 ## Related
 
+- [MCP spec and handoff state](mcp-spec-handoff.md)
 - [MCP runtime, transport, and abuse limits](mcp-runtime-limits.md)
 - [MCP shared read seam and D1 projection](mcp-shared-read-seam.md)
 - [MCP analytics and privacy](mcp-analytics-privacy.md)
