@@ -67,8 +67,8 @@ source IDs and generic SQL.
 | `expand_evidence` | On-demand citations, computations, derivations, source locators, homotopy evidence and snapshot/hash. |
 
 No `read_homology`, `read_space`, `list_spaces` or SQL tool is added. All tools
-declare `readOnlyHint: true`, `destructiveHint: false`, `openWorldHint: false`,
-an `inputSchema` and an `outputSchema`. Successful results return matching
+declare a human-readable `title`, `readOnlyHint: true`, `destructiveHint: false`,
+`openWorldHint: false`, an `inputSchema` and an `outputSchema`. Successful results return matching
 `structuredContent` and JSON text; errors use `isError: true` and the shared
 error envelope.
 
@@ -354,6 +354,10 @@ timestamp only. Smoke checks those phrases.
 
 ## 7. Client compatibility and unverified risks
 
+- The public `/connect/` page is linked from the footer only (no top-row tab)
+  and explains the endpoint, manual setup, local one-prompt installer, example
+  prompt and the 13 tools. It makes no marketplace listing claim until a
+  listing is approved.
 - ChatGPT custom MCP uses **No authentication**; Claude custom connector uses
   **No sign-in**. Register exact URL; no redirect. Tool annotations and
   `outputSchema` are required by these clients.
