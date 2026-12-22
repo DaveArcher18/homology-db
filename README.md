@@ -1,7 +1,7 @@
 # Homology Atlas
 
 A read-only reference for the homology, cohomology, cup-product rings and Steenrod
-operations of 212 spaces.
+operations of 212 spaces, with a public read-only MCP endpoint at `/mcp`.
 
 **Live: [homology-db.homology-db.workers.dev](https://homology-db.homology-db.workers.dev)**
 
@@ -30,10 +30,11 @@ cohomology-tables (upstream, CC0-1.0)
 corpus/cohomology-tables-v1/          the import source, git-tracked
         │  scripts/import_corpus.py
         ▼
-schema/v0.1.sql  ──────────────►  D1 (the canonical store)
+schema/v0.2.sql + schema/projection.sql  ──►  D1 (the canonical store)
 
 next build reads corpus/  ─────►  out/  ─────►  Workers static assets
 browser query form  ──────────►  /api/query (worker/index.ts)  ─────►  D1
+agents/connectors  ───────────►  /mcp (worker/index.ts)        ─────►  D1
 ```
 
 Pages are rendered from the corpus at build time, so browsing costs no database
@@ -44,8 +45,9 @@ reads. D1 answers only the query form.
 ```sh
 npm ci
 npm run dev            # http://localhost:3000 (no /api/query in dev)
-npm test               # 13 unit tests: formatting, TeX, query grammar
+npm test               # Node tests: formatting, TeX, query, domain and MCP runtime
 npm run build          # static export into out/
+npm run smoke          # rendered-page, banned-word and raw-math checks
 npm run preview:remote # Worker + assets + real D1 on localhost
 npm run deploy         # build, then wrangler deploy
 ```
@@ -59,8 +61,9 @@ python3 -m unittest discover -s tests -p "test_*.py"
 ```
 
 The second command writes a local SQLite database at
-`/tmp/homology-db-v01.sqlite3` and runs the four checks an import must pass. D1 is
-updated by delta only; see `docs/architecture/d1-write-budget.md` for why.
+`/tmp/homology-db-v01.sqlite3` and runs the import record checks and projection
+gates. D1 is updated by delta only; see `docs/architecture/d1-write-budget.md`
+for why.
 
 ## Provenance
 
@@ -80,11 +83,11 @@ kernel version, Julia version and facets hash.
 | `app/` | Next.js pages, rendered from the corpus |
 | `lib/` | corpus reader, TeX formatting, shared formatters |
 | `worker/` | the only runtime database access |
-| `schema/` | the v0.1 schema |
+| `schema/` | v0.2 canonical and derived projection schemas |
 | `corpus/` | the import source |
 | `scripts/` | projection, importer, checks |
 | `tests/` | schema fixture and unit tests |
-| `docs/` | decisions, research, and the UI reference |
+| `docs/` | current contracts, ADRs, cited evidence and the [change framework](docs/architecture/change-framework.md) |
 
 ## Licence
 
