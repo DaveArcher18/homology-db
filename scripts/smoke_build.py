@@ -37,7 +37,7 @@ CHECKS = {
     ],
     "spaces/real-projective-space-4/index.html": [
         "Cup products", "Basis classes", "x<sub>2</sub>", "No human review yet", "Construction and model:",
-        "Coverage:", "Provenance",
+        "Coverage:", "Provenance", 'href="/api/health"',
     ],
     "spaces/complex-projective-space-2/index.html": [
         "Homotopy groups", "π₁ = 1", "known by theorem",
@@ -62,6 +62,10 @@ CHECKS = {
     "trust/index.html": ["Where the values come from", "What coverage means",
         "How to check the data", "No human review yet", "Record consistency checks", "periodic", "v0.2.sql"],
     "about/index.html": ["has moved", "Trust"],
+    "404.html": [
+        "Page not found", "Homology Atlas", 'href="/"', 'href="/spaces/"',
+        'href="/query/"', 'href="/trust/"',
+    ],
     "privacy/index.html": [
         "What the atlas records", "Web Analytics", "Feedback and thumbs",
         "MCP server", "aggregate call counts", "self-reported client family",
@@ -112,6 +116,8 @@ def main() -> int:
     forbidden = ("davidmb2018@gmail.com",)
     for page in sorted(OUT.rglob("*.html")):
         text = page.read_text(encoding="utf-8")
+        if 'href="/api/health/"' in text:
+            failures.append(f"{page.relative_to(OUT)}: links to page-style /api/health/")
         for word in banned:
             if re.search(rf"\b{re.escape(word)}\b", text, re.I):
                 failures.append(f"{page.relative_to(OUT)}: contains banned {word!r}")

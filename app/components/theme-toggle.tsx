@@ -4,12 +4,6 @@ import { useEffect, useState } from "react";
 
 type Theme = "system" | "light" | "dark";
 
-const LABEL: Record<Theme, string> = {
-  system: "Theme: system",
-  light: "Theme: light",
-  dark: "Theme: dark",
-};
-
 export function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>("system");
 
@@ -39,8 +33,12 @@ export function ThemeToggle() {
       onClick={cycle}
       className="theme-toggle"
       title="Cycle theme: system, light, dark"
+      aria-label={`Theme: ${theme}. Cycle theme.`}
     >
-      ◐ {LABEL[theme]}
+      <span aria-hidden="true">◐</span>
+      <span>
+        Theme<span className="theme-value">: {theme}</span>
+      </span>
     </button>
   );
 }

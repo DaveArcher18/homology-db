@@ -121,6 +121,11 @@
       "summary": "Root layout and metadata; the description reads the manifest"
     },
     {
+      "path": "app/not-found.tsx",
+      "role": "server",
+      "summary": "Branded 404 page with recovery links to Home, Spaces, Query and Trust"
+    },
+    {
       "path": "app/page.tsx",
       "role": "server",
       "summary": "Home: counts, examples, browse link"
@@ -448,7 +453,7 @@
     {
       "path": "scripts/smoke_build.py",
       "role": "python",
-      "summary": "Static pages still contain their headings, values and provenance line"
+      "summary": "Static pages still contain their headings, values, 404 recovery links and valid health links"
     },
     {
       "path": "scripts/verify_v01.py",
@@ -588,7 +593,7 @@
     {
       "path": "worker/index.ts",
       "role": "worker",
-      "summary": "/api/health, /api/query, /api/feedback, /api/usage and /mcp routing via the stateless MCP handler"
+      "summary": "/api/health, /api/query, /api/feedback, /api/usage and /mcp routing; static fallback for unknown routes"
     },
     {
       "path": "worker/feedback.ts",
@@ -598,7 +603,7 @@
     {
       "path": "wrangler.jsonc",
       "role": "config",
-      "summary": "Worker entry, assets directory, D1 bindings, MCP rate-limit bindings and observability"
+      "summary": "Worker entry, static assets binding and 404 handling, D1 bindings, MCP rate-limit bindings and observability"
     },
     {
       "path": "app/theorems/page.tsx",

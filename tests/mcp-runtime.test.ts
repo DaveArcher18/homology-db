@@ -148,6 +148,31 @@ test("Origin checks, method semantics and no-auth headers", async () => {
   }
 });
 
+test("unknown static routes fall through to the assets binding", async () => {
+  const fetched: string[] = [];
+  const env = {
+    ASSETS: {
+      async fetch(request: Request) {
+        fetched.push(new URL(request.url).pathname);
+        return new Response("<!doctype html><title>Page not found</title>", {
+          status: 404,
+          headers: { "content-type": "text/html; charset=utf-8" },
+        });
+      },
+    },
+  } as unknown as Env;
+
+  const response = await worker.fetch(new Request(`https://${HOST}/no-such-page/`), env);
+  assert.equal(response.status, 404);
+  assert.equal(response.headers.get("content-type"), "text/html; charset=utf-8");
+  assert.deepEqual(fetched, ["/no-such-page/"]);
+
+  const api = await worker.fetch(new Request(`https://${HOST}/api/missing`), env);
+  assert.equal(api.status, 404);
+  assert.equal(await api.text(), "Not found");
+  assert.deepEqual(fetched, ["/no-such-page/"]);
+});
+
 test("existing API routes keep their behavior", async () => {
   const feedback = fakeFeedback();
   const db = {
