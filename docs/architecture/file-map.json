@@ -66,6 +66,16 @@
       "summary": "Redirects to the trust page"
     },
     {
+      "path": "app/connect/copy-button.tsx",
+      "role": "client",
+      "summary": "Copy-to-clipboard control for the MCP endpoint and local-agent install prompt"
+    },
+    {
+      "path": "app/connect/page.tsx",
+      "role": "server",
+      "summary": "Footer-linked MCP connection page: endpoint, one-prompt install, client notes and tool summary"
+    },
+    {
       "path": "app/components/math.tsx",
       "role": "shared",
       "summary": "Math: TeX to unicode inline, with an accessible label"
@@ -73,7 +83,7 @@
     {
       "path": "app/components/footer.tsx",
       "role": "client",
-      "summary": "Site footer with feedback context link, contact, repository, Trust and Privacy"
+      "summary": "Site footer with feedback context link, contact, repository, MCP, Trust and Privacy"
     },
     {
       "path": "app/components/tabs.tsx",

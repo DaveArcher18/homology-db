@@ -37,6 +37,7 @@ type ZodLike = {
 };
 type ToolSpec = {
   name: ToolName;
+  title: string;
   weight: 1 | 2 | 3;
   description: string;
   input: ZodLike;
@@ -92,79 +93,79 @@ function errorResult(error: DomainError): ToolResult {
 
 const TOOL_SPECS: ToolSpec[] = [
   {
-    name: "resolve_subject", weight: 1,
+    name: "resolve_subject", title: "Resolve subject", weight: 1,
     description: "Resolve a canonical space id, display name or alias to a canonical space, reporting ambiguity explicitly.",
     input: asZod(inputSchemas.resolve_subject), output: asZod(toolOutputSchemas.resolve_subject),
     run: (reads, input) => reads.resolveSubject(input as ResolveSubjectInput),
   },
   {
-    name: "search_spaces", weight: 2,
+    name: "search_spaces", title: "Search spaces", weight: 2,
     description: "Text-search spaces by name, id or alias, or browse spaces with optional browse-group family or tag filters.",
     input: asZod(inputSchemas.search_spaces), output: asZod(toolOutputSchemas.search_spaces),
     run: (reads, input) => reads.searchSpaces(input as SearchSpacesInput),
   },
   {
-    name: "query_spaces", weight: 3,
+    name: "query_spaces", title: "Query spaces", weight: 3,
     description: "Run an AND-only structured query over stored rows using the atlas condition vocabulary; results are paged.",
     input: asZod(inputSchemas.query_spaces), output: asZod(toolOutputSchemas.query_spaces),
     run: (reads, input) => reads.querySpaces(input as QuerySpacesInput),
   },
   {
-    name: "read_groups", weight: 2,
+    name: "read_groups", title: "Read homology or cohomology groups", weight: 2,
     description: "Read homology or cohomology groups for one explicit theory and variant at up to 20 bounded degrees, with statuses, coverage and periodic derivations.",
     input: asZod(inputSchemas.read_groups), output: asZod(toolOutputSchemas.read_groups),
     run: (reads, input) => reads.readGroups(input as ReadGroupsInput),
   },
   {
-    name: "read_homotopy", weight: 2,
+    name: "read_homotopy", title: "Read homotopy groups", weight: 2,
     description: "Read homotopy groups (and pi_1 when present) for one component at up to 20 bounded degrees, with statuses, coverage and theorem claims.",
     input: asZod(inputSchemas.read_homotopy), output: asZod(toolOutputSchemas.read_homotopy),
     run: (reads, input) => reads.readHomotopy(input as ReadHomotopyInput),
   },
   {
-    name: "read_ring", weight: 2,
+    name: "read_ring", title: "Read cohomology ring", weight: 2,
     description: "Read a cohomology ring presentation, generators, relations, completeness flags and paged cup products.",
     input: asZod(inputSchemas.read_ring), output: asZod(toolOutputSchemas.read_ring),
     run: (reads, input) => reads.readRing(input as ReadRingInput),
   },
   {
-    name: "read_steenrod", weight: 2,
+    name: "read_steenrod", title: "Read Steenrod operations", weight: 2,
     description: "Read Steenrod module slot statuses and actions for one field theory, distinguishing recorded zeros from unknown slots.",
     input: asZod(inputSchemas.read_steenrod), output: asZod(toolOutputSchemas.read_steenrod),
     run: (reads, input) => reads.readSteenrod(input as ReadSteenrodInput),
   },
   {
-    name: "read_characteristic_classes", weight: 2,
+    name: "read_characteristic_classes", title: "Read characteristic classes", weight: 2,
     description: "Read Wu and Stiefel-Whitney characteristic classes over HF_2; absent rows are unknown, never zero.",
     input: asZod(inputSchemas.read_characteristic_classes), output: asZod(toolOutputSchemas.read_characteristic_classes),
     run: (reads, input) => reads.readCharacteristicClasses(input as ReadCharacteristicClassesInput),
   },
   {
-    name: "read_coverage", weight: 1,
+    name: "read_coverage", title: "Read coverage claims", weight: 1,
     description: "Read stored coverage claims for a space, optionally filtered by theory, variant and aspect.",
     input: asZod(inputSchemas.read_coverage), output: asZod(toolOutputSchemas.read_coverage),
     run: (reads, input) => reads.readCoverage(input as ReadCoverageInput),
   },
   {
-    name: "read_theorems", weight: 1,
+    name: "read_theorems", title: "Read theorem registry", weight: 1,
     description: "Read the curated theorem registry with citations, checked-by-atlas flags and applied spaces.",
     input: asZod(inputSchemas.read_theorems), output: asZod(toolOutputSchemas.read_theorems),
     run: (reads, input) => reads.readTheorems(input as ReadTheoremsInput),
   },
   {
-    name: "read_trust_checks", weight: 1,
+    name: "read_trust_checks", title: "Read trust checks", weight: 1,
     description: "Read record consistency checks, counts, corpus identity, review state and optional per-record review metadata.",
     input: asZod(inputSchemas.read_trust_checks), output: asZod(toolOutputSchemas.read_trust_checks),
     run: (reads, input) => reads.readTrustChecks(input as ReadTrustChecksInput),
   },
   {
-    name: "list_families", weight: 1,
+    name: "list_families", title: "List browse groups", weight: 1,
     description: "List browse groups (navigation metadata) with labels, counts and canonical family-page URLs.",
     input: asZod(inputSchemas.list_families), output: asZod(toolOutputSchemas.list_families),
     run: (reads, input) => reads.listFamilies(input as ListFamiliesInput),
   },
   {
-    name: "expand_evidence", weight: 2,
+    name: "expand_evidence", title: "Expand provenance evidence", weight: 2,
     description: "Expand citations, computations, derivation methods, source locators, homotopy evidence and corpus snapshot metadata for a space.",
     input: asZod(inputSchemas.expand_evidence), output: asZod(toolOutputSchemas.expand_evidence),
     run: (reads, input) => reads.expandEvidence(input as ExpandEvidenceInput),
@@ -172,7 +173,7 @@ const TOOL_SPECS: ToolSpec[] = [
 ];
 
 export const TOOL_NAMES: readonly ToolName[] = TOOL_SPECS.map((spec) => spec.name);
-export const TOOL_METADATA = TOOL_SPECS.map((spec) => ({ name: spec.name, weight: spec.weight, description: spec.description }));
+export const TOOL_METADATA = TOOL_SPECS.map((spec) => ({ name: spec.name, title: spec.title, weight: spec.weight, description: spec.description }));
 export const TOOL_WEIGHTS = Object.fromEntries(TOOL_SPECS.map((spec) => [spec.name, spec.weight])) as Record<ToolName, number>;
 
 export function isRegisteredTool(name: unknown): name is ToolName {
@@ -187,10 +188,11 @@ export function createAtlasMcpServer(reads: AtlasReads): McpServer {
   const server = new McpServer(MCP_SERVER_INFO, { instructions: MCP_INSTRUCTIONS });
   for (const spec of TOOL_SPECS) {
     server.registerTool(spec.name, {
+      title: spec.title,
       description: spec.description,
       inputSchema: passthroughInput(spec.input),
       outputSchema: spec.output,
-      annotations: TOOL_ANNOTATIONS,
+      annotations: { ...TOOL_ANNOTATIONS, title: spec.title },
     } as never, async (rawArgs: unknown) => {
       const raw = rawArgs ?? {};
       const parsed = spec.input.safeParse(raw);

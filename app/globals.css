@@ -209,3 +209,36 @@ footer.site-footer a:hover { color: var(--text); }
 .family-row:hover .family-chev { opacity: 1; color: var(--accent); transform: translateX(2px); }
 @media (max-width: 640px) { .family-row { flex-wrap: wrap; gap: .2rem .7rem; } .family-meta { order: 3; width: 100%; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } .family-page, .family-list li { animation: none !important; } }
+/* MCP connection page */
+.connect-endpoint { margin-top: 1.6rem; padding: 1rem 1.2rem 1.15rem; }
+.connect-endpoint h2 { margin: 0 0 .8rem; }
+.connect-endpoint-row { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+.connect-url { flex: 1 1 24rem; padding: .55rem .7rem; background: var(--surface-code); border-radius: .45rem; font-size: .88rem; overflow-wrap: anywhere; }
+.connect-tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .8rem; }
+.connect-copy { flex: 0 0 auto; }
+.connect-install { margin-top: 1rem; padding: 1rem 1.2rem 1.15rem; }
+.connect-install h2 { margin: 0 0 .35rem; }
+.connect-install-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: .75rem; }
+.connect-install-head .small { margin: 0; max-width: 42rem; }
+.connect-install-prompt { margin: 0; padding: .8rem .95rem; border: 1px solid var(--border); border-radius: .55rem; background: var(--surface-code); white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8rem; line-height: 1.5; }
+.connect-install-prompt code { border: 0; padding: 0; background: none; font-family: var(--mono); white-space: pre-wrap; color: var(--text); }
+.connect-columns { margin-top: 2.2rem; gap: 2.6rem; }
+.connect-columns > * { min-width: 0; }
+.connect-steps { margin: .6rem 0 1.2rem; padding-left: 1.25rem; color: var(--text-muted); }
+.connect-steps li { margin-bottom: .45rem; }
+.connect-client-notes { margin-top: 1.1rem; padding-bottom: .95rem; }
+.connect-client-notes h3 { margin-top: 1rem; }
+.connect-client-notes h3:first-child { margin-top: .5rem; }
+.connect-client-notes p { margin-bottom: .45rem; color: var(--text-muted); }
+.connect-client-notes pre { margin: .4rem 0 0; max-width: 100%; padding: .7rem .8rem; border: 1px solid var(--border); border-radius: .5rem; background: var(--surface-code); overflow-x: auto; font-size: .78rem; }
+.connect-client-notes pre code { border: 0; padding: 0; background: none; white-space: pre-wrap; overflow-wrap: anywhere; }
+.connect-prompt { margin: .5rem 0 .7rem; padding: .9rem 1.05rem; border-left: 3px solid var(--accent); border-radius: 0 .5rem .5rem 0; background: var(--accent-soft); }
+.connect-prompt code { border: 0; padding: 0; background: none; font-family: var(--sans); font-size: .92rem; line-height: 1.55; overflow-wrap: anywhere; }
+.connect-tool-groups { display: grid; gap: .9rem; }
+.connect-tool-groups h3 { margin: 0 0 .35rem; color: var(--text-muted); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
+.connect-tools { display: flex; flex-wrap: wrap; gap: .35rem; list-style: none; margin: 0; padding: 0; }
+.connect-tools code { font-size: .77rem; }
+.connect-card { align-items: flex-start; }
+.connect-card h3 { margin: 0 0 .3rem; }
+.connect-card p { margin: 0; color: var(--text-muted); font-size: .86rem; }
+@media (max-width: 900px) { .connect-columns { grid-template-columns: 1fr; gap: 1.2rem; } }

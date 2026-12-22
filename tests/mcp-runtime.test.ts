@@ -66,9 +66,11 @@ test("legacy initialize and tools/list expose the exact 13-tool surface", async 
   assert.deepEqual(tools.map((tool) => tool.name), [...TOOL_NAMES]);
   assert.equal(new Set(tools.map((tool) => tool.name)).size, 13);
   assert.equal(new Set(tools.map((tool) => tool.description)).size, 13);
+  assert.equal(new Set(tools.map((tool) => tool.title)).size, 13);
   for (const tool of tools) {
     assert.equal(typeof tool.description, "string"); assert.ok(tool.description.length > 20);
-    assert.deepEqual(tool.annotations, { readOnlyHint: true, destructiveHint: false, openWorldHint: false });
+    assert.equal(typeof tool.title, "string"); assert.ok(tool.title.length > 3);
+    assert.deepEqual(tool.annotations, { title: tool.title, readOnlyHint: true, destructiveHint: false, openWorldHint: false });
     assert.equal(tool.inputSchema.type, "object");
     assert.equal(typeof tool.inputSchema.properties, "object");
     assert.equal(typeof tool.outputSchema, "object");
