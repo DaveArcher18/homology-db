@@ -9,6 +9,8 @@ useful as a patch.
 - [WORKSTATE.md](WORKSTATE.md) is the current state and the open work.
 - Decisions live in [docs/adr/](docs/adr/). A change to the schema needs an ADR,
   not a comment in the DDL.
+- Every change uses the [change framework](docs/architecture/change-framework.md)
+  and fills the change brief in the pull request template; CI checks its fields.
 
 ## Checks
 

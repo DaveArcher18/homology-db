@@ -8,8 +8,10 @@ as deferred unless a current ticket explicitly brings them into scope.
 
 ## Start here
 
-Read `GLOSSARY.md`, `WORKSTATE.md`, and `docs/agents/resume-protocol.md` before
-goal work. If `WORKSTATE.md` names an active Wayfinder map, read that too.
+Read `GLOSSARY.md`, `docs/architecture/change-framework.md`,
+`WORKSTATE.md`, and `docs/agents/resume-protocol.md` before goal work. If
+`WORKSTATE.md` names an active Wayfinder map, read that too. Every change uses
+the change framework and declares its UI implications.
 
 ## Record checks
 

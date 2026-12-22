@@ -1,6 +1,6 @@
 # Work state
 
-_Last updated 2026-12-21._
+_Last updated 2026-12-22._
 
 ## What this is
 
@@ -37,6 +37,8 @@ deleted.
 
 ## Decisions
 
+- ADR 0019: adopt the living [change framework](docs/architecture/change-framework.md)
+  as the single canonical checklist; PR brief fields are checked in CI.
 - ADR 0006: static Next.js on Workers with one query Worker.
 - ADR 0007: D1 is the canonical store; `corpus/` is the import source.
 - ADR 0008: the v0.1 relational schema.
@@ -86,8 +88,14 @@ deleted.
 
 ## Active map
 
-No active map. Map #76 closed 2026-12-21 with tickets #77–#87 resolved; the
-scratch connector Worker was deleted. The decision-complete spec is
+Map [#89](https://github.com/DaveArcher18/homology-db/issues/89) — change
+framework, MCP release, and docs collapse — is active. Decision tickets #93,
+#94 and #95 are resolved. Current execution: #98 adopt and wire the change
+framework on `work/change-framework`; next #99 collapse documentation, then
+#96 apply the framework to the MCP release.
+
+Map #76 closed 2026-12-21 with tickets #77–#87 resolved; the scratch connector
+Worker was deleted. The decision-complete spec is
 `docs/architecture/mcp-server.md`; the implementation is on
 `impl/mcp-server` (from `spec/mcp-server`), with slices 1–6 committed. On
 2026-12-21 the remote projection DDL and 18,319-write delta were applied,

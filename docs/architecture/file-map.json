@@ -6,6 +6,11 @@
       "summary": "Line-ending rules"
     },
     {
+      "path": ".github/workflows/pr-brief.yml",
+      "role": "config",
+      "summary": "CI: require change brief metadata in pull request bodies"
+    },
+    {
       "path": ".github/workflows/test.yml",
       "role": "config",
       "summary": "CI: install, unit tests, record-checked import, build and smoke; schema tests, line budget, file map"
@@ -391,9 +396,14 @@
       "summary": "Loads the derived projection inside a savepoint and rolls back on failure"
     },
     {
+      "path": "scripts/check_change_brief.py",
+      "role": "python",
+      "summary": "PR change-brief field presence and shape check"
+    },
+    {
       "path": "scripts/line_budget.py",
       "role": "python",
-      "summary": "The 500-line file and 11,500-line total budget check"
+      "summary": "The 500-line file and 18,000-line total budget check"
     },
     {
       "path": "scripts/project_cohomology_tables.py",
@@ -509,6 +519,11 @@
       "path": "tests/query.test.ts",
       "role": "test",
       "summary": "buildQuery SQL and response, conditionSql and parseLimit"
+    },
+    {
+      "path": "tests/test_change_brief.py",
+      "role": "test",
+      "summary": "PR change brief validation accepts valid tiers and rejects missing or placeholder fields"
     },
     {
       "path": "tests/test_homotopy.py",

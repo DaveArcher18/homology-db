@@ -5,8 +5,9 @@ is in [WORKSTATE.md](../WORKSTATE.md); the vocabulary is [GLOSSARY.md](../GLOSSA
 
 ## Decisions
 
+- [Change framework](architecture/change-framework.md) — canonical checklist for every change; ADR 0019 records its adoption.
 - [ADRs](adr/) — 0006 framework and hosting, 0007 canonical store, 0008 the schema,
-  0009 Steenrod storage. 0001–0005 are history.
+  0009 Steenrod storage, 0019 change framework. 0001–0005 are history.
 - [architecture/](architecture/) — computability premises, the D1 write budget, the
   data audit, the frontend plan, the UI reconstruction record, the
   [architecture explainer](architecture/architecture-explainer.html), and the
