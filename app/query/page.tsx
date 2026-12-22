@@ -27,7 +27,7 @@ export default function QueryPage() {
       </nav>
 
       <p className="kicker">Structured query</p>
-      <h1>Find spaces <Thumbs slot="query:builder" /></h1>
+      <h1>Find spaces <Thumbs slot="query:builder" label="Query builder" /></h1>
       <p className="lede">
         Add conditions; every one must hold. The query is in the URL, so it can
         be shared.

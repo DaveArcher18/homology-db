@@ -39,7 +39,7 @@ export function SteenrodSection({
         <span className="tag">
           <Math tex={`\\mathbb{F}_{${prime}}`} />
         </span>{" "}
-        Steenrod operations <Thumbs slot="space:steenrod" context={`HF_${prime}`} spaceId={evidence.slug} />
+        Steenrod operations <Thumbs slot="space:steenrod" context={`HF_${prime}`} spaceId={evidence.slug} label={`Steenrod operations over F${prime}`} />
       </h3>
       <p className="small coverage-line">
         <strong>Coverage:</strong> {evidence.coverage}
@@ -120,12 +120,13 @@ function CharacteristicClasses({
 }) {
   const wu = Array.isArray(record.wu) ? record.wu : [];
   const sw = Array.isArray(record.stiefel_whitney) ? record.stiefel_whitney : [];
+  const coefficient = context.startsWith("HF_") ? `F${context.slice(3)}` : context;
 
   if (wu.length === 0 && sw.length === 0) {
     if (record.closed_manifold === true) {
       return (
         <>
-          <h4>Characteristic classes <Thumbs slot="space:classes" context={context} spaceId={spaceId} /></h4>
+          <h4>Characteristic classes <Thumbs slot="space:classes" context={context} spaceId={spaceId} label={`Characteristic classes over ${coefficient}`} /></h4>
           <p className="empty">Not recorded.</p>
         </>
       );
@@ -141,7 +142,7 @@ function CharacteristicClasses({
 
   return (
     <>
-      <h4>Characteristic classes <Thumbs slot="space:classes" context={context} spaceId={spaceId} /></h4>
+      <h4>Characteristic classes <Thumbs slot="space:classes" context={context} spaceId={spaceId} label={`Characteristic classes over ${coefficient}`} /></h4>
       <p className="small muted">
         Wu classes <span className="math">v</span> and Stiefel–Whitney classes{" "}
         <span className="math">w</span>, related by{" "}

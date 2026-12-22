@@ -213,6 +213,8 @@ footer.site-footer a:hover { color: var(--text); }
 .family-top .back-link:hover { border-color: var(--accent); color: var(--accent-strong); background: var(--surface-muted); transform: translateX(-2px); }
 .family-top .family-label { margin: 0; font-size: clamp(1.55rem, 3vw, 2.05rem); line-height: 1.1; font-family: var(--sans); letter-spacing: -.03em; font-weight: 700; }
 .family-count { display: inline-flex; align-items: center; padding: .2rem .6rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-muted); color: var(--text-muted); font-size: .72rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.family-filter { margin: 0 0 1rem; }
+.family-filter p { margin: .5rem 0 0; }
 .family-list { list-style: none; margin: 1.1rem 0 0; padding: 0; border: 1px solid var(--border); border-radius: .9rem; background: var(--surface); box-shadow: var(--shadow-sm); overflow: hidden; }
 .family-list li { animation: rise .28s ease both; }
 .family-list li + li { border-top: 1px solid var(--border); }

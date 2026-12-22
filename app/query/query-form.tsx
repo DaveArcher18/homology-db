@@ -185,11 +185,11 @@ export function QueryForm({
 
         {state.status === "done" ? (
           state.results.length === 0 ? (
-            <p className="empty">Nothing recorded satisfies every condition. <Thumbs slot="query:results" /></p>
+            <p className="empty">Nothing recorded satisfies every condition. <Thumbs slot="query:results" label="Query results" /></p>
           ) : (
             <>
               <h2>
-                {state.results.length === 1 ? "1 space" : `${state.results.length} spaces`} <Thumbs slot="query:results" />
+                {state.results.length === 1 ? "1 space" : `${state.results.length} spaces`} <Thumbs slot="query:results" label="Query results" />
               </h2>
               <ul className="query-result-list">
                 {state.results.map((result) => (

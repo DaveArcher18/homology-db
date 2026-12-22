@@ -49,7 +49,7 @@ export function HomotopySection({
 
   return (
     <section id="homotopy">
-      <h2>Homotopy groups <Thumbs slot="space:homotopy" spaceId={evidence.slug} /></h2>
+      <h2>Homotopy groups <Thumbs slot="space:homotopy" spaceId={evidence.slug} label="Homotopy groups" /></h2>
       <p className="small coverage-line">
         <strong>Coverage:</strong> {homotopyCoverage(homotopy)}
       </p>
