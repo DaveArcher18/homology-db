@@ -51,9 +51,11 @@ from checks_v01 import (
     check_slots,
 )
 from record_checks import check_documents
+from import_projection import load_projection
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = REPOSITORY_ROOT / "schema" / "v0.2.sql"
+PROJECTION_SCHEMA = REPOSITORY_ROOT / "schema" / "projection.sql"
 CORPUS = REPOSITORY_ROOT / "corpus" / "cohomology-tables-v1"
 
 DEFAULT_DB = Path("/tmp/homology-db-v01.sqlite3")
@@ -144,6 +146,26 @@ def terms_from_coefficients(coefficients: list[Any]) -> str:
     return json.dumps(pairs, separators=(",", ":"))
 
 
+def insert_computation_provenance(connection: sqlite3.Connection, computation_id: str,
+                                  computation: dict[str, Any], document: dict[str, Any],
+                                  stats: dict[str, int]) -> None:
+    """Record date/git/tools provenance shared by theory and Steenrod computations."""
+    tools = dict(computation.get("tools") or {})
+    if not computation.get("version") and computation.get("generator"):
+        tools["generator"] = computation["generator"]
+    dirty = computation.get("git_dirty")
+    facets = ((document.get("upstream") or {}).get("complex") or {}).get("facets_sha256")
+    connection.execute(
+        "INSERT INTO computation_provenance VALUES (?, ?, ?, ?, ?, ?)",
+        (
+            computation_id, facets, computation.get("git_commit"),
+            None if dirty is None else (1 if dirty else 0),
+            computation.get("date"), json.dumps(tools, sort_keys=True),
+        ),
+    )
+    stats["provenance"] += 1
+
+
 def load_space(connection: sqlite3.Connection, document: dict[str, Any], stats: dict[str, int]) -> None:
     space_id = document["id"]
     connection.execute(
@@ -220,10 +242,12 @@ def load_space(connection: sqlite3.Connection, document: dict[str, Any], stats: 
                 "product_shape": ["a_degree", "a_index", "b_degree", "b_index",
                                   "coefficients"],
             }
+            complete = (section.get("cohomology") or {}).get("complete") is True
             connection.execute(
-                "INSERT INTO rings VALUES (?, ?, ?, 1, 'zero', 'imported_unreviewed')",
+                "INSERT INTO rings VALUES (?, ?, ?, ?, ?, 'imported_unreviewed')",
                 (space_id, theory_id, json.dumps(algebra, sort_keys=True,
-                                                 separators=(",", ":"))),
+                                                 separators=(",", ":")),
+                 1 if complete else 0, "zero" if complete else "unknown"),
             )
             stats["rings"] += 1
             claim(theory_id, "cohomology", "ring")
@@ -245,6 +269,9 @@ def load_space(connection: sqlite3.Connection, document: dict[str, Any], stats: 
                 ),
             )
             stats["computations"] += 1
+            insert_computation_provenance(
+                connection, computation_id, computation, document, stats
+            )
 
         # ---- homology and cohomology groups
         for entry in homology:
@@ -269,9 +296,6 @@ def load_space(connection: sqlite3.Connection, document: dict[str, Any], stats: 
         computation = record.get("computation")
         if not computation:
             raise SystemExit(f"{space_id}/F{prime}: no computation record")
-        tools = dict(computation.get("tools") or {})
-        if not computation.get("version") and computation.get("generator"):
-            tools["generator"] = computation["generator"]
         connection.execute(
             "INSERT INTO computations VALUES (?, ?, ?, ?, ?, ?, ?)",
             (
@@ -284,20 +308,10 @@ def load_space(connection: sqlite3.Connection, document: dict[str, Any], stats: 
                 computation.get("generator"),
             ),
         )
-        dirty = computation.get("git_dirty")
-        connection.execute(
-            "INSERT INTO computation_provenance VALUES (?, ?, ?, ?, ?, ?)",
-            (
-                computation_id,
-                (document.get("upstream", {}).get("complex") or {}).get("facets_sha256"),
-                computation.get("git_commit"),
-                None if dirty is None else (1 if dirty else 0),
-                computation.get("date"),
-                json.dumps(tools, sort_keys=True),
-            ),
-        )
         stats["computations"] += 1
-        stats["provenance"] += 1
+        insert_computation_provenance(
+            connection, computation_id, computation, document, stats
+        )
 
         basis = [
             (degree, position, label)
@@ -395,6 +409,7 @@ def main() -> int:
 
     with closing(sqlite3.connect(arguments.db)) as connection:
         connection.executescript(SCHEMA.read_text(encoding="utf-8"))
+        connection.executescript(PROJECTION_SCHEMA.read_text(encoding="utf-8"))
         connection.execute("PRAGMA foreign_keys = ON")
 
         for theory_id, (name, prime) in THEORIES.items():
@@ -427,7 +442,7 @@ def main() -> int:
             json.loads(path.read_text(encoding="utf-8"))
             for path in sorted((arguments.corpus / "spaces").glob("*.json"))
         ]
-        check_documents(documents, failures, require_all=True)
+        checks_report = check_documents(documents, failures, require_all=True)
         corpus_hash = corpus_sha256(arguments.corpus)
         loaded_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -438,6 +453,9 @@ def main() -> int:
             load_document(connection, document, stats, failures)
 
         load_homotopy_sources(connection, arguments.corpus, stats)
+        load_projection(
+            connection, documents, manifest, checks_report, stats, failures
+        )
 
         for key, value in (
             ("schema_version", SCHEMA_VERSION), ("corpus_sha256", corpus_hash),
@@ -457,6 +475,9 @@ def main() -> int:
                 "spaces", "groups", "group_torsion", "cohomology_generators", "rings",
                 "steenrod_actions", "characteristic_classes", "citations",
                 "space_citations", "computations", "computation_provenance",
+                "families", "space_metadata", "space_aliases", "space_tags",
+                "group_derivations", "steenrod_slots", "theorem_metadata",
+                "theorem_applications", "homotopy_evidence", "trust_checks",
             )
         )
 

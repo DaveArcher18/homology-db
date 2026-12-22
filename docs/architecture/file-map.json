@@ -6,6 +6,11 @@
       "summary": "Line-ending rules"
     },
     {
+      "path": ".github/workflows/pr-brief.yml",
+      "role": "config",
+      "summary": "CI: require change brief metadata in pull request bodies"
+    },
+    {
       "path": ".github/workflows/test.yml",
       "role": "config",
       "summary": "CI: install, unit tests, record-checked import, build and smoke; schema tests, line budget, file map"
@@ -61,6 +66,16 @@
       "summary": "Redirects to the trust page"
     },
     {
+      "path": "app/connect/copy-button.tsx",
+      "role": "client",
+      "summary": "Copy-to-clipboard control for the MCP endpoint and local-agent install prompt"
+    },
+    {
+      "path": "app/connect/page.tsx",
+      "role": "server",
+      "summary": "Footer-linked MCP connection page: endpoint, one-prompt install, client notes and tool summary"
+    },
+    {
       "path": "app/components/math.tsx",
       "role": "shared",
       "summary": "Math: TeX to unicode inline, with an accessible label"
@@ -68,7 +83,7 @@
     {
       "path": "app/components/footer.tsx",
       "role": "client",
-      "summary": "Site footer with feedback context link, contact, repository, Trust and Privacy"
+      "summary": "Site footer with feedback context link, contact, repository, MCP, Trust and Privacy"
     },
     {
       "path": "app/components/tabs.tsx",
@@ -148,7 +163,7 @@
     {
       "path": "app/spaces/[id]/cup-product-matrix.tsx",
       "role": "client",
-      "summary": "Basis \u00d7 basis cup-product square with degree labels"
+      "summary": "Basis × basis cup-product square with degree labels"
     },
     {
       "path": "app/spaces/[id]/homotopy-section.tsx",
@@ -193,7 +208,7 @@
     {
       "path": "app/privacy/page.tsx",
       "role": "server",
-      "summary": "Privacy note: analytics, feedback, thumbs, query-run counts and deletion route"
+      "summary": "Privacy note: analytics, feedback, thumbs, query-run and MCP call counts, deletion route"
     },
     {
       "path": "app/trust/page.tsx",
@@ -221,6 +236,61 @@
       "summary": "Origin and derivation sentences, shared by the page and space pages"
     },
     {
+      "path": "lib/domain/adapters/corpus-evidence.ts",
+      "role": "shared",
+      "summary": "Corpus adapter evidence: citations, computations, derivations, source locators and homotopy evidence"
+    },
+    {
+      "path": "lib/domain/adapters/corpus-homotopy.ts",
+      "role": "shared",
+      "summary": "Corpus adapter homotopy: degrees, statuses, named groups, pi1, claims and coverage"
+    },
+    {
+      "path": "lib/domain/adapters/corpus-query.ts",
+      "role": "shared",
+      "summary": "Corpus adapter in-memory condition matching for structured queries"
+    },
+    {
+      "path": "lib/domain/adapters/corpus.ts",
+      "role": "shared",
+      "summary": "Node-only corpus adapter implementing the domain AtlasAdapter for build and tests"
+    },
+    {
+      "path": "lib/domain/adapters/d1.ts",
+      "role": "shared",
+      "summary": "D1 adapter implementing the domain AtlasAdapter with parameterized SQL over canonical and projection tables, plus rows-read counters"
+    },
+    {
+      "path": "lib/domain/aspects.ts",
+      "role": "shared",
+      "summary": "Groups, homotopy, ring, Steenrod and characteristic-class read operations"
+    },
+    {
+      "path": "lib/domain/coverage.ts",
+      "role": "shared",
+      "summary": "Pure canonical status and coverage rules: groups, ring completeness, homotopy and Steenrod slots"
+    },
+    {
+      "path": "lib/domain/reads.ts",
+      "role": "shared",
+      "summary": "Shared domain read module exposing the thirteen MCP read operations and evidence assembly"
+    },
+    {
+      "path": "lib/domain/resolve.ts",
+      "role": "shared",
+      "summary": "Subject resolver: exact id, conservative normalization, name/alias precedence and ambiguity"
+    },
+    {
+      "path": "lib/domain/types.ts",
+      "role": "shared",
+      "summary": "Domain types, constants, canonical URLs, DomainError and the narrow AtlasAdapter seam"
+    },
+    {
+      "path": "lib/domain/validate.ts",
+      "role": "shared",
+      "summary": "Input validation, degree selectors, paging, byte cap and query condition normalization"
+    },
+    {
       "path": "lib/examples.ts",
       "role": "shared",
       "summary": "Named multi-part example queries, checked against the corpus"
@@ -246,6 +316,11 @@
       "summary": "theoryLabel; split out so clients avoid node:fs"
     },
     {
+      "path": "lib/query.ts",
+      "role": "shared",
+      "summary": "Shared condition-to-SQL: parseLimit, conditionSql and paged buildQuery with metadata slug"
+    },
+    {
       "path": "lib/tex.ts",
       "role": "shared",
       "summary": "texToHtml and presentationToHtml; escaping first"
@@ -263,7 +338,7 @@
     {
       "path": "package.json",
       "role": "config",
-      "summary": "Scripts and dependencies"
+      "summary": "Scripts and dependencies (including MCP server/agents/zod)"
     },
     {
       "path": "schema/v0.2.sql",
@@ -273,7 +348,22 @@
     {
       "path": "schema/feedback.sql",
       "role": "schema",
-      "summary": "Separate feedback D1 store: feedback, thumbs and usage_events (ADR 0013)"
+      "summary": "Separate feedback D1 store: feedback, thumbs and unified usage_events (ADR 0013)"
+    },
+    {
+      "path": "schema/feedback-migration-mcp.sql",
+      "role": "schema",
+      "summary": "Migration rebuilding usage_events with channel, action and client_family while preserving old query-run rows"
+    },
+    {
+      "path": "schema/projection.sql",
+      "role": "schema",
+      "summary": "Derived MCP projection: metadata, aliases, tags, derivations, slots, theorems, homotopy evidence and trust checks"
+    },
+    {
+      "path": "scripts/check_metadata.py",
+      "role": "python",
+      "summary": "Human-readable group, description, scope and limits for the 23 record checks"
     },
     {
       "path": "scripts/checks_v01.py",
@@ -288,7 +378,7 @@
     {
       "path": "scripts/d1_delta.py",
       "role": "python",
-      "summary": "Plans and applies a D1 delta under the daily write cap"
+      "summary": "Plans and applies a D1 delta under the daily write cap, including projection tables"
     },
     {
       "path": "scripts/derive_projective.py",
@@ -303,7 +393,7 @@
     {
       "path": "scripts/import_corpus.py",
       "role": "python",
-      "summary": "Loads the corpus with savepoints, record checks, periodic coverage and derived provenance"
+      "summary": "Loads canonical and projection schemas with savepoints, record checks, ring completeness and computation provenance"
     },
     {
       "path": "scripts/import_homotopy.py",
@@ -311,14 +401,29 @@
       "summary": "Loads the homotopy block: statuses, sources, claims, pi1 and models"
     },
     {
+      "path": "scripts/import_projection.py",
+      "role": "python",
+      "summary": "Loads the derived projection inside a savepoint and rolls back on failure"
+    },
+    {
+      "path": "scripts/check_change_brief.py",
+      "role": "python",
+      "summary": "PR change-brief field presence and shape check"
+    },
+    {
       "path": "scripts/line_budget.py",
       "role": "python",
-      "summary": "The 500-line file and 11,500-line total budget check"
+      "summary": "The 500-line file and 18,000-line total budget check"
     },
     {
       "path": "scripts/project_cohomology_tables.py",
       "role": "python",
       "summary": "Upstream to corpus: matching, trimming, UCT once, families"
+    },
+    {
+      "path": "scripts/projection_validation.py",
+      "role": "python",
+      "summary": "Projection validation gates: normalized metadata, counts, slots, theorem applications, evidence and trust checks"
     },
     {
       "path": "scripts/project_homotopy.py",
@@ -353,7 +458,7 @@
     {
       "path": "scripts/feedback_list.py",
       "role": "python",
-      "summary": "Read-only CLI summary of structured feedback, thumb counts and query-run totals"
+      "summary": "Read-only CLI summary of structured feedback, thumbs, web query runs and MCP tool calls"
     },
     {
       "path": "skills-lock.json",
@@ -381,6 +486,26 @@
       "summary": "Origin sentences, derivation kinds and coverage labels"
     },
     {
+      "path": "tests/domain-boundary.test.ts",
+      "role": "test",
+      "summary": "Import-boundary scan: no Node, corpus, UI or app imports in worker and domain outside corpus adapters; D1 and domain exports exist"
+    },
+    {
+      "path": "tests/domain-corpus.test.ts",
+      "role": "test",
+      "summary": "Corpus adapter reads: groups, homotopy, Steenrod, rings, classes, resolver, query, evidence"
+    },
+    {
+      "path": "tests/domain-d1.test.ts",
+      "role": "test",
+      "summary": "D1 adapter behavior and corpus/D1 parity reads against the local database"
+    },
+    {
+      "path": "tests/domain-rules.test.ts",
+      "role": "test",
+      "summary": "Coverage/status matrices, resolver precedence, bounds, paging, byte cap and trust checks"
+    },
+    {
       "path": "tests/examples.test.ts",
       "role": "test",
       "summary": "Every example is multi-part and finds spaces"
@@ -388,7 +513,7 @@
     {
       "path": "tests/feedback.test.ts",
       "role": "test",
-      "summary": "Feedback validation, honeypot, slot allowlist and FEEDBACK_DB write tests"
+      "summary": "Feedback validation, honeypot, slot allowlist and FEEDBACK_DB write tests, including unified usage insert"
     },
     {
       "path": "tests/feedback-ui.test.ts",
@@ -403,7 +528,12 @@
     {
       "path": "tests/query.test.ts",
       "role": "test",
-      "summary": "buildQuery, conditionSql and parseLimit"
+      "summary": "buildQuery SQL and response, conditionSql and parseLimit"
+    },
+    {
+      "path": "tests/test_change_brief.py",
+      "role": "test",
+      "summary": "PR change brief validation accepts valid tiers and rejects missing or placeholder fields"
     },
     {
       "path": "tests/test_homotopy.py",
@@ -413,7 +543,12 @@
     {
       "path": "tests/test_feedback_list.py",
       "role": "test",
-      "summary": "Formats and counts for the feedback summary script"
+      "summary": "Formats, counts, channel separation and headings for the feedback summary script"
+    },
+    {
+      "path": "tests/test_feedback_schema.py",
+      "role": "test",
+      "summary": "SQLite tests for the unified usage_events migration and CHECK constraints"
     },
     {
       "path": "tests/test_import_checks.py",
@@ -424,6 +559,11 @@
       "path": "tests/test_projection.py",
       "role": "python",
       "summary": "The UCT rule: torsion moves up one degree"
+    },
+    {
+      "path": "tests/test_projection_import.py",
+      "role": "python",
+      "summary": "Projection validation, rollback, schema refusals, full-corpus counts and query plan"
     },
     {
       "path": "tests/test_projective.py",
@@ -448,7 +588,7 @@
     {
       "path": "worker/index.ts",
       "role": "worker",
-      "summary": "Condition SQL for four kinds; /api/query and /api/health"
+      "summary": "/api/health, /api/query, /api/feedback, /api/usage and /mcp routing via the stateless MCP handler"
     },
     {
       "path": "worker/feedback.ts",
@@ -458,7 +598,7 @@
     {
       "path": "wrangler.jsonc",
       "role": "config",
-      "summary": "Worker entry, assets directory, D1 binding"
+      "summary": "Worker entry, assets directory, D1 bindings, MCP rate-limit bindings and observability"
     },
     {
       "path": "app/theorems/page.tsx",
@@ -488,7 +628,7 @@
     {
       "path": "scripts/record_checks.py",
       "role": "python",
-      "summary": "Record consistency gate: cross-record checks, lens linking and homotopy checks"
+      "summary": "Record consistency gate re-exporting CHECK_METADATA: cross-record checks, lens linking and homotopy checks"
     },
     {
       "path": "scripts/ring_checks.py",
@@ -499,6 +639,46 @@
       "path": "tests/test_record_checks.py",
       "role": "test",
       "summary": "Record checks pass on valid spaces and catch a forged cup product"
+    },
+    {
+      "path": "worker/analytics.ts",
+      "role": "server",
+      "summary": "MCP client-family derivation and parameterized usage_events insert helpers"
+    },
+    {
+      "path": "worker/mcp-schemas.ts",
+      "role": "server",
+      "summary": "Zod input and output schemas for the 13 MCP tools and shared error envelope"
+    },
+    {
+      "path": "worker/mcp-tools.ts",
+      "role": "server",
+      "summary": "MCP server factory registering 13 annotated tools with structured success/error results"
+    },
+    {
+      "path": "worker/mcp.ts",
+      "role": "server",
+      "summary": "Stateless /mcp route: rate limiting, request metadata, per-request server, analytics and structured logs"
+    },
+    {
+      "path": "tests/mcp-analytics.test.ts",
+      "role": "test",
+      "summary": "MCP client-family classification and usage_events analytics tests"
+    },
+    {
+      "path": "tests/mcp-runtime.test.ts",
+      "role": "test",
+      "summary": "MCP protocol, origin, method, routing, rate-limit, logging and byte-cap tests"
+    },
+    {
+      "path": "tests/mcp-test-utils.ts",
+      "role": "test",
+      "summary": "Shared SQLite D1 wrapper, fake feedback/limiter and MCP request helpers for tests"
+    },
+    {
+      "path": "tests/mcp-tools.test.ts",
+      "role": "test",
+      "summary": "End-to-end MCP tool call tests for all 13 tools, schemas and error envelopes"
     }
   ],
   "areas": [
@@ -506,34 +686,26 @@
       "path": "corpus/cohomology-tables-v1/",
       "summary": "199 files: the import source. Spaces are data, not code."
     },
-    {
-      "path": "docs/adr/",
-      "summary": "Eleven decisions. 0006 hosting, 0007 store, 0008 schema, 0009 Steenrod, 0016 record checks, 0017 15k budget."
-    },
-    {
-      "path": "docs/architecture/",
-      "summary": "Premises, D1 write budget, data audit, feedback, copy style, record checks, UI record, explainers."
-    },
-    {
-      "path": "docs/research/",
-      "summary": "Five notes that fed v0.1, plus the knowl review."
-    },
-    {
-      "path": "docs/meetings/",
-      "summary": "Dated notes from the collaborator meetings."
-    },
-    {
-      "path": "docs/agents/",
-      "summary": "Issue tracking, triage labels, domain docs, resume protocol."
-    },
-    {
-      "path": "docs/reviews/",
-      "summary": "Code inventory, architecture review, reading guide."
-    },
-    {
-      "path": "docs/ui-reference/",
-      "summary": "Screenshots of the old atlas and the new pages."
-    },
+  {
+    "path": "docs/adr/",
+    "summary": "Current ADRs governing architecture, schema, coverage, feedback, checks, budget and the change framework; superseded ADRs are deleted."
+  },
+  {
+    "path": "docs/architecture/",
+    "summary": "Current contracts: change framework, MCP server, record checks, feedback, D1 budget, copy style, computability, request-time reads, Steenrod audit and generated file map."
+  },
+  {
+    "path": "docs/research/",
+    "summary": "Evidence cited by current docs: MCP client/runtime/peer research, homology/Steenrod and cohomology-tables notes, verification, and ported check scripts."
+  },
+  {
+    "path": "docs/meetings/",
+    "summary": "Retained meeting note cited by the active odd-primary Steenrod audit."
+  },
+  {
+    "path": "docs/agents/",
+    "summary": "Agent instructions, resume protocol and the living wiki."
+  },
     {
       "path": "learnings/teach/",
       "summary": "Personal teaching workspace, gitignored."

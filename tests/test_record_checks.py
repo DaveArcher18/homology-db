@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from record_checks import CHECK_NAMES, check_documents  # noqa: E402
+from record_checks import CHECK_METADATA, CHECK_NAMES, check_documents  # noqa: E402
 
 SPACES = ROOT / "corpus" / "cohomology-tables-v1" / "spaces"
 
@@ -57,6 +57,14 @@ class RecordCheckTests(unittest.TestCase):
         failures: list[str] = []
         check_documents([load("real-projective-space-4")], failures, require_all=True)
         self.assertTrue(any("missing check(s)" in line for line in failures))
+
+    def test_check_metadata_matches_registered_check_names(self) -> None:
+        self.assertEqual(list(CHECK_METADATA), list(CHECK_NAMES))
+        for name, metadata in CHECK_METADATA.items():
+            self.assertEqual(set(metadata), {"group", "description", "scope", "limits"}, name)
+            for key, value in metadata.items():
+                self.assertIsInstance(value, str, f"{name}.{key}")
+                self.assertTrue(value.strip(), f"{name}.{key} is empty")
 
 
 if __name__ == "__main__":

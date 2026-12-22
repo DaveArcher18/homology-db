@@ -17,7 +17,7 @@ export function Footer({ corpusSha256 }: { corpusSha256: string }) {
   return (
     <footer className="site-footer"><div className="wrap">
       <span><Link href={href}>Send feedback</Link> · <ContactEmail /> · <a href="https://github.com/DaveArcher18/homology-db">GitHub repository ↗</a></span>
-      <span><Link href="/trust/">Trust</Link> · <Link href="/privacy/">Privacy</Link></span>
+      <span><Link href="/connect/">MCP</Link> · <Link href="/trust/">Trust</Link> · <Link href="/privacy/">Privacy</Link></span>
       <span>Data from <a href="https://github.com/wgabrielong/cohomology-tables">cohomology-tables ↗</a> (CC0-1.0); code MIT.</span>
     </div></footer>
   );

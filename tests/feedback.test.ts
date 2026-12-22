@@ -43,7 +43,9 @@ test("routes write expected rows only to FEEDBACK_DB", async () => {
   assert.match(writes[2].sql, /^INSERT INTO feedback/);
   assert.deepEqual(writes[2].params.slice(0, 9), ["correction", "Fix it", "A", "a@b.co", "/feedback/", "S1", "theorem:bass", "HZ", null]);
   await ok("/api/usage", { event: "query_run" });
-  assert.match(writes[3].sql, /^INSERT INTO usage_events/); assert.equal(writes[3].params.length, 1);
+  assert.equal(writes[3].sql, "INSERT INTO usage_events (channel, action, client_family, created_at) VALUES ('web_human', 'query_run', NULL, ?)");
+  assert.equal(writes[3].params.length, 1);
+  assert.equal(typeof writes[3].params[0], "string");
   assert.deepEqual(reads, ["SELECT value FROM meta WHERE key = 'corpus_sha256'", "SELECT value FROM meta WHERE key = 'corpus_sha256'"]);
   const before = writes.length;
   for (const [path, body, status] of [["/api/feedback", { ...form, website: "spam" }, 400], ["/api/usage", { event: "other" }, 400]] as const) {

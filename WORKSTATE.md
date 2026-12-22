@@ -1,160 +1,83 @@
 # Work state
 
-_Last updated 2026-12-17._
+_Last updated 2026-12-22._
 
 ## What this is
 
 A read-only atlas of 212 spaces: homology, cohomology, cup-product rings,
-Steenrod operations and characteristic classes, computed by
-`cohomology-tables` (CC0-1.0) and published as a static site with a D1-backed
-query form. Fourteen spaces are derived projective spaces, marked as derived on
-the page and in the corpus.
+Steenrod operations, characteristic classes and homotopy data over seven
+coefficient theories, published as a static site with a D1-backed query form
+and a public read-only MCP endpoint. Fourteen spaces are derived projective
+spaces, marked derived on the page and in the corpus.
 
-Live: <https://homology-db.homology-db.workers.dev>
+Live: <https://homology-db.homology-db.workers.dev> · MCP:
+<https://homology-db.homology-db.workers.dev/mcp>
 
 ## Current state
 
 | | |
 | --- | --- |
-| Schema | v0.2, 24 tables and 3 views (`schema/v0.2.sql`); v0.1 tables verbatim; ADR 0008, 0009, 0010 |
-| Corpus | 212 spaces, 1,484 theory records, 15.9 MB; 14 derived; 198 homotopy records |
-| D1 | 212 spaces, 2,544 computations, 9,088 Steenrod actions, 1,754 characteristic classes, 3,074 homotopy degrees, 52 π₁ groups, 8 curated theorems, 0 dangling; hash `500171ca…` |
-| Site | static export, 241 pages; modern styles; `/spaces/family/<id>/` browse pages; `/trust/`, `/privacy/`, `/feedback/` live; footer feedback, obfuscated contact, Trust/Privacy, attribution |
-| Query | `/api/query`; torsion, group, Steenrod, characteristic class; AND only; query runs counted |
-| Feedback | separate D1 `homology-db-feedback` (`FEEDBACK_DB`, `schema/feedback.sql`); `/api/feedback`, `/api/usage`; thumbs on all slots; `/feedback/` structured form; `/privacy/`; `scripts/feedback_list.py` |
-| Tests | `npm test` (54), `python3 -m unittest` (52), smoke (19 pages, 6 banned words absent, raw math absent) |
-| Write budget | 100,000 rows/day; the projective delta was 12,670 writes; `d1_delta.py` gates |
-| Source budget | 500 lines per file, 15,000 total (ADR 0017); 10,759 across 83 files; `npm run budget` |
-
-## Layout
-
-`app/` pages · `lib/` corpus reader, formatters, product square · `worker/` query
-API · `schema/` DDL · `corpus/cohomology-tables-v1/` import source ·
-`scripts/` projection, derivation, importer, checks, delta guard, line budget ·
-`tests/` · `docs/`. ADR 0011 ratifies this layout; the frontend spikes are
-deleted.
-
-## Decisions
-
-- ADR 0006: static Next.js on Workers with one query Worker.
-- ADR 0007: D1 is the canonical store; `corpus/` is the import source.
-- ADR 0008: the v0.1 relational schema.
-- ADR 0009: Steenrod storage — class rows, derived ledger, one row per image.
-- ADR 0010: derived projective spaces and periodic coverage — a marked rule,
-  validated against the six computed projective records; a stored window plus a
-  period claim, not periodic-aware queries.
-- The trust page states where every value comes from, what is derived, what
-  coverage licenses, how to check the build, and that no human review exists.
-  Space pages carry one generated provenance line; nothing claims review.
-- ADR 0011: the culled layout and the landing — a fresh `v0.1` branch from
-  `main` with the final tree as one commit and one PR; the spikes deleted;
-  `dist/atlas.html` kept because the corpus records it as `catalogue_source`;
-  the 500-line and 15,000-line budget enforced by `scripts/line_budget.py`.
-- A space page has one coefficient picker; the ring, product square, Steenrod
-  and characteristic classes all follow it. Steenrod and characteristic classes
-  do not appear over theories where they are not defined.
-- The cup-product square is over the homogeneous basis, unit included, capped at
-  twelve classes; headers carry the degree; the sparse list is the fallback.
-- Browse groups are navigation metadata, not data. Each browse-group card opens
-  its own family page (`/spaces/family/<id>/`) with a back link and family space
-  list; a space page breadcrumb links both All spaces and its family page. Math is
-  rendered as unicode at build time, not KaTeX.
-- Space pages show the corpus summary and a visible **Construction and model**
-  citation (model / model-and-homology / attaching-map roles; upstream model
-  catalogue fallback for the four `derived_from_upstream` spaces with no
-  citations). Summaries and inline mathematics are typeset as Unicode; smoke
-  rejects raw TeX/ASCII math tokens across all rendered pages.
-- Footer contact is shown obfuscated (`davidmb2018 at gmail dot com`) and the
-  mailto is assembled client-side; the repeated author name is removed from
-  reader-facing copy and attribution per request (historical meeting notes,
-  research notes and corpus citation metadata retain provenance).
-- D1 receives deltas only; `scripts/d1_delta.py` estimates writes and refuses to
-  exceed the daily cap.
-- ADR 0016: record-level consistency checks are a pure-Python import and CI gate
-  (`scripts/ring_checks.py`, `scripts/record_checks.py`; 23 named checks, 14,170
-  passing instances over the 198 computed spaces; 14 derived projective spaces
-  remain on the rule test). The Trust page presents them as consistency checks,
-  not recomputation or review. Total line budget raised to 11,500 by ADR 0016,
-  then to 15,000 by ADR 0017; corpus JSON, `out/` and the one dynamic space
-  route stay outside the budget. The named
-  checks and their scope/limits are documented in
-  `docs/architecture/record-checks.md`; `CHECK_NAMES`, a unit test and the import
-  gate keep that table in sync, and `AGENTS.md`/`CONTRIBUTING.md` state the
-  update rule.
+| Schema | v0.2 canonical (`schema/v0.2.sql`) plus derived MCP projection (`schema/projection.sql`), both applied remotely; ADRs 0008, 0009, 0010, 0012 |
+| Corpus | 212 spaces, 1,484 theory records, 198 homotopy records; 14 derived; hash `500171ca…` |
+| D1 | production at `mcp-projection/1`; 31 incomplete rings; 19 families, 272 aliases, 1,069 tags, 6,853 derivations, 5,997 Steenrod slots, 8 theorem metadata, 193 applications, 198 homotopy evidence, 23 trust checks |
+| Site | static export, current `/spaces/`, family pages, `/trust/`, `/privacy/`, `/feedback/`; `/privacy/` MCP disclosure live |
+| Query | `/api/query`; shared condition-to-SQL (`lib/query.ts`); query runs counted through `/api/usage` |
+| Feedback | `homology-db-feedback` (`FEEDBACK_DB`), unified `usage_events`; `/api/feedback`, `/api/usage`, `scripts/feedback_list.py` split reports |
+| MCP | stateless `/mcp` (13 typed tools, shared domain seam, rate limits, aggregate analytics), deployed 2026-12-21 as Worker version `30d6f911-5b2c-4b66-889e-e7d9c143f0ef`; contract in [docs/architecture/mcp-server.md](docs/architecture/mcp-server.md) |
+| Tests | `npm test` (100), Python `unittest` (82), smoke (19 pages), record checks (23 checks / 14,170 instances) |
+| Budgets | 500 lines/file, 18,000 total (ADR 0018; currently ~17,142 across 116 source files); D1 write cap 100,000 rows/day, projection delta applied at 18,319 writes plus 3,114 DDL rows 2026-12-21 |
+| Change process | [change framework](docs/architecture/change-framework.md) (ADR 0019) governs changes; UI/navigation requires owner approval before implementation |
 
 ## Active map
 
-Map [#76](https://github.com/DaveArcher18/homology-db/issues/76) — MCP server
-for the atlas — charted 2026-12-17. Destination: a decision-complete read-only
-spec plus a rough prototype proving real ChatGPT then Claude connections.
-Research tickets #77–#79 are resolved and indexed on the map; the frontier is
-#80 (tool-surface prototype) and #81 (runtime, transport and abuse limits). The
-map's settled scope, fog and out-of-scope line live on the issue. Main and the
-three research branches are consolidated on `mcp-project`; their local
-worktrees and superseded research branches are pruned. Map
-[#61](https://github.com/DaveArcher18/homology-db/issues/61) — human feedback,
-usage signal, and copy — closed 2026-12-17 with all tickets
-#64–#72 resolved: Web Analytics token and beacon, `FEEDBACK_DB` D1 store and
-Worker endpoints, query-run counter, thumbs on every agreed slot, `/feedback/`
-form and `/privacy/` note, triage CLI, full copy pass, modern styles, footer
-contact obfuscation and repeat-author-name removal (initial closure deploy
-`1a52e8e6`). Final verification: 54 TS tests, 52 Python tests, build 241 pages, smoke 19
-pages + 6 banned words absent + raw math absent, file map 100 files, line budget
-10,759/15,000 (compaction pass recovered 255 lines; largest file 482/500),
-canonical `verify_v01.py --remote` OK, `FEEDBACK_DB` test rows cleaned.
-Record-level gate (ADR 0016): 23 named checks, 14,170 passing instances over the
-198 computed spaces, 0 failures. Cloudflare Web Analytics dashboard page views
-confirmed by maintainer. Live deploy `83683287-ed90-4f85-840e-e66f914c1c09` from
-commit `3b68a9e`; CI run `50052231044` succeeded, including the record-checks
-gate, compaction tests and build.
+[Map #89 — change framework, MCP release, and docs collapse](https://github.com/DaveArcher18/homology-db/issues/89)
+is active. Decisions #93, #94 and #95 are resolved. #98 is implemented in
+[PR #101](https://github.com/DaveArcher18/homology-db/pull/101) (living change
+framework, PR brief CI check); #99 is implemented in
+[PR #102](https://github.com/DaveArcher18/homology-db/pull/102) (stacked on
+#101: 38 stale files deleted, MCP contract condensed to 450 lines, docs link
+and CI checks green). Next is #96 applying the framework to the MCP release
+review, then #97/#100 to merge and verify `main`.
 
-## Maps
+## Decisions
 
-Map [#76](https://github.com/DaveArcher18/homology-db/issues/76) — MCP server
-for the atlas — is **active** (charted 2026-12-17). Tickets #77–#87: three
-research tickets, two prototypes, four grilling decisions, two tasks. Map
-[#61](https://github.com/DaveArcher18/homology-db/issues/61) — human
-feedback, usage signal, and copy — is **closed** (2026-12-17). Map
-[#49](https://github.com/DaveArcher18/homology-db/issues/49) — homotopy
-groups in the v0.2 schema — is **closed** (2026-12-14). All eleven tickets
-#50–#60 resolved: the additive schema, one importer, the `/2` corpus, ledgered
-D1 deltas, homotopy-first space pages, the `h` query condition, the transcribed
-π₁ layer, and the curated theorem registry under ADR 0012. The v0.1 pages and
-queries did not change. The review contract and Lean remain fog with the
-`cohomology-tables` maintainer.
+- ADR 0019: [change framework](docs/architecture/change-framework.md), PR brief
+  CI check, and deletion-first documentation hygiene.
+- ADR 0006 static Next.js on Workers with one query Worker; ADR 0007 D1 is the
+  canonical store; ADR 0008 schema; ADR 0009 Steenrod storage; ADR 0010 derived
+  projective coverage; ADR 0011 layout and budget scope; ADR 0012 curated
+  theorems; ADR 0013 feedback store; ADR 0014 click-to-check disclosure; ADR
+  0015 per-invariant provenance/typesetting; ADR 0016 record-checks gate; ADR
+  0018 18,000-line budget.
+- MCP contract and decisions live in
+  [docs/architecture/mcp-server.md](docs/architecture/mcp-server.md) and
+  [docs/agents/wiki/](docs/agents/wiki/index.md); do not duplicate them here.
+- Space pages use one coefficient picker; cup-product squares cap at twelve
+  classes with sparse fallback; math renders as Unicode at build time; browse
+  groups are navigation metadata. Construction/model citations remain visible;
+  contact is obfuscated. D1 receives deltas only (`scripts/d1_delta.py`).
+- Closed maps #76 (MCP), #61 (feedback/usage) and #49 (homotopy) remain in the
+  issue tracker; the scratch connector Worker and temporary preview branch are
+  not production dependencies.
 
 ## Open work
 
 | issue | what |
 | --- | --- |
-| — | the name — IHTDB (Invariants of Homotopy Types Database) proposed; a Latin alternative (Tabula Animae / Tabula Animarium) floated pending a Latin scholar; current wordmark stays until decided |
-| — | review path — 2026-12-16: Lean is years away; near-term is record-level checks, property-based and mutation testing. Record-level checks are now the import/CI gate (ADR 0016, 23 named checks, 14,170 instances); next from the memo: per-record verdicts on pages/schema, property-based/mutation tests, and literature invariants for the 53 matched spaces |
-| — | definitions — link definitions to Mathlib where available and Wikipedia, as a reference not a textbook |
-| — | construction notes — space pages show the corpus summary and model citation; 22 summaries are family-level, 4 spaces (`n7-xs1`–`n10-xs1`) lack a summary/citation and use the upstream catalogue fallback; curated per-space mathematical construction notes (e.g. the exact spherical quotient for `cube_space`) are still to be supplied and cited |
-| — | π₁ display policy — from the meeting: say non-zero from H₁, otherwise silent; the known-values/completeness display is now in #75 |
-| — | report the corrected odd-primary `P` finding to the `cohomology-tables` maintainer (`docs/architecture/odd-primary-steenrod-audit.md` §6) |
-| — | periodic-aware search and a maximum stored degree (roughly 100) — deferred together |
-| — | request-time D1 page reads — measured, not decided: median 186 rows read per page, ~27k pages/day at the read cap; `docs/architecture/request-time-reads.md` |
-| #28 | filter set — unblocked and unscheduled; the four shipped conditions are the provisional set |
-
-Closed with ADR 0010 and 0011: #25 (layout and landing) and #35 (periodic
-subjects), and map #17 itself; the tree landed as PR #40 (squash `5a739c8`).
-Map #49 closes with ADR 0012 over #50–#60.
-
-Cleanup, 2026-12-01: #12 and #13 (old family reviews), #27 (practitioner
-research — dropped, not needed now), #29 (JS budget — no framework change
-planned) and #36 (Z/Q rings — self-resolving, note in ADR 0008) are closed;
-#28 is unblocked but unscheduled. PRs #15 and #7 are closed as superseded — both
-patched files that no longer exist. The four spike worktrees and every
-superseded local and remote branch are removed; `spike/session-1` remains as
-history. CI now also runs on push to `main`. Cleanup, 2026-12-17: the remaining
-ticket worktrees and branches (`map-sprint`, `ticket-66`, `ticket-68`,
-`ticket-69`, `ticket-71`) were removed after confirming they were clean and
-patch-equivalent or behind `main`.
+| — | MCP real-account verification — production `/mcp` passed direct calls and omp harness; real ChatGPT/Claude connector runs remain when accounts are available; watch `rows_read` over time |
+| — | the name — IHTDB proposed; current wordmark stays until decided |
+| — | review path — record-level checks are the import/CI gate; property-based/mutation tests and literature invariants remain follow-up work |
+| — | definitions — link definitions to Mathlib/Wikipedia where available |
+| — | construction notes — 22 summaries are family-level; four spaces use upstream fallback; curated per-space construction notes still to supply/cite |
+| — | report the corrected odd-primary `P` finding to `cohomology-tables` ([audit](docs/architecture/odd-primary-steenrod-audit.md) §6) |
+| — | periodic-aware search and a maximum stored degree — deferred together |
+| — | request-time D1 page reads — measured, not decided ([note](docs/architecture/request-time-reads.md)) |
+| #28 | structured filter set — unblocked, unscheduled |
 
 ## Next
 
-1. ALGTOP-L announcement target mid-January; David writes it. Bring back the
-   name decision, the corrected odd-primary numbers, coverage beyond 16 and the
-   review/verification direction.
-2. #28 stays unscheduled.
+1. Finish #99 documentation collapse and review PRs #101 and #88.
+2. Apply #96 to the MCP release using the living checklist, then #97/#100.
+3. ALGTOP-L announcement target mid-January; bring the name decision, corrected
+   odd-primary numbers, coverage beyond 16 and review direction.
+4. #28 stays unscheduled.

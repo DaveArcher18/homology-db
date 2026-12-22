@@ -20,7 +20,7 @@ CHECKS = {
         "static.cloudflareinsights.com/beacon.min.js",
         "ffacc4aa490a4384b82b56e03a20cb63",
         "Send feedback", "davidmb2018 at gmail dot com", "Privacy", "cohomology-tables",
-        "CC0-1.0", "code MIT",
+        "CC0-1.0", "code MIT", 'href="/connect/"',
     ],
     "feedback/index.html": [
         "Send feedback", "Correct a value or provenance", "Request a space or feature",
@@ -64,6 +64,13 @@ CHECKS = {
     "about/index.html": ["has moved", "Trust"],
     "privacy/index.html": [
         "What the atlas records", "Web Analytics", "Feedback and thumbs",
+        "MCP server", "aggregate call counts", "self-reported client family",
+    ],
+    "connect/index.html": [
+        "Connect an agent to the atlas", "No account, API key or signup",
+        "https://homology-db.homology-db.workers.dev/mcp", "No authentication",
+        "Install in one prompt", "Copy prompt", "Copy endpoint",
+        "resolve_subject", "read_steenrod", "query_spaces",
     ],
 }
 

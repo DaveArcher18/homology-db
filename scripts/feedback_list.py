@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read the remote feedback store and print submissions, thumb counts and query runs."""
+"""Read the remote feedback store and print submissions, thumb counts and usage totals."""
 from __future__ import annotations
 
 import json
@@ -10,7 +10,7 @@ DATABASE = "homology-db-feedback"
 QUERIES = (
     "SELECT intent, message, name, email, page, space_id, slot, context, corpus_sha256, created_at FROM feedback ORDER BY created_at DESC, id DESC",
     "SELECT page, slot, context, vote FROM thumbs",
-    "SELECT event, created_at FROM usage_events WHERE event = 'query_run'",
+    "SELECT channel, action, client_family, created_at FROM usage_events ORDER BY created_at DESC, id DESC",
 )
 
 
@@ -44,10 +44,29 @@ def format_thumbs(rows):
 
 
 def format_usage(rows):
-    if not rows:
+    runs = [row for row in rows if row["channel"] == "web_human" and row["action"] == "query_run"]
+    if not runs:
         return ["No query runs recorded."]
-    days = Counter(row["created_at"][:10] for row in rows)
-    return [f"query_run total: {len(rows)}"] + [f"  {day}: {n}" for day, n in sorted(days.items(), reverse=True)]
+    days = Counter(row["created_at"][:10] for row in runs)
+    return [f"query_run total: {len(runs)}"] + [f"  {day}: {n}" for day, n in sorted(days.items(), reverse=True)]
+
+
+def format_mcp(rows):
+    calls = [row for row in rows if row["channel"] == "mcp_agent"]
+    if not calls:
+        return ["No MCP tool calls recorded."]
+    families = Counter(row["client_family"] for row in calls)
+    tools = Counter(row["action"] for row in calls)
+    days = Counter(row["created_at"][:10] for row in calls)
+    return [
+        f"mcp_agent total: {len(calls)}",
+        "  client families:",
+        *(f"    {family}: {families[family]}" for family in ("claude", "chatgpt", "other", "unknown")),
+        "  tools:",
+        *(f"    {tool}: {n}" for tool, n in sorted(tools.items())),
+        "  days:",
+        *(f"    {day}: {n}" for day, n in sorted(days.items(), reverse=True)),
+    ]
 
 
 def main():
@@ -56,7 +75,7 @@ def main():
     except (OSError, subprocess.TimeoutExpired, RuntimeError, ValueError, KeyError, IndexError, TypeError) as error:
         print(f"feedback_list: could not read {DATABASE}: {error}")
         return 1
-    print("\n".join(["== Feedback ==", *format_feedback(feedback), "== Thumbs ==", *format_thumbs(thumbs), "== Query runs ==", *format_usage(usage)]))
+    print("\n".join(["== Feedback ==", *format_feedback(feedback), "== Thumbs ==", *format_thumbs(thumbs), "== Query runs ==", *format_usage(usage), "== MCP tool calls ==", *format_mcp(usage)]))
     return 0
 
 

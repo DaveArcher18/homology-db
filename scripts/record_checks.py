@@ -21,6 +21,7 @@ from pathlib import Path
 from ring_checks import (RingRecord, betti, check_associativity, check_graded_commutativity,
                          check_hilbert, check_poincare, check_relations, check_torsion_annihilation,
                          det_int, mu_ranks, signature, tensor_mu_ranks)
+from check_metadata import CHECK_METADATA
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CORPUS = ROOT / "corpus" / "cohomology-tables-v1"
@@ -36,7 +37,6 @@ CHECK_NAMES = (
     "van_der_blij_cc_eq_sigma_mod_8", "signature_Z_vs_Q_records", "literature_b2_signature_parity", "lens_linking_form_p5",
     "modC_vanishing_below_connectivity", "modC_hurewicz_at_connectivity", "rational_rank_4manifold",
 )
-
 
 class Report:
     def __init__(self):

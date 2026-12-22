@@ -1,10 +1,29 @@
-## What does this improve?
+## Change brief
 
-Briefly explain the problem and the change. Link an issue if there is one.
+Change tier: <Quick | Standard | High-risk>
+Story: <New user story | Existing story: link | Maintenance: link or reason>
+Functionality: <New functionality | Adjustment | Bug fix | Refactor | Documentation | Data/provenance | Infrastructure/ops>
+UI implications: <Yes — brief/link | No — why | N/A — why>
+Docs delta: <docs added/changed/deleted, or None>
+Evidence: <commands/results, screenshots, or what could not run>
 
-## How did you check it?
+<!-- Standard and High-risk must fill the fields below; Quick may leave them out. -->
 
-List commands/results, screenshots for UI changes, or explain what could not run.
+Outcome and acceptance: <user outcome and observable acceptance criteria>
+Scope and non-goals: <what changes and what does not>
+Data and provenance impact: <None, or sources, coefficients, degrees, conventions and missing-data status>
+Performance/cost: <latency, rows read/written, response size, bundle/build or source-budget limits>
+Metric/target: <metric or verifiable target, baseline, measurement method and review window; or why none applies>
+Verification plan: <deterministic, integration/contract, scenario/agent-harness and production layers that apply>
+Failure modes: <expected failures, fallback and graceful degradation>
+Learning/experiment note: <hypothesis and what result would mean ship, iterate or kill; or N/A>
+
+<!-- High-risk must also fill these. -->
+
+Rollback and monitoring: <how to observe and undo; owner and trigger>
+Owner sign-off: <name/date, or Pending until the merge/deploy gate>
+
+## Checks
 
 - [ ] The change has a focused scope.
 - [ ] Relevant tests/checks are described above.

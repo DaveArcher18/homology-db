@@ -9,6 +9,8 @@ useful as a patch.
 - [WORKSTATE.md](WORKSTATE.md) is the current state and the open work.
 - Decisions live in [docs/adr/](docs/adr/). A change to the schema needs an ADR,
   not a comment in the DDL.
+- Every change uses the [change framework](docs/architecture/change-framework.md)
+  and fills the change brief in the pull request template; CI checks its fields.
 
 ## Checks
 
@@ -22,8 +24,8 @@ python3 scripts/record_checks.py                        # record consistency gat
 python3 scripts/line_budget.py                          # 500 lines per file
 ```
 
-Hand-written source stays under 500 lines per file and 15,000 lines in total; ADR
-0011, ADR 0016 and ADR 0017 say what the budget covers. Record consistency checks
+Hand-written source stays under 500 lines per file and 18,000 lines in total; ADR
+0011, ADR 0016 and ADR 0018 say what the budget covers. Record consistency checks
 also run at import and in CI.
 
 Every named record check is registered in `CHECK_NAMES` and documented in
