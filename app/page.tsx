@@ -24,10 +24,17 @@ export default function Home() {
         operations, and follow each value to its computation and provenance.
       </p>
 
-      <p style={{ marginTop: "1.4rem" }}>
+      <div className="actions">
         <Link className="button" href="/spaces/">
           Browse spaces
         </Link>
+        <Link className="button button-secondary" href="/query/">
+          Query by invariants
+        </Link>
+      </div>
+      <p className="small muted">
+        Browse by name and group, or query by torsion, groups, Steenrod images
+        and characteristic classes.
       </p>
 
       <h2>Examples</h2>

@@ -1,0 +1,191 @@
+#!/usr/bin/env python3
+"""Launch and inspect the static Homology Atlas export for verification."""
+
+from __future__ import annotations
+
+import argparse
+import os
+import signal
+import socket
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[4]
+OUT = ROOT / "out"
+STATE = ROOT / ".wrangler"
+DEFAULT_PORT = 8793
+
+
+def port_from_env() -> int:
+    try:
+        value = int(os.environ.get("HOMOLOGY_VERIFY_PORT", str(DEFAULT_PORT)))
+    except ValueError as exc:
+        raise SystemExit("HOMOLOGY_VERIFY_PORT must be an integer") from exc
+    return value
+
+
+def state_paths(port: int) -> tuple[Path, Path]:
+    return (
+        STATE / f"verify-homology-atlas-{port}.pid",
+        STATE / f"verify-homology-atlas-{port}.log",
+    )
+
+
+def read_pid(pid_file: Path) -> int | None:
+    try:
+        return int(pid_file.read_text(encoding="utf-8").strip())
+    except (FileNotFoundError, ValueError):
+        return None
+
+
+def alive(pid: int) -> bool:
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    return True
+
+
+def port_answers(port: int) -> bool:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
+        sock.settimeout(0.5)
+        return sock.connect_ex(("127.0.0.1", port)) == 0
+
+
+def fetch(port: int) -> str:
+    request = urllib.request.Request(
+        f"http://127.0.0.1:{port}/", headers={"User-Agent": "verify-homology-atlas"}
+    )
+    with urllib.request.urlopen(request, timeout=2) as response:
+        return response.read().decode("utf-8", errors="replace")
+
+
+def wait_ready(port: int, timeout: float = 10.0) -> bool:
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        try:
+            if "Homology Atlas" in fetch(port):
+                return True
+        except (OSError, urllib.error.URLError):
+            time.sleep(0.15)
+    return False
+
+
+def start(port: int, build: bool) -> int:
+    STATE.mkdir(parents=True, exist_ok=True)
+    pid_file, log_file = state_paths(port)
+    existing = read_pid(pid_file)
+    if existing and alive(existing):
+        print(f"verify server already running at http://127.0.0.1:{port}/ (pid {existing})")
+        return 0
+    if build or not (OUT / "index.html").is_file():
+        subprocess.run(["npm", "run", "build"], cwd=ROOT, check=True)
+    if not (OUT / "index.html").is_file():
+        print("start: FAIL — out/index.html is missing; run npm run build", file=sys.stderr)
+        return 1
+    if port_answers(port):
+        print(f"start: FAIL — port {port} is already in use by another process", file=sys.stderr)
+        return 1
+
+    with log_file.open("wb") as log:
+        child = subprocess.Popen(
+            [
+                sys.executable,
+                "-m",
+                "http.server",
+                str(port),
+                "--bind",
+                "127.0.0.1",
+                "--directory",
+                str(OUT),
+            ],
+            cwd=ROOT,
+            stdout=log,
+            stderr=subprocess.STDOUT,
+            start_new_session=True,
+        )
+    pid_file.write_text(f"{child.pid}\n", encoding="utf-8")
+    if not wait_ready(port):
+        terminate(child.pid)
+        pid_file.unlink(missing_ok=True)
+        print(f"start: FAIL — server did not answer at http://127.0.0.1:{port}/; see {log_file}", file=sys.stderr)
+        return 1
+    print(f"verify server ready at http://127.0.0.1:{port}/ (pid {child.pid})")
+    return 0
+
+
+def terminate(pid: int) -> None:
+    if not alive(pid):
+        return
+    try:
+        os.kill(pid, signal.SIGTERM)
+    except ProcessLookupError:
+        return
+    deadline = time.monotonic() + 5.0
+    while time.monotonic() < deadline:
+        if not alive(pid):
+            return
+        time.sleep(0.1)
+    try:
+        os.kill(pid, signal.SIGKILL)
+    except ProcessLookupError:
+        pass
+
+
+def stop(port: int) -> int:
+    pid_file, _ = state_paths(port)
+    pid = read_pid(pid_file)
+    if not pid:
+        print(f"stop: no tracked server for port {port}")
+        return 0
+    terminate(pid)
+    pid_file.unlink(missing_ok=True)
+    print(f"stop: stopped pid {pid} for port {port}")
+    return 0
+
+
+def doctor(port: int) -> int:
+    if not (OUT / "index.html").is_file():
+        print("doctor: FAIL — out/index.html is missing; run npm run build", file=sys.stderr)
+        return 1
+    pid_file, log_file = state_paths(port)
+    pid = read_pid(pid_file)
+    if not pid or not alive(pid):
+        print(f"doctor: FAIL — no tracked server for port {port}; run start (log: {log_file})", file=sys.stderr)
+        return 1
+    if not port_answers(port):
+        print(f"doctor: FAIL — pid {pid} is not answering on port {port}", file=sys.stderr)
+        return 1
+    try:
+        body = fetch(port)
+    except (OSError, urllib.error.URLError) as exc:
+        print(f"doctor: FAIL — HTTP request failed: {exc}", file=sys.stderr)
+        return 1
+    if "Homology Atlas" not in body:
+        print("doctor: FAIL — response does not look like Homology Atlas", file=sys.stderr)
+        return 1
+    print(f"doctor: OK — http://127.0.0.1:{port}/ (pid {pid}; build {OUT / 'index.html'})")
+    return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("command", choices=("start", "stop", "doctor"))
+    parser.add_argument("--build", action="store_true", help="run npm run build before starting")
+    args = parser.parse_args()
+    port = port_from_env()
+    if args.command == "start":
+        return start(port, args.build)
+    if args.command == "stop":
+        return stop(port)
+    return doctor(port)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

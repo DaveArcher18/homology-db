@@ -112,12 +112,6 @@ export function QueryForm({
 
   return (
     <>
-      <TorsionEditor onAdd={add} />
-      <GroupEditor onAdd={add} />
-      <HomotopyEditor namedGroups={namedGroups} onAdd={add} />
-      <SteenrodEditor onAdd={add} />
-      <CharacteristicEditor onAdd={add} />
-
       <div className="query-examples">
         <span>Examples</span>
         {EXAMPLE_QUERIES.map((example) => (
@@ -130,6 +124,12 @@ export function QueryForm({
           </button>
         ))}
       </div>
+
+      <TorsionEditor onAdd={add} />
+      <GroupEditor onAdd={add} />
+      <HomotopyEditor namedGroups={namedGroups} onAdd={add} />
+      <SteenrodEditor onAdd={add} />
+      <CharacteristicEditor onAdd={add} />
 
       <section className="query-conditions" id="query-list" aria-label="Conditions">
         {conditions.length === 0 ? (
