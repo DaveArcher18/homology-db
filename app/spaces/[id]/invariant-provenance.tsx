@@ -62,7 +62,7 @@ function EvidenceFooter({ evidence }: { evidence: SpaceEvidence }) {
           <code>{evidence.upstreamLabel}</code> · match <code>{evidence.upstreamMatch}</code>
         </li>
         <li>
-          Corpus identity: <Link href="/api/health">/api/health</Link> · verify with{" "}
+          Corpus identity: <a href="/api/health">/api/health</a> · verify with{" "}
           <code>python3 scripts/verify_v01.py --remote</code>
         </li>
         <li>

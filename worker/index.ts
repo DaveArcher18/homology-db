@@ -21,11 +21,16 @@ interface D1Database {
   prepare(sql: string): D1Statement;
 }
 
+interface AssetFetcher {
+  fetch(request: Request): Promise<Response>;
+}
+
 export interface Env {
   DB: D1Database;
   FEEDBACK_DB: D1Database;
   LIMITER_IP?: RateLimiter;
   LIMITER_ALL?: RateLimiter;
+  ASSETS?: AssetFetcher;
 }
 
 export default {
@@ -75,6 +80,11 @@ export default {
       return handleFeedback(request, url.pathname, env);
     }
 
+    if (url.pathname.startsWith("/api/")) {
+      return new Response("Not found", { status: 404 });
+    }
+
+    if (env.ASSETS) return env.ASSETS.fetch(request);
     return new Response("Not found", { status: 404 });
   },
 };
