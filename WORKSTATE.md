@@ -20,24 +20,22 @@ Live: <https://homology-db.homology-db.workers.dev> · MCP:
 | Schema | v0.2 canonical (`schema/v0.2.sql`) plus derived MCP projection (`schema/projection.sql`), both applied remotely; ADRs 0008, 0009, 0010, 0012 |
 | Corpus | 212 spaces, 1,484 theory records, 198 homotopy records; 14 derived; hash `500171ca…` |
 | D1 | production at `mcp-projection/1`; 31 incomplete rings; 19 families, 272 aliases, 1,069 tags, 6,853 derivations, 5,997 Steenrod slots, 8 theorem metadata, 193 applications, 198 homotopy evidence, 23 trust checks |
-| Site | static export, current `/spaces/`, family pages, `/trust/`, `/privacy/`, `/feedback/`; `/privacy/` MCP disclosure live |
+| Site | static export, current `/spaces/`, family pages, `/trust/`, `/privacy/`, `/feedback/`; `/privacy/` MCP disclosure and footer-linked `/connect/` page live |
 | Query | `/api/query`; shared condition-to-SQL (`lib/query.ts`); query runs counted through `/api/usage` |
 | Feedback | `homology-db-feedback` (`FEEDBACK_DB`), unified `usage_events`; `/api/feedback`, `/api/usage`, `scripts/feedback_list.py` split reports |
-| MCP | stateless `/mcp` (13 typed tools, shared domain seam, rate limits, aggregate analytics), deployed 2026-12-21 as Worker version `30d6f911-5b2c-4b66-889e-e7d9c143f0ef`; contract in [docs/architecture/mcp-server.md](docs/architecture/mcp-server.md) |
-| Tests | `npm test` (100), Python `unittest` (82), smoke (19 pages), record checks (23 checks / 14,170 instances) |
-| Budgets | 500 lines/file, 18,000 total (ADR 0018; currently ~17,142 across 116 source files); D1 write cap 100,000 rows/day, projection delta applied at 18,319 writes plus 3,114 DDL rows 2026-12-21 |
+| MCP | stateless `/mcp` (13 typed tools with titles, shared domain seam, rate limits, aggregate analytics), deployed 2026-12-22 as Worker version `ebfd81d6-ef47-443a-8ad3-16dc8241b786`; footer-linked `/connect/` page with one-prompt local-agent install; contract in [docs/architecture/mcp-server.md](docs/architecture/mcp-server.md) |
+| Tests | `npm test` (100), Python `unittest` (92), smoke (20 pages), record checks (23 checks / 14,170 instances) |
+| Budgets | 500 lines/file, 18,000 total (ADR 0018; currently 17,400 across 118 source files); D1 write cap 100,000 rows/day, projection delta applied at 18,319 writes plus 3,114 DDL rows 2026-12-21 |
 | Change process | [change framework](docs/architecture/change-framework.md) (ADR 0019) governs changes; UI/navigation requires owner approval before implementation |
 
 ## Active map
 
-[Map #89 — change framework, MCP release, and docs collapse](https://github.com/DaveArcher18/homology-db/issues/89)
-is active. Decisions #93, #94 and #95 are resolved. #98 is implemented in
-[PR #101](https://github.com/DaveArcher18/homology-db/pull/101) (living change
-framework, PR brief CI check); #99 is implemented in
-[PR #102](https://github.com/DaveArcher18/homology-db/pull/102) (stacked on
-#101: 38 stale files deleted, MCP contract condensed to 450 lines, docs link
-and CI checks green). Next is #96 applying the framework to the MCP release
-review, then #97/#100 to merge and verify `main`.
+No active map. [Map #89](https://github.com/DaveArcher18/homology-db/issues/89)
+was closed 2026-12-22 with all tickets resolved: change framework adopted
+(#101), docs collapse executed (#102), MCP UI/tool-title gaps closed (#103), and
+PR #88 merged to `main` as `e49264e`. Production Worker
+`ebfd81d6-ef47-443a-8ad3-16dc8241b786` is live and verified at `/mcp`,
+`/connect/`, `/privacy/`, `/api/health` and via omp harness.
 
 ## Decisions
 
@@ -65,6 +63,8 @@ review, then #97/#100 to merge and verify `main`.
 | issue | what |
 | --- | --- |
 | — | MCP real-account verification — production `/mcp` passed direct calls and omp harness; real ChatGPT/Claude connector runs remain when accounts are available; watch `rows_read` over time |
+| #104 | Anthropic Connectors Directory submission — paid Claude plan, listing copy/icon, Claude tool test and portal submission needed; public endpoint/tools/docs/privacy ready |
+| #105 | OpenAI ChatGPT/Codex plugin directory submission — verified org/owner, domain challenge token, plugin ZIP, review cases and walkthrough needed; endpoint/tools/docs/privacy ready |
 | — | the name — IHTDB proposed; current wordmark stays until decided |
 | — | review path — record-level checks are the import/CI gate; property-based/mutation tests and literature invariants remain follow-up work |
 | — | definitions — link definitions to Mathlib/Wikipedia where available |
@@ -76,8 +76,8 @@ review, then #97/#100 to merge and verify `main`.
 
 ## Next
 
-1. Finish #99 documentation collapse and review PRs #101 and #88.
-2. Apply #96 to the MCP release using the living checklist, then #97/#100.
-3. ALGTOP-L announcement target mid-January; bring the name decision, corrected
+1. Prepare and submit marketplace listings when accounts/verification are
+   available: #104 Anthropic Connectors Directory, #105 OpenAI plugin directory.
+2. ALGTOP-L announcement target mid-January; bring the name decision, corrected
    odd-primary numbers, coverage beyond 16 and review direction.
-4. #28 stays unscheduled.
+3. #28 stays unscheduled.
