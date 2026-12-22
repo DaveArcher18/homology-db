@@ -1,33 +1,68 @@
 # Documentation
 
-Decisions first, then the evidence behind them. The current state of the project
-is in [WORKSTATE.md](../WORKSTATE.md); the vocabulary is [GLOSSARY.md](../GLOSSARY.md).
+Current contracts, decisions and cited evidence. The repository state is in
+[WORKSTATE.md](../WORKSTATE.md); the vocabulary is [GLOSSARY.md](../GLOSSARY.md);
+every change uses the [change framework](architecture/change-framework.md).
+Superseded plans and uncited notes are deleted; git history is the archive.
+
+## Current architecture and contracts
+
+- [change-framework.md](architecture/change-framework.md) — canonical change
+  tiers, brief, UI gate, verification ladder and docs hygiene; adoption rationale
+  in [ADR 0019](adr/0019-change-framework.md).
+- [mcp-server.md](architecture/mcp-server.md) — hosted `/mcp` contract, tools,
+  response/coverage rules, limits, analytics and deployment boundaries.
+- [record-checks.md](architecture/record-checks.md) — record consistency checks
+  and the `CHECK_NAMES` table; code and tests enforce it.
+- [feedback.md](architecture/feedback.md) — feedback and unified `usage_events`
+  store, API and reporting.
+- [d1-write-budget.md](architecture/d1-write-budget.md) — D1 write limits and
+  delta guard.
+- [copy-style.md](architecture/copy-style.md) — reader-facing copy rules.
+- [computability-premises.md](architecture/computability-premises.md) — the
+  computability boundary the data model assumes.
+- [request-time-reads.md](architecture/request-time-reads.md) — open analysis of
+  D1 page-read cost.
+- [odd-primary-steenrod-audit.md](architecture/odd-primary-steenrod-audit.md) —
+  active odd-primary `P` correction and conformance audit.
+- [file-map.html](architecture/file-map.html) — generated source map
+  ([JSON](architecture/file-map.json)); checked in CI.
 
 ## Decisions
 
-- [ADRs](adr/) — 0006 framework and hosting, 0007 canonical store, 0008 the schema,
-  0009 Steenrod storage. 0001–0005 are history.
-- [architecture/](architecture/) — computability premises, the D1 write budget, the
-  data audit, the frontend plan, the UI reconstruction record, the
-  [architecture explainer](architecture/architecture-explainer.html), and the
-  generated [file map](architecture/file-map.html).
+[ADRs](adr/) record system-wide decisions that still govern the live system:
 
-## Evidence
+- `0006` static Next.js/D1 Worker, `0007` D1 canonical store, `0008` schema,
+  `0009` Steenrod storage, `0010` derived projective coverage, `0011` layout and
+  source-budget scope, `0012` curated theorems, `0013` feedback store, `0014`
+  click-to-check disclosure, `0015` per-invariant provenance and typesetting,
+  `0016` record-checks gate, `0018` 18,000-line budget, `0019` change framework.
 
-- [research/](research/) — five notes that fed v0.1: computing homology and Steenrod
-  operations, the `cohomology-tables` record format, D1 limits, GPU acceleration, and knowls.
-- [meetings/](meetings/) — dated notes from the collaborator meetings.
-- [ui-reference/](ui-reference/) — screenshots of the old atlas and the new pages.
+## Evidence cited by current docs
 
-## Working notes
+- **MCP:** [`mcp-client-requirements.md`](research/mcp-client-requirements.md),
+  [`mcp-worker-runtime.md`](research/mcp-worker-runtime.md),
+  [`math-db-mcp-servers.md`](research/math-db-mcp-servers.md), and the dated wiki
+  pages in [`agents/wiki/`](agents/wiki/index.md).
+- **Data and mathematics:**
+  [`computing-homology-and-steenrod.md`](research/computing-homology-and-steenrod.md),
+  [`gabriel-cohomology-tables.md`](research/gabriel-cohomology-tables.md),
+  [`verification-homology-db.md`](research/verification-homology-db.md), and the
+  ported check scripts in
+  [`research/homology-db-checks/`](research/homology-db-checks/README.md).
+- **Meeting:** [`2026-11-30-gabriel.md`](meetings/2026-11-30-gabriel.md) (cited
+  by the odd-primary audit).
 
-- [agents/](agents/) — issue tracking, triage labels, domain docs, resume protocol.
-- [reviews/](reviews/) — the code inventory and pruning record.
-- [glossary-draft.md](glossary-draft.md) — the audit that produced the glossary.
-- [archive/](archive/) — the superseded glossary, kept for provenance.
+## Agent operating docs
 
-## Historical
+- [issue-tracker.md](agents/issue-tracker.md) — GitHub/Wayfinder conventions.
+- [triage-labels.md](agents/triage-labels.md) — triage roles.
+- [domain.md](agents/domain.md) — domain-doc structure.
+- [resume-protocol.md](agents/resume-protocol.md) — start/checkpoint protocol.
+- [wiki/index.md](agents/wiki/index.md) — persistent agent memory.
 
-`dist/atlas.html` (at the repository root) is the frozen rendering of the previous
-pipeline. It is kept until the last two things it alone preserves — the generated
-per-space descriptions and the old glossary page — are reimplemented.
+## Provenance held outside this folder
+
+`dist/atlas.html` at the repository root is the frozen previous-pipeline
+rendering recorded by the corpus as `catalogue_source`; it is retained for
+provenance.

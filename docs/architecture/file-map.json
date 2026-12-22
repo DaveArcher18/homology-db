@@ -6,6 +6,11 @@
       "summary": "Line-ending rules"
     },
     {
+      "path": ".github/workflows/pr-brief.yml",
+      "role": "config",
+      "summary": "CI: require change brief metadata in pull request bodies"
+    },
+    {
       "path": ".github/workflows/test.yml",
       "role": "config",
       "summary": "CI: install, unit tests, record-checked import, build and smoke; schema tests, line budget, file map"
@@ -391,9 +396,14 @@
       "summary": "Loads the derived projection inside a savepoint and rolls back on failure"
     },
     {
+      "path": "scripts/check_change_brief.py",
+      "role": "python",
+      "summary": "PR change-brief field presence and shape check"
+    },
+    {
       "path": "scripts/line_budget.py",
       "role": "python",
-      "summary": "The 500-line file and 11,500-line total budget check"
+      "summary": "The 500-line file and 18,000-line total budget check"
     },
     {
       "path": "scripts/project_cohomology_tables.py",
@@ -509,6 +519,11 @@
       "path": "tests/query.test.ts",
       "role": "test",
       "summary": "buildQuery SQL and response, conditionSql and parseLimit"
+    },
+    {
+      "path": "tests/test_change_brief.py",
+      "role": "test",
+      "summary": "PR change brief validation accepts valid tiers and rejects missing or placeholder fields"
     },
     {
       "path": "tests/test_homotopy.py",
@@ -661,34 +676,26 @@
       "path": "corpus/cohomology-tables-v1/",
       "summary": "199 files: the import source. Spaces are data, not code."
     },
-    {
-      "path": "docs/adr/",
-      "summary": "Eleven decisions. 0006 hosting, 0007 store, 0008 schema, 0009 Steenrod, 0016 record checks, 0017 15k budget."
-    },
-    {
-      "path": "docs/architecture/",
-      "summary": "Premises, D1 write budget, data audit, feedback, copy style, record checks, UI record, explainers."
-    },
-    {
-      "path": "docs/research/",
-      "summary": "Five notes that fed v0.1, plus the knowl review."
-    },
-    {
-      "path": "docs/meetings/",
-      "summary": "Dated notes from the collaborator meetings."
-    },
-    {
-      "path": "docs/agents/",
-      "summary": "Issue tracking, triage labels, domain docs, resume protocol."
-    },
-    {
-      "path": "docs/reviews/",
-      "summary": "Code inventory, architecture review, reading guide."
-    },
-    {
-      "path": "docs/ui-reference/",
-      "summary": "Screenshots of the old atlas and the new pages."
-    },
+  {
+    "path": "docs/adr/",
+    "summary": "Current ADRs governing architecture, schema, coverage, feedback, checks, budget and the change framework; superseded ADRs are deleted."
+  },
+  {
+    "path": "docs/architecture/",
+    "summary": "Current contracts: change framework, MCP server, record checks, feedback, D1 budget, copy style, computability, request-time reads, Steenrod audit and generated file map."
+  },
+  {
+    "path": "docs/research/",
+    "summary": "Evidence cited by current docs: MCP client/runtime/peer research, homology/Steenrod and cohomology-tables notes, verification, and ported check scripts."
+  },
+  {
+    "path": "docs/meetings/",
+    "summary": "Retained meeting note cited by the active odd-primary Steenrod audit."
+  },
+  {
+    "path": "docs/agents/",
+    "summary": "Agent instructions, resume protocol and the living wiki."
+  },
     {
       "path": "learnings/teach/",
       "summary": "Personal teaching workspace, gitignored."

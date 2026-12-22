@@ -147,7 +147,7 @@ Ring records with more than 24 classes were left out of the forgery run for time
 
 ## Sources
 
-- [homology-db](https://github.com/DaveArcher18/homology-db): `scripts/checks_v01.py`, `scripts/verify_v01.py`, `WORKSTATE.md`, `docs/architecture/homotopy-v1.1-schema-plan.md`; the [trust page](https://homology-db.homology-db.workers.dev/trust/)
+- [homology-db](https://github.com/DaveArcher18/homology-db): `scripts/checks_v01.py`, `scripts/verify_v01.py`, `WORKSTATE.md`, `docs/adr/0008-v0.1-relational-schema.md`; the [trust page](https://homology-db.homology-db.workers.dev/trust/)
 - [cohomology-tables](https://github.com/wgabrielong/cohomology-tables): README, `docs/STEENROD.md`; branch `homotopy-v1.1`, `docs/HOMOTOPY.md`
 - [LMFDB Postgres FAQ, data validation](https://github.com/LMFDB/lmfdb/blob/main/Postgres_FAQ.md)
 - [Homotopy groups and periodic geodesics of closed 4-manifolds](https://arxiv.org/pdf/1303.3328), Theorem 4.9

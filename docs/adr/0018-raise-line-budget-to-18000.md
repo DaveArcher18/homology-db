@@ -1,6 +1,6 @@
 # Raise the total line budget to 18,000
 
-Status: accepted. 2026-12-21. Supersedes the 15,000-line total in ADR 0017; the
+Status: accepted. 2026-12-21. Raises the 15,000-line total to 18,000; the
 per-file 500-line limit and the scope in ADR 0011 are unchanged.
 
 ## Decision
