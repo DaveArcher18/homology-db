@@ -68,7 +68,7 @@ export default function PrivacyPage() {
         <h2>Advertising and sharing</h2>
         <p>
           There is no advertising and no sharing with third parties. The privacy
-          note is linked only from the footer; the{" "}
+          note is linked from the footer and the Connect page; the{" "}
           <Link href="/trust/">Trust</Link> page covers provenance and checks.
         </p>
       </section>

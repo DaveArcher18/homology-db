@@ -7,9 +7,12 @@ Superseded plans and uncited notes are deleted; git history is the archive.
 
 ## Current architecture and contracts
 
-- [change-framework.md](architecture/change-framework.md) — canonical change
-  tiers, brief, UI gate, verification ladder and docs hygiene; adoption rationale
-  in [ADR 0019](adr/0019-change-framework.md).
+ - [change-framework.md](architecture/change-framework.md) — canonical change
+   tiers, brief, UI gate, verification ladder and docs hygiene; adoption rationale
+   in [ADR 0019](adr/0019-change-framework.md).
+- [product-stories.md](architecture/product-stories.md) — current reader and
+  agent outcomes, entry points and observable results; space-page detail stays
+  in ADR 0014.
 - [mcp-server.md](architecture/mcp-server.md) — hosted `/mcp` contract, tools,
   response/coverage rules, limits, analytics and deployment boundaries.
 - [record-checks.md](architecture/record-checks.md) — record consistency checks
@@ -58,8 +61,9 @@ Superseded plans and uncited notes are deleted; git history is the archive.
 - [issue-tracker.md](agents/issue-tracker.md) — GitHub/Wayfinder conventions.
 - [triage-labels.md](agents/triage-labels.md) — triage roles.
 - [domain.md](agents/domain.md) — domain-doc structure.
-- [resume-protocol.md](agents/resume-protocol.md) — start/checkpoint protocol.
-- [wiki/index.md](agents/wiki/index.md) — persistent agent memory.
+ - [resume-protocol.md](agents/resume-protocol.md) — start/checkpoint protocol.
+ - [wiki/index.md](agents/wiki/index.md) — persistent agent memory.
+ - [verify-homology-atlas](../.agents/skills/verify-homology-atlas/SKILL.md) — static browser verification harness and feature map for site UI and copy changes.
 
 ## Provenance held outside this folder
 

@@ -6,35 +6,21 @@ export const metadata = { title: "Connect an agent · Homology Atlas" };
 
 const ENDPOINT = "https://homology-db.homology-db.workers.dev/mcp";
 
-const INSTALL_PROMPT = `Connect the Homology Atlas remote MCP server to this agent environment, then check that it works.
+const INSTALL_PROMPT = `Connect the Homology Atlas remote MCP server to this local agent environment, then verify that it works.
 
 Server name: homology-atlas
 URL: ${ENDPOINT}
 Transport: Streamable HTTP
 Authentication: none
 
-Use this client's documented MCP configuration or CLI, keep all existing MCP servers, and tell me if a restart or reconnect is needed. Check it by calling resolve_subject with "torus:2" and read_groups for theory HZ, variant homology, degree 1. Report the tool count and whether the calls succeeded.`;
+Use this client's documented MCP configuration or CLI. Inspect the existing configuration first and preserve every other MCP server. Make the smallest change needed, show me what changed, and only restart or reconnect if the client documents that step. If this client cannot add a remote MCP server, stop and tell me instead of editing unrelated configuration.
 
-const TOOL_GROUPS = [
-  {
-    title: "Resolve and explore",
-    tools: ["resolve_subject", "search_spaces", "list_families", "expand_evidence"],
-  },
-  {
-    title: "Read invariants",
-    tools: [
-      "read_groups",
-      "read_homotopy",
-      "read_ring",
-      "read_steenrod",
-      "read_characteristic_classes",
-      "read_coverage",
-      "read_theorems",
-      "read_trust_checks",
-    ],
-  },
-  { title: "Structured query", tools: ["query_spaces"] },
-];
+After connecting, call the tools and run these checks:
+- resolve_subject with "torus:2"
+- read_groups for theory HZ, variant homology, degree 1
+- search_spaces with "torus"
+
+Report the tool count, the resolved space name, coverage status, and whether each call succeeded. If a call fails, report the exact error and do not retry in a loop. Do not add credentials or change other servers.`;
 
 const EXAMPLE_PROMPT =
   "Use the Homology Atlas MCP tools to read the homology of torus:2 in degree 1, then read the cohomology ring of sphere:2 over F₂ and its Sq¹ action.";
@@ -47,15 +33,30 @@ export default function ConnectPage() {
       <h1>Connect an agent to the atlas</h1>
       <p className="lede">
         Homology Atlas exposes a public, read-only MCP server over{" "}
-        {data.counts.spaces} spaces. No account, API key or signup is needed:
-        point a compatible agent at the endpoint and it can resolve spaces,
-        read invariants and follow provenance.
+        {data.counts.spaces} spaces. No account, API key or signup is needed.
+        Every result carries status and coverage; missing data is not zero, and
+        evidence is available on demand.
       </p>
+
+      <section className="panel connect-install" aria-labelledby="install-heading">
+        <div className="connect-install-head">
+          <div>
+            <p className="kicker">Local agents</p>
+            <h2 id="install-heading">Install in one prompt</h2>
+            <p className="small muted">
+              Paste this into a local agent that can edit your MCP configuration
+              or run its CLI. It will add the server and verify the connection.
+            </p>
+          </div>
+          <CopyButton value={INSTALL_PROMPT} label="Copy prompt" />
+        </div>
+        <pre className="connect-install-prompt"><code>{INSTALL_PROMPT}</code></pre>
+      </section>
 
       <section className="panel connect-endpoint" aria-labelledby="endpoint-heading">
         <div>
           <p className="kicker">Remote MCP endpoint</p>
-          <h2 id="endpoint-heading">One URL, no sign-in</h2>
+          <h2 id="endpoint-heading">Or connect manually</h2>
         </div>
         <div className="connect-endpoint-row">
           <code className="connect-url">{ENDPOINT}</code>
@@ -68,24 +69,9 @@ export default function ConnectPage() {
         </div>
       </section>
 
-      <section className="panel connect-install" aria-labelledby="install-heading">
-        <div className="connect-install-head">
-          <div>
-            <p className="kicker">Local agents</p>
-            <h2 id="install-heading">Install in one prompt</h2>
-            <p className="small muted">
-              Paste this into an agent with computer use. It will add the server
-              to your local client and run a first check.
-            </p>
-          </div>
-          <CopyButton value={INSTALL_PROMPT} label="Copy prompt" />
-        </div>
-        <pre className="connect-install-prompt"><code>{INSTALL_PROMPT}</code></pre>
-      </section>
-
       <div className="pair connect-columns">
         <section>
-          <h2>Add it to your agent</h2>
+          <h2>Manual setup</h2>
           <ol className="connect-steps">
             <li>Open your client&apos;s remote MCP or custom connector settings.</li>
             <li>Paste the endpoint URL above.</li>
@@ -122,71 +108,24 @@ export default function ConnectPage() {
           </p>
 
           <h2>What it can read</h2>
-          <div className="connect-tool-groups">
-            {TOOL_GROUPS.map((group) => (
-              <div key={group.title}>
-                <h3>{group.title}</h3>
-                <ul className="connect-tools">
-                  {group.tools.map((tool) => (
-                    <li key={tool}>
-                      <code>{tool}</code>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
           <p className="small muted">
-            Every result carries its status and coverage. Missing data is not a
-            zero, and derived or periodic values say so. Read the{" "}
-            <Link href="/trust/">Trust page</Link> for provenance and{" "}
-            <Link href="/privacy/">Privacy page</Link> for aggregate call
-            counts.
+            Resolve a space by id, name or alias, then read its groups, homotopy,
+            ring, Steenrod operations, characteristic classes, coverage, theorems
+            and trust checks. Search spaces, list browse groups, run structured
+            queries and expand evidence as needed.
+          </p>
+          <p className="small muted">
+            Missing data is not zero, and derived or periodic values say so. Read
+            the <Link href="/trust/">Trust page</Link> for provenance and the{" "}
+            <Link href="/privacy/">Privacy page</Link> for aggregate call counts.
           </p>
         </section>
       </div>
 
-      <section aria-labelledby="good-to-know">
-        <h2 id="good-to-know">Good to know</h2>
-        <div className="card-grid">
-          <div className="card connect-card">
-            <div>
-              <h3>No signup</h3>
-              <p>
-                The endpoint is public and unauthenticated. There is no account
-                to create and no key to rotate.
-              </p>
-            </div>
-          </div>
-          <div className="card connect-card">
-            <div>
-              <h3>Read-only by design</h3>
-              <p>
-                The tools read the atlas and never write corrections, feedback
-                or thumbs through MCP.
-              </p>
-            </div>
-          </div>
-          <div className="card connect-card">
-            <div>
-              <h3>Aggregate counts only</h3>
-              <p>
-                The server records tool names, coarse client family and time.
-                It does not store prompts, arguments, outputs or IP addresses.
-              </p>
-            </div>
-          </div>
-          <div className="card connect-card">
-            <div>
-              <h3>Public data, public provenance</h3>
-              <p>
-                {data.counts.spaces} spaces across seven coefficient theories.
-                Every result links back to computations, citations and coverage.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+      <p className="small muted">
+        No signup, no key and no OAuth. The server is read-only and records
+        aggregate call counts only.
+      </p>
     </main>
   );
 }
