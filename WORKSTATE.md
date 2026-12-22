@@ -31,11 +31,13 @@ Live: <https://homology-db.homology-db.workers.dev> · MCP:
 ## Active map
 
 [Map #89 — change framework, MCP release, and docs collapse](https://github.com/DaveArcher18/homology-db/issues/89)
-is active. Decisions #93, #94 and #95 are resolved. Execution is on
-`work/docs-collapse` (stacked on `work/change-framework`): PR #101 adopts the
-framework; ticket #99 collapses stale documentation and condenses the MCP
-contract. Next is #96 applying the framework to the MCP release review, then
-#97/#100 to merge and verify `main`.
+is active. Decisions #93, #94 and #95 are resolved. #98 is implemented in
+[PR #101](https://github.com/DaveArcher18/homology-db/pull/101) (living change
+framework, PR brief CI check); #99 is implemented in
+[PR #102](https://github.com/DaveArcher18/homology-db/pull/102) (stacked on
+#101: 38 stale files deleted, MCP contract condensed to 450 lines, docs link
+and CI checks green). Next is #96 applying the framework to the MCP release
+review, then #97/#100 to merge and verify `main`.
 
 ## Decisions
 
