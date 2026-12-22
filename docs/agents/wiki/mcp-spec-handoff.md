@@ -2,6 +2,8 @@
 
 Closure record for map [#76](https://github.com/DaveArcher18/homology-db/issues/76) and its destination ticket [#87](https://github.com/DaveArcher18/homology-db/issues/87), recorded 2026-12-21.
 
+On 2026-12-22 the documentation collapse condensed `docs/architecture/mcp-server.md` to the current contract; the original 2,256-line decision-complete spec remains in git at commit `fc27de0`.
+
 ## Spec (2026-12-21)
 
 - Branch `spec/mcp-server`, commit `fc27de0`, file `docs/architecture/mcp-server.md` (2,256 lines, dated 2026-12-21). It is the decision-complete specification assembling decisions from tickets [#77](https://github.com/DaveArcher18/homology-db/issues/77)–[#86](https://github.com/DaveArcher18/homology-db/issues/86): the 13-tool contract (`resolve_subject`, `search_spaces`, `query_spaces`, `read_groups`, `read_homotopy`, `read_ring`, `read_steenrod`, `read_characteristic_classes`, `read_coverage`, `read_theorems`, `read_trust_checks`, `list_families`, `expand_evidence`; no `read_homology`, no four-tool parity claim), response grammar and worked examples, shared domain seam and D1 projection, runtime/transport/rate limits with the 256 KiB cap retained and 2-second soft target, unified analytics and exact `/privacy/` copy, client compatibility and prototype evidence, verification plan, and handoff plan/risks.
