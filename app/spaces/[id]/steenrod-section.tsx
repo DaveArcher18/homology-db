@@ -184,6 +184,6 @@ function OperationLabel({ keyName }: { keyName: string }) {
   if (match) {
     return <Math tex={`${match[1]}^{${match[2]}}`} />;
   }
-  if (keyName === "beta") return <Math tex="\\beta" />;
+  if (keyName === "beta") return <Math tex={"\\beta"} />;
   return <span className="mono">{keyName}</span>;
 }
