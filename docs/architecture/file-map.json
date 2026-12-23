@@ -291,6 +291,11 @@
       "summary": "Pure canonical status and coverage rules: groups, ring completeness, homotopy and Steenrod slots"
     },
     {
+      "path": "lib/domain/display.ts",
+      "role": "shared",
+      "summary": "Worker-safe plain-Unicode space labels using shared math display rules"
+    },
+    {
       "path": "lib/domain/reads.ts",
       "role": "shared",
       "summary": "Shared domain read module exposing the thirteen MCP read operations and evidence assembly"
@@ -351,9 +356,14 @@
       "summary": "Shared public origin and site name constants"
     },
     {
+      "path": "lib/math-display.ts",
+      "role": "shared",
+      "summary": "Pure TeX and prose math display rules shared by the site typesetter and Worker-safe display names"
+    },
+    {
       "path": "lib/tex.ts",
       "role": "shared",
-      "summary": "texToHtml and presentationToHtml; escaping first"
+      "summary": "Re-exports shared math display rules for site callers"
     },
     {
       "path": "next.config.ts",
