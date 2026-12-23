@@ -22,7 +22,7 @@ from pathlib import Path
 SCRIPTS = Path(__file__).resolve().parent.parent / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
-from import_corpus import SCHEMA, corpus_sha256, load_document  # noqa: E402
+from import_corpus import SCHEMA, corpus_sha256, load_document, torsion_order  # noqa: E402
 
 
 def document(space_id: str) -> dict:
@@ -108,6 +108,48 @@ class SavepointTests(unittest.TestCase):
         load_document(self.connection, broken, self.stats, self.failures)
         self.assertEqual(dict(self.stats), before)
         self.assertEqual(len(self.failures), 1)
+
+    def test_malformed_torsion_is_reported_and_rolled_back(self) -> None:
+        """An exponent is invalid input, not digits to concatenate into 22."""
+        broken = document("broken")
+        broken["theories"]["HF_2"]["homology"]["degrees"][0]["torsion"] = ["2^2"]
+        load_document(self.connection, broken, self.stats, self.failures)
+        self.assertEqual(len(self.failures), 1)
+        self.assertTrue(self.failures[0].startswith("broken: "))
+        self.assertIn("torsion order", self.failures[0])
+        self.assertEqual(self.count("spaces"), 0)
+        self.assertEqual(self.count("groups"), 0)
+        self.assertEqual(self.count("group_torsion"), 0)
+        self.assertEqual(dict(self.stats), {})
+
+
+class TorsionOrderTests(unittest.TestCase):
+    def test_accepts_decimal_orders(self) -> None:
+        for value, expected in (("2", 2), ("16", 16), (4, 4)):
+            with self.subTest(value=value):
+                self.assertEqual(torsion_order(value), expected)
+
+    def test_rejects_non_decimal_notation_and_non_orders(self) -> None:
+        for value in (
+            "2^2",
+            "2x2",
+            "2,2",
+            " 2",
+            "2 ",
+            "",
+            "0",
+            "1",
+            "-2",
+            0,
+            1,
+            -2,
+            2.0,
+            None,
+            True,
+        ):
+            with self.subTest(value=value):
+                with self.assertRaises(ValueError):
+                    torsion_order(value)
 
 
 class CorpusHashTests(unittest.TestCase):

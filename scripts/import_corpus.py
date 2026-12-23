@@ -112,11 +112,13 @@ def corpus_sha256(corpus: Path) -> str:
 
 
 def torsion_order(value: Any) -> int:
+    """Parse a decimal integer > 1; malformed notation such as 2^2 raises."""
+    if isinstance(value, bool) or not isinstance(value, (int, str)):
+        raise ValueError(f"invalid torsion order {value!r}")
     text = str(value)
-    digits = "".join(character for character in text if character.isdigit())
-    if not digits:
-        raise ValueError(f"cannot read a torsion order from {value!r}")
-    return int(digits)
+    if not (text.isascii() and text.isdigit()) or int(text) <= 1:
+        raise ValueError(f"torsion order must be a decimal integer > 1, got {value!r}")
+    return int(text)
 
 
 def insert_group(connection: sqlite3.Connection, stats: dict[str, int], space_id: str,
@@ -371,7 +373,7 @@ def load_document(
     connection.execute("SAVEPOINT space")
     try:
         load_space(connection, document, stats)
-    except sqlite3.IntegrityError as error:
+    except (sqlite3.IntegrityError, ValueError) as error:
         failures.append(f"{document['id']}: {error}")
         stats.clear()
         stats.update(before)
