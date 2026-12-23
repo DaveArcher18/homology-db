@@ -20,13 +20,13 @@ Live: <https://homology-db.homology-db.workers.dev> · MCP:
 | Schema | v0.2 canonical (`schema/v0.2.sql`) plus derived MCP projection (`schema/projection.sql`), both applied remotely; ADRs 0008, 0009, 0010, 0012 |
 | Corpus | 212 spaces, 1,484 theory records, 198 homotopy records; 14 derived; hash `500171ca…` |
 | D1 | production at `mcp-projection/1`; 31 incomplete rings; 19 families, 272 aliases, 1,069 tags, 6,853 derivations, 5,997 Steenrod slots, 8 theorem metadata, 193 applications, 198 homotopy evidence, 23 trust checks |
-| Site | static export, current `/spaces/`, family pages, `/trust/`, `/privacy/`, `/feedback/`; `/privacy/` MCP disclosure; home links `/query/`; query examples before editor cards; footer-linked prompt-first `/connect/` page live; branded 404 inside site layout; compact mobile header; search results precede browse groups; natural group ordering with filtering; section-specific thumb labels; metadata, icons, sitemap and social preview; explicit missing-homotopy state; expandable theorem lists; feedback purpose/context disclosure. Latest production deploy 2026-12-23 as Worker version `8db6869a-cb86-48cb-910c-41732b432bd1` |
+| Site | static export, current `/spaces/`, family pages, `/trust/`, `/privacy/`, `/feedback/`; `/privacy/` MCP disclosure; home links `/query/`; query examples before editor cards; footer-linked prompt-first `/connect/` page live; branded 404 inside site layout; compact mobile header; search results precede browse groups; natural group ordering with filtering; section-specific thumb labels; metadata, icons, sitemap and social preview; explicit missing-homotopy state; expandable theorem lists; feedback purpose/context disclosure; Bockstein β label fixed; header Request a space opens `/feedback/?intent=request`. Latest production deploy 2026-12-23 as Worker version `66427eb7-96d7-4bf9-b6ec-829f5c08cb07` |
 | Query | `/api/query`; shared condition-to-SQL (`lib/query.ts`); query runs counted through `/api/usage` |
 | Feedback | `homology-db-feedback` (`FEEDBACK_DB`), unified `usage_events`; `/api/feedback`, `/api/usage`, `scripts/feedback_list.py` split reports |
 | MCP | stateless `/mcp` (13 typed tools with titles, shared domain seam, rate limits, aggregate analytics), included in the latest production Worker; footer-linked `/connect/` page with expanded one-prompt local-agent install; contract in [docs/architecture/mcp-server.md](docs/architecture/mcp-server.md) |
-| Verification | `.agents/skills/verify-homology-atlas/` — launch/doctor/stop helper and feature map for home, connect, query, spaces |
+| Verification | `.agents/skills/verify-homology-atlas/` — launch/doctor/stop helper and feature map for home, connect, query, spaces, rendered math |
 | Tests | `npm test` (104), Python `unittest` (92), smoke (22 pages, 5 assets/sitemap), record checks (23 checks / 14,170 instances) |
-| Budgets | 500 lines/file, 18,000 total (ADR 0018; currently 17,801 across 125 files); D1 write cap 100,000 rows/day, projection delta applied at 18,319 writes plus 3,114 DDL rows 2026-12-21 |
+| Budgets | 500 lines/file, 18,000 total (ADR 0018; currently 17,802 across 125 files); D1 write cap 100,000 rows/day, projection delta applied at 18,319 writes plus 3,114 DDL rows 2026-12-21 |
 | Change process | [change framework](docs/architecture/change-framework.md) (ADR 0019) governs changes; UI/navigation requires owner approval before implementation |
 
 ## Active map
@@ -36,10 +36,13 @@ was closed 2026-12-22 with all tickets resolved: change framework adopted
 (#101), docs collapse executed (#102), MCP UI/tool-title gaps closed (#103), and
 PR #88 merged to `main` as `e49264e`. Follow-up PR #107 merged as `5d863ba`;
 PR #118 merged as `1487cdd`; PRs #119 (`c2e6f9b`) and #120 (`9683481`)
-completed the product-audit fixes for #111–#117. Production is verified at
-`/`, `/query/`, `/connect/`, `/privacy/`, `/api/health`, `/mcp`, branded 404,
-metadata/assets, missing-homotopy state, theorem disclosures, feedback context,
-and 390 px mobile layout.
+completed the product-audit fixes for #111–#117. PR #121 (`c1c51cc`) fixed the
+Bockstein `β` escaping and made rendered-math checks part of the verification
+skill; PR #122 (`337e14d`) points the header Request a space link at the
+feedback form with `intent=request`. Production is verified at `/`, `/query/`,
+`/connect/`, `/privacy/`, `/api/health`, `/mcp`, branded 404, metadata/assets,
+missing-homotopy state, theorem disclosures, feedback context, request-intent
+link, Bockstein panel, full rendered-math sweep, and 390 px mobile layout.
 
 ## Decisions
 
@@ -66,7 +69,7 @@ and 390 px mobile layout.
 
 | issue | what |
 | --- | --- |
-| — | MCP real-account verification — production `/mcp` passed direct calls and omp harness; real ChatGPT/Claude connector runs remain when accounts are available; watch `rows_read` over time |
+| — | MCP real-account verification — manual ChatGPT and Claude connectors worked against production (recorded on #82); production `/mcp` also passed direct calls and omp harness; watch `rows_read` over time |
 | #104 | Anthropic Connectors Directory submission — paid Claude plan, listing copy/icon, Claude tool test and portal submission needed; public endpoint/tools/docs/privacy ready |
 | #105 | OpenAI ChatGPT/Codex plugin directory submission — verified org/owner, domain challenge token, plugin ZIP, review cases and walkthrough needed; endpoint/tools/docs/privacy ready |
 | — | the name — IHTDB proposed; current wordmark stays until decided |
