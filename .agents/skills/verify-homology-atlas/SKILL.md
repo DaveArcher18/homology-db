@@ -1,6 +1,6 @@
 ---
 name: verify-homology-atlas
-description: Drive the static Homology Atlas site in a real browser to verify pages, copy, links, query building, spaces search, themes and responsive states. Use for UI or copy changes and before shipping.
+description: Drive the static Homology Atlas site in a real browser to verify pages, copy, links, math typesetting, query building, spaces search, themes and responsive states. Use for UI, copy or math changes and before shipping.
 ---
 
 # Verify Homology Atlas
@@ -71,6 +71,13 @@ For copy buttons, assert the visible change to `Copied` and the copied value
 where the browser permits. For a link, assert the destination URL after the
 click, not only that the link exists.
 
+For any page or change that renders mathematical notation, run the
+[`rendered mathematics`](features/math.md) checks after the normal flow. The
+focused Bockstein regression switches `four-manifold-cp2-sum-cp2` to `HF_3`
+and requires `β (3 classes)` with no raw TeX. Before shipping a math or
+typesetting change, run the full rendered sweep over every sitemap route and
+`#theory` option. Static HTML checks cannot see client-selected theory panels.
+
 ## Cleanup
 
 Stop the helper-started server with the command above. Never kill by process
@@ -84,3 +91,4 @@ files.
 - `.agents/skills/verify-homology-atlas/bin/verify-homology-atlas stop` — stop the tracked server.
 
 The maintained feature recipes are in [`features/README.md`](features/README.md).
+The rendered mathematics recipe is in [`features/math.md`](features/math.md).
