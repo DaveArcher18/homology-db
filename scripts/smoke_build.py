@@ -20,6 +20,7 @@ CHECKS = {
         "static.cloudflareinsights.com/beacon.min.js",
         "ffacc4aa490a4384b82b56e03a20cb63",
         "Send feedback", "davidmb2018 at gmail dot com", "Privacy", "cohomology-tables",
+        'href="/feedback/?intent=request"',
         "CC0-1.0", "code MIT", 'href="/connect/"', 'href="/query/"', "Query by invariants",
         'rel="canonical"', 'property="og:title"', 'name="twitter:card"', 'rel="icon"',
         "apple-touch-icon", "og-image.png",
