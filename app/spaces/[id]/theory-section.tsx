@@ -24,7 +24,7 @@ export function TheorySection({
 
   return (
     <>
-      <h3>Homology <Thumbs slot="space:groups" context={theoryId} spaceId={evidence.slug} /></h3>
+      <h3>Homology <Thumbs slot="space:groups" context={theoryId} spaceId={evidence.slug} label={`Homology (${theoryId})`} /></h3>
       <p className="small coverage-line">
         <strong>Coverage:</strong> {evidence.coverage}
       </p>
@@ -48,12 +48,12 @@ export function TheorySection({
         theoryId={theoryId}
       />
 
-      <h4>Cohomology ring <Thumbs slot="space:ring" context={theoryId} spaceId={evidence.slug} /></h4>
+      <h4>Cohomology ring <Thumbs slot="space:ring" context={theoryId} spaceId={evidence.slug} label={`Cohomology ring (${theoryId})`} /></h4>
       <p>{theory.ring?.presentation ? <MathHtml text={theory.ring.presentation} /> : "Not recorded."}</p>
 
       {theory.ring ? (
         <>
-          <h4>Cup products <Thumbs slot="space:products" context={theoryId} spaceId={evidence.slug} /></h4>
+          <h4>Cup products <Thumbs slot="space:products" context={theoryId} spaceId={evidence.slug} label={`Cup products (${theoryId})`} /></h4>
           {hasMatrix(theory) ? (
             <CupProductMatrix theory={theory} />
           ) : (

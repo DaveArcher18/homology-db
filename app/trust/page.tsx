@@ -27,7 +27,7 @@ export default function TrustPage() {
   return (
     <main className="wrap page">
       <p className="tag">Trust</p>
-      <h1>What this is, and how to check it <Thumbs slot="trust:page" /></h1>
+      <h1>What this is, and how to check it <Thumbs slot="trust:page" label="Trust page" /></h1>
 
       <section id="what">
         <p>A read-only atlas of {data.counts.spaces} spaces: homology, cohomology, cup-product rings, Steenrod operations and characteristic classes, each over seven coefficient theories, with a structured query over the same data.</p>

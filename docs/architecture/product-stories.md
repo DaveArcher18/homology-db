@@ -9,7 +9,7 @@ product-level stories so changes can say which one they serve.
 
 | ID | Story | Entry points | Observable outcome |
 | --- | --- | --- | --- |
-| P1 | As a newcomer, I want to understand what the atlas contains and find a space quickly. | `/`, `/spaces/`, family pages | A visitor can browse by group or search a name, id or alias and open a space page. |
+| P1 | As a newcomer, I want to understand what the atlas contains and find a space quickly. | `/`, `/spaces/`, family pages | A visitor can browse alphabetically ordered groups or search a name, id or alias, with natural ordering and a filter on large groups. |
 | P2 | As a mathematician, I want to read and compare invariants for a space over the available coefficient theories. | `/spaces/<slug>/` | A space page shows homotopy when recorded, the theory picker, groups, rings, cup products, Steenrod operations and characteristic classes, with coverage beside the values. |
 | P3 | As a researcher, I want to find spaces satisfying invariant conditions and share the result. | `/query/` | Conditions are ANDed, examples seed a valid query, results link to space pages, and the query is in the URL. |
 | P4 | As a sceptical reader, I want to verify provenance, coverage, limits and checks. | `/trust/`, `/theorems/`, provenance disclosures on space pages, `/api/health` | Claims name their source or derivation, missing data is not shown as zero, and the corpus hash can be checked against the deployed store. |

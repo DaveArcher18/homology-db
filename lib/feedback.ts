@@ -5,6 +5,10 @@ export const pagePath = (p: string) => (!p || p === "/" ? "/" : p.endsWith("/") 
 export const sectionOf = (p: string) => p.split("/").filter(Boolean)[0] ?? "home";
 export const spaceFromPath = (p: string) => { const s = p.split("/").filter(Boolean); return s[0] === "spaces" && s.length >= 2 ? decodeURIComponent(s[1]) : undefined; };
 export const thumbKey = (page: string, slot: string, context: string) => `thumb:${page}|${slot}|${context}`;
+export function thumbAriaLabel(label: string, direction: "up" | "down"): string {
+  const action = direction === "up" ? "Helpful" : "Not helpful";
+  return label ? `${action} for ${label}` : action;
+}
 export const validIntent = (value: string | null): Intent | undefined => (INTENTS.some(([id]) => id === value) ? (value as Intent) : undefined);
 export function feedbackHref(c: { page: string; space?: string; section?: string; slot?: string; context?: string; intent?: string; corpusSha256?: string }): string {
   const q = new URLSearchParams({ page: c.page });

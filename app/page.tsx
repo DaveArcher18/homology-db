@@ -17,7 +17,7 @@ export default function Home() {
   return (
     <main className="wrap page">
       <p className="kicker">A reference atlas</p>
-      <h1>Homology Atlas <Thumbs slot="home:page" /></h1>
+      <h1>Homology Atlas <Thumbs slot="home:page" label="Homology Atlas home page" /></h1>
       <p className="lede">
         A reference for the homology and cohomology of spaces. Compare coefficient
         theories, inspect cohomology rings and cup products, read Steenrod

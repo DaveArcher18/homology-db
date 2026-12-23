@@ -54,7 +54,7 @@ export default function TheoremsPage() {
         const spaces = applied(theorem);
         return (
           <section key={theorem.id} id={theorem.id}>
-            <h2>{theorem.name} <Thumbs slot={`theorem:${theorem.id}`} /></h2>
+            <h2>{theorem.name} <Thumbs slot={`theorem:${theorem.id}`} label={`Theorem: ${theorem.name}`} /></h2>
             <p>{typesetText(theorem.statement)}</p>
             {theorem.corollary ? (
               <p className="small muted">{theorem.corollary}</p>

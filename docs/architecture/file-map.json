@@ -186,9 +186,14 @@
       "summary": "The one coefficient picker; renders the selected theory's invariants"
     },
     {
+      "path": "app/spaces/family/[family]/family-list.tsx",
+      "role": "client",
+      "summary": "Client family-space list with large-group filtering"
+    },
+    {
       "path": "app/spaces/family/[family]/page.tsx",
       "role": "server",
-      "summary": "Family browse page: back link, family label and count, list of that group's spaces"
+      "summary": "Family browse page: back link, family label and count, naturally ordered space list"
     },
     {
       "path": "app/spaces/[id]/steenrod-section.tsx",
@@ -239,6 +244,11 @@
       "path": "lib/derivation.ts",
       "role": "shared",
       "summary": "Origin and derivation sentences, shared by the page and space pages"
+    },
+    {
+      "path": "lib/discovery.ts",
+      "role": "shared",
+      "summary": "Natural ordering and text-filter helpers for browse groups and space search"
     },
     {
       "path": "lib/domain/adapters/corpus-evidence.ts",
@@ -489,6 +499,11 @@
       "path": "tests/derivation.test.ts",
       "role": "test",
       "summary": "Origin sentences, derivation kinds and coverage labels"
+    },
+    {
+      "path": "tests/discovery.test.ts",
+      "role": "test",
+      "summary": "Natural discovery ordering, family label order and space filter tests"
     },
     {
       "path": "tests/domain-boundary.test.ts",
