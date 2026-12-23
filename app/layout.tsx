@@ -42,9 +42,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </span>
             </Link>
             <div className="header-tools">
-              <a href="https://github.com/DaveArcher18/homology-db/issues/new" aria-label="Request a space">
-                Request<span className="header-request-tail"> a space</span> ↗
-              </a>
+              <Link href="/feedback/?intent=request" aria-label="Request a space">
+                Request<span className="header-request-tail"> a space</span>
+              </Link>
               <ThemeToggle />
             </div>
           </div>
