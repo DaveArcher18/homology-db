@@ -56,6 +56,8 @@ test("legacy initialize and tools/list expose the exact 13-tool surface", async 
   assert.ok(initResult.instructions.startsWith("Read-only Homology Atlas: 212 homotopy types"));
   assert.ok(initResult.instructions.includes("\u03c0\u2081"));
   assert.ok(initResult.instructions.includes("missing is never zero"));
+  assert.ok(initResult.instructions.includes("display_name"));
+  assert.ok(initResult.instructions.includes("name_tex"));
 
   const list = await worker.fetch(legacyRequest("tools/list", {}), env);
   assert.equal(list.status, 200);
@@ -114,6 +116,7 @@ test("modern server/discover and tools/list lanes work statelessly", async () =>
   const { rpc: callRpc } = await readRpc(call);
   const callResult = (callRpc.result as any).structuredContent;
   assert.equal(callResult.status, "resolved"); assert.equal(callResult.space.id, "torus:2");
+  assert.equal(callResult.space.display_name, "T²");
 });
 
 test("Origin checks, method semantics and no-auth headers", async () => {

@@ -20,10 +20,10 @@ import { inputSchemas, successSchemas, toolOutputSchemas, type ToolName } from "
 export const MCP_SERVER_INFO = { name: "homology-db", version: "0.1.0" } as const;
 export const MCP_INSTRUCTIONS =
   "Read-only Homology Atlas: 212 homotopy types with homology, cohomology, rings, Steenrod operations, " +
-  "characteristic classes, homotopy and \u03c0\u2081 over seven coefficient theories. Resolve a space by canonical id, " +
-  "name or alias, then read one aspect. Every result carries status and coverage; missing is never zero. Use " +
-  "query_spaces for structured filters, expand_evidence for provenance and the corpus hash, and " +
-  "read_trust_checks for review and trust metadata.";
+  "characteristic classes, homotopy and \u03c0\u2081 over seven coefficient theories. Resolve a space by id, name or alias, " +
+  "then read one aspect. Every result carries status and coverage; missing is never zero. Prefer display_name in " +
+  "prose, lists or tables; use name_tex only inside explicit math delimiters. Use query_spaces for filters, " +
+  "expand_evidence for provenance/hash, and read_trust_checks for trust.";
 export const TOOL_ANNOTATIONS = { readOnlyHint: true, destructiveHint: false, openWorldHint: false } as const;
 
 type ZodLike = {
@@ -94,19 +94,19 @@ function errorResult(error: DomainError): ToolResult {
 const TOOL_SPECS: ToolSpec[] = [
   {
     name: "resolve_subject", title: "Resolve subject", weight: 1,
-    description: "Resolve a canonical space id, display name or alias to a canonical space, reporting ambiguity explicitly.",
+    description: "Resolve a canonical space id, name or alias to a canonical space, reporting ambiguity explicitly. Use display_name in prose; reserve name_tex for explicit math delimiters.",
     input: asZod(inputSchemas.resolve_subject), output: asZod(toolOutputSchemas.resolve_subject),
     run: (reads, input) => reads.resolveSubject(input as ResolveSubjectInput),
   },
   {
     name: "search_spaces", title: "Search spaces", weight: 2,
-    description: "Text-search spaces by name, id or alias, or browse spaces with optional browse-group family or tag filters.",
+    description: "Text-search spaces by name, id or alias, or browse spaces with optional browse-group family or tag filters. Prefer display_name for prose.",
     input: asZod(inputSchemas.search_spaces), output: asZod(toolOutputSchemas.search_spaces),
     run: (reads, input) => reads.searchSpaces(input as SearchSpacesInput),
   },
   {
     name: "query_spaces", title: "Query spaces", weight: 3,
-    description: "Run an AND-only structured query over stored rows using the atlas condition vocabulary; results are paged.",
+    description: "Run an AND-only structured query over stored rows using the atlas condition vocabulary; results are paged. Prefer display_name for prose.",
     input: asZod(inputSchemas.query_spaces), output: asZod(toolOutputSchemas.query_spaces),
     run: (reads, input) => reads.querySpaces(input as QuerySpacesInput),
   },

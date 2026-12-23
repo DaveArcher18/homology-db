@@ -53,7 +53,7 @@ test("core tools: resolve_subject, search_spaces and query_spaces", { skip }, as
     const id = assertSuccess("resolve_subject", await callTool(env, "resolve_subject", { query: "torus:2" }));
     assert.deepEqual(id, {
       status: "resolved", match: "id",
-      space: { id: "torus:2", name: "2-torus T^2", name_tex: "T^{2}", canonical_url: "https://homology-db.homology-db.workers.dev/spaces/torus-2/" },
+      space: { id: "torus:2", name: "2-torus T^2", display_name: "T²", name_tex: "T^{2}", canonical_url: "https://homology-db.homology-db.workers.dev/spaces/torus-2/" },
     });
     const alias = assertSuccess("resolve_subject", await callTool(env, "resolve_subject", { query: "  torus  " }));
     assert.equal(alias.status, "resolved"); assert.equal(alias.match, "alias"); assert.equal(alias.space.id, "torus:2");
@@ -303,8 +303,8 @@ test("ambiguous subjects, malformed JSON and the byte cap through the tool bound
 
   assert.ok(tooLarge.error.message.includes("262144"));
   const twoRows = [
-    { ...hugeRow, id: "one", name: "a".repeat(150000), slug: "one" },
-    { ...hugeRow, id: "two", name: "b".repeat(150000), slug: "two" },
+    { ...hugeRow, id: "one", name: "a".repeat(120000), slug: "one" },
+    { ...hugeRow, id: "two", name: "b".repeat(120000), slug: "two" },
   ];
   const listEnv = { DB: fakeDb(twoRows), FEEDBACK_DB: fakeFeedback().db } as unknown as Env;
   const truncated = assertSuccess("search_spaces", await callTool(listEnv, "search_spaces", {}));

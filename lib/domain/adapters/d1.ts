@@ -4,6 +4,7 @@
  * No Node modules and no corpus files; this runs inside a Worker.
  */
 import { buildQuery } from "../../query.ts";
+import { spaceDisplayName } from "../display.ts";
 import {
   spaceCanonicalUrl, type Aspect, type AtlasAdapter, type CharacteristicClassData, type CharacteristicTheoryId,
   type CorpusMeta, type Coverage, type CoverageFilter, type CoverageKind, type CoverageRecord,
@@ -68,13 +69,15 @@ function groupFromCols(row: GroupCols): HomotopyGroup | null {
 }
 function mapSpace(row: SpaceRow): SpaceRecord {
   return {
-    id: row.id, name: row.name, name_tex: row.name_tex, canonical_url: spaceCanonicalUrl(row.slug), kind: row.kind,
+    id: row.id, name: row.name, display_name: spaceDisplayName(row.name, row.name_tex), name_tex: row.name_tex,
+    canonical_url: spaceCanonicalUrl(row.slug), kind: row.kind,
     summary: row.summary, family: row.family, family_label: row.family_label, topological_type: row.topological_type,
     dimension: row.dimension, tags: JSON.parse(row.tags) as string[],
   };
 }
 const mapRef = (row: RefRow): SpaceRef => ({
-  id: row.id, name: row.name, name_tex: row.name_tex, canonical_url: spaceCanonicalUrl(row.slug),
+  id: row.id, name: row.name, display_name: spaceDisplayName(row.name, row.name_tex), name_tex: row.name_tex,
+  canonical_url: spaceCanonicalUrl(row.slug),
 });
 function termsFromJson(raw: string, degree: number, labels: Map<string, string>): SteenrodTerm[] {
   return (JSON.parse(raw) as [number, string][]).map(([rawPosition, rawCoefficient]) => {

@@ -17,7 +17,7 @@ export function enforceSize<T>(value: T): T {
   return value;
 }
 export function spaceRefOf(space: SpaceRecord): SpaceRef {
-  return { id: space.id, name: space.name, name_tex: space.name_tex, canonical_url: space.canonical_url };
+  return { id: space.id, name: space.name, display_name: space.display_name, name_tex: space.name_tex, canonical_url: space.canonical_url };
 }
 export function requireSubject(value: unknown): string {
   if (typeof value !== "string" || value.length < 1 || value.length > 200) invalid("subject must be a string of 1..200 characters");

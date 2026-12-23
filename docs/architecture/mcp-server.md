@@ -98,7 +98,9 @@ error envelope.
 
 ### 3.3 Response grammar
 
-`SpaceRef`: `id`, `name`, `name_tex` (null or source notation), `canonical_url`.
+`SpaceRef`: `id`, `name`, `display_name` (plain-Unicode label rendered with the
+site's typesetting rules for prose, lists and tables), `name_tex` (null or
+source notation; use only inside explicit math delimiters), `canonical_url`.
 `SpaceRecord` adds `kind`, `summary`, `family`/`family_label` (browse-group
 metadata), `topological_type`, `dimension`, `tags`. Canonical URLs use the
 corpus slug: `https://homology-db.homology-db.workers.dev/spaces/<slug>/`;
@@ -246,8 +248,9 @@ recomputation or human review.
 Static pages remain build-time corpus reads; there is no request-time pages
 migration. Worker/domain imports exclude `lib/corpus.ts`, `lib/tex.ts`,
 `app/`, Next/React, Node-only modules and `lib/homotopy.ts` presentation helpers
-(a test enforces the import boundary). No KV, bundled snapshot, DO or new D1
-database.
+(a test enforces the import boundary). Plain label rules shared with the site
+live in the pure `lib/math-display.ts`; `lib/tex.ts` re-exports them for site
+callers. No KV, bundled snapshot, DO or new D1 database.
 
 ## 5. Runtime and limits
 
@@ -261,7 +264,8 @@ no OAuth/401 challenge/CORS wildcard. Modern `2026-07-28` (including
 only; no Workers Cache/Cache API, no shared result cache. `/mcp` responses use
 `Cache-Control: no-store`. Server info: `homology-db` `0.1.0`; instructions
 begin with the self-contained read-only atlas/resolver/status/coverage/tool
-summary (under 512 characters).
+summary (under 512 characters), including the `display_name` prose guidance and
+`name_tex` math-delimiter rule.
 
 ### 5.2 Dependencies and bindings
 

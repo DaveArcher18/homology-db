@@ -1,6 +1,6 @@
 import { DomainError, normalizeName, type AtlasAdapter, type ResolveResult, type SpaceRef, type SpaceRecord } from "./types.ts";
 function refOf(space: SpaceRecord | SpaceRef): SpaceRef {
-  return { id: space.id, name: space.name, name_tex: space.name_tex, canonical_url: space.canonical_url };
+  return { id: space.id, name: space.name, display_name: space.display_name, name_tex: space.name_tex, canonical_url: space.canonical_url };
 }
 export async function resolveSpaceQuery(adapter: AtlasAdapter, query: string): Promise<ResolveResult> {
   const exact = await adapter.getSpace(query);
