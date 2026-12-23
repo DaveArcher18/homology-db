@@ -9,6 +9,7 @@ import {
   type TheoremRelation, type TrustCheckRecord, type Variant,
 } from "../types.ts";
 import { spaceRefOf } from "../validate.ts";
+import { spaceDisplayName } from "../display.ts";
 import { compareByNameId, matchesConditions, torsionOrder } from "./corpus-query.ts";
 import { evidenceFor } from "./corpus-evidence.ts";
 import { homotopyDataForRead } from "./corpus-homotopy.ts";
@@ -34,7 +35,8 @@ function getIndex(): Index {
   for (const summary of spaceIndex()) {
     const space = loadSpace(summary.slug);
     const record: SpaceRecord = {
-      id: space.id, name: space.name, name_tex: space.name_tex ?? null, canonical_url: spaceCanonicalUrl(space.slug),
+      id: space.id, name: space.name, display_name: spaceDisplayName(space.name, space.name_tex ?? null),
+      name_tex: space.name_tex ?? null, canonical_url: spaceCanonicalUrl(space.slug),
       kind: space.kind, summary: space.summary ?? null, family: space.family ?? null, family_label: space.family_label ?? null,
       topological_type: space.topological_type ?? null, dimension: space.dimension ?? null, tags: [...(space.tags ?? [])],
     };

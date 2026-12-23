@@ -35,7 +35,7 @@ export class DomainError extends Error {
     return { error: { code: this.code, message: this.message, ...(this.details ? { details: this.details } : {}) } };
   }
 }
-export type SpaceRef = { id: string; name: string; name_tex: string | null; canonical_url: string };
+export type SpaceRef = { id: string; name: string; display_name: string; name_tex: string | null; canonical_url: string };
 export type SpaceRecord = SpaceRef & {
   kind: "finite" | "infinite"; summary: string | null; family: string | null; family_label: string | null;
   topological_type: string | null; dimension: number | null; tags: string[];

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { displayTex, presentationToHtml, presentationToText, texToHtml, texToText, typesetLocator, typesetText } from "../lib/tex.ts";
+import { spaceDisplayName } from "../lib/domain/display.ts";
 
 test("texToHtml renders blackboard letters and superscripts", () => {
   assert.equal(texToHtml("\\mathbb{R}P^{4}"), "ℝP<sup>4</sup>");
@@ -56,4 +57,14 @@ test("display names keep parameters and render a point as a word", () => {
 
 test("texToText keeps unicode superscripts and subscripts", () => {
   assert.equal(texToText("S^{2}\\times \\mathrm{Poincare\\ sphere}"), "S²× Poincaré sphere");
+});
+
+test("space display names are ready-to-display Unicode using site rules", () => {
+  assert.equal(spaceDisplayName("Product S^2 x S^1", "S^{2}\\times S^{1}"), "S² × S¹");
+  assert.equal(spaceDisplayName("Complex projective plane CP^2", "\\mathbb{C}P^{2}"), "ℂP²");
+  assert.equal(spaceDisplayName("Brieskorn homology sphere Sigma(2,3,7)", "\\Sigma_{\\mathrm{P}}^{3}"), "Σ(2,3,7)");
+  assert.equal(spaceDisplayName("Product (S^2twistS^1)", "S^{2}\\widetilde{\\times}S^{1}"), "S² ×̃ S¹");
+  assert.equal(spaceDisplayName("N_10 × S¹", "N_10 \\times S^{1}"), "N₁₀ × S¹");
+  assert.equal(spaceDisplayName("Point", "\\ast"), "Point");
+  assert.equal(spaceDisplayName("Same Name", null), "Same Name");
 });

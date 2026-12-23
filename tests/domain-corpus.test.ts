@@ -11,6 +11,7 @@ async function fails(promise: Promise<unknown>, code: string): Promise<void> {
 test("corpus groups: recorded, coverage zero, periodic derivation and no coverage", async () => {
   const torus = await reads.readGroups({ subject: "torus:2", theory_id: "HZ", variant: "cohomology", degree: 1 });
   assert.equal(torus.space.canonical_url, "https://homology-db.homology-db.workers.dev/spaces/torus-2/");
+  assert.equal(torus.space.display_name, "T²");
   assert.equal(torus.coverage?.kind, "vanishes_above");
   assert.deepEqual(torus.degrees, [{ degree: 1, status: "recorded", group: { rank: 2, torsion: [] } }]);
   const sphereZero = await reads.readGroups({ subject: "sphere:2", theory_id: "HZ", variant: "homology", degree: 3 });
@@ -104,6 +105,10 @@ test("corpus resolver and search: aliases, exact filters and no tag/slug matchin
   if (alias.status === "resolved") {
     assert.equal(alias.match, "alias"); assert.equal(alias.space.id, "torus:2");
     assert.equal(alias.space.canonical_url, "https://homology-db.homology-db.workers.dev/spaces/torus-2/");
+  }
+  for (const [query, displayName] of [["complex_projective_space:2", "ℂP²"], ["brieskorn_sphere:2:3:7", "Σ(2,3,7)"], ["s2xr:s2xs1", "S² × S¹"], ["s2xr:s2-twist-s1", "S² ×̃ S¹"]]) {
+    const resolved = await reads.resolveSubject({ query });
+    assert.equal(resolved.status === "resolved" && resolved.space.display_name, displayName);
   }
   for (const query of ["torus-2", "surface", "T^{2}", "toro"]) assert.equal((await reads.resolveSubject({ query })).status, "not_found", query);
   const browse = await reads.searchSpaces({});

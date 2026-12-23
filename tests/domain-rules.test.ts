@@ -9,10 +9,10 @@ import {
   DomainError, MAX_RESPONSE_BYTES, normalizeName, spaceCanonicalUrl, type AtlasAdapter, type SpaceRecord, type SpaceRef,
 } from "../lib/domain/types.ts";
 const rec = (id: string, name: string, extra: Partial<SpaceRecord> = {}): SpaceRecord => ({
-  id, name, name_tex: null, canonical_url: spaceCanonicalUrl(id.replaceAll(":", "-")), kind: "finite",
+  id, name, display_name: name, name_tex: null, canonical_url: spaceCanonicalUrl(id.replaceAll(":", "-")), kind: "finite",
   summary: null, family: null, family_label: null, topological_type: null, dimension: null, tags: [], ...extra,
 });
-const ref = (space: SpaceRecord): SpaceRef => ({ id: space.id, name: space.name, name_tex: space.name_tex, canonical_url: space.canonical_url });
+const ref = (space: SpaceRecord): SpaceRef => ({ id: space.id, name: space.name, display_name: space.display_name, name_tex: space.name_tex, canonical_url: space.canonical_url });
 function adapter(overrides: Partial<AtlasAdapter> = {}): AtlasAdapter {
   const base: AtlasAdapter = {
     getSpace: async () => null, findSpacesByNormalizedName: async () => [], findSpacesByNormalizedAlias: async () => [],

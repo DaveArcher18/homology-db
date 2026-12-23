@@ -39,6 +39,7 @@ const coverageSchema = z.object({
 const spaceRefSchema = z.object({
   id: z.string(),
   name: z.string(),
+  display_name: z.string(),
   name_tex: z.string().nullable(),
   canonical_url: z.string(),
 });
