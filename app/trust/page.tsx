@@ -3,8 +3,13 @@ import { loadSpace, manifest, spaceSlugs } from "@/lib/corpus";
 import { NO_REVIEW, originOf } from "@/lib/derivation";
 import { Math } from "../components/math";
 import { Thumbs } from "../components/thumbs";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = { title: "Trust · Homology Atlas" };
+export const metadata = pageMetadata({
+  title: "Trust · Homology Atlas",
+  path: "/trust/",
+  description: "Where the atlas values come from, what coverage means and how to check the data.",
+});
 
 export default function TrustPage() {
   const data = manifest();

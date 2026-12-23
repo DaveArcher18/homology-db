@@ -168,7 +168,10 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
 .thumbs .down svg { transform: rotate(180deg); }
 .thumbs .thumb-btn[data-active] { opacity: 1; color: var(--accent); background: var(--accent-soft); }
 .thumbs .thumb-btn[data-active] svg { fill: currentColor; fill-opacity: .25; }
-.feedback-context { margin: .5rem 0 1rem; overflow-wrap: anywhere; }
+.feedback-context { max-width: 42rem; margin: .85rem 0 1rem; overflow-wrap: anywhere; }
+.feedback-context p { margin: .25rem 0 .65rem; }
+.theorem-spaces { margin: .1rem 0 1rem; }
+.theorem-spaces ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: .25rem 1rem; margin: .35rem 0 .4rem; padding: 0 0 .3rem 1.15rem; }
 .feedback-form { max-width: 42rem; display: grid; gap: .95rem; margin-top: 1rem; border: 1px solid var(--border); border-radius: .9rem; background: var(--surface); box-shadow: var(--shadow-sm); padding: 1.15rem; }
 .feedback-form label { display: grid; gap: .25rem; font-size: .85rem; font-weight: 600; color: var(--text-muted); }
 .feedback-form input, .feedback-form select, .feedback-form textarea { font: inherit; font-size: .9rem; padding: .55rem .65rem; background: var(--surface); color: var(--text); border: 1px solid var(--control-border); }

@@ -1,8 +1,13 @@
 import Link from "next/link";
 import { manifest } from "@/lib/corpus";
+import { pageMetadata } from "@/lib/metadata";
 import { CopyButton } from "./copy-button";
 
-export const metadata = { title: "Connect an agent · Homology Atlas" };
+export const metadata = pageMetadata({
+  title: "Connect an agent · Homology Atlas",
+  path: "/connect/",
+  description: "Connect a local or remote agent to the Homology Atlas read-only MCP server.",
+});
 
 const ENDPOINT = "https://homology-db.homology-db.workers.dev/mcp";
 

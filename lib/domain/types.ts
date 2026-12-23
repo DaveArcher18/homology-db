@@ -1,6 +1,7 @@
 import type { Condition } from "../conditions.ts";
+import { SITE_URL } from "../site.ts";
 export type { Condition };
-export const CANONICAL_BASE = "https://homology-db.homology-db.workers.dev";
+export const CANONICAL_BASE = SITE_URL;
 export const MAX_RESPONSE_BYTES = 262144, MAX_DEGREES = 20, DEFAULT_LIMIT = 50, MAX_LIMIT = 200;
 export const DEFAULT_PRODUCTS_LIMIT = 200, MAX_PRODUCTS_LIMIT = 1000, SLOT_RULE = "steenrod-slots/1";
 export const THEORY_IDS = ["HZ", "HQ", "HF_2", "HF_3", "HF_5", "HF_7", "HF_11"] as const;

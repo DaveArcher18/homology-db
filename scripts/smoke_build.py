@@ -21,11 +21,15 @@ CHECKS = {
         "ffacc4aa490a4384b82b56e03a20cb63",
         "Send feedback", "davidmb2018 at gmail dot com", "Privacy", "cohomology-tables",
         "CC0-1.0", "code MIT", 'href="/connect/"', 'href="/query/"', "Query by invariants",
+        'rel="canonical"', 'property="og:title"', 'name="twitter:card"', 'rel="icon"',
+        "apple-touch-icon", "og-image.png",
     ],
     "feedback/index.html": [
         "Send feedback", "Correct a value or provenance", "Request a space or feature",
         "Offer to review or contribute", "General question", "Message",
-        "Name (optional)", "Email (optional, for a reply)", "Corpus hash:",
+        "Name (optional)", "Email (optional, for a reply)",
+        "Submissions are stored separately from the canonical atlas",
+        "what the atlas records", "Leave an email only if you want a reply",
     ],
     "spaces/index.html": ["Search spaces", "Hyperbolic 3-manifolds", "Browse groups"],
     "spaces/family/surface/index.html": ["Surfaces", "All spaces", "13 spaces"],
@@ -46,6 +50,12 @@ CHECKS = {
     "theorems/index.html": [
         "Theorems the atlas cites", "Hurewicz theorem",
         "not independently checked", "Derived projective spaces",
+        "theorem-spaces", "and 104 more", "and 48 more", 'id="covering-maps"',
+    ],
+    "spaces/complex-projective-space-9/index.html": [
+        "Homotopy groups", "homotopy groups not recorded for this space",
+        "No homotopy record is stored in this corpus; this is not a zero value",
+        'href="/trust/#coverage"',
     ],
     "spaces/real-projective-space-7/index.html": [
         "projective-rule/1", "Cup products", "Real projective spaces",
@@ -78,6 +88,16 @@ CHECKS = {
     ],
 }
 
+ASSETS = ("favicon.ico", "icon.svg", "apple-touch-icon.png", "og-image.png", "sitemap.xml")
+SITEMAP_URLS = (
+    "https://homology-db.homology-db.workers.dev/",
+    "https://homology-db.homology-db.workers.dev/spaces/",
+    "https://homology-db.homology-db.workers.dev/spaces/family/surface/",
+    "https://homology-db.homology-db.workers.dev/spaces/torus-2/",
+    "https://homology-db.homology-db.workers.dev/theorems/",
+    "https://homology-db.homology-db.workers.dev/connect/",
+    "https://homology-db.homology-db.workers.dev/privacy/",
+)
 # Clutter that moved into the disclosure must not still be on the default page.
 ABSENT = {
     "index.html": [
@@ -85,7 +105,9 @@ ABSENT = {
         "Data from Gabriel",
     ],
     "query/index.html": ["Structured search", "next dev"],
+    "feedback/index.html": ["Corpus hash:", "Page: /feedback/"],
     "spaces/complex-projective-space-2/index.html": [
+        "homotopy groups not recorded for this space",
         "Gabriel Ong’s homotopy record for this space",
         'class="small provenance-line"',
         "Sources, models &amp; provenance",
@@ -127,10 +149,20 @@ def main() -> int:
         visible = re.sub(r"<[^>]+>", " ", re.sub(r"<(?:script|style|code|pre)\b.*?</(?:script|style|code|pre)>", " ", text, flags=re.S))
         if raw_math.search(visible):
             failures.append(f"{page.relative_to(OUT)}: raw math token {raw_math.search(visible).group(0)!r}")
+    for relative in ASSETS:
+        asset = OUT / relative
+        if not asset.is_file() or asset.stat().st_size == 0:
+            failures.append(f"asset missing or empty: {relative}")
+    sitemap = OUT / "sitemap.xml"
+    if sitemap.is_file():
+        text = sitemap.read_text(encoding="utf-8")
+        for url in SITEMAP_URLS:
+            if f"<loc>{url}</loc>" not in text:
+                failures.append(f"sitemap.xml: missing {url}")
     if failures:
         print("\n".join(failures), file=sys.stderr)
         return 1
-    print(f"smoke: {len(CHECKS)} pages OK, {len(banned)} banned words absent, raw math absent")
+    print(f"smoke: {len(CHECKS)} pages OK, {len(ASSETS)} assets/sitemap OK, {len(banned)} banned words absent, raw math absent")
     return 0
 
 

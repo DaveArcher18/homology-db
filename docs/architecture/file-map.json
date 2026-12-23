@@ -98,12 +98,12 @@
     {
       "path": "app/feedback/page.tsx",
       "role": "server",
-      "summary": "Feedback page hosting the structured feedback form"
+      "summary": "Feedback page: purpose copy, privacy link and the structured feedback form"
     },
     {
       "path": "app/feedback/feedback-form.tsx",
       "role": "client",
-      "summary": "Structured feedback form with prefilled context, honeypot and inline states"
+      "summary": "Structured feedback form with prefilled fields, honeypot, inline states and collapsible attached context"
     },
     {
       "path": "app/components/thumbs.tsx",
@@ -118,7 +118,7 @@
     {
       "path": "app/layout.tsx",
       "role": "server",
-      "summary": "Root layout and metadata; the description reads the manifest"
+      "summary": "Root layout: theme script, navigation, beacon, icons and canonical/Open Graph/Twitter defaults"
     },
     {
       "path": "app/not-found.tsx",
@@ -166,6 +166,11 @@
       "summary": "Torsion condition: variant, degree, order n"
     },
     {
+      "path": "app/sitemap.ts",
+      "role": "server",
+      "summary": "Static sitemap metadata route for static pages, browse groups and all spaces"
+    },
+    {
       "path": "app/spaces/[id]/cup-product-matrix.tsx",
       "role": "client",
       "summary": "Basis × basis cup-product square with degree labels"
@@ -178,7 +183,7 @@
     {
       "path": "app/spaces/[id]/page.tsx",
       "role": "server",
-      "summary": "Space page: provenance line, coverage and the invariants view"
+      "summary": "Space page: metadata, provenance, homotopy status (recorded or not recorded) and invariants"
     },
     {
       "path": "app/spaces/[id]/space-view.tsx",
@@ -193,7 +198,7 @@
     {
       "path": "app/spaces/family/[family]/page.tsx",
       "role": "server",
-      "summary": "Family browse page: back link, family label and count, naturally ordered space list"
+      "summary": "Family browse page: metadata, back link, label and count, naturally ordered space list"
     },
     {
       "path": "app/spaces/[id]/steenrod-section.tsx",
@@ -331,9 +336,19 @@
       "summary": "theoryLabel; split out so clients avoid node:fs"
     },
     {
+      "path": "lib/metadata.ts",
+      "role": "shared",
+      "summary": "Page metadata helper: canonical URL, Open Graph and Twitter fields for static pages"
+    },
+    {
       "path": "lib/query.ts",
       "role": "shared",
       "summary": "Shared condition-to-SQL: parseLimit, conditionSql and paged buildQuery with metadata slug"
+    },
+    {
+      "path": "lib/site.ts",
+      "role": "shared",
+      "summary": "Shared public origin and site name constants"
     },
     {
       "path": "lib/tex.ts",
@@ -463,7 +478,7 @@
     {
       "path": "scripts/smoke_build.py",
       "role": "python",
-      "summary": "Static pages still contain their headings, values, 404 recovery links and valid health links"
+      "summary": "Static build checks: page content, banned words, raw math, metadata tags, icons and sitemap"
     },
     {
       "path": "scripts/verify_v01.py",
@@ -623,7 +638,7 @@
     {
       "path": "app/theorems/page.tsx",
       "role": "server",
-      "summary": "The curated theorem page: order, statements, citations, counts and labels"
+      "summary": "The curated theorem page: statements, citations and expandable applied-space lists"
     },
     {
       "path": "scripts/project_registry.py",

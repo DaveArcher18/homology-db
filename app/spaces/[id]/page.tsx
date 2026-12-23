@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { loadSpace, manifest, spaceSlugs } from "@/lib/corpus";
 import { NO_REVIEW, coverageClaim } from "@/lib/derivation";
+import { pageMetadata } from "@/lib/metadata";
 import { displayTex, texToText, typesetLocator, typesetText } from "@/lib/tex";
 import { Math, MathHtml } from "../../components/math";
 import { HomotopySection } from "./homotopy-section";
@@ -17,7 +18,12 @@ export async function generateMetadata({
   if (!spaceSlugs().includes(id)) return {};
   const space = loadSpace(id);
   const tex = displayTex(space.name_tex, space.name);
-  return { title: `${tex ? texToText(tex) : space.name} · Homology Atlas` };
+  const name = tex ? texToText(tex) : space.name;
+  return pageMetadata({
+    title: `${name} · Homology Atlas`,
+    path: `/spaces/${id}/`,
+    description: `Read homology, cohomology, cup products, Steenrod operations and provenance for ${name}.`,
+  });
 }
 
 export function generateStaticParams() {
@@ -95,7 +101,18 @@ export default async function SpacePage({
           theorems={theorems}
           evidence={evidence}
         />
-      ) : null}
+      ) : (
+        <section id="homotopy">
+          <h2>Homotopy groups</h2>
+          <p className="small coverage-line">
+            <strong>Coverage:</strong> homotopy groups not recorded for this space.
+          </p>
+          <p className="small muted">
+            No homotopy record is stored in this corpus; this is not a zero value.
+            See <Link href="/trust/#coverage">what coverage means</Link>.
+          </p>
+        </section>
+      )}
 
       <h2>Invariants</h2>
       <SpaceView

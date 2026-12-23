@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { manifest } from "@/lib/corpus";
-
-export const metadata = { title: "Homology Atlas" };
+import { pageMetadata } from "@/lib/metadata";
 import { Math } from "./components/math";
 import { Thumbs } from "./components/thumbs";
+
+export const metadata = pageMetadata({ title: "Homology Atlas", path: "/" });
 
 const EXAMPLES = [
   { slug: "torus-2", tex: "T^{2}" },
