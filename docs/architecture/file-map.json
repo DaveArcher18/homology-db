@@ -453,7 +453,7 @@
     {
       "path": "scripts/line_budget.py",
       "role": "python",
-      "summary": "The 500-line file and 18,000-line total budget check"
+      "summary": "The 500-line per-file budget check; no total line cap"
     },
     {
       "path": "scripts/project_cohomology_tables.py",

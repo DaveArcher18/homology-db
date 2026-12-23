@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
-"""The line budget: no hand-written source file over 500 lines, 18,000 total.
+"""The per-file line budget: no hand-written source file over 500 lines.
 
-    python3 scripts/line_budget.py          # fail on a violation
-    python3 scripts/line_budget.py --list   # the largest files and the headroom
+    python3 scripts/line_budget.py          # fail on a file over 500 lines
+    python3 scripts/line_budget.py --list   # the largest files and the total
+
+There is no total line cap; the total is printed for information only. ADR 0020
+repealed the total budget, while the per-file limit and the scope from ADR 0011
+remain in force.
 
 The budget covers code that ships: `app/`, `lib/`, `worker/`, `scripts/`,
 `tests/` and `schema/`. It does not cover the corpus JSON, the static export, the
@@ -22,7 +26,6 @@ EXTENSIONS = (".ts", ".tsx", ".py", ".sql", ".css")
 SKIP_PARTS = ("__pycache__", "node_modules", ".next", "out")
 
 FILE_LIMIT = 500
-TOTAL_LIMIT = 18_000
 
 
 def source_files() -> list[Path]:
@@ -42,8 +45,8 @@ def count(path: Path) -> int:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Check the hand-written line budget.")
-    parser.add_argument("--list", action="store_true", help="show the largest files")
+    parser = argparse.ArgumentParser(description="Check the per-file hand-written line budget.")
+    parser.add_argument("--list", action="store_true", help="show the largest files and the total (no total cap)")
     args = parser.parse_args()
 
     sizes = [(count(path), path.relative_to(ROOT)) for path in source_files()]
@@ -57,12 +60,10 @@ def main() -> int:
     over = [(size, path) for size, path in sizes if size > FILE_LIMIT]
     for size, path in sorted(over, reverse=True):
         print(f"over budget: {path} has {size} lines (limit {FILE_LIMIT})", file=sys.stderr)
-    if total > TOTAL_LIMIT:
-        print(f"over budget: {total} lines total (limit {TOTAL_LIMIT})", file=sys.stderr)
 
-    if over or total > TOTAL_LIMIT:
+    if over:
         return 1
-    print(f"line budget: {total} lines across {len(sizes)} files; largest {max(sizes)[0] if sizes else 0} of {FILE_LIMIT}")
+    print(f"line budget: {total} lines across {len(sizes)} files (no total cap); largest {max(sizes)[0] if sizes else 0} of {FILE_LIMIT}")
     return 0
 
 

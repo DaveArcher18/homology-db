@@ -1,0 +1,114 @@
+# Future plans
+
+Status: living research plan, last reviewed 2026-12-23. This document records
+directions worth testing. It is not a product contract. Spike outputs stay in
+prototype or research artifacts and do not enter D1 or the site until a separate
+decision records the schema, provenance and UI.
+
+## Direction: make Adams spectral sequence data usable
+
+The atlas already stores cohomology rings and Steenrod operations for the 198
+computed spaces, plus derived data for 14 projective spaces. The next research
+question is whether those records can drive usable spectral sequence and
+obstruction data for working topologists without overstating what is proved.
+
+### Bockstein spectral sequence
+
+The first page is `E_1 = H^*(X; F_p)` and `d_1 = beta`. Stored operations give
+the first Bockstein directly:
+
+- at `p = 2`, `beta = Sq^1`;
+- at odd primes, the stored `beta` operation is the mod-`p` Bockstein.
+
+For each bounded degree range, the spike computes `E_2 = ker(beta) / im(beta)`
+over the field of definition, checks `beta^2 = 0`, and keeps unknown or
+uncomputed slots distinct from zero. The stored records do not contain higher
+Bockstein coefficient lifts, so later Bockstein pages are out of scope for the
+first spike.
+
+### Ext and the Adams `E_2` page
+
+For the stable Adams spectral sequence of the suspension spectrum, the `E_2`
+page is
+
+`Ext_A(F_p, H^*(X; F_p))` over the mod-`p` Steenrod algebra. A finite-dimensional
+module input needs the complete action of the algebra generators on the named
+cohomology basis. Our records store the full `Sq^k` matrices at `p = 2` and the
+`P^k` and `beta` matrices at odd primes.
+
+The first spike converts a small set of corpus modules to the `ext-rs` input
+format and tests a bounded stable resolution. Stable and unstable computations
+must be labelled separately. Odd-primary modules are thinner in the current
+corpus, so they follow after the `p = 2` path works. The `cohomology-tables`
+records do not by themselves identify unstable homotopy groups or establish
+Adams differentials.
+
+### Inventory and reproducibility
+
+The inventory must count what is actually available before choosing a first
+space set: Steenrod coverage by prime, module sizes, missing derived actions,
+Bockstein dimensions, and candidate small modules. A deterministic script should
+regenerate the counts from `corpus/` so later work can rerun them.
+
+Current artifacts and findings (2026-12-23):
+
+- [prototype/bockstein/README.md](../prototype/bockstein/README.md) computes first
+  Bockstein `E_1`/`E_2` data. It finds 206 bounded complete spaces and 6 partial
+  spaces per prime, with 973 `beta^2=0` checks and nonzero beta in 87 spaces at
+  `p = 2`, 23 at `p = 3`, 17 at `p = 5`, 9 at `p = 7`, and 1 at `p = 11`.
+  The 6 partial spaces keep their top-degree outgoing beta unknown.
+- [prototype/ext-rs/README.md](../prototype/ext-rs/README.md) adapts all 198
+  upstream-computed `p = 2` modules and runs a bounded stable `Ext` computation
+  for `RP^4` and `CP^3`. Odd-prime adaptation, unstable resolutions, and Adams
+  differentials remain open.
+- [prototype/spectral-inventory/inventory.py](../prototype/spectral-inventory/inventory.py)
+  and [the inventory report](research/spectral-sequence-inventory.md) record
+  212 spaces, 1060 Steenrod records, 198 upstream-computed records, 14 derived
+  projective records, and candidate modules for the first spikes.
+
+The prototypes read `corpus/` only. None writes D1 or changes the site.
+
+## Lean and Tau Ceti (exploratory)
+
+A longer-term direction is checking selected mathematical claims in Lean,
+especially singular cohomology and the finite models used by
+`cohomology-tables`, and eventually Adams data. The earlier research notes are
+in `docs/research/computing-homology-and-steenrod.md` and
+`docs/research/gabriel-cohomology-tables.md`.
+
+Open questions:
+
+- Which Tau Ceti roadmap target covers a proposed theorem? New mathematics
+  needs a roadmap target or prerequisite before a code PR.
+- Is the shortest path a direct proof from a structured space construction, or
+  a reusable certificate checker for finite models?
+- `cohomology-tables` records do not store triangulations. Rebuilding models
+  requires the upstream exporter and its dependencies.
+- The upstream `CertCheck` covers integral homology and cup rings, not Steenrod
+  operations or higher homotopy groups. Its probabilistic checks are not a
+  kernel proof.
+- Adams towers are only a roadmap target in Tau Ceti at this point. A
+  computational `Ext` or Adams differential formalization needs a roadmap
+  discussion before implementation.
+
+No Lean work is started on this branch.
+
+## Decision gates before D1
+
+Do not write spectral sequence results into D1 until these are settled:
+
+1. The representation for graded pages, differentials, ranges, and unknown or
+   truncated data.
+2. Provenance labels for computed, derived, and not-yet-computed objects, and
+   how a spike result differs from an admitted corpus record.
+3. The query and site surface. Any user-facing change needs a UI brief and owner
+   approval under the change framework.
+4. A format decision for `Ext` groups and spectral sequence charts, including
+   how stable and unstable objects are kept apart.
+5. An owner review of the first spike results and the proposed next slice.
+
+## Current experiment log
+
+- 2026-12-23: branch `research/bockstein-ext-rs` started the budget cleanup,
+  Bockstein spike, `ext-rs` spike, and corpus inventory for Adams data. No D1 or
+  production writes.

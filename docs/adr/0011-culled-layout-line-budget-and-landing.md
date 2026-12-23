@@ -1,6 +1,8 @@
 # Culled layout, the line budget, and how v0.1 lands
 
 Status: accepted. 2026-12-01. Resolves Wayfinder ticket #25 under map #17.
+Note: the total line budget described in section 5 is superseded by ADR 0020
+(2026-12-23); the per-file 500-line limit and scope in that section remain.
 
 ## 0. Why this needed a decision
 

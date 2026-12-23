@@ -3,6 +3,8 @@
 Status: accepted. 2026-12-17. Follows the 2026-12-16 review-path memo
 (`docs/research/verification-homology-db.md`). Raises the total line budget from
 10,000 to 11,500.
+Note: the total line budget is superseded by ADR 0020 (2026-12-23); the record
+checks gate and the per-file 500-line limit remain.
 
 ## Decision
 

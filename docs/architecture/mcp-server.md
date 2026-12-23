@@ -400,8 +400,8 @@ npx wrangler deploy --dry-run
 
 Current evidence: `npm test` 100 passed; Python tests 82 passed; local import
 and `record_checks.py` 23 checks / 14,170 instances with zero failures; build
-smoke 19 pages; file map complete; line budget under 18,000; dry-run bundle
-about 1.35 MiB (237 KiB gzip). Production checks: `verify_v01.py --remote` OK
+ smoke 19 pages; file map complete; every source file within 500 lines; dry-run
+ bundle about 1.35 MiB (237 KiB gzip). Production checks: `verify_v01.py --remote` OK
 with corpus hash `500171ca…`; direct `/mcp` protocol/tool calls and omp harness
 passed; `/privacy/` smoke passed. Synthetic analytics rows from smoke were
 removed (usage table back to zero).

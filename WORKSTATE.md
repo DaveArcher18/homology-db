@@ -26,7 +26,7 @@ Live: <https://homology-db.homology-db.workers.dev> · MCP:
 | MCP | stateless `/mcp` (13 typed tools with titles, shared domain seam, rate limits, aggregate analytics), included in the latest production Worker; footer-linked `/connect/` page with expanded one-prompt local-agent install; `display_name` added to space references and tool instructions; contract in [docs/architecture/mcp-server.md](docs/architecture/mcp-server.md) |
 | Verification | `.agents/skills/verify-homology-atlas/` — launch/doctor/stop helper and feature map for home, connect, query, spaces, rendered math |
 | Tests | `npm test` (105), Python `unittest` (95), smoke (22 pages, 5 assets/sitemap), record checks (23 checks / 14,170 instances) |
-| Budgets | 500 lines/file, 18,000 total (ADR 0018; currently 17,883 across 127 files); D1 write cap 100,000 rows/day, projection delta applied at 18,319 writes plus 3,114 DDL rows 2026-12-21 |
+| Budgets | 500 lines/file (ADR 0011, total cap repealed by ADR 0020; currently 17,884 across 127 files); D1 write cap 100,000 rows/day, projection delta applied at 18,319 writes plus 3,114 DDL rows 2026-12-21 |
 | Change process | [change framework](docs/architecture/change-framework.md) (ADR 0019) governs changes; UI/navigation requires owner approval before implementation |
 
 ## Active map
@@ -52,10 +52,10 @@ link, Bockstein panel, full rendered-math sweep, and 390 px mobile layout.
   CI check, and deletion-first documentation hygiene.
 - ADR 0006 static Next.js on Workers with one query Worker; ADR 0007 D1 is the
   canonical store; ADR 0008 schema; ADR 0009 Steenrod storage; ADR 0010 derived
-  projective coverage; ADR 0011 layout and budget scope; ADR 0012 curated
-  theorems; ADR 0013 feedback store; ADR 0014 click-to-check disclosure; ADR
-  0015 per-invariant provenance/typesetting; ADR 0016 record-checks gate; ADR
-  0018 18,000-line budget.
+  projective coverage; ADR 0011 layout and per-file budget scope; ADR 0012
+  curated theorems; ADR 0013 feedback store; ADR 0014 click-to-check
+  disclosure; ADR 0015 per-invariant provenance/typesetting; ADR 0016
+  record-checks gate; ADR 0020 repeal of the total line budget.
 - MCP contract and decisions live in
   [docs/architecture/mcp-server.md](docs/architecture/mcp-server.md) and
   [docs/agents/wiki/](docs/agents/wiki/index.md); do not duplicate them here.
@@ -81,7 +81,7 @@ link, Bockstein panel, full rendered-math sweep, and 390 px mobile layout.
 | — | report the corrected odd-primary `P` finding to `cohomology-tables` ([audit](docs/architecture/odd-primary-steenrod-audit.md) §6) |
 | — | periodic-aware search and a maximum stored degree — deferred together |
 | — | request-time D1 page reads — measured, not decided ([note](docs/architecture/request-time-reads.md)) |
-| #28 | structured filter set — unblocked, unscheduled |
+| — | spectral sequence and Adams data — active research on branch `research/bockstein-ext-rs`; plan in [docs/future-plans.md](docs/future-plans.md); no D1 writes |
 
 ## Next
 
@@ -89,4 +89,6 @@ link, Bockstein panel, full rendered-math sweep, and 390 px mobile layout.
    available: #104 Anthropic Connectors Directory, #105 OpenAI plugin directory.
 2. ALGTOP-L announcement target mid-January; bring the name decision, corrected
    odd-primary numbers, coverage beyond 16 and review direction.
-3. #28 stays unscheduled.
+3. Bockstein and `ext-rs` spikes plus corpus inventory on
+   `research/bockstein-ext-rs`; decide storage and query shape only after the
+   spike evidence is reviewed.

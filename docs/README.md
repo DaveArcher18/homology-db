@@ -10,6 +10,9 @@ Superseded plans and uncited notes are deleted; git history is the archive.
  - [change-framework.md](architecture/change-framework.md) — canonical change
    tiers, brief, UI gate, verification ladder and docs hygiene; adoption rationale
    in [ADR 0019](adr/0019-change-framework.md).
+- [future-plans.md](future-plans.md) — living research plan for Adams spectral
+  sequence data, Bockstein and Ext spikes, and the exploratory Lean/Tau Ceti
+  path.
 - [product-stories.md](architecture/product-stories.md) — current reader and
   agent outcomes, entry points and observable results; space-page detail stays
   in ADR 0014.
@@ -37,9 +40,10 @@ Superseded plans and uncited notes are deleted; git history is the archive.
 
 - `0006` static Next.js/D1 Worker, `0007` D1 canonical store, `0008` schema,
   `0009` Steenrod storage, `0010` derived projective coverage, `0011` layout and
-  source-budget scope, `0012` curated theorems, `0013` feedback store, `0014`
+  per-file budget scope, `0012` curated theorems, `0013` feedback store, `0014`
   click-to-check disclosure, `0015` per-invariant provenance and typesetting,
-  `0016` record-checks gate, `0018` 18,000-line budget, `0019` change framework.
+  `0016` record-checks gate, `0019` change framework, `0020` repeal of the
+  total line budget.
 
 ## Evidence cited by current docs
 
@@ -50,6 +54,7 @@ Superseded plans and uncited notes are deleted; git history is the archive.
 - **Data and mathematics:**
   [`computing-homology-and-steenrod.md`](research/computing-homology-and-steenrod.md),
   [`gabriel-cohomology-tables.md`](research/gabriel-cohomology-tables.md),
+  [`spectral-sequence-inventory.md`](research/spectral-sequence-inventory.md),
   [`verification-homology-db.md`](research/verification-homology-db.md), and the
   ported check scripts in
   [`research/homology-db-checks/`](research/homology-db-checks/README.md).

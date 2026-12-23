@@ -24,9 +24,10 @@ python3 scripts/record_checks.py                        # record consistency gat
 python3 scripts/line_budget.py                          # 500 lines per file
 ```
 
-Hand-written source stays under 500 lines per file and 18,000 lines in total; ADR
-0011, ADR 0016 and ADR 0018 say what the budget covers. Record consistency checks
-also run at import and in CI.
+Hand-written source stays under 500 lines per file; there is no total line cap
+(ADR 0020 repealed it). ADR 0011 says what the per-file budget covers and ADR
+0016 keeps the record checks. Record consistency checks also run at import and
+in CI.
 
 Every named record check is registered in `CHECK_NAMES` and documented in
 [`docs/architecture/record-checks.md`](docs/architecture/record-checks.md). The
