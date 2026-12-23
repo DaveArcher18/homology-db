@@ -1,7 +1,12 @@
 import Link from "next/link";
 import { ContactEmail } from "../components/footer";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = { title: "Privacy · Homology Atlas" };
+export const metadata = pageMetadata({
+  title: "Privacy · Homology Atlas",
+  path: "/privacy/",
+  description: "What the Homology Atlas records for page views, feedback, query runs and MCP calls.",
+});
 
 const ISSUES = "https://github.com/DaveArcher18/homology-db/issues/new";
 

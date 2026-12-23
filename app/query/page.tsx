@@ -1,10 +1,15 @@
 import Link from "next/link";
 import { manifest, spaceIndex } from "@/lib/corpus";
 import { groupNameToPlain } from "@/lib/homotopy";
+import { pageMetadata } from "@/lib/metadata";
 import { QueryForm } from "./query-form";
 import { Thumbs } from "../components/thumbs";
 
-export const metadata = { title: "Query · Homology Atlas" };
+export const metadata = pageMetadata({
+  title: "Query · Homology Atlas",
+  path: "/query/",
+  description: "Find spaces by torsion, group, Steenrod image or characteristic class; every condition must hold.",
+});
 
 export default function QueryPage() {
   // The API returns database ids, while pages are addressed by corpus slug.

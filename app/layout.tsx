@@ -4,11 +4,20 @@ import "./globals.css";
 import { Tabs } from "./components/tabs";
 import { ThemeToggle } from "./components/theme-toggle";
 import { Footer } from "./components/footer";
-import { corpusSha256, manifest } from "@/lib/corpus";
+import { corpusSha256 } from "@/lib/corpus";
+import { OG_IMAGE, SITE_DESCRIPTION } from "@/lib/metadata";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Homology Atlas",
-  description: `A read-only reference for ${manifest().counts.spaces} spaces: homotopy groups, homology, cohomology, cup products and Steenrod operations.`,
+  metadataBase: new URL(SITE_URL),
+  title: SITE_NAME,
+  description: SITE_DESCRIPTION,
+  openGraph: { type: "website", url: SITE_URL, siteName: SITE_NAME, title: SITE_NAME, description: SITE_DESCRIPTION, images: [OG_IMAGE] },
+  twitter: { card: "summary_large_image", title: SITE_NAME, description: SITE_DESCRIPTION, images: [OG_IMAGE.url] },
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }, { url: "/favicon.ico", sizes: "any" }],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
 };
 
 const themeScript = `try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}`;

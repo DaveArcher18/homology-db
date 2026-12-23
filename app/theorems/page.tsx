@@ -4,8 +4,13 @@ import { loadSpace, manifest, spaceSlugs } from "@/lib/corpus";
 import { typesetText } from "@/lib/tex";
 import { Thumbs } from "../components/thumbs";
 import type { TheoremRef } from "@/lib/homotopy";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = { title: "Theorems · Homology Atlas" };
+export const metadata = pageMetadata({
+  title: "Theorems · Homology Atlas",
+  path: "/theorems/",
+  description: "The theorems cited by the atlas, with statements, citations and the spaces each reaches.",
+});
 
 type Entry = { slug: string; name: string; name_tex: string | null };
 
@@ -78,8 +83,21 @@ export default function TheoremsPage() {
                   </Link>
                 </span>
               ))}
-              {spaces.length > 6 ? `, and ${spaces.length - 6} more` : null}
             </p>
+            {spaces.length > 6 ? (
+              <details className="theorem-spaces">
+                <summary>{`and ${spaces.length - 6} more`}</summary>
+                <ul className="small">
+                  {spaces.slice(6).map((space) => (
+                    <li key={space.slug}>
+                      <Link href={`/spaces/${space.slug}/`}>
+                        <Math tex={space.name_tex} plain={space.name} />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ) : null}
           </section>
         );
       })}

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { manifest, spaceIndex } from "@/lib/corpus";
 import { sortSpaceSummaries } from "@/lib/discovery";
+import { pageMetadata } from "@/lib/metadata";
 import { FamilyList } from "./family-list";
 
 export function generateStaticParams() {
@@ -11,7 +12,11 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ family: string }> }) {
   const { family } = await params;
   const entry = manifest().families.find((item) => item.id === family);
-  return entry ? { title: `${entry.label} · Homology Atlas` } : {};
+  return entry ? pageMetadata({
+    title: `${entry.label} · Homology Atlas`,
+    path: `/spaces/family/${family}/`,
+    description: `Browse ${entry.count} spaces in ${entry.label}.`,
+  }) : {};
 }
 
 export default async function FamilyPage({ params }: { params: Promise<{ family: string }> }) {

@@ -1,8 +1,13 @@
 import Link from "next/link";
 import { manifest, spaceIndex } from "@/lib/corpus";
+import { pageMetadata } from "@/lib/metadata";
 import { SpacesIndex } from "./spaces-index";
 
-export const metadata = { title: "Spaces · Homology Atlas" };
+export const metadata = pageMetadata({
+  title: "Spaces · Homology Atlas",
+  path: "/spaces/",
+  description: "Search spaces by name, id or alias, or browse by group.",
+});
 
 export default function SpacesPage() {
   const data = manifest();
