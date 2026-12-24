@@ -1,0 +1,34 @@
+diff --git a/ext/crates/algebra/src/algebra/milnor_algebra/mod.rs b/ext/crates/algebra/src/algebra/milnor_algebra/mod.rs
+index 0605cfe..2aae343 100644
+--- a/ext/crates/algebra/src/algebra/milnor_algebra/mod.rs
++++ b/ext/crates/algebra/src/algebra/milnor_algebra/mod.rs
+@@ -213,17 +213,17 @@ impl<F: MilnorShape> MilnorAlgebraInner<F> {
+                     continue;
+                 }
+ 
+-                let mut q_degree = 0;
++                let mut q_degree: i64 = 0;
+                 let mut bs = q_part;
+                 for &entry in tau_degrees {
+-                    q_degree += entry * (bs & 1) as i32;
++                    q_degree += entry as i64 * (bs & 1) as i64;
+                     bs >>= 1;
+                     if bs == 0 {
+                         break;
+                     }
+                 }
+ 
+-                if q_degree > d as i32 {
++                if q_degree > d as i64 {
+                     break;
+                 }
+ 
+@@ -232,7 +232,7 @@ impl<F: MilnorShape> MilnorAlgebraInner<F> {
+                 }
+ 
+                 table.extend(
+-                    self.ppart_table[(d - q_degree as usize) / q as usize]
++                    self.ppart_table[((d as i64 - q_degree) / q as i64) as usize]
+                         .iter()
+                         .map(|&p_part| MilnorBasisElement {
+                             p_part,

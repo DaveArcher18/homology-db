@@ -11,7 +11,8 @@ Checks run locally against the pinned upstream ext-rs binaries:
 3. Low-degree odd-prime structure for p = 5, 7, 11: the degree-one Ext classes
    and the stem-0 h0 tower.
 4. Agreement of the Adem and Milnor basis computations for the p = 3 and p = 5
-   spheres.
+   spheres; p = 7 and p = 11 are also compared when the local Milnor q-degree
+   overflow patch is applied (otherwise the upstream bug is recorded as blocked).
 5. Agreement of the corpus adapter with upstream preset modules S_2 and C2
    (C2 is the shifted reduced real projective plane RP^2).
 6. Unit splitting: for RP^2 at p = 2 and CP^3 at p = 3, the full unreduced
@@ -243,31 +244,56 @@ def check_odd_low_degree(bin_dir: Path, timeout: float) -> dict:
     }
 
 
-def check_adem_milnor(bin_dir: Path, timeout: float) -> dict:
+def check_adem_milnor(bin_dir: Path, timeout: float, require_odd: bool = False) -> dict:
     cases = []
-    for prime, max_t, max_s in ((3, 50, 11), (5, 16, 4)):
+    blocked = []
+    for prime, max_t, max_s in ((3, 50, 11), (5, 16, 4), (7, 16, 4), (11, 16, 4)):
         space = load_space("sphere-0")
         adem = grid_for(
             space, prime, reduced=True, max_t=max_t, max_s=max_s,
             bin_dir=bin_dir, timeout=timeout,
         )
-        milnor = grid_for(
-            space, prime, reduced=True, max_t=max_t, max_s=max_s,
-            bin_dir=bin_dir, timeout=timeout, algebra_notation="milnor",
-        )
+        try:
+            milnor = grid_for(
+                space, prime, reduced=True, max_t=max_t, max_s=max_s,
+                bin_dir=bin_dir, timeout=timeout, algebra_notation="milnor",
+            )
+        except run_ext.RunnerError as error:
+            if prime in (7, 11) and (
+                "Index out of bounds" in str(error) or "panicked" in str(error)
+            ):
+                blocked.append(prime)
+                cases.append(
+                    {
+                        "prime": prime,
+                        "range": {"max_t": max_t, "max_s": max_s},
+                        "adem_cells": len(adem),
+                        "status": "blocked_upstream_milnor_bug",
+                        "patch": "prototype/ext-rs/patches/sseq-milnor-odd-prime-q-degree-overflow.patch",
+                        "error": str(error).splitlines()[0][:300],
+                        "equal": None,
+                    }
+                )
+                continue
+            raise
         cases.append(
             {
                 "prime": prime,
                 "range": {"max_t": max_t, "max_s": max_s},
                 "adem_cells": len(adem),
                 "milnor_cells": len(milnor),
+                "status": "compared",
                 "equal": adem == milnor,
             }
         )
+    mismatches = [case for case in cases if case.get("equal") is False]
     return {
         "name": "Adem and Milnor basis sphere computations agree",
         "cases": cases,
-        "passed": all(case["equal"] for case in cases),
+        "blocked_primes": blocked,
+        "patch": "prototype/ext-rs/patches/sseq-milnor-odd-prime-q-degree-overflow.patch",
+        "strict_odd_required": require_odd,
+        "passed": not mismatches and (not require_odd or not blocked),
     }
 
 
@@ -349,6 +375,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--seqsee-json", type=Path, default=None)
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
     parser.add_argument("--timeout", type=float, default=120.0)
+    parser.add_argument(
+        "--require-odd-milnor",
+        action="store_true",
+        help="fail if the upstream p=7/p=11 Milnor panic is not fixed",
+    )
     args = parser.parse_args(argv)
 
     if not args.bin_dir.is_dir():
@@ -364,7 +395,7 @@ def main(argv: list[str] | None = None) -> int:
         check_seqsee_sphere2(args.bin_dir, args.timeout, seqsee_path),
         check_green_book_sphere3(args.bin_dir, args.timeout),
         check_odd_low_degree(args.bin_dir, args.timeout),
-        check_adem_milnor(args.bin_dir, args.timeout),
+        check_adem_milnor(args.bin_dir, args.timeout, require_odd=args.require_odd_milnor),
         check_presets(args.bin_dir, args.timeout, args.ext_rs_repo),
         check_unit_splitting(args.bin_dir, args.timeout),
     ]

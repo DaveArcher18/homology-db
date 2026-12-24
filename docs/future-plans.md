@@ -42,10 +42,10 @@ and runs bounded stable and unstable resolutions for selected spaces at
 `p = 2, 3, 5, 7, 11`. Stable computations use the full unreduced module (`X_+`
 convention); unstable computations use the reduced module (degree-zero unit
 removed) and must stay labelled separately. Odd-prime modules use the Adem
-basis in `ext-rs` because the pinned commit's default Milnor basis panics at
-`p = 7` and `p = 11`; `p = 3` and `p = 5` outputs match the Milnor runs
-cell-for-cell. The `cohomology-tables` records do not by themselves identify
-unstable homotopy groups or establish Adams differentials.
+basis in `ext-rs`; a local patch fixes the pinned Milnor `q_degree` overflow
+at `p = 7` and `p = 11`, and with it those low-degree Milnor runs match Adem.
+The `cohomology-tables` records do not by themselves identify unstable
+homotopy groups or establish Adams differentials.
 
 ### Inventory and reproducibility
 
@@ -101,11 +101,18 @@ Current artifacts and findings (2026-12-24):
 
 - `prototype/ext-rs/verify_known.py` and
   `prototype/ext-rs/results/known-verification.json` record the verification
-  results; all six checks pass.
+  results; all six checks pass, including p=7/p=11 Milnor comparisons when the
+  local overflow patch is applied (`--require-odd-milnor`).
+- `prototype/ext-rs/run_secondary.py`, `build_d2_proof.py`,
+  `proof_log.py`, and `proof-log.schema.json` produce and verify the first
+  bounded d2 proof log (`results/d2-sphere-proof.json`): two `proved` sphere
+  claims against Wang-Xu Theorem 4.5.1, with computed observations and
+  literature kept separate.
 - `prototype/ext-rs/preview/` now labels every filled cell with its group
   (`F_p^d`), states stable/unstable convergence targets, supports displayed
-  range controls and a differentials toggle, and exports SeqSee JSON
-  (Beauvais-Feisthauer and Isaksen, arXiv:2501.18429).
+  range controls and a differentials toggle, shows the recorded RP^2 p=2 d2
+  arrow, and exports SeqSee JSON (Beauvais-Feisthauer and Isaksen,
+  arXiv:2501.18429).
 
 ## Lean and Tau Ceti (exploratory)
 
@@ -155,6 +162,11 @@ Do not write spectral sequence results into D1 until these are settled:
   charts and structural identities, added the verification script/report, and
   revised the local preview (group labels, stable/unstable and convergence
   explanation, range controls, differential toggle, SeqSee JSON export).
+- 2026-12-24: added the `secondary` runner, first machine-checked d2 proof log
+  with schema/replay checker, RP^2 preview differential, and the local patch
+  for the odd-prime Milnor `q_degree` overflow. Verified p=7/p=11 Milnor
+  agreement with the patch and two sphere d2 claims against Wang-Xu Theorem
+  4.5.1. Research artifact only; no D1 or production writes.
 - 2026-12-23: extended the `ext-rs` adapter to odd primes and reduced modules,
   added stable/unstable run capture, computed ten bounded records at
   `p = 2, 3, 5, 7, 11`, and added a local chart preview. Worked around the

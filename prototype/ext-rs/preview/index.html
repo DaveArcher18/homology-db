@@ -26,7 +26,7 @@
       <h1>Adams E<sub>2</sub> pages from the atlas</h1>
       <p class="lede">Bounded <span class="math">Ext</span> computations for selected spaces at <span class="math">p = 2, 3, 5, 7, 11</span>. The stable chart is the Adams <span class="math">E<sub>2</sub></span> page of the suspension spectrum; the unstable chart is the unstable Adams <span class="math">E<sub>2</sub></span> page of the space itself. This is a prototype data and interface sketch, not a production page.</p>
       <div class="notice">
-        <strong>Read me first.</strong> These are bounded <span class="math">E<sub>2</sub></span> calculations only. They do not compute Adams differentials, extensions, or unstable homotopy groups. Each filled cell is a finite <span class="math">F<sub>p</sub></span>-vector space and is labelled with its group, e.g. <span class="math">F<sub>2</sub><sup>2</sup> = (Z/2)<sup>2</sup></span>. Empty cells mean the bounded computation returned zero; they are not a claim outside the computed range.
+        <strong>Read me first.</strong> These are bounded <span class="math">E<sub>2</sub></span> calculations; the RP<sup>2</sup> <span class="math">p=2</span> record also carries recorded <span class="math">d<sub>2</sub></span> observations from the ext-rs <code>secondary</code> example. They do not compute higher differentials, extensions, or unstable homotopy groups. Each filled cell is a finite <span class="math">F<sub>p</sub></span>-vector space and is labelled with its group, e.g. <span class="math">F<sub>2</sub><sup>2</sup> = (Z/2)<sup>2</sup></span>. Empty cells mean the bounded computation returned zero; they are not a claim outside the computed range.
       </div>
     </section>
 
@@ -55,7 +55,7 @@
       </div>
       <div class="control-group checkbox-group">
         <label class="checkbox-label"><input id="show-differentials" type="checkbox"> Show differentials</label>
-        <span class="muted small" id="differentials-note">Page E<sub>2</sub> only; no differentials are recorded in this preview dataset.</span>
+        <span class="muted small" id="differentials-note">Page E<sub>2</sub> only; check Show differentials to display recorded d<sub>2</sub> arrows.</span>
       </div>
       <div class="control-group range-note-group">
         <span class="muted small" id="range-note"></span>
@@ -113,7 +113,7 @@
     <section class="notes panel">
       <h2>How to read these charts</h2>
       <p class="note-lede">Each filled cell at <span class="math">(s, n)</span> is the group <span class="math">Ext<sup>s,t</sup>(M, F<sub>p</sub>)</span> with <span class="math">t = n + s</span>. It is a finite <span class="math">F<sub>p</sub></span>-vector space; the label <span class="math">F<sub>p</sub><sup>d</sup></span> in the cell means dimension <span class="math">d</span> (for example <span class="math">F<sub>2</sub><sup>2</sup> = (Z/2)<sup>2</sup></span>). The vertical axis is Adams filtration <span class="math">s</span> and the horizontal axis is stem <span class="math">n = t − s</span>. Empty dotted cells are zero in the computed range; cells outside the computed range are not shown.</p>
-      <p class="note-lede">These are <span class="math">E<sub>2</sub></span> pages only. The Adams spectral sequence has <span class="math">E<sub>2</sub><sup>s,t</sup> ⇒ π<sub>t−s</sub></span> with differentials <span class="math">d<sub>r</sub>: E<sub>r</sub><sup>s,t</sup> → E<sub>r</sub><sup>s+r, t+r−1</sup></span>. No differentials or extensions are computed in this preview, so the chart does not say which classes survive to <span class="math">E<sub>∞</sub></span>.</p>
+      <p class="note-lede">These charts show <span class="math">E<sub>2</sub></span> pages, plus recorded <span class="math">d<sub>2</sub></span> arrows on the RP<sup>2</sup> <span class="math">p=2</span> record when Show differentials is enabled. The Adams spectral sequence has <span class="math">E<sub>2</sub><sup>s,t</sup> ⇒ π<sub>t−s</sub></span> with differentials <span class="math">d<sub>r</sub>: E<sub>r</sub><sup>s,t</sup> → E<sub>r</sub><sup>s+r, t+r−1</sup></span>. No higher differentials or extensions are computed, so the chart does not say which classes survive to <span class="math">E<sub>∞</sub></span>.</p>
       <div class="note-grid">
         <div>
           <h3>Stable chart</h3>

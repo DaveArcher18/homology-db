@@ -1,0 +1,2668 @@
+{
+  "generated_by": "prototype/ext-rs/run_secondary.py",
+  "engine": "ext-rs secondary example",
+  "upstream": {
+    "repository": "https://github.com/SpectralSequences/sseq",
+    "commit": "49b3f0b5341535d6b3b7709d309634491957ba6e",
+    "binaries": "/tmp/sseq/ext/target/release/examples",
+    "note": "The pinned secondary example only supports p=2."
+  },
+  "object": {
+    "id": "S_2",
+    "label": "S^0 sphere spectrum",
+    "kind": "module",
+    "space": null,
+    "prime": 2,
+    "module": {
+      "name": "S_2",
+      "min_degree": 0,
+      "reduced": null
+    }
+  },
+  "parameters": {
+    "max_n": 40,
+    "max_s": 10
+  },
+  "e2_parameters": {
+    "max_t": 50,
+    "max_s": 10
+  },
+  "e2_cells": [
+    {
+      "s": 0,
+      "n": 0,
+      "t": 0,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 1,
+      "n": 0,
+      "t": 1,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 1,
+      "n": 1,
+      "t": 2,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 1,
+      "n": 3,
+      "t": 4,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 1,
+      "n": 7,
+      "t": 8,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 1,
+      "n": 15,
+      "t": 16,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 1,
+      "n": 31,
+      "t": 32,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 2,
+      "n": 0,
+      "t": 2,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 2,
+      "n": 2,
+      "t": 4,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 2,
+      "n": 3,
+      "t": 5,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 2,
+      "n": 6,
+      "t": 8,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 2,
+      "n": 7,
+      "t": 9,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 2,
+      "n": 8,
+      "t": 10,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 2,
+      "n": 14,
+      "t": 16,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 2,
+      "n": 15,
+      "t": 17,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 2,
+      "n": 16,
+      "t": 18,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 2,
+      "n": 18,
+      "t": 20,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 2,
+      "n": 30,
+      "t": 32,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 2,
+      "n": 31,
+      "t": 33,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 2,
+      "n": 32,
+      "t": 34,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 2,
+      "n": 34,
+      "t": 36,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 2,
+      "n": 38,
+      "t": 40,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 3,
+      "n": 0,
+      "t": 3,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 3,
+      "n": 3,
+      "t": 6,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 3,
+      "n": 7,
+      "t": 10,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 3,
+      "n": 8,
+      "t": 11,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 3,
+      "n": 9,
+      "t": 12,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 3,
+      "n": 14,
+      "t": 17,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 3,
+      "n": 15,
+      "t": 18,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 3,
+      "n": 17,
+      "t": 20,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 3,
+      "n": 18,
+      "t": 21,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 3,
+      "n": 19,
+      "t": 22,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 3,
+      "n": 21,
+      "t": 24,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 3,
+      "n": 30,
+      "t": 33,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 3,
+      "n": 31,
+      "t": 34,
+      "dim": 2,
+      "symbol": ":"
+    },
+    {
+      "s": 3,
+      "n": 33,
+      "t": 36,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 3,
+      "n": 34,
+      "t": 37,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 3,
+      "n": 37,
+      "t": 40,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 3,
+      "n": 38,
+      "t": 41,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 3,
+      "n": 39,
+      "t": 42,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 3,
+      "n": 41,
+      "t": 44,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 3,
+      "n": 45,
+      "t": 48,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 4,
+      "n": 0,
+      "t": 4,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 4,
+      "n": 7,
+      "t": 11,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 4,
+      "n": 9,
+      "t": 13,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 4,
+      "n": 14,
+      "t": 18,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 4,
+      "n": 15,
+      "t": 19,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 4,
+      "n": 17,
+      "t": 21,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 4,
+      "n": 18,
+      "t": 22,
+      "dim": 2,
+      "symbol": ":"
+    },
+    {
+      "s": 4,
+      "n": 20,
+      "t": 24,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 4,
+      "n": 22,
+      "t": 26,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 4,
+      "n": 23,
+      "t": 27,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 4,
+      "n": 30,
+      "t": 34,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 4,
+      "n": 31,
+      "t": 35,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 4,
+      "n": 32,
+      "t": 36,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 4,
+      "n": 33,
+      "t": 37,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 4,
+      "n": 34,
+      "t": 38,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 4,
+      "n": 38,
+      "t": 42,
+      "dim": 2,
+      "symbol": ":"
+    },
+    {
+      "s": 4,
+      "n": 39,
+      "t": 43,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 4,
+      "n": 40,
+      "t": 44,
+      "dim": 2,
+      "symbol": ":"
+    },
+    {
+      "s": 4,
+      "n": 41,
+      "t": 45,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 4,
+      "n": 44,
+      "t": 48,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 4,
+      "n": 45,
+      "t": 49,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 5,
+      "n": 0,
+      "t": 5,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 5,
+      "n": 9,
+      "t": 14,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 5,
+      "n": 11,
+      "t": 16,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 5,
+      "n": 14,
+      "t": 19,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 5,
+      "n": 15,
+      "t": 20,
+      "dim": 2,
+      "symbol": ":"
+    },
+    {
+      "s": 5,
+      "n": 17,
+      "t": 22,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 5,
+      "n": 18,
+      "t": 23,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 5,
+      "n": 20,
+      "t": 25,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 5,
+      "n": 21,
+      "t": 26,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 5,
+      "n": 23,
+      "t": 28,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 5,
+      "n": 24,
+      "t": 29,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 5,
+      "n": 30,
+      "t": 35,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 5,
+      "n": 31,
+      "t": 36,
+      "dim": 2,
+      "symbol": ":"
+    },
+    {
+      "s": 5,
+      "n": 33,
+      "t": 38,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 5,
+      "n": 35,
+      "t": 40,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 5,
+      "n": 37,
+      "t": 42,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 5,
+      "n": 38,
+      "t": 43,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 5,
+      "n": 39,
+      "t": 44,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 5,
+      "n": 40,
+      "t": 45,
+      "dim": 2,
+      "symbol": ":"
+    },
+    {
+      "s": 5,
+      "n": 41,
+      "t": 46,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 5,
+      "n": 44,
+      "t": 49,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 5,
+      "n": 45,
+      "t": 50,
+      "dim": 2,
+      "symbol": ":"
+    },
+    {
+      "s": 6,
+      "n": 0,
+      "t": 6,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 6,
+      "n": 10,
+      "t": 16,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 6,
+      "n": 11,
+      "t": 17,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 6,
+      "n": 14,
+      "t": 20,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 6,
+      "n": 15,
+      "t": 21,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 6,
+      "n": 16,
+      "t": 22,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 6,
+      "n": 17,
+      "t": 23,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 6,
+      "n": 20,
+      "t": 26,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 6,
+      "n": 23,
+      "t": 29,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 6,
+      "n": 26,
+      "t": 32,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 6,
+      "n": 30,
+      "t": 36,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 6,
+      "n": 31,
+      "t": 37,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 6,
+      "n": 32,
+      "t": 38,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 6,
+      "n": 34,
+      "t": 40,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 6,
+      "n": 36,
+      "t": 42,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 6,
+      "n": 37,
+      "t": 43,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 6,
+      "n": 38,
+      "t": 44,
+      "dim": 2,
+      "symbol": ":"
+    },
+    {
+      "s": 6,
+      "n": 40,
+      "t": 46,
+      "dim": 2,
+      "symbol": ":"
+    },
+    {
+      "s": 6,
+      "n": 42,
+      "t": 48,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 6,
+      "n": 44,
+      "t": 50,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 7,
+      "n": 0,
+      "t": 7,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 7,
+      "n": 11,
+      "t": 18,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 7,
+      "n": 15,
+      "t": 22,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 7,
+      "n": 16,
+      "t": 23,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 7,
+      "n": 17,
+      "t": 24,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 7,
+      "n": 23,
+      "t": 30,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 7,
+      "n": 26,
+      "t": 33,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 7,
+      "n": 29,
+      "t": 36,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 7,
+      "n": 30,
+      "t": 37,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 7,
+      "n": 31,
+      "t": 38,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 7,
+      "n": 32,
+      "t": 39,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 7,
+      "n": 33,
+      "t": 40,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 7,
+      "n": 35,
+      "t": 42,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 7,
+      "n": 37,
+      "t": 44,
+      "dim": 2,
+      "symbol": ":"
+    },
+    {
+      "s": 7,
+      "n": 38,
+      "t": 45,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 7,
+      "n": 39,
+      "t": 46,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 7,
+      "n": 41,
+      "t": 48,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 7,
+      "n": 42,
+      "t": 49,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 8,
+      "n": 0,
+      "t": 8,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 8,
+      "n": 15,
+      "t": 23,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 8,
+      "n": 17,
+      "t": 25,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 8,
+      "n": 22,
+      "t": 30,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 8,
+      "n": 23,
+      "t": 31,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 8,
+      "n": 25,
+      "t": 33,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 8,
+      "n": 26,
+      "t": 34,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 8,
+      "n": 28,
+      "t": 36,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 8,
+      "n": 29,
+      "t": 37,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 8,
+      "n": 30,
+      "t": 38,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 8,
+      "n": 31,
+      "t": 39,
+      "dim": 2,
+      "symbol": ":"
+    },
+    {
+      "s": 8,
+      "n": 32,
+      "t": 40,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 8,
+      "n": 34,
+      "t": 42,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 8,
+      "n": 35,
+      "t": 43,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 8,
+      "n": 37,
+      "t": 45,
+      "dim": 2,
+      "symbol": ":"
+    },
+    {
+      "s": 8,
+      "n": 38,
+      "t": 46,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 8,
+      "n": 40,
+      "t": 48,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 8,
+      "n": 42,
+      "t": 50,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 9,
+      "n": 0,
+      "t": 9,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 9,
+      "n": 17,
+      "t": 26,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 9,
+      "n": 19,
+      "t": 28,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 9,
+      "n": 22,
+      "t": 31,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 9,
+      "n": 23,
+      "t": 32,
+      "dim": 2,
+      "symbol": ":"
+    },
+    {
+      "s": 9,
+      "n": 25,
+      "t": 34,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 9,
+      "n": 26,
+      "t": 35,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 9,
+      "n": 28,
+      "t": 37,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 9,
+      "n": 29,
+      "t": 38,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 9,
+      "n": 30,
+      "t": 39,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 9,
+      "n": 31,
+      "t": 40,
+      "dim": 2,
+      "symbol": ":"
+    },
+    {
+      "s": 9,
+      "n": 32,
+      "t": 41,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 9,
+      "n": 34,
+      "t": 43,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 9,
+      "n": 35,
+      "t": 44,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 9,
+      "n": 37,
+      "t": 46,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 9,
+      "n": 38,
+      "t": 47,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 9,
+      "n": 39,
+      "t": 48,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 10,
+      "n": 0,
+      "t": 10,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 10,
+      "n": 18,
+      "t": 28,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 10,
+      "n": 19,
+      "t": 29,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 10,
+      "n": 22,
+      "t": 32,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 10,
+      "n": 23,
+      "t": 33,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 10,
+      "n": 24,
+      "t": 34,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 10,
+      "n": 25,
+      "t": 35,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 10,
+      "n": 28,
+      "t": 38,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 10,
+      "n": 30,
+      "t": 40,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 10,
+      "n": 31,
+      "t": 41,
+      "dim": 2,
+      "symbol": ":"
+    },
+    {
+      "s": 10,
+      "n": 34,
+      "t": 44,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 10,
+      "n": 37,
+      "t": 47,
+      "dim": 1,
+      "symbol": "·"
+    },
+    {
+      "s": 10,
+      "n": 40,
+      "t": 50,
+      "dim": 1,
+      "symbol": "·"
+    }
+  ],
+  "observations": [
+    {
+      "source": {
+        "n": 1,
+        "s": 1,
+        "t": 2,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 0,
+        "s": 3,
+        "t": 3,
+        "dim": 1
+      },
+      "coefficients": [
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(1, 1, 0) = [0]",
+      "id": "obs-0000"
+    },
+    {
+      "source": {
+        "n": 8,
+        "s": 2,
+        "t": 10,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 7,
+        "s": 4,
+        "t": 11,
+        "dim": 1
+      },
+      "coefficients": [
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(8, 2, 0) = [0]",
+      "id": "obs-0001"
+    },
+    {
+      "source": {
+        "n": 15,
+        "s": 1,
+        "t": 16,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 14,
+        "s": 3,
+        "t": 17,
+        "dim": 1
+      },
+      "coefficients": [
+        1
+      ],
+      "nonzero": true,
+      "raw": "d_2 x_(15, 1, 0) = [1]",
+      "id": "obs-0002"
+    },
+    {
+      "source": {
+        "n": 15,
+        "s": 2,
+        "t": 17,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 14,
+        "s": 4,
+        "t": 18,
+        "dim": 1
+      },
+      "coefficients": [
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(15, 2, 0) = [0]",
+      "id": "obs-0003"
+    },
+    {
+      "source": {
+        "n": 15,
+        "s": 3,
+        "t": 18,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 14,
+        "s": 5,
+        "t": 19,
+        "dim": 1
+      },
+      "coefficients": [
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(15, 3, 0) = [0]",
+      "id": "obs-0004"
+    },
+    {
+      "source": {
+        "n": 15,
+        "s": 4,
+        "t": 19,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 14,
+        "s": 6,
+        "t": 20,
+        "dim": 1
+      },
+      "coefficients": [
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(15, 4, 0) = [0]",
+      "id": "obs-0005"
+    },
+    {
+      "source": {
+        "n": 16,
+        "s": 2,
+        "t": 18,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 15,
+        "s": 4,
+        "t": 19,
+        "dim": 1
+      },
+      "coefficients": [
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(16, 2, 0) = [0]",
+      "id": "obs-0006"
+    },
+    {
+      "source": {
+        "n": 16,
+        "s": 6,
+        "t": 22,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 15,
+        "s": 8,
+        "t": 23,
+        "dim": 1
+      },
+      "coefficients": [
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(16, 6, 0) = [0]",
+      "id": "obs-0007"
+    },
+    {
+      "source": {
+        "n": 17,
+        "s": 4,
+        "t": 21,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 16,
+        "s": 6,
+        "t": 22,
+        "dim": 1
+      },
+      "coefficients": [
+        1
+      ],
+      "nonzero": true,
+      "raw": "d_2 x_(17, 4, 0) = [1]",
+      "id": "obs-0008"
+    },
+    {
+      "source": {
+        "n": 17,
+        "s": 5,
+        "t": 22,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 16,
+        "s": 7,
+        "t": 23,
+        "dim": 1
+      },
+      "coefficients": [
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(17, 5, 0) = [0]",
+      "id": "obs-0009"
+    },
+    {
+      "source": {
+        "n": 18,
+        "s": 2,
+        "t": 20,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 17,
+        "s": 4,
+        "t": 21,
+        "dim": 1
+      },
+      "coefficients": [
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(18, 2, 0) = [0]",
+      "id": "obs-0010"
+    },
+    {
+      "source": {
+        "n": 18,
+        "s": 3,
+        "t": 21,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 17,
+        "s": 5,
+        "t": 22,
+        "dim": 1
+      },
+      "coefficients": [
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(18, 3, 0) = [0]",
+      "id": "obs-0011"
+    },
+    {
+      "source": {
+        "n": 18,
+        "s": 4,
+        "t": 22,
+        "basis_index": 0,
+        "dim": 2
+      },
+      "target": {
+        "n": 17,
+        "s": 6,
+        "t": 23,
+        "dim": 1
+      },
+      "coefficients": [
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(18, 4, 0) = [0]",
+      "id": "obs-0012"
+    },
+    {
+      "source": {
+        "n": 18,
+        "s": 4,
+        "t": 22,
+        "basis_index": 1,
+        "dim": 2
+      },
+      "target": {
+        "n": 17,
+        "s": 6,
+        "t": 23,
+        "dim": 1
+      },
+      "coefficients": [
+        1
+      ],
+      "nonzero": true,
+      "raw": "d_2 x_(18, 4, 1) = [1]",
+      "id": "obs-0013"
+    },
+    {
+      "source": {
+        "n": 18,
+        "s": 5,
+        "t": 23,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 17,
+        "s": 7,
+        "t": 24,
+        "dim": 1
+      },
+      "coefficients": [
+        1
+      ],
+      "nonzero": true,
+      "raw": "d_2 x_(18, 5, 0) = [1]",
+      "id": "obs-0014"
+    },
+    {
+      "source": {
+        "n": 19,
+        "s": 3,
+        "t": 22,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 18,
+        "s": 5,
+        "t": 23,
+        "dim": 1
+      },
+      "coefficients": [
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(19, 3, 0) = [0]",
+      "id": "obs-0015"
+    },
+    {
+      "source": {
+        "n": 21,
+        "s": 3,
+        "t": 24,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 20,
+        "s": 5,
+        "t": 25,
+        "dim": 1
+      },
+      "coefficients": [
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(21, 3, 0) = [0]",
+      "id": "obs-0016"
+    },
+    {
+      "source": {
+        "n": 23,
+        "s": 6,
+        "t": 29,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 22,
+        "s": 8,
+        "t": 30,
+        "dim": 1
+      },
+      "coefficients": [
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(23, 6, 0) = [0]",
+      "id": "obs-0017"
+    },
+    {
+      "source": {
+        "n": 23,
+        "s": 7,
+        "t": 30,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 22,
+        "s": 9,
+        "t": 31,
+        "dim": 1
+      },
+      "coefficients": [
+        1
+      ],
+      "nonzero": true,
+      "raw": "d_2 x_(23, 7, 0) = [1]",
+      "id": "obs-0018"
+    },
+    {
+      "source": {
+        "n": 23,
+        "s": 8,
+        "t": 31,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 22,
+        "s": 10,
+        "t": 32,
+        "dim": 1
+      },
+      "coefficients": [
+        1
+      ],
+      "nonzero": true,
+      "raw": "d_2 x_(23, 8, 0) = [1]",
+      "id": "obs-0019"
+    },
+    {
+      "source": {
+        "n": 24,
+        "s": 5,
+        "t": 29,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 23,
+        "s": 7,
+        "t": 30,
+        "dim": 1
+      },
+      "coefficients": [
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(24, 5, 0) = [0]",
+      "id": "obs-0020"
+    },
+    {
+      "source": {
+        "n": 25,
+        "s": 8,
+        "t": 33,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 24,
+        "s": 10,
+        "t": 34,
+        "dim": 1
+      },
+      "coefficients": [
+        1
+      ],
+      "nonzero": true,
+      "raw": "d_2 x_(25, 8, 0) = [1]",
+      "id": "obs-0021"
+    },
+    {
+      "source": {
+        "n": 26,
+        "s": 6,
+        "t": 32,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 25,
+        "s": 8,
+        "t": 33,
+        "dim": 1
+      },
+      "coefficients": [
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(26, 6, 0) = [0]",
+      "id": "obs-0022"
+    },
+    {
+      "source": {
+        "n": 26,
+        "s": 7,
+        "t": 33,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 25,
+        "s": 9,
+        "t": 34,
+        "dim": 1
+      },
+      "coefficients": [
+        1
+      ],
+      "nonzero": true,
+      "raw": "d_2 x_(26, 7, 0) = [1]",
+      "id": "obs-0023"
+    },
+    {
+      "source": {
+        "n": 26,
+        "s": 8,
+        "t": 34,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 25,
+        "s": 10,
+        "t": 35,
+        "dim": 1
+      },
+      "coefficients": [
+        1
+      ],
+      "nonzero": true,
+      "raw": "d_2 x_(26, 8, 0) = [1]",
+      "id": "obs-0024"
+    },
+    {
+      "source": {
+        "n": 29,
+        "s": 7,
+        "t": 36,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 28,
+        "s": 9,
+        "t": 37,
+        "dim": 1
+      },
+      "coefficients": [
+        1
+      ],
+      "nonzero": true,
+      "raw": "d_2 x_(29, 7, 0) = [1]",
+      "id": "obs-0025"
+    },
+    {
+      "source": {
+        "n": 29,
+        "s": 8,
+        "t": 37,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 28,
+        "s": 10,
+        "t": 38,
+        "dim": 1
+      },
+      "coefficients": [
+        1
+      ],
+      "nonzero": true,
+      "raw": "d_2 x_(29, 8, 0) = [1]",
+      "id": "obs-0026"
+    },
+    {
+      "source": {
+        "n": 30,
+        "s": 5,
+        "t": 35,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 29,
+        "s": 7,
+        "t": 36,
+        "dim": 1
+      },
+      "coefficients": [
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(30, 5, 0) = [0]",
+      "id": "obs-0027"
+    },
+    {
+      "source": {
+        "n": 30,
+        "s": 6,
+        "t": 36,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 29,
+        "s": 8,
+        "t": 37,
+        "dim": 1
+      },
+      "coefficients": [
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(30, 6, 0) = [0]",
+      "id": "obs-0028"
+    },
+    {
+      "source": {
+        "n": 30,
+        "s": 7,
+        "t": 37,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 29,
+        "s": 9,
+        "t": 38,
+        "dim": 1
+      },
+      "coefficients": [
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(30, 7, 0) = [0]",
+      "id": "obs-0029"
+    },
+    {
+      "source": {
+        "n": 31,
+        "s": 1,
+        "t": 32,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 30,
+        "s": 3,
+        "t": 33,
+        "dim": 1
+      },
+      "coefficients": [
+        1
+      ],
+      "nonzero": true,
+      "raw": "d_2 x_(31, 1, 0) = [1]",
+      "id": "obs-0030"
+    },
+    {
+      "source": {
+        "n": 31,
+        "s": 2,
+        "t": 33,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 30,
+        "s": 4,
+        "t": 34,
+        "dim": 1
+      },
+      "coefficients": [
+        1
+      ],
+      "nonzero": true,
+      "raw": "d_2 x_(31, 2, 0) = [1]",
+      "id": "obs-0031"
+    },
+    {
+      "source": {
+        "n": 31,
+        "s": 3,
+        "t": 34,
+        "basis_index": 0,
+        "dim": 2
+      },
+      "target": {
+        "n": 30,
+        "s": 5,
+        "t": 35,
+        "dim": 1
+      },
+      "coefficients": [
+        1
+      ],
+      "nonzero": true,
+      "raw": "d_2 x_(31, 3, 0) = [1]",
+      "id": "obs-0032"
+    },
+    {
+      "source": {
+        "n": 31,
+        "s": 3,
+        "t": 34,
+        "basis_index": 1,
+        "dim": 2
+      },
+      "target": {
+        "n": 30,
+        "s": 5,
+        "t": 35,
+        "dim": 1
+      },
+      "coefficients": [
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(31, 3, 1) = [0]",
+      "id": "obs-0033"
+    },
+    {
+      "source": {
+        "n": 31,
+        "s": 4,
+        "t": 35,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 30,
+        "s": 6,
+        "t": 36,
+        "dim": 1
+      },
+      "coefficients": [
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(31, 4, 0) = [0]",
+      "id": "obs-0034"
+    },
+    {
+      "source": {
+        "n": 31,
+        "s": 5,
+        "t": 36,
+        "basis_index": 0,
+        "dim": 2
+      },
+      "target": {
+        "n": 30,
+        "s": 7,
+        "t": 37,
+        "dim": 1
+      },
+      "coefficients": [
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(31, 5, 0) = [0]",
+      "id": "obs-0035"
+    },
+    {
+      "source": {
+        "n": 31,
+        "s": 5,
+        "t": 36,
+        "basis_index": 1,
+        "dim": 2
+      },
+      "target": {
+        "n": 30,
+        "s": 7,
+        "t": 37,
+        "dim": 1
+      },
+      "coefficients": [
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(31, 5, 1) = [0]",
+      "id": "obs-0036"
+    },
+    {
+      "source": {
+        "n": 31,
+        "s": 6,
+        "t": 37,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 30,
+        "s": 8,
+        "t": 38,
+        "dim": 1
+      },
+      "coefficients": [
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(31, 6, 0) = [0]",
+      "id": "obs-0037"
+    },
+    {
+      "source": {
+        "n": 31,
+        "s": 7,
+        "t": 38,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 30,
+        "s": 9,
+        "t": 39,
+        "dim": 1
+      },
+      "coefficients": [
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(31, 7, 0) = [0]",
+      "id": "obs-0038"
+    },
+    {
+      "source": {
+        "n": 31,
+        "s": 8,
+        "t": 39,
+        "basis_index": 0,
+        "dim": 2
+      },
+      "target": {
+        "n": 30,
+        "s": 10,
+        "t": 40,
+        "dim": 1
+      },
+      "coefficients": [
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(31, 8, 0) = [0]",
+      "id": "obs-0039"
+    },
+    {
+      "source": {
+        "n": 31,
+        "s": 8,
+        "t": 39,
+        "basis_index": 1,
+        "dim": 2
+      },
+      "target": {
+        "n": 30,
+        "s": 10,
+        "t": 40,
+        "dim": 1
+      },
+      "coefficients": [
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(31, 8, 1) = [0]",
+      "id": "obs-0040"
+    },
+    {
+      "source": {
+        "n": 32,
+        "s": 2,
+        "t": 34,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 31,
+        "s": 4,
+        "t": 35,
+        "dim": 1
+      },
+      "coefficients": [
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(32, 2, 0) = [0]",
+      "id": "obs-0041"
+    },
+    {
+      "source": {
+        "n": 32,
+        "s": 4,
+        "t": 36,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 31,
+        "s": 6,
+        "t": 37,
+        "dim": 1
+      },
+      "coefficients": [
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(32, 4, 0) = [0]",
+      "id": "obs-0042"
+    },
+    {
+      "source": {
+        "n": 32,
+        "s": 6,
+        "t": 38,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 31,
+        "s": 8,
+        "t": 39,
+        "dim": 2
+      },
+      "coefficients": [
+        0,
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(32, 6, 0) = [0, 0]",
+      "id": "obs-0043"
+    },
+    {
+      "source": {
+        "n": 32,
+        "s": 7,
+        "t": 39,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 31,
+        "s": 9,
+        "t": 40,
+        "dim": 2
+      },
+      "coefficients": [
+        0,
+        1
+      ],
+      "nonzero": true,
+      "raw": "d_2 x_(32, 7, 0) = [0, 1]",
+      "id": "obs-0044"
+    },
+    {
+      "source": {
+        "n": 32,
+        "s": 8,
+        "t": 40,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 31,
+        "s": 10,
+        "t": 41,
+        "dim": 2
+      },
+      "coefficients": [
+        0,
+        1
+      ],
+      "nonzero": true,
+      "raw": "d_2 x_(32, 8, 0) = [0, 1]",
+      "id": "obs-0045"
+    },
+    {
+      "source": {
+        "n": 33,
+        "s": 4,
+        "t": 37,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 32,
+        "s": 6,
+        "t": 38,
+        "dim": 1
+      },
+      "coefficients": [
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(33, 4, 0) = [0]",
+      "id": "obs-0046"
+    },
+    {
+      "source": {
+        "n": 33,
+        "s": 5,
+        "t": 38,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 32,
+        "s": 7,
+        "t": 39,
+        "dim": 1
+      },
+      "coefficients": [
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(33, 5, 0) = [0]",
+      "id": "obs-0047"
+    },
+    {
+      "source": {
+        "n": 33,
+        "s": 7,
+        "t": 40,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 32,
+        "s": 9,
+        "t": 41,
+        "dim": 1
+      },
+      "coefficients": [
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(33, 7, 0) = [0]",
+      "id": "obs-0048"
+    },
+    {
+      "source": {
+        "n": 34,
+        "s": 2,
+        "t": 36,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 33,
+        "s": 4,
+        "t": 37,
+        "dim": 1
+      },
+      "coefficients": [
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(34, 2, 0) = [0]",
+      "id": "obs-0049"
+    },
+    {
+      "source": {
+        "n": 34,
+        "s": 3,
+        "t": 37,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 33,
+        "s": 5,
+        "t": 38,
+        "dim": 1
+      },
+      "coefficients": [
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(34, 3, 0) = [0]",
+      "id": "obs-0050"
+    },
+    {
+      "source": {
+        "n": 35,
+        "s": 7,
+        "t": 42,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 34,
+        "s": 9,
+        "t": 43,
+        "dim": 1
+      },
+      "coefficients": [
+        1
+      ],
+      "nonzero": true,
+      "raw": "d_2 x_(35, 7, 0) = [1]",
+      "id": "obs-0051"
+    },
+    {
+      "source": {
+        "n": 35,
+        "s": 8,
+        "t": 43,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 34,
+        "s": 10,
+        "t": 44,
+        "dim": 1
+      },
+      "coefficients": [
+        1
+      ],
+      "nonzero": true,
+      "raw": "d_2 x_(35, 8, 0) = [1]",
+      "id": "obs-0052"
+    },
+    {
+      "source": {
+        "n": 36,
+        "s": 6,
+        "t": 42,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 35,
+        "s": 8,
+        "t": 43,
+        "dim": 1
+      },
+      "coefficients": [
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(36, 6, 0) = [0]",
+      "id": "obs-0053"
+    },
+    {
+      "source": {
+        "n": 38,
+        "s": 3,
+        "t": 41,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 37,
+        "s": 5,
+        "t": 42,
+        "dim": 1
+      },
+      "coefficients": [
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(38, 3, 0) = [0]",
+      "id": "obs-0054"
+    },
+    {
+      "source": {
+        "n": 38,
+        "s": 4,
+        "t": 42,
+        "basis_index": 0,
+        "dim": 2
+      },
+      "target": {
+        "n": 37,
+        "s": 6,
+        "t": 43,
+        "dim": 1
+      },
+      "coefficients": [
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(38, 4, 0) = [0]",
+      "id": "obs-0055"
+    },
+    {
+      "source": {
+        "n": 38,
+        "s": 4,
+        "t": 42,
+        "basis_index": 1,
+        "dim": 2
+      },
+      "target": {
+        "n": 37,
+        "s": 6,
+        "t": 43,
+        "dim": 1
+      },
+      "coefficients": [
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(38, 4, 1) = [0]",
+      "id": "obs-0056"
+    },
+    {
+      "source": {
+        "n": 38,
+        "s": 5,
+        "t": 43,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 37,
+        "s": 7,
+        "t": 44,
+        "dim": 2
+      },
+      "coefficients": [
+        0,
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(38, 5, 0) = [0, 0]",
+      "id": "obs-0057"
+    },
+    {
+      "source": {
+        "n": 38,
+        "s": 6,
+        "t": 44,
+        "basis_index": 0,
+        "dim": 2
+      },
+      "target": {
+        "n": 37,
+        "s": 8,
+        "t": 45,
+        "dim": 2
+      },
+      "coefficients": [
+        1,
+        0
+      ],
+      "nonzero": true,
+      "raw": "d_2 x_(38, 6, 0) = [1, 0]",
+      "id": "obs-0058"
+    },
+    {
+      "source": {
+        "n": 38,
+        "s": 6,
+        "t": 44,
+        "basis_index": 1,
+        "dim": 2
+      },
+      "target": {
+        "n": 37,
+        "s": 8,
+        "t": 45,
+        "dim": 2
+      },
+      "coefficients": [
+        0,
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(38, 6, 1) = [0, 0]",
+      "id": "obs-0059"
+    },
+    {
+      "source": {
+        "n": 38,
+        "s": 7,
+        "t": 45,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 37,
+        "s": 9,
+        "t": 46,
+        "dim": 1
+      },
+      "coefficients": [
+        1
+      ],
+      "nonzero": true,
+      "raw": "d_2 x_(38, 7, 0) = [1]",
+      "id": "obs-0060"
+    },
+    {
+      "source": {
+        "n": 38,
+        "s": 8,
+        "t": 46,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 37,
+        "s": 10,
+        "t": 47,
+        "dim": 1
+      },
+      "coefficients": [
+        1
+      ],
+      "nonzero": true,
+      "raw": "d_2 x_(38, 8, 0) = [1]",
+      "id": "obs-0061"
+    },
+    {
+      "source": {
+        "n": 39,
+        "s": 3,
+        "t": 42,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 38,
+        "s": 5,
+        "t": 43,
+        "dim": 1
+      },
+      "coefficients": [
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(39, 3, 0) = [0]",
+      "id": "obs-0062"
+    },
+    {
+      "source": {
+        "n": 39,
+        "s": 4,
+        "t": 43,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 38,
+        "s": 6,
+        "t": 44,
+        "dim": 2
+      },
+      "coefficients": [
+        0,
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(39, 4, 0) = [0, 0]",
+      "id": "obs-0063"
+    },
+    {
+      "source": {
+        "n": 39,
+        "s": 5,
+        "t": 44,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 38,
+        "s": 7,
+        "t": 45,
+        "dim": 1
+      },
+      "coefficients": [
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(39, 5, 0) = [0]",
+      "id": "obs-0064"
+    },
+    {
+      "source": {
+        "n": 39,
+        "s": 7,
+        "t": 46,
+        "basis_index": 0,
+        "dim": 1
+      },
+      "target": {
+        "n": 38,
+        "s": 9,
+        "t": 47,
+        "dim": 1
+      },
+      "coefficients": [
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(39, 7, 0) = [0]",
+      "id": "obs-0065"
+    },
+    {
+      "source": {
+        "n": 40,
+        "s": 5,
+        "t": 45,
+        "basis_index": 0,
+        "dim": 2
+      },
+      "target": {
+        "n": 39,
+        "s": 7,
+        "t": 46,
+        "dim": 1
+      },
+      "coefficients": [
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(40, 5, 0) = [0]",
+      "id": "obs-0066"
+    },
+    {
+      "source": {
+        "n": 40,
+        "s": 5,
+        "t": 45,
+        "basis_index": 1,
+        "dim": 2
+      },
+      "target": {
+        "n": 39,
+        "s": 7,
+        "t": 46,
+        "dim": 1
+      },
+      "coefficients": [
+        0
+      ],
+      "nonzero": false,
+      "raw": "d_2 x_(40, 5, 1) = [0]",
+      "id": "obs-0067"
+    }
+  ],
+  "nonzero_count": 21,
+  "warning": "Bounded d2 observations from the ext-rs secondary example. This is local research data; no D1 or production writes."
+}

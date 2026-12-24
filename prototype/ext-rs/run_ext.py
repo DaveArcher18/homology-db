@@ -253,8 +253,9 @@ def main(argv: list[str] | None = None) -> int:
             "binaries": str(bin_dir),
         },
         "warning": (
-            "Bounded Ext computations for local preview. There are no Adams differentials, "
-            "extensions, or D1 writes in this file."
+            "Bounded Adams E2 computations for local preview. No D1 writes or production "
+            "changes are in this file; optional d2 observations can be attached separately "
+            "by update_preview_d2.py."
         ),
         "records": records,
     }

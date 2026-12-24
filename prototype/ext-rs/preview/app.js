@@ -282,13 +282,18 @@ function renderAllCharts() {
   renderChart(currentRecord, "unstable");
   const bounds = computedBounds(currentRecord);
   rangeNote.textContent = `Computed: stable t ≤ ${bounds.stableMaxT}, s ≤ ${bounds.stableMaxS}; unstable n ≤ ${bounds.unstableMaxN}, s ≤ ${bounds.unstableMaxS}.`;
+  const diffCount = ["stable", "unstable"].reduce(
+    (sum, mode) => sum + (currentRecord[mode]?.differentials || []).length,
+    0,
+  );
   if (showDifferentialsInput.checked) {
-    const hasDiffs = ["stable", "unstable"].some((mode) => (currentRecord[mode]?.differentials || []).length > 0);
-    differentialsNote.textContent = hasDiffs
-      ? "Differentials are drawn as arrows from source to target."
-      : "No differentials are recorded in this preview dataset; the charts show E₂ only.";
+    differentialsNote.textContent = diffCount > 0
+      ? `Showing ${diffCount} recorded d₂ differential${diffCount === 1 ? "" : "s"} as arrows from source to target.`
+      : "No differentials are recorded for this record; the charts show E₂ only.";
   } else {
-    differentialsNote.textContent = "Page E₂ only; no differentials are recorded in this preview dataset.";
+    differentialsNote.textContent = diffCount > 0
+      ? "Page E₂ only; check Show differentials to display the recorded d₂ arrows."
+      : "Page E₂ only; no differentials are recorded for this record.";
   }
 }
 
@@ -359,7 +364,7 @@ function buildSeqSeeChart(record, mode) {
           : `n <= ${result.parameters.max_n}, s <= ${result.parameters.max_s}`,
         displayed_range: `n <= ${Math.min(currentDisplay.maxStem, mode === "stable" ? result.parameters.max_t : result.parameters.max_n)}, s <= ${Math.min(currentDisplay.maxS, result.parameters.max_s)}`,
         group_legend: "Each node is a finite F_p-vector space Ext^{s,t}(M,F_p); label F_p^d means dimension d.",
-        note: "E_2 page only; no Adams differentials or extensions are computed.",
+        note: "E_2 page; differential arrows (when present) are recorded d2 observations; no higher differentials or extensions are computed.",
       },
       chart: { scale: 60, nodeSize: 0.04, nodeSpacing: 0.02 },
       aliases: {
@@ -397,13 +402,13 @@ function renderSource() {
   const upstream = payload.upstream || {};
   const commit = upstream.commit ? upstream.commit.slice(0, 7) : "unknown commit";
   const repo = upstream.repository || "https://github.com/SpectralSequences/sseq";
-  sourceLine.innerHTML = `Inputs: corpus/cohomology-tables-v1 mod-p cohomology modules. Computed with <a href="${escapeHtml(repo)}" target="_blank" rel="noreferrer">ext-rs</a> at <code>${escapeHtml(commit)}</code>; bounded output saved locally by <code>prototype/ext-rs/run_ext.py</code>. Export uses the <a href="https://arxiv.org/abs/2501.18429" target="_blank" rel="noreferrer">SeqSee</a> JSON schema (Beauvais-Feisthauer–Isaksen). ${escapeHtml(payload.warning || "")}`;
+  sourceLine.innerHTML = `Inputs: corpus/cohomology-tables-v1 mod-p cohomology modules. E₂ grids computed with <a href="${escapeHtml(repo)}" target="_blank" rel="noreferrer">ext-rs</a> at <code>${escapeHtml(commit)}</code> by <code>prototype/ext-rs/run_ext.py</code>; recorded d₂ arrows come from the ext-rs <code>secondary</code> example via <code>run_secondary.py</code>. Export uses the <a href="https://arxiv.org/abs/2501.18429" target="_blank" rel="noreferrer">SeqSee</a> JSON schema (Beauvais-Feisthauer–Isaksen). ${escapeHtml(payload.warning || "")}`;
 }
 
 async function boot() {
   initTheme();
   try {
-    const response = await fetch(DATA_URL);
+    const response = await fetch(DATA_URL, { cache: "no-store" });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     payload = await response.json();
     populateSelect();

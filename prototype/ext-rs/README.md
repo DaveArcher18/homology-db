@@ -86,7 +86,8 @@ Options:
   upstream commit's default Milnor algebra basis panics for `p = 7` and
   `p = 11` in `generate_basis_exterior`; the Adem basis runs all five primes.
   The `p = 3` and `p = 5` selected results matched the default Milnor runs
-  cell-for-cell.
+  cell-for-cell. A local patch for the p=7/p=11 overflow is in
+  [`patches/`](patches/) and is described below under the odd-prime note.
 - A stored operation tuple is
   `[op, k, source_degree, source_index, image_degree, coefficients]`. At `p=2`
   `op = "Sq"`, `k = k`, and `image_degree = source_degree + k`. At odd `p`,
@@ -172,8 +173,10 @@ space-prime records at `p = 2, 3, 5, 7, 11`:
 
 `complex-projective-space-10` at `p=5` is included only to exercise a
 nontrivial `P^1` action at that prime; it is explicitly marked with the
-derived-projective provenance in the result JSON and preview. No Adams
-differentials, higher extensions, or homotopy groups are computed.
+derived-projective provenance in the result JSON and preview. This selected
+E2 result set itself has no differentials; the separate d2 proof artifact
+below records one bounded d2 observation on the RP^2 p=2 record for the
+preview. No higher differentials, extensions, or homotopy groups are computed.
 
 ## Verification against known results
 
@@ -196,7 +199,8 @@ Current checks (all pass):
    `s <= 11`: all 12 placed classes appear at their coordinates.
 3. Low-degree p=5,7,11 sphere structure: `Ext^{1,1}` and `Ext^{1,2p-2}`
    indecomposables and the stem-0 `h_0` tower.
-4. Adem and Milnor basis runs agree for the p=3 and p=5 spheres.
+4. Adem and Milnor basis runs agree for the p=3 and p=5 spheres; p=7 and p=11
+   also agree when the local Milnor overflow patch is applied (`--require-odd-milnor`).
 5. The corpus adapter matches upstream preset modules `S_2` and `C_2` (the
    reduced RP^2 module is `C_2` shifted by one stem).
 6. Unit splitting: full unreduced stable Ext = sphere Ext + reduced Ext for
@@ -204,6 +208,49 @@ Current checks (all pass):
 
 The methodology and the proposed literature-to-machine-proof process are in
 [`docs/research/ext-rs-verification-and-proof-process.md`](../../docs/research/ext-rs-verification-and-proof-process.md).
+
+## d2 differentials and proof log
+
+`run_secondary.py` invokes the pinned `ext-rs` `secondary` example and records
+the d2 observations it prints. The upstream example uses the Milnor basis and
+currently supports only p = 2. The first proof log is the unit module `S_2`
+(the 2-completed sphere spectrum), to `max_n=40`, `max_s=10`:
+
+```sh
+python3 prototype/ext-rs/run_secondary.py \
+  --module /tmp/sseq/ext/steenrod_modules/S_2.json \
+  --label "S^0 sphere spectrum" --max-n 40 --max-s 10 \
+  --out prototype/ext-rs/results/d2-sphere-observations.json
+python3 prototype/ext-rs/build_d2_proof.py
+python3 prototype/ext-rs/proof_log.py prototype/ext-rs/results/d2-sphere-proof.json
+```
+
+The run produces 68 observations (21 nonzero). The proof log records two
+`proved` claims whose coordinates and coefficients match both the computed
+observation and Wang and Xu, *A Survey of Computations of Homotopy Groups of
+Spheres and Cobordisms* (2010), Theorem 4.5.1:
+
+- `d2(h_4) = h_0 h_3^2` at `(n=15, s=1) -> (n=14, s=3)`;
+- `d2(e_0) = h_1^2 d_0` at `(n=17, s=4) -> (n=16, s=6)`.
+
+The schema is [`proof-log.schema.json`](proof-log.schema.json). The checker
+verifies E2 dimensions, the d2 bidegree shift `(n, s) -> (n - 1, s + 2)`,
+nonzero vectors, and matching literature coordinates. It does not yet replay
+Leibniz, naturality, cofiber, or Mahowald steps; those reasons are reserved
+and currently rejected.
+
+For the local preview, `update_preview_d2.py` attaches one bounded d2
+observation from RP^2 at p=2 to that preview record and extends its E2 grid:
+
+```sh
+python3 prototype/ext-rs/run_secondary.py --space real-projective-space-2 \
+  --prime 2 --max-n 20 --max-s 5 \
+  --out prototype/ext-rs/results/d2-rp2-observations.json
+python3 prototype/ext-rs/update_preview_d2.py
+```
+
+This changes only `prototype/ext-rs/results/selected-spaces.json`; it is not
+written to D1 or production.
 
 ## Preview
 
@@ -231,8 +278,8 @@ Controls:
 - `Max stem n` and `Max filtration s` filter the displayed region within the
   stored computed bounds; the chart labels show both the shown and computed
   ranges.
-- `Show differentials` is present for future data; no differentials exist in
-  this dataset, and checking it states that explicitly.
+- `Show differentials` draws the recorded d2 arrow for the RP^2 p=2 record
+  when checked; other records state that no differentials are recorded.
 - `Export SeqSee JSON` on each card downloads the displayed page in the SeqSee
   schema (Beauvais-Feisthauer and Isaksen, arXiv:2501.18429). The exported JSON
   validates against SeqSee's JSON schema and converts to HTML with the `seqsee`
@@ -244,7 +291,25 @@ linked from production.
 ## Odd-prime notation note
 
 The pinned `ext-rs` commit `49b3f0b` panics at `p = 7` and `p = 11` when the
-default Milnor algebra basis is selected, even on the trivial `S_11` module:
+default Milnor algebra basis is selected, even on the trivial `S_11` module.
+The cause is an `i32` overflow in
+`MilnorAlgebraInner::<Exterior>::generate_basis_exterior`: for `q_part` values
+with enough exterior bits set for `q = 2p - 2`, `q_degree` overflows and the
+subsequent index into `ppart_table` becomes huge. The local patch in
+[`patches/sseq-milnor-odd-prime-q-degree-overflow.patch`](patches/sseq-milnor-odd-prime-q-degree-overflow.patch)
+computes `q_degree` in `i64`. Apply it to a local pinned checkout and rebuild:
+
+```sh
+git -C /tmp/sseq apply "$PWD/prototype/ext-rs/patches/sseq-milnor-odd-prime-q-degree-overflow.patch"
+cd /tmp/sseq/ext && PATH=/tmp/cargo/bin:$PATH CARGO_HOME=/tmp/cargo RUSTUP_HOME=/tmp/rustup \
+  cargo build --release --example resolve --example secondary
+python3 prototype/ext-rs/verify_known.py --require-odd-milnor
+```
+
+With the patch, the p=7 and p=11 Milnor runs agree with the Adem runs in the
+low-degree check. Without the patch, `verify_known.py` records those two
+comparisons as `blocked_upstream_milnor_bug` and `--require-odd-milnor` fails.
+The original panic remains below:
 
 ```text
 thread 'main' panicked at crates/once/src/once.rs:533:13:
@@ -255,7 +320,9 @@ The stack reaches `MilnorAlgebraInner::<Exterior>::generate_basis_exterior` in
 `crates/algebra/src/algebra/milnor_algebra/mod.rs`. The emitted odd-prime
 modules use the classical Adem notation instead; that path runs all five
 primes for the selected records. The `p = 3` and `p = 5` selected results
-matched the default Milnor runs cell-for-cell.
+matched the default Milnor runs cell-for-cell. Applying the patch above also
+lets the p=7 and p=11 Milnor runs complete and match Adem in the low-degree
+check.
 
 ## Interpretation and limitations
 
@@ -270,13 +337,16 @@ matched the default Milnor runs cell-for-cell.
   derives composite actions and checks algebra relations; higher Steenrod
   operations in the corpus are validated by the adapter dimensions and basic
   Adem checks, not independently replayed as every possible relation.
-- **Adams differentials:** the results are `E_2` pages only. No `d_2`, later
-  differentials, extensions, or actual homotopy groups are computed.
+- **Adams differentials:** the selected E2 result set is E2 only; the separate
+  d2 proof artifact records bounded `d2` observations and proves two sphere
+  claims against Wang-Xu Theorem 4.5.1. No higher differentials, extensions,
+  or actual homotopy groups are computed.
 - **Adem notation at odd primes:** odd-prime module files declare the Adem
   notation to avoid the pinned Milnor basis panic at `p = 7` and `p = 11`.
   Ext dimensions are basis-independent; resolution output bases follow the
   declared basis. The selected chart counts match the Milnor path where Milnor
-  ran (`p = 3, 5`).
+  ran (`p = 3, 5`). Applying the local Milnor patch makes p=7 and p=11 compare
+  cell-for-cell in the low-degree check as well.
 - **Derived spaces:** `complex-projective-space-10` at `p=5` is a derived
   projective record, not an `FpKernel` computation. Keep its provenance label.
 - **Basis:** the module uses the corpus's canonical `HF_p` basis. The basis is

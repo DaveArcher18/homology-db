@@ -2,10 +2,10 @@
 
 Date: 2026-12-24. Branch: `research/bockstein-ext-rs`.
 
-Status: verification spike and process proposal. No D1 writes, no production
-changes, no Adams differentials computed. This note records how the current
-`ext-rs` outputs were checked against published tables and what process we need
-to scout and prove Adams differentials later.
+Status: verification spike, first bounded d2 proof log, and process proposal.
+No D1 writes and no production changes. This note records how the current
+`ext-rs` outputs were checked against published tables, the first machine-checked
+d2 claims, and what process we need for higher differentials later.
 
 ## What was verified
 
@@ -73,9 +73,13 @@ For `p = 5, 7, 11` the sphere `p`-local Ext groups were run to `t <= 16`,
 For the p = 3 sphere up to `t <= 50`, `s <= 11` (88 cells) and the p = 5
 sphere up to `t <= 16`, `s <= 4` (6 cells), the Adem-notation and
 Milnor-notation runs produce identical dimension tables. The pinned upstream
-commit still panics in the Milnor basis at `p = 7` and `p = 11` (see
-[prototype/ext-rs/README.md](../../prototype/ext-rs/README.md)), so those
-primes use Adem notation only.
+commit panics in the Milnor basis at `p = 7` and `p = 11` because `q_degree`
+overflows `i32` in `generate_basis_exterior`. A local patch in
+`prototype/ext-rs/patches/sseq-milnor-odd-prime-q-degree-overflow.patch` fixes
+the overflow; with it applied, the p=7 and p=11 low-degree Milnor and Adem
+tables also agree. Without the patch, `verify_known.py` records those two
+comparisons as `blocked_upstream_milnor_bug`; `--require-odd-milnor` fails
+instead of silently accepting them.
 
 ### 5. Corpus adapter against upstream preset modules
 
@@ -113,9 +117,36 @@ Not established:
   published tables, independent code (SeqSee), and internal identities.
 - p = 5, 7, 11 are not compared against a complete published chart; only the
   low-degree structure is checked.
-- No Adams differential, extension, or homotopy group is computed or checked.
+- The first d2 proof log below checks two bounded sphere claims; it does not
+  establish all differentials, extensions, or homotopy groups.
 - The preview's "unstable" chart is the unstable Adams E2 term for the space;
   its convergence is not re-derived here.
+
+## First d2 proof log
+
+`prototype/ext-rs/run_secondary.py` runs the upstream `secondary` example on
+the unit module `S_2` (the 2-completed sphere spectrum) to `max_n=40`,
+`max_s=10`. It records 68 observations, 21 of them nonzero, with the E2 grid
+used to validate their dimensions. The upstream example supports only p = 2.
+
+`prototype/ext-rs/build_d2_proof.py` turns those observations into
+`prototype/ext-rs/results/d2-sphere-proof.json` using the schema
+`prototype/ext-rs/proof-log.schema.json`. The checker
+`prototype/ext-rs/proof_log.py` verifies E2 dimensions, the d2 bidegree shift
+`(n, s) -> (n - 1, s + 2)`, nonzero coefficient vectors, and literature
+matching. It records two `proved` claims against Wang and Xu, *A Survey of
+Computations of Homotopy Groups of Spheres and Cobordisms* (2010), Theorem
+4.5.1 (PDF page 54, `0 <= t - s <= 29`):
+
+- `d2(h_4) = h_0 h_3^2` at `(n=15, s=1) -> (n=14, s=3)`;
+- `d2(e_0) = h_1^2 d_0` at `(n=17, s=4) -> (n=16, s=6)`.
+
+Computed observations and literature records are separate fields. The checker
+replays the `d2` and `lit` evidence now; the `L`, `N`, `C`, `M`, `T`, and `D`
+reasons are reserved in the schema but rejected until their rule data and
+implementations exist. The preview's RP^2 p=2 stable record carries the one
+bounded nonzero d2 observation for local UI inspection; it is still local
+research data and not written to D1 or production.
 
 ## The process we want: literature to differentials to machine proofs
 
@@ -192,8 +223,11 @@ with a rule checker. The proposed process:
 - Extend `verify_known.py` with the remaining published sphere chart (full
   p=3 chart from green book, and p=5/7/11 if we find a machine-readable
   source).
-- Add `secondary` (d2) runs for the sphere and simple cofibers, then encode the
-  first few known differentials in the proof-log format.
+- Run `secondary` on the remaining small spheres/cofibers and map additional
+  bounded d2 claims into the proof-log schema; implement the reserved replay
+  rules only when their input maps/cofiber data exist.
+- When the patch proves stable, send the q-degree overflow fix upstream with a
+  regression test for p=7/p=11 Milnor bases.
 - Add map support for corpus spaces where cell attachments are known; do not
   invent maps for spaces where they are not.
 - Keep the preview's SeqSee export aligned with this schema as multi-page and

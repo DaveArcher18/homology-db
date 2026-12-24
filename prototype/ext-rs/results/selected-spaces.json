@@ -5,7 +5,7 @@
     "commit": "49b3f0b5341535d6b3b7709d309634491957ba6e",
     "binaries": "/tmp/sseq/ext/target/release/examples"
   },
-  "warning": "Bounded Ext computations for local preview. There are no Adams differentials, extensions, or D1 writes in this file.",
+  "warning": "Bounded Adams E2 computations for local preview; the RP^2 p=2 record includes d2 observations from ext-rs secondary. No D1 writes or production changes are in this file.",
   "records": [
     {
       "space": "real-projective-space-2",
@@ -26,247 +26,497 @@
       "stable": {
         "mode": "stable",
         "parameters": {
-          "max_t": 16,
-          "max_s": 4
+          "max_t": 25,
+          "max_s": 5
         },
         "min_degree": 0,
         "requested_max_s": 4,
         "row_count": 5,
         "cells": [
           {
-            "s": 0,
             "n": 0,
+            "s": 0,
             "t": 0,
             "dim": 1,
             "symbol": "·"
           },
           {
+            "n": 1,
             "s": 0,
-            "n": 1,
             "t": 1,
             "dim": 1,
             "symbol": "·"
           },
           {
-            "s": 1,
             "n": 0,
+            "s": 1,
             "t": 1,
             "dim": 1,
             "symbol": "·"
           },
           {
-            "s": 1,
             "n": 1,
+            "s": 1,
             "t": 2,
             "dim": 1,
             "symbol": "·"
           },
           {
-            "s": 1,
             "n": 2,
+            "s": 1,
             "t": 3,
             "dim": 1,
             "symbol": "·"
           },
           {
-            "s": 1,
             "n": 3,
+            "s": 1,
             "t": 4,
             "dim": 2,
             "symbol": ":"
           },
           {
-            "s": 1,
             "n": 4,
+            "s": 1,
             "t": 5,
             "dim": 1,
             "symbol": "·"
           },
           {
-            "s": 1,
             "n": 7,
+            "s": 1,
             "t": 8,
             "dim": 1,
             "symbol": "·"
           },
           {
-            "s": 1,
             "n": 8,
+            "s": 1,
             "t": 9,
             "dim": 1,
             "symbol": "·"
           },
           {
-            "s": 1,
             "n": 15,
+            "s": 1,
             "t": 16,
             "dim": 1,
             "symbol": "·"
           },
           {
-            "s": 2,
+            "n": 16,
+            "s": 1,
+            "t": 17,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
             "n": 0,
+            "s": 2,
             "t": 2,
             "dim": 1,
             "symbol": "·"
           },
           {
-            "s": 2,
             "n": 2,
+            "s": 2,
             "t": 4,
             "dim": 1,
             "symbol": "·"
           },
           {
-            "s": 2,
             "n": 3,
+            "s": 2,
             "t": 5,
             "dim": 2,
             "symbol": ":"
           },
           {
-            "s": 2,
             "n": 4,
+            "s": 2,
             "t": 6,
             "dim": 1,
             "symbol": "·"
           },
           {
-            "s": 2,
             "n": 6,
+            "s": 2,
             "t": 8,
             "dim": 1,
             "symbol": "·"
           },
           {
-            "s": 2,
             "n": 7,
+            "s": 2,
             "t": 9,
             "dim": 2,
             "symbol": ":"
           },
           {
-            "s": 2,
             "n": 8,
+            "s": 2,
             "t": 10,
             "dim": 2,
             "symbol": ":"
           },
           {
-            "s": 2,
             "n": 9,
+            "s": 2,
             "t": 11,
             "dim": 1,
             "symbol": "·"
           },
           {
-            "s": 2,
             "n": 10,
+            "s": 2,
             "t": 12,
             "dim": 1,
             "symbol": "·"
           },
           {
-            "s": 2,
             "n": 14,
+            "s": 2,
             "t": 16,
             "dim": 1,
             "symbol": "·"
           },
           {
-            "s": 3,
+            "n": 15,
+            "s": 2,
+            "t": 17,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "n": 16,
+            "s": 2,
+            "t": 18,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "n": 17,
+            "s": 2,
+            "t": 19,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "n": 18,
+            "s": 2,
+            "t": 20,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "n": 19,
+            "s": 2,
+            "t": 21,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
             "n": 0,
+            "s": 3,
             "t": 3,
             "dim": 1,
             "symbol": "·"
           },
           {
-            "s": 3,
             "n": 3,
+            "s": 3,
             "t": 6,
             "dim": 1,
             "symbol": "·"
           },
           {
-            "s": 3,
             "n": 5,
+            "s": 3,
             "t": 8,
             "dim": 1,
             "symbol": "·"
           },
           {
-            "s": 3,
             "n": 7,
+            "s": 3,
             "t": 10,
             "dim": 1,
             "symbol": "·"
           },
           {
-            "s": 3,
             "n": 8,
+            "s": 3,
             "t": 11,
             "dim": 1,
             "symbol": "·"
           },
           {
-            "s": 3,
             "n": 9,
+            "s": 3,
             "t": 12,
             "dim": 2,
             "symbol": ":"
           },
           {
-            "s": 3,
             "n": 10,
+            "s": 3,
             "t": 13,
             "dim": 2,
             "symbol": ":"
           },
           {
-            "s": 3,
             "n": 11,
+            "s": 3,
             "t": 14,
             "dim": 1,
             "symbol": "·"
           },
           {
-            "s": 4,
+            "n": 14,
+            "s": 3,
+            "t": 17,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "n": 15,
+            "s": 3,
+            "t": 18,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "n": 16,
+            "s": 3,
+            "t": 19,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "n": 17,
+            "s": 3,
+            "t": 20,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "n": 18,
+            "s": 3,
+            "t": 21,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "n": 19,
+            "s": 3,
+            "t": 22,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "n": 20,
+            "s": 3,
+            "t": 23,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "n": 21,
+            "s": 3,
+            "t": 24,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "n": 22,
+            "s": 3,
+            "t": 25,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
             "n": 0,
+            "s": 4,
             "t": 4,
             "dim": 1,
             "symbol": "·"
           },
           {
-            "s": 4,
             "n": 7,
+            "s": 4,
             "t": 11,
             "dim": 1,
             "symbol": "·"
           },
           {
-            "s": 4,
             "n": 9,
+            "s": 4,
             "t": 13,
             "dim": 2,
             "symbol": ":"
           },
           {
-            "s": 4,
             "n": 10,
+            "s": 4,
             "t": 14,
             "dim": 1,
             "symbol": "·"
           },
           {
-            "s": 4,
             "n": 11,
+            "s": 4,
             "t": 15,
             "dim": 1,
             "symbol": "·"
+          },
+          {
+            "n": 14,
+            "s": 4,
+            "t": 18,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "n": 15,
+            "s": 4,
+            "t": 19,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "n": 17,
+            "s": 4,
+            "t": 21,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "n": 18,
+            "s": 4,
+            "t": 22,
+            "dim": 3,
+            "symbol": "∴"
+          },
+          {
+            "n": 19,
+            "s": 4,
+            "t": 23,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "n": 20,
+            "s": 4,
+            "t": 24,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "n": 21,
+            "s": 4,
+            "t": 25,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "n": 0,
+            "s": 5,
+            "t": 5,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "n": 9,
+            "s": 5,
+            "t": 14,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "n": 10,
+            "s": 5,
+            "t": 15,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "n": 11,
+            "s": 5,
+            "t": 16,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "n": 12,
+            "s": 5,
+            "t": 17,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "n": 14,
+            "s": 5,
+            "t": 19,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "n": 15,
+            "s": 5,
+            "t": 20,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "n": 16,
+            "s": 5,
+            "t": 21,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "n": 17,
+            "s": 5,
+            "t": 22,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "n": 18,
+            "s": 5,
+            "t": 23,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "n": 20,
+            "s": 5,
+            "t": 25,
+            "dim": 2,
+            "symbol": ":"
           }
         ],
         "large_cells": [],
-        "raw": "·             ·   : · ·   \n·     ·   ·   · · : : ·     \n·   · : ·   · : : · ·       · \n· · · : ·     · ·             · \n· ·                               \n\n"
+        "raw": "·             ·   : · ·   \n·     ·   ·   · · : : ·     \n·   · : ·   · : : · ·       · \n· · · : ·     · ·             · \n· ·                               \n\n",
+        "differentials": [
+          {
+            "page": 2,
+            "source": {
+              "n": 15,
+              "s": 1,
+              "basis_index": 0
+            },
+            "target": {
+              "n": 14,
+              "s": 3,
+              "coefficients": [
+                1
+              ]
+            },
+            "provenance": "ext-rs secondary observation",
+            "observation": "obs-0009"
+          }
+        ]
       },
       "unstable": {
         "mode": "unstable",

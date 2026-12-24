@@ -239,6 +239,7 @@
           },
           "adem_cells": 88,
           "milnor_cells": 88,
+          "status": "compared",
           "equal": true
         },
         {
@@ -249,9 +250,35 @@
           },
           "adem_cells": 6,
           "milnor_cells": 6,
+          "status": "compared",
+          "equal": true
+        },
+        {
+          "prime": 7,
+          "range": {
+            "max_t": 16,
+            "max_s": 4
+          },
+          "adem_cells": 6,
+          "milnor_cells": 6,
+          "status": "compared",
+          "equal": true
+        },
+        {
+          "prime": 11,
+          "range": {
+            "max_t": 16,
+            "max_s": 4
+          },
+          "adem_cells": 5,
+          "milnor_cells": 5,
+          "status": "compared",
           "equal": true
         }
       ],
+      "blocked_primes": [],
+      "patch": "prototype/ext-rs/patches/sseq-milnor-odd-prime-q-degree-overflow.patch",
+      "strict_odd_required": true,
       "passed": true
     },
     {
