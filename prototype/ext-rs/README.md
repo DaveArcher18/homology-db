@@ -175,6 +175,36 @@ nontrivial `P^1` action at that prime; it is explicitly marked with the
 derived-projective provenance in the result JSON and preview. No Adams
 differentials, higher extensions, or homotopy groups are computed.
 
+## Verification against known results
+
+`verify_known.py` checks the computations against published data and known
+identities. It writes `results/known-verification.json`.
+
+```shell
+python3 prototype/ext-rs/verify_known.py
+```
+
+Current checks (all pass):
+
+1. p=2 sphere `S^0` Ext against the SeqSee classical Adams `E_2` chart
+   (`JoeyBF/SeqSee@0d58da0`, `json/Adams-classical-E2.json`) through `t <= 45`,
+   `s <= 12`: 156 bidegrees match; the 9 differences are the stem-0 `h_0`
+   tower cells (`s = 4..12`) that the SeqSee chart deliberately truncates at
+   `h_0^3` (`h0info=loc` in its CSV).
+2. p=3 sphere Ext against the explicitly placed classes in Ravenel's green
+   book p=3 chart (CTAN `spectralsequences` `ASS-S_3.tex`) through `t <= 50`,
+   `s <= 11`: all 12 placed classes appear at their coordinates.
+3. Low-degree p=5,7,11 sphere structure: `Ext^{1,1}` and `Ext^{1,2p-2}`
+   indecomposables and the stem-0 `h_0` tower.
+4. Adem and Milnor basis runs agree for the p=3 and p=5 spheres.
+5. The corpus adapter matches upstream preset modules `S_2` and `C_2` (the
+   reduced RP^2 module is `C_2` shifted by one stem).
+6. Unit splitting: full unreduced stable Ext = sphere Ext + reduced Ext for
+   RP^2 at p=2 and CP^3 at p=3.
+
+The methodology and the proposed literature-to-machine-proof process are in
+[`docs/research/ext-rs-verification-and-proof-process.md`](../../docs/research/ext-rs-verification-and-proof-process.md).
+
 ## Preview
 
 The local-only frontend mockup is in `preview/`:
@@ -185,9 +215,31 @@ python3 -m http.server 8787 --directory prototype/ext-rs
 ```
 
 It reads `../results/selected-spaces.json`, renders the stable and unstable
-`E_2` grids side by side, and shows provenance, Betti numbers, range limits,
-and cell inspection. It has light and dark themes matching the atlas palette.
-It is not deployed or linked from production.
+`E_2` grids side by side, and shows provenance and Betti numbers. Filled cells
+are labelled with their group (`F_p^d`); clicking a cell shows its
+`Ext^{s,t}` description. Each chart states its convergence target:
+
+- **Stable**: suspension spectrum `Σ^∞_+ X = S^0 ∨ Σ^∞ X`, full unreduced
+  `H^*(X; F_p)`, classical Steenrod algebra `A`, converging to p-completed
+  stable homotopy `π^S_{t-s}(Σ^∞_+ X)`.
+- **Unstable**: the space `X`, reduced `H~^*(X; F_p)`, unstable Steenrod
+  algebra, the unstable Adams `E_2` page (aimed at p-completed homotopy
+  `π_{t-s}(X)`).
+
+Controls:
+
+- `Max stem n` and `Max filtration s` filter the displayed region within the
+  stored computed bounds; the chart labels show both the shown and computed
+  ranges.
+- `Show differentials` is present for future data; no differentials exist in
+  this dataset, and checking it states that explicitly.
+- `Export SeqSee JSON` on each card downloads the displayed page in the SeqSee
+  schema (Beauvais-Feisthauer and Isaksen, arXiv:2501.18429). The exported JSON
+  validates against SeqSee's JSON schema and converts to HTML with the `seqsee`
+  CLI.
+
+It has light and dark themes matching the atlas palette. It is not deployed or
+linked from production.
 
 ## Odd-prime notation note
 

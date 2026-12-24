@@ -1,0 +1,299 @@
+{
+  "generated_by": "prototype/ext-rs/verify_known.py",
+  "upstream": {
+    "repository": "https://github.com/SpectralSequences/sseq",
+    "commit": "49b3f0b5341535d6b3b7709d309634491957ba6e",
+    "bin_dir": "/tmp/sseq/ext/target/release/examples"
+  },
+  "sources": {
+    "seqsee": "https://raw.githubusercontent.com/JoeyBF/SeqSee/0d58da078357ee065f9554ee09c0d27fa52b814f/json/Adams-classical-E2.json",
+    "green_book_p3": "https://mirrors.qlu.edu.cn/CTAN/graphics/pgf/contrib/spectralsequences/examples/ASS-S_3.tex"
+  },
+  "checks": [
+    {
+      "name": "p=2 sphere Ext vs SeqSee classical Adams E_2 chart",
+      "source": "https://raw.githubusercontent.com/JoeyBF/SeqSee/0d58da078357ee065f9554ee09c0d27fa52b814f/json/Adams-classical-E2.json",
+      "range": {
+        "max_t": 45,
+        "max_s": 12
+      },
+      "matched_ours_cells": 156,
+      "ours_cells_in_range": 165,
+      "seqsee_nonzero_cells_in_range": 156,
+      "known_truncated": [
+        {
+          "n": 0,
+          "s": 4,
+          "ours": 1,
+          "seqsee": 0,
+          "reason": "SeqSee chart truncates the stem-0 h0 tower at h0^3 (CSV h0info=loc)"
+        },
+        {
+          "n": 0,
+          "s": 5,
+          "ours": 1,
+          "seqsee": 0,
+          "reason": "SeqSee chart truncates the stem-0 h0 tower at h0^3 (CSV h0info=loc)"
+        },
+        {
+          "n": 0,
+          "s": 6,
+          "ours": 1,
+          "seqsee": 0,
+          "reason": "SeqSee chart truncates the stem-0 h0 tower at h0^3 (CSV h0info=loc)"
+        },
+        {
+          "n": 0,
+          "s": 7,
+          "ours": 1,
+          "seqsee": 0,
+          "reason": "SeqSee chart truncates the stem-0 h0 tower at h0^3 (CSV h0info=loc)"
+        },
+        {
+          "n": 0,
+          "s": 8,
+          "ours": 1,
+          "seqsee": 0,
+          "reason": "SeqSee chart truncates the stem-0 h0 tower at h0^3 (CSV h0info=loc)"
+        },
+        {
+          "n": 0,
+          "s": 9,
+          "ours": 1,
+          "seqsee": 0,
+          "reason": "SeqSee chart truncates the stem-0 h0 tower at h0^3 (CSV h0info=loc)"
+        },
+        {
+          "n": 0,
+          "s": 10,
+          "ours": 1,
+          "seqsee": 0,
+          "reason": "SeqSee chart truncates the stem-0 h0 tower at h0^3 (CSV h0info=loc)"
+        },
+        {
+          "n": 0,
+          "s": 11,
+          "ours": 1,
+          "seqsee": 0,
+          "reason": "SeqSee chart truncates the stem-0 h0 tower at h0^3 (CSV h0info=loc)"
+        },
+        {
+          "n": 0,
+          "s": 12,
+          "ours": 1,
+          "seqsee": 0,
+          "reason": "SeqSee chart truncates the stem-0 h0 tower at h0^3 (CSV h0info=loc)"
+        }
+      ],
+      "mismatches": [],
+      "passed": true
+    },
+    {
+      "name": "p=3 sphere Ext vs Ravenel green book named/placed classes",
+      "source": "https://mirrors.qlu.edu.cn/CTAN/graphics/pgf/contrib/spectralsequences/examples/ASS-S_3.tex",
+      "range": {
+        "max_t": 50,
+        "max_s": 11
+      },
+      "checked_classes": [
+        {
+          "n": 0,
+          "s": 1,
+          "name": "a_0",
+          "ours_dim": 1
+        },
+        {
+          "n": 3,
+          "s": 1,
+          "name": "h_0",
+          "ours_dim": 1
+        },
+        {
+          "n": 7,
+          "s": 2,
+          "name": null,
+          "ours_dim": 1
+        },
+        {
+          "n": 11,
+          "s": 1,
+          "name": "h_1",
+          "ours_dim": 1
+        },
+        {
+          "n": 15,
+          "s": 4,
+          "name": null,
+          "ours_dim": 1
+        },
+        {
+          "n": 23,
+          "s": 3,
+          "name": null,
+          "ours_dim": 1
+        },
+        {
+          "n": 26,
+          "s": 2,
+          "name": "k_0",
+          "ours_dim": 1
+        },
+        {
+          "n": 27,
+          "s": 7,
+          "name": null,
+          "ours_dim": 1
+        },
+        {
+          "n": 34,
+          "s": 2,
+          "name": "b_{11}",
+          "ours_dim": 1
+        },
+        {
+          "n": 35,
+          "s": 1,
+          "name": "h_2",
+          "ours_dim": 1
+        },
+        {
+          "n": 38,
+          "s": 7,
+          "name": null,
+          "ours_dim": 1
+        },
+        {
+          "n": 39,
+          "s": 10,
+          "name": null,
+          "ours_dim": 1
+        }
+      ],
+      "mismatches": [],
+      "passed": true
+    },
+    {
+      "name": "low-degree odd-prime sphere structure (p=5,7,11)",
+      "range": {
+        "max_t": 16,
+        "max_s": 4
+      },
+      "cases": [
+        {
+          "prime": 5,
+          "s0": {
+            "0": 1
+          },
+          "s1": {
+            "0": 1,
+            "7": 1
+          },
+          "expected_s1": {
+            "0": 1,
+            "7": 1
+          },
+          "h0_tower_s0_to_4": true,
+          "passed": true
+        },
+        {
+          "prime": 7,
+          "s0": {
+            "0": 1
+          },
+          "s1": {
+            "0": 1,
+            "11": 1
+          },
+          "expected_s1": {
+            "0": 1,
+            "11": 1
+          },
+          "h0_tower_s0_to_4": true,
+          "passed": true
+        },
+        {
+          "prime": 11,
+          "s0": {
+            "0": 1
+          },
+          "s1": {
+            "0": 1
+          },
+          "expected_s1": {
+            "0": 1
+          },
+          "h0_tower_s0_to_4": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "Adem and Milnor basis sphere computations agree",
+      "cases": [
+        {
+          "prime": 3,
+          "range": {
+            "max_t": 50,
+            "max_s": 11
+          },
+          "adem_cells": 88,
+          "milnor_cells": 88,
+          "equal": true
+        },
+        {
+          "prime": 5,
+          "range": {
+            "max_t": 16,
+            "max_s": 4
+          },
+          "adem_cells": 6,
+          "milnor_cells": 6,
+          "equal": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "corpus adapter agrees with upstream preset modules S_2 and C2",
+      "sources": {
+        "S_2": "/tmp/sseq/ext/steenrod_modules/S_2.json",
+        "C2": "/tmp/sseq/ext/steenrod_modules/C2.json"
+      },
+      "sphere_matches_preset_S_2": true,
+      "rp2_reduced_matches_shifted_preset_C2": true,
+      "sphere_cells": 28,
+      "rp2_cells": 25,
+      "passed": true
+    },
+    {
+      "name": "unit splitting: full unreduced stable Ext = sphere Ext + reduced Ext",
+      "cases": [
+        {
+          "space": "real-projective-space-2",
+          "prime": 2,
+          "range": {
+            "max_t": 16,
+            "max_s": 4
+          },
+          "full_cells": 33,
+          "sphere_plus_reduced_cells": 33,
+          "equal": true
+        },
+        {
+          "space": "complex-projective-space-3",
+          "prime": 3,
+          "range": {
+            "max_t": 16,
+            "max_s": 4
+          },
+          "full_cells": 35,
+          "sphere_plus_reduced_cells": 35,
+          "equal": true
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

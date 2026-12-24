@@ -55,6 +55,7 @@ Superseded plans and uncited notes are deleted; git history is the archive.
   [`computing-homology-and-steenrod.md`](research/computing-homology-and-steenrod.md),
   [`gabriel-cohomology-tables.md`](research/gabriel-cohomology-tables.md),
   [`spectral-sequence-inventory.md`](research/spectral-sequence-inventory.md),
+  [`ext-rs-verification-and-proof-process.md`](research/ext-rs-verification-and-proof-process.md),
   [`verification-homology-db.md`](research/verification-homology-db.md), and the
   ported check scripts in
   [`research/homology-db-checks/`](research/homology-db-checks/README.md).

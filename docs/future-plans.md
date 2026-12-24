@@ -76,6 +76,37 @@ Current artifacts and findings (2026-12-23):
 
 The prototypes read `corpus/` only. None writes D1 or changes the site.
 
+### Verification and machine-generated proofs
+
+Before extending to differentials, verify the E2 computations against published
+tables and known identities. `prototype/ext-rs/verify_known.py` now checks the
+p=2 sphere against the SeqSee/Isaksen classical Adams E2 chart (156 matched
+bidegrees, 9 documented stem-0 `h_0` tower truncations), the p=3 sphere against
+the placed classes in Ravenel's green book chart (12 matched), p=5/7/11
+low-degree structure, Adem/Milnor agreement, upstream preset modules, and the
+unit-splitting identity for RP^2 and CP^3. The methodology and proposed
+literature-to-proof pipeline are in
+[`docs/research/ext-rs-verification-and-proof-process.md`](research/ext-rs-verification-and-proof-process.md).
+
+The reference process is Lin-Wang-Xu, arXiv:2412.10876: compute E2 pages and
+maps, get d2 from secondary Steenrod operations, derive differentials and
+extensions from Leibniz/naturality/cofiber/Mahowald rules, and record a
+machine-checkable proof log (assumptions, propagations, contradictions,
+deductions). Our next capability gaps are structured maps/cofiber sequences for
+spaces with known cell structures, d2 via ext-rs's `secondary` example, and a
+proof-log schema plus replay checker. Keep literature claims and our computed
+records separate; unresolved claims stay marked with their source.
+
+Current artifacts and findings (2026-12-24):
+
+- `prototype/ext-rs/verify_known.py` and
+  `prototype/ext-rs/results/known-verification.json` record the verification
+  results; all six checks pass.
+- `prototype/ext-rs/preview/` now labels every filled cell with its group
+  (`F_p^d`), states stable/unstable convergence targets, supports displayed
+  range controls and a differentials toggle, and exports SeqSee JSON
+  (Beauvais-Feisthauer and Isaksen, arXiv:2501.18429).
+
 ## Lean and Tau Ceti (exploratory)
 
 A longer-term direction is checking selected mathematical claims in Lean,
@@ -120,6 +151,10 @@ Do not write spectral sequence results into D1 until these are settled:
 - 2026-12-23: branch `research/bockstein-ext-rs` started the budget cleanup,
   Bockstein spike, `ext-rs` spike, and corpus inventory for Adams data. No D1 or
   production writes.
+- 2026-12-24: verified the ext-rs E2 computations against published sphere
+  charts and structural identities, added the verification script/report, and
+  revised the local preview (group labels, stable/unstable and convergence
+  explanation, range controls, differential toggle, SeqSee JSON export).
 - 2026-12-23: extended the `ext-rs` adapter to odd primes and reduced modules,
   added stable/unstable run capture, computed ten bounded records at
   `p = 2, 3, 5, 7, 11`, and added a local chart preview. Worked around the
