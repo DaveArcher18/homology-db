@@ -1,0 +1,17 @@
+{
+  "p": 7,
+  "type": "finite dimensional module",
+  "name": "Moore space M(Z/7,3) (HF_7 cohomology)",
+  "gens": {
+    "1": 0,
+    "x3": 3,
+    "x4": 4
+  },
+  "actions": [
+    "b 1 = 0",
+    "b x3 = 5 x4"
+  ],
+  "algebra": {
+    "notation": "adem"
+  }
+}

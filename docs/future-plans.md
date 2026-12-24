@@ -31,17 +31,21 @@ first spike.
 For the stable Adams spectral sequence of the suspension spectrum, the `E_2`
 page is
 
-`Ext_A(F_p, H^*(X; F_p))` over the mod-`p` Steenrod algebra. A finite-dimensional
+`Ext_A(H^*(X; F_p), F_p)` over the mod-`p` Steenrod algebra (equivalently
+`Ext_A^{s,t}(M, F_p)` for the cohomology module `M`). A finite-dimensional
 module input needs the complete action of the algebra generators on the named
 cohomology basis. Our records store the full `Sq^k` matrices at `p = 2` and the
 `P^k` and `beta` matrices at odd primes.
 
-The first spike converts a small set of corpus modules to the `ext-rs` input
-format and tests a bounded stable resolution. Stable and unstable computations
-must be labelled separately. Odd-primary modules are thinner in the current
-corpus, so they follow after the `p = 2` path works. The `cohomology-tables`
-records do not by themselves identify unstable homotopy groups or establish
-Adams differentials.
+The current spike converts corpus modules at all five primes to `ext-rs` JSON
+and runs bounded stable and unstable resolutions for selected spaces at
+`p = 2, 3, 5, 7, 11`. Stable computations use the full unreduced module (`X_+`
+convention); unstable computations use the reduced module (degree-zero unit
+removed) and must stay labelled separately. Odd-prime modules use the Adem
+basis in `ext-rs` because the pinned commit's default Milnor basis panics at
+`p = 7` and `p = 11`; `p = 3` and `p = 5` outputs match the Milnor runs
+cell-for-cell. The `cohomology-tables` records do not by themselves identify
+unstable homotopy groups or establish Adams differentials.
 
 ### Inventory and reproducibility
 
@@ -58,9 +62,13 @@ Current artifacts and findings (2026-12-23):
   `p = 2`, 23 at `p = 3`, 17 at `p = 5`, 9 at `p = 7`, and 1 at `p = 11`.
   The 6 partial spaces keep their top-degree outgoing beta unknown.
 - [prototype/ext-rs/README.md](../prototype/ext-rs/README.md) adapts all 198
-  upstream-computed `p = 2` modules and runs a bounded stable `Ext` computation
-  for `RP^4` and `CP^3`. Odd-prime adaptation, unstable resolutions, and Adams
-  differentials remain open.
+  upstream-computed spaces at each of `p = 2, 3, 5, 7, 11` (and all 212 with
+  derived records allowed), runs bounded stable and unstable resolutions for a
+  selected set at all five primes, and includes a local-only chart preview in
+  `prototype/ext-rs/preview/`. The selected result JSON is
+  `prototype/ext-rs/results/selected-spaces.json`; all ten records stay in
+  prototype artifacts and are not in D1. Adams differentials remain out of
+  scope for this spike.
 - [prototype/spectral-inventory/inventory.py](../prototype/spectral-inventory/inventory.py)
   and [the inventory report](research/spectral-sequence-inventory.md) record
   212 spaces, 1060 Steenrod records, 198 upstream-computed records, 14 derived
@@ -112,3 +120,9 @@ Do not write spectral sequence results into D1 until these are settled:
 - 2026-12-23: branch `research/bockstein-ext-rs` started the budget cleanup,
   Bockstein spike, `ext-rs` spike, and corpus inventory for Adams data. No D1 or
   production writes.
+- 2026-12-23: extended the `ext-rs` adapter to odd primes and reduced modules,
+  added stable/unstable run capture, computed ten bounded records at
+  `p = 2, 3, 5, 7, 11`, and added a local chart preview. Worked around the
+  pinned Milnor-basis panic at `p = 7`/`p = 11` by declaring Adem notation for
+  odd-prime modules; `p = 3`/`p = 5` outputs matched Milnor cell-for-cell. No D1
+  or production writes.

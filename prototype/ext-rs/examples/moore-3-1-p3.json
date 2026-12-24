@@ -1,0 +1,17 @@
+{
+  "p": 3,
+  "type": "finite dimensional module",
+  "name": "Moore space M(Z/3,1) (HF_3 cohomology)",
+  "gens": {
+    "1": 0,
+    "x1": 1,
+    "x2": 2
+  },
+  "actions": [
+    "b 1 = 0",
+    "b x1 = 2 x2"
+  ],
+  "algebra": {
+    "notation": "adem"
+  }
+}

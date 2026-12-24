@@ -1,0 +1,16 @@
+{
+  "p": 3,
+  "type": "finite dimensional module",
+  "name": "Quaternionic projective plane HP^2 (HF_3 cohomology (reduced))",
+  "gens": {
+    "x4": 4,
+    "x8": 8
+  },
+  "actions": [
+    "b x4 = 0",
+    "P1 x4 = x8"
+  ],
+  "algebra": {
+    "notation": "adem"
+  }
+}

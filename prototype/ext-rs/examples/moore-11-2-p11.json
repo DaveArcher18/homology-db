@@ -1,0 +1,17 @@
+{
+  "p": 11,
+  "type": "finite dimensional module",
+  "name": "Moore space M(Z/11,2) (HF_11 cohomology)",
+  "gens": {
+    "1": 0,
+    "x2": 2,
+    "x3": 3
+  },
+  "actions": [
+    "b 1 = 0",
+    "b x2 = 10 x3"
+  ],
+  "algebra": {
+    "notation": "adem"
+  }
+}

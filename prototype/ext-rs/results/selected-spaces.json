@@ -1,0 +1,3173 @@
+{
+  "generated_by": "prototype/ext-rs/run_ext.py",
+  "upstream": {
+    "repository": "https://github.com/SpectralSequences/sseq",
+    "commit": "49b3f0b5341535d6b3b7709d309634491957ba6e",
+    "binaries": "/tmp/sseq/ext/target/release/examples"
+  },
+  "warning": "Bounded Ext computations for local preview. There are no Adams differentials, extensions, or D1 writes in this file.",
+  "records": [
+    {
+      "space": "real-projective-space-2",
+      "name": "Real projective space RP^2",
+      "prime": 2,
+      "provenance": {
+        "status": "computed",
+        "engine": "FpKernel",
+        "coverage": "complete_finite_cw",
+        "computed_through_degree": 2,
+        "upper_vanishing_starts_at": 3
+      },
+      "betti": {
+        "0": 1,
+        "1": 1,
+        "2": 1
+      },
+      "stable": {
+        "mode": "stable",
+        "parameters": {
+          "max_t": 16,
+          "max_s": 4
+        },
+        "min_degree": 0,
+        "requested_max_s": 4,
+        "row_count": 5,
+        "cells": [
+          {
+            "s": 0,
+            "n": 0,
+            "t": 0,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 0,
+            "n": 1,
+            "t": 1,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 0,
+            "t": 1,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 1,
+            "t": 2,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 2,
+            "t": 3,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 3,
+            "t": 4,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "s": 1,
+            "n": 4,
+            "t": 5,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 7,
+            "t": 8,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 8,
+            "t": 9,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 15,
+            "t": 16,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 0,
+            "t": 2,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 2,
+            "t": 4,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 3,
+            "t": 5,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "s": 2,
+            "n": 4,
+            "t": 6,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 6,
+            "t": 8,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 7,
+            "t": 9,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "s": 2,
+            "n": 8,
+            "t": 10,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "s": 2,
+            "n": 9,
+            "t": 11,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 10,
+            "t": 12,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 14,
+            "t": 16,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 0,
+            "t": 3,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 3,
+            "t": 6,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 5,
+            "t": 8,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 7,
+            "t": 10,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 8,
+            "t": 11,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 9,
+            "t": 12,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "s": 3,
+            "n": 10,
+            "t": 13,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "s": 3,
+            "n": 11,
+            "t": 14,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 0,
+            "t": 4,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 7,
+            "t": 11,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 9,
+            "t": 13,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "s": 4,
+            "n": 10,
+            "t": 14,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 11,
+            "t": 15,
+            "dim": 1,
+            "symbol": "·"
+          }
+        ],
+        "large_cells": [],
+        "raw": "·             ·   : · ·   \n·     ·   ·   · · : : ·     \n·   · : ·   · : : · ·       · \n· · · : ·     · ·             · \n· ·                               \n\n"
+      },
+      "unstable": {
+        "mode": "unstable",
+        "parameters": {
+          "max_n": 14,
+          "max_s": 4
+        },
+        "min_degree": 1,
+        "requested_max_s": 4,
+        "row_count": 5,
+        "cells": [
+          {
+            "s": 0,
+            "n": 1,
+            "t": 1,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 3,
+            "t": 4,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 3,
+            "t": 5,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 4,
+            "t": 6,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 3,
+            "t": 6,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 5,
+            "t": 8,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 6,
+            "t": 9,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 3,
+            "t": 7,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 6,
+            "t": 10,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 7,
+            "t": 11,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 11,
+            "t": 15,
+            "dim": 1,
+            "symbol": "·"
+          }
+        ],
+        "large_cells": [],
+        "raw": "    ·     · ·       ·       \n    ·   · ·                 \n    · ·                     \n    ·                       \n·                           \n\n"
+      }
+    },
+    {
+      "space": "klein-bottle",
+      "name": "Klein bottle",
+      "prime": 2,
+      "provenance": {
+        "status": "computed",
+        "engine": "FpKernel",
+        "coverage": "complete_finite_cw",
+        "computed_through_degree": 2,
+        "upper_vanishing_starts_at": 3
+      },
+      "betti": {
+        "0": 1,
+        "1": 2,
+        "2": 1
+      },
+      "stable": {
+        "mode": "stable",
+        "parameters": {
+          "max_t": 16,
+          "max_s": 4
+        },
+        "min_degree": 0,
+        "requested_max_s": 4,
+        "row_count": 5,
+        "cells": [
+          {
+            "s": 0,
+            "n": 0,
+            "t": 0,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 0,
+            "n": 1,
+            "t": 1,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "s": 1,
+            "n": 0,
+            "t": 1,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 1,
+            "t": 2,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "s": 1,
+            "n": 2,
+            "t": 3,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "s": 1,
+            "n": 3,
+            "t": 4,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "s": 1,
+            "n": 4,
+            "t": 5,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "s": 1,
+            "n": 7,
+            "t": 8,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 8,
+            "t": 9,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "s": 1,
+            "n": 15,
+            "t": 16,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 0,
+            "t": 2,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 1,
+            "t": 3,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 2,
+            "t": 4,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 3,
+            "t": 5,
+            "dim": 3,
+            "symbol": "∴"
+          },
+          {
+            "s": 2,
+            "n": 4,
+            "t": 6,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "s": 2,
+            "n": 6,
+            "t": 8,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 7,
+            "t": 9,
+            "dim": 3,
+            "symbol": "∴"
+          },
+          {
+            "s": 2,
+            "n": 8,
+            "t": 10,
+            "dim": 3,
+            "symbol": "∴"
+          },
+          {
+            "s": 2,
+            "n": 9,
+            "t": 11,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "s": 2,
+            "n": 10,
+            "t": 12,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 14,
+            "t": 16,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 0,
+            "t": 3,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 1,
+            "t": 4,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 3,
+            "t": 6,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 4,
+            "t": 7,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 5,
+            "t": 8,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 7,
+            "t": 10,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 8,
+            "t": 11,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "s": 3,
+            "n": 9,
+            "t": 12,
+            "dim": 3,
+            "symbol": "∴"
+          },
+          {
+            "s": 3,
+            "n": 10,
+            "t": 13,
+            "dim": 3,
+            "symbol": "∴"
+          },
+          {
+            "s": 3,
+            "n": 11,
+            "t": 14,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 0,
+            "t": 4,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 1,
+            "t": 5,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 7,
+            "t": 11,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 8,
+            "t": 12,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 9,
+            "t": 13,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "s": 4,
+            "n": 10,
+            "t": 14,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "s": 4,
+            "n": 11,
+            "t": 15,
+            "dim": 1,
+            "symbol": "·"
+          }
+        ],
+        "large_cells": [],
+        "raw": "· ·           · · : : ·   \n· ·   · · ·   · : ∴ ∴ ·     \n· · · ∴ :   · ∴ ∴ : ·       · \n· : : : :     · :             · \n· :                               \n\n"
+      },
+      "unstable": {
+        "mode": "unstable",
+        "parameters": {
+          "max_n": 14,
+          "max_s": 4
+        },
+        "min_degree": 1,
+        "requested_max_s": 4,
+        "row_count": 5,
+        "cells": [
+          {
+            "s": 0,
+            "n": 1,
+            "t": 1,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "s": 1,
+            "n": 1,
+            "t": 2,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 3,
+            "t": 4,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 1,
+            "t": 3,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 3,
+            "t": 5,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 4,
+            "t": 6,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 1,
+            "t": 4,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 3,
+            "t": 6,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 5,
+            "t": 8,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 6,
+            "t": 9,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 1,
+            "t": 5,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 3,
+            "t": 7,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 6,
+            "t": 10,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 7,
+            "t": 11,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 11,
+            "t": 15,
+            "dim": 1,
+            "symbol": "·"
+          }
+        ],
+        "large_cells": [],
+        "raw": "·   ·     · ·       ·       \n·   ·   · ·                 \n·   · ·                     \n·   ·                       \n:                           \n\n"
+      }
+    },
+    {
+      "space": "complex-projective-space-3",
+      "name": "Complex projective space CP^3",
+      "prime": 2,
+      "provenance": {
+        "status": "computed",
+        "engine": "FpKernel",
+        "coverage": "complete_finite_cw",
+        "computed_through_degree": 6,
+        "upper_vanishing_starts_at": 7
+      },
+      "betti": {
+        "0": 1,
+        "2": 1,
+        "4": 1,
+        "6": 1
+      },
+      "stable": {
+        "mode": "stable",
+        "parameters": {
+          "max_t": 16,
+          "max_s": 4
+        },
+        "min_degree": 0,
+        "requested_max_s": 4,
+        "row_count": 5,
+        "cells": [
+          {
+            "s": 0,
+            "n": 0,
+            "t": 0,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 0,
+            "n": 2,
+            "t": 2,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 0,
+            "n": 6,
+            "t": 6,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 0,
+            "t": 1,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 1,
+            "t": 2,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 2,
+            "t": 3,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 3,
+            "t": 4,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 4,
+            "t": 5,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 5,
+            "t": 6,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 6,
+            "t": 7,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 7,
+            "t": 8,
+            "dim": 3,
+            "symbol": "∴"
+          },
+          {
+            "s": 1,
+            "n": 9,
+            "t": 10,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "s": 1,
+            "n": 13,
+            "t": 14,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 15,
+            "t": 16,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 0,
+            "t": 2,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 2,
+            "t": 4,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "s": 2,
+            "n": 3,
+            "t": 5,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 4,
+            "t": 6,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 5,
+            "t": 7,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 6,
+            "t": 8,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "s": 2,
+            "n": 7,
+            "t": 9,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "s": 2,
+            "n": 8,
+            "t": 10,
+            "dim": 3,
+            "symbol": "∴"
+          },
+          {
+            "s": 2,
+            "n": 9,
+            "t": 11,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "s": 2,
+            "n": 10,
+            "t": 12,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 11,
+            "t": 13,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 12,
+            "t": 14,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 13,
+            "t": 15,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 14,
+            "t": 16,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "s": 3,
+            "n": 0,
+            "t": 3,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 2,
+            "t": 5,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 3,
+            "t": 6,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 4,
+            "t": 7,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 6,
+            "t": 9,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 7,
+            "t": 10,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "s": 3,
+            "n": 8,
+            "t": 11,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 9,
+            "t": 12,
+            "dim": 3,
+            "symbol": "∴"
+          },
+          {
+            "s": 3,
+            "n": 10,
+            "t": 13,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 11,
+            "t": 14,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 13,
+            "t": 16,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "s": 4,
+            "n": 0,
+            "t": 4,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 2,
+            "t": 6,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 4,
+            "t": 8,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 6,
+            "t": 10,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 7,
+            "t": 11,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 9,
+            "t": 13,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "s": 4,
+            "n": 11,
+            "t": 15,
+            "dim": 1,
+            "symbol": "·"
+          }
+        ],
+        "large_cells": [],
+        "raw": "·   ·   ·   · ·   :   ·   \n·   · · ·   · : · ∴ · ·   : \n·   : · · · : : ∴ : · · · · : \n· · · · · · · ∴   :       ·   · \n·   ·       ·                     \n\n"
+      },
+      "unstable": {
+        "mode": "unstable",
+        "parameters": {
+          "max_n": 14,
+          "max_s": 4
+        },
+        "min_degree": 2,
+        "requested_max_s": 4,
+        "row_count": 5,
+        "cells": [
+          {
+            "s": 0,
+            "n": 2,
+            "t": 2,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 0,
+            "n": 6,
+            "t": 6,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 2,
+            "t": 3,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 6,
+            "t": 7,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 7,
+            "t": 8,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "s": 1,
+            "n": 9,
+            "t": 10,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 2,
+            "t": 4,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 6,
+            "t": 8,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 7,
+            "t": 9,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 8,
+            "t": 10,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "s": 2,
+            "n": 9,
+            "t": 11,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 10,
+            "t": 12,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 11,
+            "t": 13,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 12,
+            "t": 14,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 14,
+            "t": 16,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 2,
+            "t": 5,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 6,
+            "t": 9,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 7,
+            "t": 10,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 9,
+            "t": 12,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "s": 3,
+            "n": 10,
+            "t": 13,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 11,
+            "t": 14,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 13,
+            "t": 16,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "s": 3,
+            "n": 14,
+            "t": 17,
+            "dim": 3,
+            "symbol": "∴"
+          },
+          {
+            "s": 4,
+            "n": 2,
+            "t": 6,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 6,
+            "t": 10,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 7,
+            "t": 11,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 10,
+            "t": 14,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 11,
+            "t": 15,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 13,
+            "t": 17,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 14,
+            "t": 18,
+            "dim": 2,
+            "symbol": ":"
+          }
+        ],
+        "large_cells": [],
+        "raw": "·       · ·     · ·   · : \n·       · ·   : · ·   : ∴ \n·       · · : · · · ·   · \n·       · :   ·           \n·       ·                 \n\n"
+      }
+    },
+    {
+      "space": "complex-projective-space-3",
+      "name": "Complex projective space CP^3",
+      "prime": 3,
+      "provenance": {
+        "status": "computed",
+        "engine": "FpKernel",
+        "coverage": "complete_finite_cw",
+        "computed_through_degree": 6,
+        "upper_vanishing_starts_at": 7
+      },
+      "betti": {
+        "0": 1,
+        "2": 1,
+        "4": 1,
+        "6": 1
+      },
+      "stable": {
+        "mode": "stable",
+        "parameters": {
+          "max_t": 16,
+          "max_s": 4
+        },
+        "min_degree": 0,
+        "requested_max_s": 4,
+        "row_count": 5,
+        "cells": [
+          {
+            "s": 0,
+            "n": 0,
+            "t": 0,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 0,
+            "n": 2,
+            "t": 2,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 0,
+            "n": 4,
+            "t": 4,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 0,
+            "t": 1,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 2,
+            "t": 3,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 3,
+            "t": 4,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 4,
+            "t": 5,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 6,
+            "t": 7,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 7,
+            "t": 8,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 9,
+            "t": 10,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 11,
+            "t": 12,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 13,
+            "t": 14,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 15,
+            "t": 16,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 0,
+            "t": 2,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 2,
+            "t": 4,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 4,
+            "t": 6,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 6,
+            "t": 8,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 7,
+            "t": 9,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 9,
+            "t": 11,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 10,
+            "t": 12,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 11,
+            "t": 13,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "s": 2,
+            "n": 12,
+            "t": 14,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 13,
+            "t": 15,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 14,
+            "t": 16,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 0,
+            "t": 3,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 2,
+            "t": 5,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 4,
+            "t": 7,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 6,
+            "t": 9,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 10,
+            "t": 13,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 11,
+            "t": 14,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 13,
+            "t": 16,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "s": 4,
+            "n": 0,
+            "t": 4,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 2,
+            "t": 6,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 4,
+            "t": 8,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 6,
+            "t": 10,
+            "dim": 1,
+            "symbol": "·"
+          }
+        ],
+        "large_cells": [],
+        "raw": "·   ·   ·   ·             \n·   ·   ·   ·       · ·   : \n·   ·   ·   · ·   · · : · · · \n·   · · ·   · ·   ·   ·   ·   · \n·   ·   ·                         \n\n"
+      },
+      "unstable": {
+        "mode": "unstable",
+        "parameters": {
+          "max_n": 14,
+          "max_s": 4
+        },
+        "min_degree": 2,
+        "requested_max_s": 4,
+        "row_count": 5,
+        "cells": [
+          {
+            "s": 0,
+            "n": 2,
+            "t": 2,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 0,
+            "n": 4,
+            "t": 4,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 2,
+            "t": 3,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 4,
+            "t": 5,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 7,
+            "t": 8,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 2,
+            "t": 4,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 4,
+            "t": 6,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 11,
+            "t": 13,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "s": 2,
+            "n": 14,
+            "t": 16,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 2,
+            "t": 5,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 4,
+            "t": 7,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 11,
+            "t": 14,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 14,
+            "t": 17,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 2,
+            "t": 6,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 4,
+            "t": 8,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 11,
+            "t": 15,
+            "dim": 1,
+            "symbol": "·"
+          }
+        ],
+        "large_cells": [],
+        "raw": "·   ·             ·       \n·   ·             ·     · \n·   ·             :     · \n·   ·     ·               \n·   ·                     \n\n"
+      }
+    },
+    {
+      "space": "quaternionic-projective-space-2",
+      "name": "Quaternionic projective plane HP^2",
+      "prime": 3,
+      "provenance": {
+        "status": "computed",
+        "engine": "FpKernel",
+        "coverage": "complete_finite_cw",
+        "computed_through_degree": 8,
+        "upper_vanishing_starts_at": 9
+      },
+      "betti": {
+        "0": 1,
+        "4": 1,
+        "8": 1
+      },
+      "stable": {
+        "mode": "stable",
+        "parameters": {
+          "max_t": 16,
+          "max_s": 4
+        },
+        "min_degree": 0,
+        "requested_max_s": 4,
+        "row_count": 5,
+        "cells": [
+          {
+            "s": 0,
+            "n": 0,
+            "t": 0,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 0,
+            "n": 4,
+            "t": 4,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 0,
+            "t": 1,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 3,
+            "t": 4,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 4,
+            "t": 5,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 8,
+            "t": 9,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 11,
+            "t": 12,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "s": 1,
+            "n": 15,
+            "t": 16,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 0,
+            "t": 2,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 4,
+            "t": 6,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 7,
+            "t": 9,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 8,
+            "t": 10,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 10,
+            "t": 12,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 11,
+            "t": 13,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "s": 2,
+            "n": 14,
+            "t": 16,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 0,
+            "t": 3,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 4,
+            "t": 7,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 8,
+            "t": 11,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 10,
+            "t": 13,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 11,
+            "t": 14,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 13,
+            "t": 16,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 0,
+            "t": 4,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 4,
+            "t": 8,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 8,
+            "t": 12,
+            "dim": 1,
+            "symbol": "·"
+          }
+        ],
+        "large_cells": [],
+        "raw": "·       ·       ·         \n·       ·       ·   · ·   · \n·       ·     · ·   · :     · \n·     · ·       ·     :       · \n·       ·                         \n\n"
+      },
+      "unstable": {
+        "mode": "unstable",
+        "parameters": {
+          "max_n": 14,
+          "max_s": 4
+        },
+        "min_degree": 4,
+        "requested_max_s": 4,
+        "row_count": 5,
+        "cells": [
+          {
+            "s": 0,
+            "n": 4,
+            "t": 4,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 4,
+            "t": 5,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 8,
+            "t": 9,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 11,
+            "t": 12,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 4,
+            "t": 6,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 8,
+            "t": 10,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 11,
+            "t": 13,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "s": 2,
+            "n": 14,
+            "t": 16,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 4,
+            "t": 7,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 8,
+            "t": 11,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 11,
+            "t": 14,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 4,
+            "t": 8,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 8,
+            "t": 12,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 11,
+            "t": 15,
+            "dim": 1,
+            "symbol": "·"
+          }
+        ],
+        "large_cells": [],
+        "raw": "·       ·     ·       \n·       ·     ·       \n·       ·     :     · \n·       ·     ·       \n·                     \n\n"
+      }
+    },
+    {
+      "space": "moore-3-1",
+      "name": "Moore space M(Z/3,1)",
+      "prime": 3,
+      "provenance": {
+        "status": "computed",
+        "engine": "FpKernel",
+        "coverage": "complete_finite_cw",
+        "computed_through_degree": 2,
+        "upper_vanishing_starts_at": 3
+      },
+      "betti": {
+        "0": 1,
+        "1": 1,
+        "2": 1
+      },
+      "stable": {
+        "mode": "stable",
+        "parameters": {
+          "max_t": 16,
+          "max_s": 4
+        },
+        "min_degree": 0,
+        "requested_max_s": 4,
+        "row_count": 5,
+        "cells": [
+          {
+            "s": 0,
+            "n": 0,
+            "t": 0,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 0,
+            "n": 1,
+            "t": 1,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 0,
+            "t": 1,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 3,
+            "t": 4,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 4,
+            "t": 5,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 5,
+            "t": 6,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 11,
+            "t": 12,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 12,
+            "t": 13,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 0,
+            "t": 2,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 7,
+            "t": 9,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 8,
+            "t": 10,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 9,
+            "t": 11,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 10,
+            "t": 12,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 11,
+            "t": 13,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "s": 3,
+            "n": 0,
+            "t": 3,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 10,
+            "t": 13,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 11,
+            "t": 14,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 12,
+            "t": 15,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 13,
+            "t": 16,
+            "dim": 2,
+            "symbol": ":"
+          },
+          {
+            "s": 4,
+            "n": 0,
+            "t": 4,
+            "dim": 1,
+            "symbol": "·"
+          }
+        ],
+        "large_cells": [],
+        "raw": "·                         \n·                   · · · : \n·             · · · · :       \n·     · · ·           · ·       \n· ·                               \n\n"
+      },
+      "unstable": {
+        "mode": "unstable",
+        "parameters": {
+          "max_n": 14,
+          "max_s": 4
+        },
+        "min_degree": 1,
+        "requested_max_s": 4,
+        "row_count": 5,
+        "cells": [
+          {
+            "s": 0,
+            "n": 1,
+            "t": 1,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 5,
+            "t": 6,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 5,
+            "t": 7,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 8,
+            "t": 10,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 5,
+            "t": 8,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 12,
+            "t": 15,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 5,
+            "t": 9,
+            "dim": 1,
+            "symbol": "·"
+          }
+        ],
+        "large_cells": [],
+        "raw": "        ·                   \n        ·             ·     \n        ·     ·             \n        ·                   \n·                           \n\n"
+      }
+    },
+    {
+      "space": "complex-projective-space-10",
+      "name": "Complex projective space CP^10",
+      "prime": 5,
+      "provenance": {
+        "status": "derived",
+        "engine": "derived:projective",
+        "coverage": "complete_finite_cw",
+        "computed_through_degree": 20,
+        "upper_vanishing_starts_at": 21
+      },
+      "betti": {
+        "0": 1,
+        "2": 1,
+        "4": 1,
+        "6": 1,
+        "8": 1,
+        "10": 1,
+        "12": 1,
+        "14": 1,
+        "16": 1,
+        "18": 1,
+        "20": 1
+      },
+      "stable": {
+        "mode": "stable",
+        "parameters": {
+          "max_t": 16,
+          "max_s": 4
+        },
+        "min_degree": 0,
+        "requested_max_s": 4,
+        "row_count": 5,
+        "cells": [
+          {
+            "s": 0,
+            "n": 0,
+            "t": 0,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 0,
+            "n": 2,
+            "t": 2,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 0,
+            "n": 4,
+            "t": 4,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 0,
+            "n": 6,
+            "t": 6,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 0,
+            "n": 8,
+            "t": 8,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 0,
+            "t": 1,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 2,
+            "t": 3,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 4,
+            "t": 5,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 6,
+            "t": 7,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 7,
+            "t": 8,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 8,
+            "t": 9,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 10,
+            "t": 11,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 12,
+            "t": 13,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 14,
+            "t": 15,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 0,
+            "t": 2,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 2,
+            "t": 4,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 4,
+            "t": 6,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 6,
+            "t": 8,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 8,
+            "t": 10,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 10,
+            "t": 12,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 12,
+            "t": 14,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 14,
+            "t": 16,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 0,
+            "t": 3,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 2,
+            "t": 5,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 4,
+            "t": 7,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 6,
+            "t": 9,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 8,
+            "t": 11,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 10,
+            "t": 13,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 12,
+            "t": 15,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 0,
+            "t": 4,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 2,
+            "t": 6,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 4,
+            "t": 8,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 6,
+            "t": 10,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 8,
+            "t": 12,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 10,
+            "t": 14,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 12,
+            "t": 16,
+            "dim": 1,
+            "symbol": "·"
+          }
+        ],
+        "large_cells": [],
+        "raw": "·   ·   ·   ·   ·   ·   · \n·   ·   ·   ·   ·   ·   ·   \n·   ·   ·   ·   ·   ·   ·   · \n·   ·   ·   · · ·   ·   ·   ·   \n·   ·   ·   ·   ·                 \n\n"
+      },
+      "unstable": {
+        "mode": "unstable",
+        "parameters": {
+          "max_n": 14,
+          "max_s": 4
+        },
+        "min_degree": 2,
+        "requested_max_s": 4,
+        "row_count": 5,
+        "cells": [
+          {
+            "s": 0,
+            "n": 2,
+            "t": 2,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 0,
+            "n": 4,
+            "t": 4,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 0,
+            "n": 6,
+            "t": 6,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 0,
+            "n": 8,
+            "t": 8,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 2,
+            "t": 3,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 4,
+            "t": 5,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 6,
+            "t": 7,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 8,
+            "t": 9,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 12,
+            "t": 13,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 14,
+            "t": 15,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 2,
+            "t": 4,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 4,
+            "t": 6,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 6,
+            "t": 8,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 8,
+            "t": 10,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 12,
+            "t": 14,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 14,
+            "t": 16,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 2,
+            "t": 5,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 4,
+            "t": 7,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 6,
+            "t": 9,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 8,
+            "t": 11,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 12,
+            "t": 15,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 14,
+            "t": 17,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 2,
+            "t": 6,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 4,
+            "t": 8,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 6,
+            "t": 10,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 8,
+            "t": 12,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 12,
+            "t": 16,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 14,
+            "t": 18,
+            "dim": 1,
+            "symbol": "·"
+          }
+        ],
+        "large_cells": [],
+        "raw": "·   ·   ·   ·       ·   · \n·   ·   ·   ·       ·   · \n·   ·   ·   ·       ·   · \n·   ·   ·   ·       ·   · \n·   ·   ·   ·             \n\n"
+      }
+    },
+    {
+      "space": "moore-5-2",
+      "name": "Moore space M(Z/5,2)",
+      "prime": 5,
+      "provenance": {
+        "status": "computed",
+        "engine": "FpKernel",
+        "coverage": "complete_finite_cw",
+        "computed_through_degree": 3,
+        "upper_vanishing_starts_at": 4
+      },
+      "betti": {
+        "0": 1,
+        "2": 1,
+        "3": 1
+      },
+      "stable": {
+        "mode": "stable",
+        "parameters": {
+          "max_t": 16,
+          "max_s": 4
+        },
+        "min_degree": 0,
+        "requested_max_s": 4,
+        "row_count": 5,
+        "cells": [
+          {
+            "s": 0,
+            "n": 0,
+            "t": 0,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 0,
+            "n": 2,
+            "t": 2,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 0,
+            "t": 1,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 7,
+            "t": 8,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 9,
+            "t": 10,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 10,
+            "t": 11,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 0,
+            "t": 2,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 0,
+            "t": 3,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 0,
+            "t": 4,
+            "dim": 1,
+            "symbol": "·"
+          }
+        ],
+        "large_cells": [],
+        "raw": "·                         \n·                           \n·                             \n·             ·   · ·           \n·   ·                             \n\n"
+      },
+      "unstable": {
+        "mode": "unstable",
+        "parameters": {
+          "max_n": 14,
+          "max_s": 4
+        },
+        "min_degree": 2,
+        "requested_max_s": 4,
+        "row_count": 5,
+        "cells": [
+          {
+            "s": 0,
+            "n": 2,
+            "t": 2,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 9,
+            "t": 10,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 10,
+            "t": 11,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 9,
+            "t": 11,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 9,
+            "t": 12,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 9,
+            "t": 13,
+            "dim": 1,
+            "symbol": "·"
+          }
+        ],
+        "large_cells": [],
+        "raw": "              ·           \n              ·           \n              ·           \n              · ·         \n·                         \n\n"
+      }
+    },
+    {
+      "space": "moore-7-3",
+      "name": "Moore space M(Z/7,3)",
+      "prime": 7,
+      "provenance": {
+        "status": "computed",
+        "engine": "FpKernel",
+        "coverage": "complete_finite_cw",
+        "computed_through_degree": 4,
+        "upper_vanishing_starts_at": 5
+      },
+      "betti": {
+        "0": 1,
+        "3": 1,
+        "4": 1
+      },
+      "stable": {
+        "mode": "stable",
+        "parameters": {
+          "max_t": 16,
+          "max_s": 4
+        },
+        "min_degree": 0,
+        "requested_max_s": 4,
+        "row_count": 5,
+        "cells": [
+          {
+            "s": 0,
+            "n": 0,
+            "t": 0,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 0,
+            "n": 3,
+            "t": 3,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 0,
+            "t": 1,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 11,
+            "t": 12,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 14,
+            "t": 15,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 15,
+            "t": 16,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 0,
+            "t": 2,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 0,
+            "t": 3,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 0,
+            "t": 4,
+            "dim": 1,
+            "symbol": "·"
+          }
+        ],
+        "large_cells": [],
+        "raw": "·                         \n·                           \n·                             \n·                     ·     · · \n·     ·                           \n\n"
+      },
+      "unstable": {
+        "mode": "unstable",
+        "parameters": {
+          "max_n": 14,
+          "max_s": 4
+        },
+        "min_degree": 3,
+        "requested_max_s": 4,
+        "row_count": 2,
+        "cells": [
+          {
+            "s": 0,
+            "n": 3,
+            "t": 3,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 14,
+            "t": 15,
+            "dim": 1,
+            "symbol": "·"
+          }
+        ],
+        "large_cells": [],
+        "raw": "                      · \n·                       \n\n"
+      }
+    },
+    {
+      "space": "moore-11-2",
+      "name": "Moore space M(Z/11,2)",
+      "prime": 11,
+      "provenance": {
+        "status": "computed",
+        "engine": "FpKernel",
+        "coverage": "complete_finite_cw",
+        "computed_through_degree": 3,
+        "upper_vanishing_starts_at": 4
+      },
+      "betti": {
+        "0": 1,
+        "2": 1,
+        "3": 1
+      },
+      "stable": {
+        "mode": "stable",
+        "parameters": {
+          "max_t": 16,
+          "max_s": 4
+        },
+        "min_degree": 0,
+        "requested_max_s": 4,
+        "row_count": 5,
+        "cells": [
+          {
+            "s": 0,
+            "n": 0,
+            "t": 0,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 0,
+            "n": 2,
+            "t": 2,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 1,
+            "n": 0,
+            "t": 1,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 2,
+            "n": 0,
+            "t": 2,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 3,
+            "n": 0,
+            "t": 3,
+            "dim": 1,
+            "symbol": "·"
+          },
+          {
+            "s": 4,
+            "n": 0,
+            "t": 4,
+            "dim": 1,
+            "symbol": "·"
+          }
+        ],
+        "large_cells": [],
+        "raw": "·                         \n·                           \n·                             \n·                               \n·   ·                             \n\n"
+      },
+      "unstable": {
+        "mode": "unstable",
+        "parameters": {
+          "max_n": 14,
+          "max_s": 4
+        },
+        "min_degree": 2,
+        "requested_max_s": 4,
+        "row_count": 1,
+        "cells": [
+          {
+            "s": 0,
+            "n": 2,
+            "t": 2,
+            "dim": 1,
+            "symbol": "·"
+          }
+        ],
+        "large_cells": [],
+        "raw": "·                         \n\n"
+      }
+    }
+  ]
+}

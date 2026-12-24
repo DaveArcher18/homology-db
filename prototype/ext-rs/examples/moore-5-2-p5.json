@@ -1,0 +1,17 @@
+{
+  "p": 5,
+  "type": "finite dimensional module",
+  "name": "Moore space M(Z/5,2) (HF_5 cohomology)",
+  "gens": {
+    "1": 0,
+    "x2": 2,
+    "x3": 3
+  },
+  "actions": [
+    "b 1 = 0",
+    "b x2 = x3"
+  ],
+  "algebra": {
+    "notation": "adem"
+  }
+}

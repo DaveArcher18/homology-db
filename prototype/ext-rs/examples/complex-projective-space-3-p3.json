@@ -1,0 +1,21 @@
+{
+  "p": 3,
+  "type": "finite dimensional module",
+  "name": "Complex projective space CP^3 (HF_3 cohomology)",
+  "gens": {
+    "1": 0,
+    "x2": 2,
+    "x4": 4,
+    "x6": 6
+  },
+  "actions": [
+    "b 1 = 0",
+    "b x2 = 0",
+    "b x4 = 0",
+    "P1 1 = 0",
+    "P1 x2 = x6"
+  ],
+  "algebra": {
+    "notation": "adem"
+  }
+}

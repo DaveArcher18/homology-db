@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spectral sequence preview · Homology Atlas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <span class="brand-mark">H<sup>∗</sup></span>
+        <span class="brand-copy">
+          <strong>Homology Atlas</strong>
+          <small>spectral sequence preview</small>
+        </span>
+      </div>
+      <button class="theme-toggle" id="theme-toggle" type="button">Theme: light</button>
+    </div>
+  </header>
+
+  <main class="wrap page">
+    <section class="hero">
+      <p class="kicker">Research spike · local preview</p>
+      <h1>Adams E<sub>2</sub> pages from the atlas</h1>
+      <p class="lede">Bounded <span class="math">Ext</span> computations for selected spaces at <span class="math">p = 2, 3, 5, 7, 11</span>. Stable and unstable resolutions are drawn separately. This is a prototype data and interface sketch, not a production page.</p>
+      <div class="notice">
+        <strong>Read me first.</strong> These are bounded <span class="math">E<sub>2</sub></span> calculations only. They do not compute Adams differentials, extensions, or unstable homotopy groups. Empty cells in the chart mean the bounded computation returned zero; they are not a claim outside the displayed range.
+      </div>
+    </section>
+
+    <section class="controls panel" aria-label="Choose a spectral sequence record">
+      <div class="control-main">
+        <label for="record-select">Space and prime</label>
+        <select id="record-select"></select>
+      </div>
+      <div class="control-meta">
+        <div class="meta-row">
+          <span class="tag" id="provenance-tag"></span>
+          <span class="muted small" id="provenance-detail"></span>
+        </div>
+        <div class="betti" id="betti"></div>
+      </div>
+    </section>
+
+    <section class="chart-grid" aria-label="Ext charts">
+      <article class="chart-card" id="stable-card">
+        <header class="chart-head">
+          <div>
+            <p class="chart-kicker">Stable</p>
+            <h2>Stable Ext over <span class="math">A</span></h2>
+          </div>
+          <span class="range-tag" id="stable-range"></span>
+        </header>
+        <p class="chart-sub" id="stable-sub"></p>
+        <div class="chart-scroll">
+          <div class="ss-chart" id="stable-chart"></div>
+        </div>
+        <p class="cell-detail" id="stable-detail">Click a dot to inspect a bidegree.</p>
+        <footer class="chart-foot">
+          <span id="stable-stats"></span>
+          <span class="legend" aria-label="Dimension legend"></span>
+        </footer>
+      </article>
+
+      <article class="chart-card" id="unstable-card">
+        <header class="chart-head">
+          <div>
+            <p class="chart-kicker">Unstable</p>
+            <h2>Unstable Ext over <span class="math">A</span></h2>
+          </div>
+          <span class="range-tag" id="unstable-range"></span>
+        </header>
+        <p class="chart-sub" id="unstable-sub"></p>
+        <div class="chart-scroll">
+          <div class="ss-chart" id="unstable-chart"></div>
+        </div>
+        <p class="cell-detail" id="unstable-detail">Click a dot to inspect a bidegree.</p>
+        <footer class="chart-foot">
+          <span id="unstable-stats"></span>
+          <span class="legend" aria-label="Dimension legend"></span>
+        </footer>
+      </article>
+    </section>
+
+    <section class="notes panel">
+      <h2>What the two charts mean</h2>
+      <div class="note-grid">
+        <div>
+          <h3>Stable chart</h3>
+          <p>The full unreduced mod-<span class="math">p</span> cohomology module is used, including the degree-zero unit. The input is the canonical homogeneous basis from the corpus; the calculation is over the classical Steenrod algebra. Coordinates are stem <span class="math">n = t − s</span> and Adams filtration <span class="math">s</span>; the displayed range is bounded by <span class="math">t ≤ max t</span>.</p>
+        </div>
+        <div>
+          <h3>Unstable chart</h3>
+          <p>The degree-zero unit is removed to form the reduced module, and the resolution uses the unstable Steenrod algebra. The lower stem begins at the module's minimum positive degree. Stable and unstable objects are deliberately not merged.</p>
+        </div>
+      </div>
+      <p class="source-line" id="source-line"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>Prototype data: <code>prototype/ext-rs/results/selected-spaces.json</code></span>
+      <span>No D1 writes · no production deployment</span>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

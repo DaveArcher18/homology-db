@@ -1,7 +1,7 @@
-# ext-rs spike: corpus HF_2 cohomology modules
+# ext-rs spike: corpus cohomology modules
 
 Status: measured spike on branch `research/bockstein-ext-rs`, 2026-12-23.
-No D1 writes, no production changes, no commits.
+No D1 writes, no production changes.
 
 ## Upstream inspected
 
@@ -9,38 +9,9 @@ No D1 writes, no production changes, no commits.
 - Checked-out commit: `49b3f0b5341535d6b3b7709d309634491957ba6e`
   (`49b3f0b`, 2026-12-21, "fp: one generic vector base with Cow storage").
 - Relevant files: `ext/MODULE-SPEC.md`, `ext/README.md`,
-  `ext/examples/resolve.rs`, `ext/src/utils.rs`,
+  `ext/examples/resolve.rs`, `ext/examples/resolve_unstable.rs`,
+  `ext/src/utils.rs`,
   `ext/crates/algebra/src/module/finite_dimensional_module.rs`.
-
-### Input format
-
-`ext-rs` accepts a JSON finite-dimensional Steenrod module. For the classical
-mod-2 Steenrod algebra used here:
-
-```json
-{
-  "p": 2,
-  "type": "finite dimensional module",
-  "gens": {"x0": 0, "x1": 1},
-  "actions": ["Sq1 x0 = x1"]
-}
-```
-
-- `gens` maps every homogeneous basis element name to its degree.
-- `actions` lists the action of the algebra generators `Sq^{2^n}` (written
-  `Sq1`, `Sq2`, `Sq4`, ...) on basis elements. The parser extends these to all
-  algebra elements and checks the Steenrod algebra relations
-  (`finite_dimensional_module.rs::from_json`).
-- Leaving out `algebra` gives the full classical Steenrod algebra at `p`.
-  The default resolution basis is Milnor; `Sq1`, `Sq2`, ... parse in both
-  Milnor and Adem notation. Omitting `notation` therefore keeps the upstream
-  default behavior.
-- Missing actions default to zero inside `ext-rs`. The adapter below does not
-  rely on that for unknown corpus data: it emits explicit actions for every
-  generator/basis pair within the module's degree range and refuses missing or
-  uncomputed corpus slots.
-
-### Build and run commands
 
 The default environment has no `cargo`, `rustc`, or `julia` on `PATH`. A
 temporary Rust toolchain was installed under `/tmp` without touching the repo
@@ -63,130 +34,199 @@ Measured build command:
 ```shell
 cd /tmp/sseq/ext && \
   PATH=/tmp/cargo/bin:$PATH CARGO_HOME=/tmp/cargo RUSTUP_HOME=/tmp/rustup \
-  cargo build --release --example resolve
+  cargo build --release --example resolve --example resolve_unstable
 ```
 
-Result: exit 0; `Finished release profile [optimized + debuginfo] target(s) in
-2m 31s`.
+The `resolve` build took 2m 31s on the first build; `resolve_unstable` completed
+in 52s on the incremental build.
 
 ## Adapter
 
-`adapt_corpus.py` is pure Python stdlib. It reads one or more corpus space
-records and writes `ext-rs` module JSON:
+`adapt_corpus.py` is pure Python stdlib. It reads one corpus space record and
+writes one `ext-rs` finite-dimensional module:
 
 ```shell
 python3 prototype/ext-rs/adapt_corpus.py \
   --out-dir prototype/ext-rs/examples \
   real-projective-space-4 complex-projective-space-3
+python3 prototype/ext-rs/adapt_corpus.py --prime 3 --reduced \
+  --out-dir prototype/ext-rs/examples complex-projective-space-3
 ```
 
-It also accepts explicit paths and `--corpus-root`, and prints JSON to stdout
-when `--out-dir` is omitted.
+Options:
 
-Mapping and validation:
+- `--prime 2|3|5|7|11` or `--prime all` (default `2`). The output is a module
+  JSON object at one prime, or a JSON array when no output directory is given
+  and more than one prime is selected.
+- `--reduced` removes the degree-zero unit basis class. This is the input
+  convention for the unstable resolution of a connected space; for `S^0`,
+  where `H^0` has rank two, it removes the first degree-zero class and leaves
+  the reduced degree-zero class.
+- `--allow-derived` permits corpus records whose Steenrod status is `derived`
+  (the derived projective spaces). Without it, only `computed` records are
+  accepted. The runner records the provenance separately; provenance is never
+  merged into the module file.
 
-- The canonical basis comes from `theories.HF_2.cohomology.degrees`, preserving
+### Basis and Steenrod mapping
+
+- The canonical basis comes from `theories.HF_p.cohomology.degrees`, preserving
   the corpus degree and class order. Generator names are the corpus labels.
-- A space is accepted when `steenrod["2"].status == "computed"` and its `HF_2`
-  cohomology is complete, either via `cohomology.complete == true` or via
-  `coverage.kind == "complete_finite_cw"` with `computed_through_degree` at or
-  above the recorded top degree and `upper_vanishing_starts_at` at or below
-  `top_degree + 1` (and zero recorded rank at or above the vanishing degree).
-  Missing coverage, missing vanishing bounds, uncomputed Steenrod data, and
-  missing slots still raise instead of becoming zero.
-- A stored operation tuple is `["Sq", k, n, i, m, coefficients]`, where `i` is
-  1-based in `H^n` and `coefficients` are coordinates in the basis of `H^m`.
-  The adapter treats those coefficients as the matrix column for source `i`
-  (rows = target basis, columns = source basis).
-- It validates matrix dimensions and orientation on the stored matrices with
-  the Adem relations `Sq^1 Sq^1 = 0` and `Sq^2 Sq^2 = Sq^3 Sq^1`. It was also
-  run over all 198 upstream-computed p=2 corpus spaces; all converted
-  successfully.
-- The emitted actions use the algebra generators `Sq^{2^n}` up to the module's
-  maximum degree. Known zero actions within range are explicit (`Sq2 1 = 0`);
-  actions whose target degree exceeds the complete finite module are omitted
-  as zero by dimension.
+- A space is accepted when its `HF_p` cohomology is complete, either via
+  `cohomology.complete == true` or via `coverage.kind == "complete_finite_cw"`
+  with `computed_through_degree` at or above the recorded top degree and
+  `upper_vanishing_starts_at` at or below `top_degree + 1` (and zero recorded
+  rank at or above the vanishing degree). Missing coverage, missing vanishing
+  bounds, uncomputed Steenrod data, and missing slots raise instead of becoming
+  zero.
+- At `p = 2`, the adapter emits the algebra generators `Sq^{2^n}` up to the
+  module's maximum degree. At odd `p`, it emits the Bockstein generator `b` and
+  `P^{p^n}` up to the module's maximum degree. `ext-rs` extends these to all
+  Steenrod algebra elements and checks its own algebra relations.
+- Odd-prime modules declare `"algebra": {"notation": "adem"}`. The pinned
+  upstream commit's default Milnor algebra basis panics for `p = 7` and
+  `p = 11` in `generate_basis_exterior`; the Adem basis runs all five primes.
+  The `p = 3` and `p = 5` selected results matched the default Milnor runs
+  cell-for-cell.
+- A stored operation tuple is
+  `[op, k, source_degree, source_index, image_degree, coefficients]`. At `p=2`
+  `op = "Sq"`, `k = k`, and `image_degree = source_degree + k`. At odd `p`,
+  `op = "beta"` has `k = None`, image degree `n + 1`, and `op = "P"` has
+  exponent `k` with image degree `n + 2k(p-1)`. `source_index` is 1-based in
+  the source degree; coefficients are coordinates in the target degree's
+  canonical basis.
+- The adapter validates dimensions, basis labels, coefficient ranges
+  (`0 <= c < p`), slot completeness, and the basic Adem checks:
+  `Sq^1 Sq^1 = 0` and `Sq^2 Sq^2 = Sq^3 Sq^1` at `p=2`; `beta^2 = 0` and
+  `P^1 P^1 = 2 P^2` at odd `p`.
+- Generator actions are emitted explicitly, including known zeros. Actions
+  whose target degree lies above the module's maximum degree are omitted; their
+  target module is zero by the finite module definition. A reduced module with
+  no positive-degree classes is rejected.
+
+### Coverage checks
+
+- All 212 corpus spaces convert at all five primes with `--allow-derived`
+  (1,060 module records); 198 upstream-computed spaces convert at every prime
+  without that flag.
+- At `p = 2`, the adapter reproduces the earlier `RP^4` and `CP^3` examples
+  byte-for-byte.
 
 Generated examples:
 
-- `examples/real-projective-space-4.json` (RP^4, 5 basis classes, 8 generator
-  actions).
-- `examples/complex-projective-space-3.json` (CP^3, 4 basis classes, 8
-  generator actions).
+- `examples/real-projective-space-4.json` and
+  `examples/complex-projective-space-3.json` (`p=2`, full modules).
+- `examples/complex-projective-space-3-p3.json`,
+  `examples/quaternionic-projective-space-2-p3.json`,
+  `examples/moore-3-1-p3.json` (odd-prime upstream computed).
+- `examples/moore-5-2-p5.json`, `examples/moore-7-3-p7.json`,
+  `examples/moore-11-2-p11.json` (odd-prime adapter examples; all carry the
+  Adem notation declaration).
+- `examples/complex-projective-space-3-p3-reduced.json`,
+  `examples/quaternionic-projective-space-2-p3-reduced.json`,
+  `examples/moore-3-1-p3-reduced.json` (reduced unstable inputs).
 
-The full unreduced `H^*(RP^4; F_2)` basis includes the degree-0 class `1`.
-Upstream `steenrod_modules/RP4.json` starts at degree 1, so it corresponds to
-the reduced module without this trivial summand.
+## Stable and unstable runs
 
-## Measured run on RP^4
-
-Range: `resolve` was run with prompts `Max t = 12`, `Max s = 4`. The second
-argument is the optional save directory, supplied empty so nothing is saved.
-The output covers `0 <= s <= 4` and `s <= t <= 12` (row `s=4` at the top down
-to `s=0`; columns are increasing `t`). Characters are `· = 1`, `: = 2`,
-`∴ = 3`, blank = 0.
-
-Exact command:
+`run_ext.py` invokes the pinned `ext-rs` binaries, parses their character grid,
+and records the coordinates of every nonzero bidegree. It writes only the
+requested result JSON and a temporary module file.
 
 ```shell
-cd prototype/ext-rs/examples && \
-  /tmp/sseq/ext/target/release/examples/resolve \
-  real-projective-space-4 "" 12 4
+python3 prototype/ext-rs/run_ext.py \
+  real-projective-space-2:2 complex-projective-space-3:3 \
+  --mode both --max-t 16 --max-n 14 --max-s 4 \
+  --out prototype/ext-rs/results/selected-spaces.json
 ```
 
-Exact stderr prompts:
+- `resolve` takes `max_t`, `max_s` and is a stable resolution. The adapter
+  uses the full unreduced module (including the degree-zero unit), so this is
+  the `X_+` convention.
+- `resolve_unstable` takes `max_n`, `max_s` and uses the unstable Steenrod
+  algebra. The runner uses the reduced module and starts at its minimum positive
+  degree. Stable and unstable results stay separate fields in the output.
+- `ext-rs` prints the highest filtration row first, each cell as one character
+  followed by a space, and omits leading all-zero rows. The runner records
+  coordinates as `t = min_degree + s + k`, `n = t - s`; `·`, `:`, `∴`, `⁘`,
+  `⁙`, `⠿`, `⡿`, `⣿`, `9`, `*` decode to dimensions `1..9` and `>=10`. No
+  large (`*`) cells appeared in the selected runs.
+- Prompts are supplied on stdin; no save directory is passed. The source
+  command and commit are recorded in the result JSON.
+
+### Selected-space result set
+
+`results/selected-spaces.json` contains bounded results for ten
+space-prime records at `p = 2, 3, 5, 7, 11`:
+
+| space | prime | provenance | stable (`max_t`, `max_s`) | unstable (`max_n`, `max_s`) |
+|---|---:|---|---|---|
+| `real-projective-space-2` | 2 | FpKernel computed | `16, 4` | `14, 4` |
+| `klein-bottle` | 2 | FpKernel computed | `16, 4` | `14, 4` |
+| `complex-projective-space-3` | 2 | FpKernel computed | `16, 4` | `14, 4` |
+| `complex-projective-space-3` | 3 | FpKernel computed | `16, 4` | `14, 4` |
+| `quaternionic-projective-space-2` | 3 | FpKernel computed | `16, 4` | `14, 4` |
+| `moore-3-1` | 3 | FpKernel computed | `16, 4` | `14, 4` |
+| `complex-projective-space-10` | 5 | derived projective | `16, 4` | `14, 4` |
+| `moore-5-2` | 5 | FpKernel computed | `16, 4` | `14, 4` |
+| `moore-7-3` | 7 | FpKernel computed | `16, 4` | `14, 4` |
+| `moore-11-2` | 11 | FpKernel computed | `16, 4` | `14, 4` |
+
+`complex-projective-space-10` at `p=5` is included only to exercise a
+nontrivial `P^1` action at that prime; it is explicitly marked with the
+derived-projective provenance in the result JSON and preview. No Adams
+differentials, higher extensions, or homotopy groups are computed.
+
+## Preview
+
+The local-only frontend mockup is in `preview/`:
+
+```shell
+python3 -m http.server 8787 --directory prototype/ext-rs
+# open http://127.0.0.1:8787/preview/
+```
+
+It reads `../results/selected-spaces.json`, renders the stable and unstable
+`E_2` grids side by side, and shows provenance, Betti numbers, range limits,
+and cell inspection. It has light and dark themes matching the atlas palette.
+It is not deployed or linked from production.
+
+## Odd-prime notation note
+
+The pinned `ext-rs` commit `49b3f0b` panics at `p = 7` and `p = 11` when the
+default Milnor algebra basis is selected, even on the trivial `S_11` module:
 
 ```text
-Module (default: S_2): real-projective-space-4
-Module save directory (optional): 
-Max t (default: 30): 12
-Max s (default: 15): 4
+thread 'main' panicked at crates/once/src/once.rs:533:13:
+Index out of bounds: the len is 1 but the index is 83794706
 ```
 
-Exact stdout:
-
-```text
-·             ·   
-·     ·       : · : 
-·   · :   · · : : : : 
-· · · : :   · · ·   ·   
-· ·   ·                   
-```
-
-Exit code: 0.
-
-The same invocation with `complex-projective-space-3` also exited 0:
-
-```text
-·   ·   ·   · ·   
-·   · · ·   · : · ∴ 
-·   : · · · : : ∴ : · 
-· · · · · · · ∴   :     
-·   ·       ·             
-```
+The stack reaches `MilnorAlgebraInner::<Exterior>::generate_basis_exterior` in
+`crates/algebra/src/algebra/milnor_algebra/mod.rs`. The emitted odd-prime
+modules use the classical Adem notation instead; that path runs all five
+primes for the selected records. The `p = 3` and `p = 5` selected results
+matched the default Milnor runs cell-for-cell.
 
 ## Interpretation and limitations
 
-- **Stability:** this is the stable Adams `E_2` computation
-  `Ext_A^{s,t}(HF_2^*(X), F_2)` over the classical mod-2 Steenrod algebra,
-  represented by the minimal resolution's free generators. It is stable Ext
-  for the suspension spectrum (with the full unreduced cohomology module,
-  equivalently `X_+` if `X` is unbased). It is not an unstable resolution or
-  an unstable Adams computation.
+- **Stability:** the stable calculation is `Ext_A^{s,t}(M, F_p)` over the
+  classical Steenrod algebra for the module `M = H^*(X; F_p)` (full module,
+  `X_+` convention). The unstable calculation is the unstable resolution of
+  the reduced module; it is a different object and is never merged with stable
+  output.
 - **Range:** only the displayed bounded range was computed. `ext-rs` does not
   prove vanishing outside it.
-- **Odd primes:** the adapter currently supports `p = 2` only. The corpus
-  stores odd-primary `β` and `P^k` data and `ext-rs` supports odd-prime
-  modules (`b`, `P1`, `P3`, ...), but adapting and validating those records is
-  future work.
-- **Derived actions:** the adapter writes only the generating actions
-  `Sq^{2^n}`. Composites and higher `Sq^k` are derived by `ext-rs` from these
-  actions and checked against Adem relations; no secondary, higher Bockstein,
-  or other derived data are stored in the corpus record or emitted here.
-- **Adams differentials:** this computes the `E_2` page only. The result says
-  nothing about `d_2`, later differentials, extensions, or the actual homotopy
-  groups.
-- **Basis and provenance:** the module uses the corpus's canonical `HF_2`
-  basis. The basis is part of the input datum; `ext-rs` chart dimensions are
-  basis-independent, while coordinates in the module file depend on that
-  basis.
+- **Derived actions:** the adapter emits only generating actions. `ext-rs`
+  derives composite actions and checks algebra relations; higher Steenrod
+  operations in the corpus are validated by the adapter dimensions and basic
+  Adem checks, not independently replayed as every possible relation.
+- **Adams differentials:** the results are `E_2` pages only. No `d_2`, later
+  differentials, extensions, or actual homotopy groups are computed.
+- **Adem notation at odd primes:** odd-prime module files declare the Adem
+  notation to avoid the pinned Milnor basis panic at `p = 7` and `p = 11`.
+  Ext dimensions are basis-independent; resolution output bases follow the
+  declared basis. The selected chart counts match the Milnor path where Milnor
+  ran (`p = 3, 5`).
+- **Derived spaces:** `complex-projective-space-10` at `p=5` is a derived
+  projective record, not an `FpKernel` computation. Keep its provenance label.
+- **Basis:** the module uses the corpus's canonical `HF_p` basis. The basis is
+  part of the input datum; `ext-rs` chart dimensions are basis-independent,
+  while coordinates in the module file depend on that basis.
