@@ -22,48 +22,57 @@
 
   <main class="wrap page">
     <section class="hero">
-      <p class="kicker">Research spike · local preview</p>
-      <h1>Adams E<sub>2</sub> pages from the atlas</h1>
-      <p class="lede">Bounded <span class="math">Ext</span> computations for selected spaces at <span class="math">p = 2, 3, 5, 7, 11</span>. The stable chart is the Adams <span class="math">E<sub>2</sub></span> page of the suspension spectrum; the unstable chart is the unstable Adams <span class="math">E<sub>2</sub></span> page of the space itself. This is a prototype data and interface sketch, not a production page.</p>
-      <div class="notice">
-        <strong>Read me first.</strong> These are bounded <span class="math">E<sub>2</sub></span> calculations; the RP<sup>2</sup> <span class="math">p=2</span> record also carries recorded <span class="math">d<sub>2</sub></span> observations from the ext-rs <code>secondary</code> example. They do not compute higher differentials, extensions, or unstable homotopy groups. Each filled cell is a finite <span class="math">F<sub>p</sub></span>-vector space and is labelled with its group, e.g. <span class="math">F<sub>2</sub><sup>2</sup> = (Z/2)<sup>2</sup></span>. Empty cells mean the bounded computation returned zero; they are not a claim outside the computed range.
-      </div>
+      <p class="kicker">Local prototype · Adams spectral sequence</p>
+      <h1>Adams E<sub>2</sub> charts</h1>
+      <p class="lede">Bounded <span class="math">Ext</span> computations for selected spaces at <span class="math">p = 2, 3, 5, 7, 11</span>. Each record shows the stable suspension-spectrum chart and the unstable chart of the space itself.</p>
+      <details class="about-disclosure">
+        <summary>What these charts are</summary>
+        <div class="disclosure-body">
+          <p>Every filled bidegree is a finite <span class="math">F<sub>p</sub></span>-vector space. The label <span class="math">F<sub>p</sub><sup>d</sup></span> means dimension <span class="math">d</span>; in symbol view, one hollow circle is drawn per <span class="math">F<sub>p</sub></span> summand. Hollow squares are reserved for free <span class="math">Z<sub>(p)</sub></span> summands, which do not occur in these <span class="math">F<sub>p</sub></span> computations. Empty space inside the computed range means zero. Cells outside the computed range are not claimed.</p>
+          <p>These are bounded <span class="math">E<sub>2</sub></span> calculations. The RP<sup>2</sup> <span class="math">p=2</span> record also carries one recorded <span class="math">d<sub>2</sub></span> observation from the ext-rs <code>secondary</code> example. Higher differentials, extensions and unstable homotopy groups are not computed here.</p>
+        </div>
+      </details>
     </section>
 
-    <section class="controls panel" aria-label="Choose a spectral sequence record">
+    <section class="controls panel" aria-label="Chart selection and display controls">
       <div class="control-main">
         <label for="record-select">Space and prime</label>
         <select id="record-select"></select>
-      </div>
-      <div class="control-meta">
         <div class="meta-row">
           <span class="tag" id="provenance-tag"></span>
           <span class="muted small" id="provenance-detail"></span>
         </div>
         <div class="betti" id="betti"></div>
       </div>
-    </section>
 
-    <section class="view-controls panel" aria-label="Chart display controls">
-      <div class="control-group">
-        <label for="max-stem">Max stem <span class="math">n</span></label>
-        <input id="max-stem" type="number" min="0" step="1" inputmode="numeric">
-      </div>
-      <div class="control-group">
-        <label for="max-filtration">Max filtration <span class="math">s</span></label>
-        <input id="max-filtration" type="number" min="0" step="1" inputmode="numeric">
-      </div>
-      <div class="control-group checkbox-group">
-        <label class="checkbox-label"><input id="show-differentials" type="checkbox"> Show differentials</label>
-        <span class="muted small" id="differentials-note">Page E<sub>2</sub> only; check Show differentials to display recorded d<sub>2</sub> arrows.</span>
-      </div>
-      <div class="control-group range-note-group">
-        <span class="muted small" id="range-note"></span>
+      <div class="view-controls">
+        <div class="control-group">
+          <span class="control-label" id="view-mode-label">Cell display</span>
+          <div class="segmented" role="radiogroup" aria-labelledby="view-mode-label">
+            <label class="segment"><input type="radio" name="view-mode" value="labels" checked><span>Group labels</span></label>
+            <label class="segment"><input type="radio" name="view-mode" value="symbols"><span>Dots &amp; squares</span></label>
+          </div>
+        </div>
+        <div class="control-group">
+          <label for="max-stem">Max stem <span class="math">n</span></label>
+          <input id="max-stem" type="number" min="0" step="1" inputmode="numeric">
+        </div>
+        <div class="control-group">
+          <label for="max-filtration">Max filtration <span class="math">s</span></label>
+          <input id="max-filtration" type="number" min="0" step="1" inputmode="numeric">
+        </div>
+        <div class="control-group checkbox-group">
+          <label class="checkbox-label"><input id="show-differentials" type="checkbox"> Show differentials</label>
+          <span class="muted small" id="differentials-note"></span>
+        </div>
+        <div class="range-note-group">
+          <span class="muted small" id="range-note"></span>
+        </div>
       </div>
     </section>
 
     <section class="chart-grid" aria-label="Ext charts">
-      <article class="chart-card" id="stable-card">
+      <article class="chart-card" id="stable-card" data-view="labels">
         <header class="chart-head">
           <div>
             <p class="chart-kicker">Stable · suspension spectrum</p>
@@ -79,14 +88,17 @@
         <p class="cell-detail" id="stable-detail">Click a cell to inspect its group.</p>
         <footer class="chart-foot">
           <span id="stable-stats"></span>
-          <span class="legend" aria-label="Group label legend"></span>
+          <span class="legend" aria-label="Chart legend"></span>
         </footer>
         <div class="chart-actions">
-          <button class="export-btn" id="stable-export" type="button">Export SeqSee JSON</button>
+          <button class="export-btn primary" id="stable-copy-latex" type="button">Copy LaTeX block</button>
+          <button class="export-btn" id="stable-copy-seqsee" type="button">Copy SeqSee JSON</button>
+          <button class="export-btn subtle" id="stable-export" type="button">Download JSON</button>
+          <span class="copy-status" id="stable-copy-status" role="status" aria-live="polite"></span>
         </div>
       </article>
 
-      <article class="chart-card" id="unstable-card">
+      <article class="chart-card" id="unstable-card" data-view="labels">
         <header class="chart-head">
           <div>
             <p class="chart-kicker">Unstable · space</p>
@@ -102,28 +114,38 @@
         <p class="cell-detail" id="unstable-detail">Click a cell to inspect its group.</p>
         <footer class="chart-foot">
           <span id="unstable-stats"></span>
-          <span class="legend" aria-label="Group label legend"></span>
+          <span class="legend" aria-label="Chart legend"></span>
         </footer>
         <div class="chart-actions">
-          <button class="export-btn" id="unstable-export" type="button">Export SeqSee JSON</button>
+          <button class="export-btn primary" id="unstable-copy-latex" type="button">Copy LaTeX block</button>
+          <button class="export-btn" id="unstable-copy-seqsee" type="button">Copy SeqSee JSON</button>
+          <button class="export-btn subtle" id="unstable-export" type="button">Download JSON</button>
+          <span class="copy-status" id="unstable-copy-status" role="status" aria-live="polite"></span>
         </div>
       </article>
     </section>
 
     <section class="notes panel">
-      <h2>How to read these charts</h2>
-      <p class="note-lede">Each filled cell at <span class="math">(s, n)</span> is the group <span class="math">Ext<sup>s,t</sup>(M, F<sub>p</sub>)</span> with <span class="math">t = n + s</span>. It is a finite <span class="math">F<sub>p</sub></span>-vector space; the label <span class="math">F<sub>p</sub><sup>d</sup></span> in the cell means dimension <span class="math">d</span> (for example <span class="math">F<sub>2</sub><sup>2</sup> = (Z/2)<sup>2</sup></span>). The vertical axis is Adams filtration <span class="math">s</span> and the horizontal axis is stem <span class="math">n = t − s</span>. Empty dotted cells are zero in the computed range; cells outside the computed range are not shown.</p>
-      <p class="note-lede">These charts show <span class="math">E<sub>2</sub></span> pages, plus recorded <span class="math">d<sub>2</sub></span> arrows on the RP<sup>2</sup> <span class="math">p=2</span> record when Show differentials is enabled. The Adams spectral sequence has <span class="math">E<sub>2</sub><sup>s,t</sup> ⇒ π<sub>t−s</sub></span> with differentials <span class="math">d<sub>r</sub>: E<sub>r</sub><sup>s,t</sup> → E<sub>r</sub><sup>s+r, t+r−1</sup></span>. No higher differentials or extensions are computed, so the chart does not say which classes survive to <span class="math">E<sub>∞</sub></span>.</p>
-      <div class="note-grid">
-        <div>
-          <h3>Stable chart</h3>
-          <p>Suspend the space infinitely often: the input is the full unreduced cohomology <span class="math">H<sup>∗</sup>(X; F<sub>p</sub>)</span> of the suspension spectrum <span class="math">Σ<sup>∞</sup><sub>+</sub>X = S<sup>0</sup> ∨ Σ<sup>∞</sup>X</span>, over the classical Steenrod algebra <span class="math">A</span>. The <span class="math">E<sub>2</sub></span> page is <span class="math">Ext<sub>A</sub><sup>s,t</sup>(H<sup>∗</sup>(X; F<sub>p</sub>), F<sub>p</sub>) ⇒ π<sup>S</sup><sub>t−s</sub>(Σ<sup>∞</sup><sub>+</sub>X)<sup>∧</sup><sub>p</sub></span>, the <span class="math">p</span>-completed stable homotopy of <span class="math">Σ<sup>∞</sup><sub>+</sub>X</span>. The degree-zero unit class contributes the sphere summand <span class="math">Ext<sub>A</sub>(F<sub>p</sub>, F<sub>p</sub>)</span>; the remaining classes are the reduced stable homotopy of <span class="math">X</span>.</p>
+      <details class="note-disclosure">
+        <summary>Reading the charts</summary>
+        <div class="disclosure-body">
+          <p>Each filled cell at <span class="math">(s, n)</span> is the group <span class="math">Ext<sup>s,t</sup>(M, F<sub>p</sub>)</span> with <span class="math">t = n + s</span>. It is a finite <span class="math">F<sub>p</sub></span>-vector space; <span class="math">F<sub>p</sub><sup>d</sup></span> means dimension <span class="math">d</span>. The vertical axis is Adams filtration <span class="math">s</span> and the horizontal axis is stem <span class="math">n = t − s</span>.</p>
+          <p>The Adams spectral sequence has <span class="math">E<sub>2</sub><sup>s,t</sup> ⇒ π<sub>t−s</sub></span> with differentials <span class="math">d<sub>r</sub>: E<sub>r</sub><sup>s,t</sup> → E<sub>r</sub><sup>s+r, t+r−1</sup></span>. What is displayed here is the <span class="math">E<sub>2</sub></span> page plus recorded <span class="math">d<sub>2</sub></span> observations when enabled. No higher differentials or extensions are computed, so the chart does not say which classes survive to <span class="math">E<sub>∞</sub></span>.</p>
         </div>
-        <div>
-          <h3>Unstable chart</h3>
-          <p>Keep <span class="math">X</span> as a space: the input is the reduced cohomology <span class="math">H̃<sup>∗</sup>(X; F<sub>p</sub>)</span> (the degree-zero unit is removed), over the unstable Steenrod algebra (operations with excess greater than the degree of a class vanish, e.g. <span class="math">Sq<sup>i</sup>x = 0</span> for <span class="math">i &gt; |x|</span>). This is the <span class="math">E<sub>2</sub></span> page of the unstable Adams spectral sequence for the space <span class="math">X</span>, aimed at the <span class="math">p</span>-completed homotopy groups <span class="math">π<sub>∗</sub>(X)</span>, not the stable homotopy of a spectrum. For a sphere <span class="math">S<sup>n</sup></span> this is the unstable Adams <span class="math">E<sub>2</sub></span> page.</p>
+      </details>
+      <details class="note-disclosure">
+        <summary>Stable versus unstable</summary>
+        <div class="disclosure-body note-grid">
+          <div>
+            <h3>Stable chart</h3>
+            <p>Suspend the space infinitely often: the input is the full unreduced cohomology <span class="math">H<sup>∗</sup>(X; F<sub>p</sub>)</span> of the suspension spectrum <span class="math">Σ<sup>∞</sup><sub>+</sub>X = S<sup>0</sup> ∨ Σ<sup>∞</sup>X</span>, over the classical Steenrod algebra <span class="math">A</span>. The <span class="math">E<sub>2</sub></span> page is <span class="math">Ext<sub>A</sub><sup>s,t</sup>(H<sup>∗</sup>(X; F<sub>p</sub>), F<sub>p</sub>) ⇒ π<sup>S</sup><sub>t−s</sub>(Σ<sup>∞</sup><sub>+</sub>X)<sup>∧</sup><sub>p</sub></span>, aimed at <span class="math">p</span>-completed stable homotopy.</p>
+          </div>
+          <div>
+            <h3>Unstable chart</h3>
+            <p>Keep <span class="math">X</span> as a space: the input is the reduced cohomology <span class="math">H̃<sup>∗</sup>(X; F<sub>p</sub>)</span> (the degree-zero unit is removed), over the unstable Steenrod algebra (operations with excess greater than the degree of a class vanish, e.g. <span class="math">Sq<sup>i</sup>x = 0</span> for <span class="math">i &gt; |x|</span>). This is the <span class="math">E<sub>2</sub></span> page of the unstable Adams spectral sequence for the space <span class="math">X</span>, aimed at the <span class="math">p</span>-completed homotopy groups <span class="math">π<sub>∗</sub>(X)</span>. For a sphere <span class="math">S<sup>n</sup></span> this is the unstable Adams <span class="math">E<sub>2</sub></span> page for <span class="math">S<sup>n</sup></span>, not stable homotopy.</p>
+          </div>
         </div>
-      </div>
+      </details>
       <p class="source-line" id="source-line"></p>
     </section>
   </main>

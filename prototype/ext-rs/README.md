@@ -263,8 +263,11 @@ python3 -m http.server 8787 --directory prototype/ext-rs
 
 It reads `../results/selected-spaces.json`, renders the stable and unstable
 `E_2` grids side by side, and shows provenance and Betti numbers. Filled cells
-are labelled with their group (`F_p^d`); clicking a cell shows its
-`Ext^{s,t}` description. Each chart states its convergence target:
+can be shown either as group labels (`F_p^d`) or as paper-style hollow-circle
+symbols (one circle per `F_p` summand, with a legend; hollow squares are
+reserved for `Z_(p)` summands, which do not occur in the current `F_p` Ext
+data). Clicking a cell shows its `Ext^{s,t}` description. Each chart states
+its convergence target:
 
 - **Stable**: suspension spectrum `Σ^∞_+ X = S^0 ∨ Σ^∞ X`, full unreduced
   `H^*(X; F_p)`, classical Steenrod algebra `A`, converging to p-completed
@@ -278,15 +281,22 @@ Controls:
 - `Max stem n` and `Max filtration s` filter the displayed region within the
   stored computed bounds; the chart labels show both the shown and computed
   ranges.
+- `Cell display` switches between `Group labels` and `Dots & squares`.
 - `Show differentials` draws the recorded d2 arrow for the RP^2 p=2 record
   when checked; other records state that no differentials are recorded.
-- `Export SeqSee JSON` on each card downloads the displayed page in the SeqSee
-  schema (Beauvais-Feisthauer and Isaksen, arXiv:2501.18429). The exported JSON
-  validates against SeqSee's JSON schema and converts to HTML with the `seqsee`
-  CLI.
+- `Copy LaTeX block` copies a `spectralsequences` LaTeX block for the displayed
+  chart; paste it into a paper with `\usepackage{amssymb,spectralsequences}`.
+  The block respects the current cell display and differential toggle and
+  includes the current range.
+- `Copy SeqSee JSON` copies the displayed page in the SeqSee schema
+  (Beauvais-Feisthauer and Isaksen, arXiv:2501.18429); `Download JSON` saves
+  the same file. The exported JSON validates against SeqSee's JSON schema and
+  converts to HTML with the `seqsee` CLI.
 
 It has light and dark themes matching the atlas palette. It is not deployed or
-linked from production.
+linked from production. The longer-term direction is a dedicated spectral
+sequence workspace for configuring pages, differentials and proofs; the current
+preview stays local until the D1 and format decisions are settled.
 
 ## Odd-prime notation note
 

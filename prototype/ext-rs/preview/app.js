@@ -11,10 +11,12 @@ const maxFiltrationInput = document.querySelector("#max-filtration");
 const showDifferentialsInput = document.querySelector("#show-differentials");
 const differentialsNote = document.querySelector("#differentials-note");
 const rangeNote = document.querySelector("#range-note");
+const viewInputs = [...document.querySelectorAll('input[name="view-mode"]')];
 
 let payload = null;
 let currentRecord = null;
 let currentDisplay = { maxStem: 0, maxS: 0 };
+let currentView = "labels";
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (char) => ({
@@ -27,9 +29,13 @@ function fieldLabel(prime, rank = 1) {
   return rank > 1 ? `${base}<sup>${rank}</sup>` : base;
 }
 
-function latexGroup(prime, rank = 1) {
+function latexField(prime, rank = 1) {
   const base = `\\mathbb{F}_{${prime}}`;
   return rank > 1 ? `${base}^{${rank}}` : base;
+}
+
+function latexGroup(prime, rank = 1) {
+  return latexField(prime, rank);
 }
 
 function groupText(prime, rank = 1) {
@@ -38,7 +44,7 @@ function groupText(prime, rank = 1) {
 
 function setTheme(theme, persist = true) {
   document.documentElement.dataset.theme = theme;
-  themeToggle.textContent = `Theme: ${theme}`;
+  themeToggle.textContent = theme === "dark" ? "Light theme" : "Dark theme";
   if (persist) {
     try { localStorage.setItem("homology-preview-theme", theme); } catch {}
   }
@@ -98,7 +104,7 @@ function populateSelect() {
 
 function renderMeta(record) {
   const derived = record.provenance.status === "derived";
-  provenanceTag.textContent = derived ? "derived projective" : "FpKernel computed";
+  provenanceTag.textContent = derived ? "derived projective" : "computed";
   provenanceTag.classList.toggle("derived", derived);
   provenanceTag.classList.toggle("computed", !derived);
   const coverage = record.provenance.coverage || "coverage not recorded";
@@ -129,12 +135,20 @@ function displayedCells(record, mode, bounds) {
 
 function renderLegend(card, prime) {
   const legend = card.querySelector(".legend");
-  legend.innerHTML = [
-    `<span class="legend-item"><span class="legend-cell">${fieldLabel(prime, 1)}</span>dim 1</span>`,
-    `<span class="legend-item"><span class="legend-cell">${fieldLabel(prime, 2)}</span>dim 2</span>`,
-    `<span class="legend-item"><span class="legend-cell">${fieldLabel(prime, 3)}</span>dim 3</span>`,
-    `<span class="legend-item"><span class="legend-empty"></span>zero</span>`,
-  ].join("");
+  if (currentView === "symbols") {
+    legend.innerHTML = [
+      `<span class="legend-item"><span class="legend-dot"></span>${fieldLabel(prime)} summand</span>`,
+      `<span class="legend-item" title="Free summands do not occur in these F_p Ext computations"><span class="legend-square"></span>Z<sub>(${prime})</sub> summand</span>`,
+      `<span class="legend-item"><span class="legend-empty"></span>zero</span>`,
+    ].join("");
+  } else {
+    legend.innerHTML = [
+      `<span class="legend-item"><span class="legend-cell">${fieldLabel(prime, 1)}</span>dim 1</span>`,
+      `<span class="legend-item"><span class="legend-cell">${fieldLabel(prime, 2)}</span>dim 2</span>`,
+      `<span class="legend-item"><span class="legend-cell">${fieldLabel(prime, 3)}</span>dim 3</span>`,
+      `<span class="legend-item"><span class="legend-empty"></span>zero</span>`,
+    ].join("");
+  }
 }
 
 function renderDifferentials(chart, grid, result) {
@@ -176,6 +190,7 @@ function renderChart(record, mode) {
   const convergence = document.querySelector(`#${mode}-convergence`);
   const stats = document.querySelector(`#${mode}-stats`);
   const detail = document.querySelector(`#${mode}-detail`);
+  card.dataset.view = currentView;
   if (!result) {
     chart.replaceChildren();
     rangeTag.textContent = "not computed";
@@ -197,19 +212,19 @@ function renderChart(record, mode) {
   const cellMap = new Map(result.cells.map((cell) => [`${cell.s},${cell.n}`, cell]));
 
   rangeTag.textContent = mode === "stable"
-    ? `shown n ≤ ${nMax} · s ≤ ${sMax} · computed t ≤ ${params.max_t}`
-    : `shown n ≤ ${nMax} · s ≤ ${sMax} · computed n ≤ ${params.max_n}`;
+    ? `n ≤ ${nMax} · s ≤ ${sMax} · computed t ≤ ${params.max_t}`
+    : `n ≤ ${nMax} · s ≤ ${sMax} · computed n ≤ ${params.max_n}`;
   sub.innerHTML = mode === "stable"
-    ? `Suspension spectrum Σ<sup>∞</sup><sub>+</sub>X = S<sup>0</sup> ∨ Σ<sup>∞</sup>X · input H<sup>∗</sup>(X; F<sub>p</sub>) (unreduced) · classical Steenrod algebra A · min degree ${minDegree}.`
-    : `Space X · input H̃<sup>∗</sup>(X; F<sub>p</sub>) (reduced, degree-zero unit removed) · unstable Steenrod algebra · min degree ${minDegree}.`;
+    ? `<strong>Object.</strong> Suspension spectrum Σ<sup>∞</sup><sub>+</sub>X = S<sup>0</sup> ∨ Σ<sup>∞</sup>X · input H<sup>∗</sup>(X; F<sub>p</sub>) · classical Steenrod algebra A · min degree ${minDegree}.`
+    : `<strong>Object.</strong> Space X · reduced input H̃<sup>∗</sup>(X; F<sub>p</sub>) · unstable Steenrod algebra U · min degree ${minDegree}.`;
   convergence.innerHTML = mode === "stable"
-    ? `E<sub>2</sub><sup>s,t</sup> = Ext<sub>A</sub><sup>s,t</sup>(H<sup>∗</sup>(X; F<sub>p</sub>), F<sub>p</sub>) ⇒ π<sup>S</sup><sub>t−s</sub>(Σ<sup>∞</sup><sub>+</sub>X)<sup>∧</sup><sub>p</sub>`
-    : `E<sub>2</sub><sup>s,t</sup> = Ext<sub>U</sub><sup>s,t</sup>(H̃<sup>∗</sup>(X; F<sub>p</sub>), F<sub>p</sub>) ⇒ π<sub>t−s</sub>(X)<sup>∧</sup><sub>p</sub> (unstable Adams)`;
+    ? `<span class="eq-label">Convergence</span><span class="math">E<sub>2</sub><sup>s,t</sup> = Ext<sub>A</sub><sup>s,t</sup>(H<sup>∗</sup>(X; F<sub>p</sub>), F<sub>p</sub>) ⇒ π<sup>S</sup><sub>t−s</sub>(Σ<sup>∞</sup><sub>+</sub>X)<sup>∧</sup><sub>p</sub></span>`
+    : `<span class="eq-label">Convergence</span><span class="math">E<sub>2</sub><sup>s,t</sup> = Ext<sub>U</sub><sup>s,t</sup>(H̃<sup>∗</sup>(X; F<sub>p</sub>), F<sub>p</sub>) ⇒ π<sub>t−s</sub>(X)<sup>∧</sup><sub>p</sub></span>`;
 
   chart.replaceChildren();
   const grid = document.createElement("div");
   grid.className = "ss-grid";
-  grid.style.gridTemplateColumns = `2.6rem repeat(${nValues.length}, 1.95rem)`;
+  grid.style.gridTemplateColumns = `2.4rem repeat(${nValues.length}, minmax(1.25rem, 1fr))`;
 
   const corner = document.createElement("span");
   corner.className = "ss-corner";
@@ -240,10 +255,22 @@ function renderChart(record, mode) {
         button.dataset.dim = String(cell.dim);
         button.setAttribute("aria-label", `${mode} Ext at s=${cell.s}, n=${cell.n}, t=${cell.t}, group ${groupText(record.prime, cell.dim)}`);
         button.title = `Ext^{${cell.s},${cell.t}} ≅ ${groupText(record.prime, cell.dim)}`;
-        const label = document.createElement("span");
-        label.className = "grp";
-        label.innerHTML = fieldLabel(record.prime, cell.dim);
-        button.append(label);
+        if (currentView === "symbols") {
+          const symbolSet = document.createElement("span");
+          symbolSet.className = "symbol-set";
+          for (let i = 0; i < cell.dim; i += 1) {
+            const symbol = document.createElement("span");
+            symbol.className = "symbol-dot";
+            symbol.setAttribute("aria-hidden", "true");
+            symbolSet.append(symbol);
+          }
+          button.append(symbolSet);
+        } else {
+          const label = document.createElement("span");
+          label.className = "grp";
+          label.innerHTML = fieldLabel(record.prime, cell.dim);
+          button.append(label);
+        }
         button.addEventListener("click", () => {
           chart.querySelectorAll(".ss-cell.selected").forEach((el) => el.classList.remove("selected"));
           button.classList.add("selected");
@@ -269,7 +296,7 @@ function renderChart(record, mode) {
   const totalDim = shown.reduce((sum, cell) => sum + cell.dim, 0);
   const large = result.large_cells.length ? ` · ${result.large_cells.length} cells above 9` : "";
   const filtered = shown.length !== result.cells.length ? ` · ${result.cells.length} computed in total` : "";
-  stats.textContent = `${shown.length} nonzero bidegrees shown · ${totalDim} total dimension${large}${filtered}`;
+  stats.textContent = `${shown.length} nonzero bidegrees · ${totalDim} total dimension${large}${filtered}`;
   detail.textContent = "Click a cell to inspect its group.";
 
   renderLegend(card, record.prime);
@@ -297,6 +324,14 @@ function renderAllCharts() {
   }
 }
 
+function updateUrl() {
+  const url = new URL(window.location.href);
+  if (currentRecord) url.searchParams.set("record", `${currentRecord.space}:${currentRecord.prime}`);
+  if (currentView === "symbols") url.searchParams.set("view", "symbols");
+  else url.searchParams.delete("view");
+  window.history.replaceState({}, "", url);
+}
+
 function showRecord(index) {
   currentRecord = payload.records[index];
   select.value = String(index);
@@ -308,9 +343,7 @@ function showRecord(index) {
   currentDisplay = { maxStem: bounds.maxStem, maxS: bounds.maxS };
   renderMeta(currentRecord);
   renderAllCharts();
-  const url = new URL(window.location.href);
-  url.searchParams.set("record", `${currentRecord.space}:${currentRecord.prime}`);
-  window.history.replaceState({}, "", url);
+  updateUrl();
 }
 
 function applyRangeInputs() {
@@ -327,7 +360,6 @@ function applyRangeInputs() {
 
 function buildSeqSeeChart(record, mode) {
   const result = record[mode];
-  const bounds = computedBounds(record);
   const shown = displayedCells(record, mode, currentDisplay);
   const nodes = {};
   for (const cell of shown) {
@@ -338,7 +370,7 @@ function buildSeqSeeChart(record, mode) {
     };
   }
   const edges = [];
-  for (const diff of result.differentials || []) {
+  for (const diff of result?.differentials || []) {
     const source = `s${diff.source.s}_n${diff.source.n}`;
     const target = `s${diff.target.s}_n${diff.target.n}`;
     if (nodes[source] && nodes[target]) {
@@ -379,6 +411,75 @@ function buildSeqSeeChart(record, mode) {
   };
 }
 
+function latexRecordName(record, mode) {
+  const slug = record.space.replace(/[^a-zA-Z0-9]+/g, " ").trim().split(/\s+/)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join("");
+  return `homologyAtlas${slug}P${record.prime}${mode === "stable" ? "Stable" : "Unstable"}E2`;
+}
+
+function buildLatexBlock(record, mode) {
+  const result = record[mode];
+  if (!result) return `% No ${mode} computation is available for ${record.name} at p=${record.prime}.`;
+  const shown = displayedCells(record, mode, currentDisplay).slice()
+    .sort((a, b) => a.s - b.s || a.n - b.n);
+  const name = latexRecordName(record, mode);
+  const nMin = shown.length ? Math.min(...shown.map((cell) => cell.n)) : result.min_degree;
+  const nMax = shown.length ? Math.max(...shown.map((cell) => cell.n)) : result.min_degree;
+  const sMax = shown.length ? Math.max(...shown.map((cell) => cell.s)) : 0;
+  const lines = [
+    "% Homology Atlas prototype spectral-sequence block",
+    `% ${record.name} at p=${record.prime}; ${mode} Adams E_2; displayed range n <= ${nMax}, s <= ${sMax}.`,
+    "% Requires \\usepackage{amssymb,spectralsequences} in your preamble.",
+    "\\begin{sseqdata}[",
+    `  name = ${name},`,
+    "  Adams grading,",
+    `  xscale = ${Math.min(0.6, 9.4 / Math.max(1, nMax - nMin)).toFixed(2)},`,
+    "  yscale = 0.6,",
+  ];
+  if (currentView === "symbols") {
+    lines.push("  classes = {circle, draw},");
+  } else {
+    lines.push("  classes = {draw = none},");
+    lines.push("  class labels = {font = \\small},");
+  }
+  lines.push(`  x range = {${nMin}}{${nMax}},`);
+  lines.push(`  y range = {0}{${sMax}},`);
+  lines.push("]");
+  for (const cell of shown) {
+    if (currentView === "symbols") {
+      for (let i = 0; i < cell.dim; i += 1) lines.push(`  \\class(${cell.n},${cell.s})`);
+    } else {
+      lines.push(`  \\class["${latexField(record.prime, cell.dim)}"](${cell.n},${cell.s})`);
+    }
+  }
+  if (showDifferentialsInput.checked) {
+    for (const diff of result.differentials || []) {
+      const sourceInRange = shown.some((cell) => cell.n === diff.source.n && cell.s === diff.source.s);
+      const targetInRange = shown.some((cell) => cell.n === diff.target.n && cell.s === diff.target.s);
+      if (!sourceInRange || !targetInRange) continue;
+      const page = diff.page || 2;
+      if (currentView === "symbols") {
+        const sourceCell = shown.find((cell) => cell.n === diff.source.n && cell.s === diff.source.s);
+        const targetCell = shown.find((cell) => cell.n === diff.target.n && cell.s === diff.target.s);
+        const sourceIndex = (diff.source.basis_index || 0) + 1;
+        const targetIndex = Math.max(1, (diff.target.coefficients || []).findIndex((value) => value !== 0) + 1);
+        if ((sourceCell?.dim || 1) > 1 || (targetCell?.dim || 1) > 1) {
+          lines.push(`  \\d${page}(${diff.source.n},${diff.source.s},${sourceIndex},${targetIndex})`);
+        } else {
+          lines.push(`  \\d${page}(${diff.source.n},${diff.source.s})`);
+        }
+      } else {
+        lines.push(`  \\d${page}(${diff.source.n},${diff.source.s})`);
+      }
+    }
+  } else if ((result.differentials || []).length > 0) {
+    lines.push("% Recorded differentials are hidden in the preview; enable Show differentials to include them.");
+  }
+  lines.push("\\end{sseqdata}");
+  lines.push(`\\printpage[name = ${name}, page = 2]`);
+  return `${lines.join("\n")}\n`;
+}
+
 function downloadJson(filename, value) {
   const blob = new Blob([JSON.stringify(value, null, 2) + "\n"], { type: "application/json" });
   const url = URL.createObjectURL(blob);
@@ -398,15 +499,63 @@ function exportSeqSee(mode) {
   downloadJson(filename, chart);
 }
 
+const copyTimers = new Map();
+
+async function copyWithFeedback(text, button, statusEl, message) {
+  try {
+    await navigator.clipboard.writeText(text);
+    const original = button.dataset.originalLabel || button.textContent;
+    button.dataset.originalLabel = original;
+    button.textContent = "Copied";
+    statusEl.textContent = message;
+    clearTimeout(copyTimers.get(button));
+    copyTimers.set(button, setTimeout(() => {
+      button.textContent = original;
+      statusEl.textContent = "";
+    }, 1800));
+  } catch {
+    statusEl.textContent = "Clipboard access failed.";
+  }
+}
+
+function copyLatex(mode) {
+  if (!currentRecord) return;
+  const button = document.querySelector(`#${mode}-copy-latex`);
+  const status = document.querySelector(`#${mode}-copy-status`);
+  copyWithFeedback(buildLatexBlock(currentRecord, mode), button, status, "LaTeX block copied.");
+}
+
+function copySeqSee(mode) {
+  if (!currentRecord) return;
+  const button = document.querySelector(`#${mode}-copy-seqsee`);
+  const status = document.querySelector(`#${mode}-copy-status`);
+  copyWithFeedback(JSON.stringify(buildSeqSeeChart(currentRecord, mode), null, 2), button, status, "SeqSee JSON copied.");
+}
+
 function renderSource() {
   const upstream = payload.upstream || {};
   const commit = upstream.commit ? upstream.commit.slice(0, 7) : "unknown commit";
   const repo = upstream.repository || "https://github.com/SpectralSequences/sseq";
-  sourceLine.innerHTML = `Inputs: corpus/cohomology-tables-v1 mod-p cohomology modules. E₂ grids computed with <a href="${escapeHtml(repo)}" target="_blank" rel="noreferrer">ext-rs</a> at <code>${escapeHtml(commit)}</code> by <code>prototype/ext-rs/run_ext.py</code>; recorded d₂ arrows come from the ext-rs <code>secondary</code> example via <code>run_secondary.py</code>. Export uses the <a href="https://arxiv.org/abs/2501.18429" target="_blank" rel="noreferrer">SeqSee</a> JSON schema (Beauvais-Feisthauer–Isaksen). ${escapeHtml(payload.warning || "")}`;
+  sourceLine.innerHTML = `Inputs: corpus/cohomology-tables-v1 mod-p cohomology modules. E₂ grids computed with <a href="${escapeHtml(repo)}" target="_blank" rel="noreferrer">ext-rs</a> at <code>${escapeHtml(commit)}</code> by <code>prototype/ext-rs/run_ext.py</code>; recorded d₂ arrows come from the ext-rs <code>secondary</code> example via <code>run_secondary.py</code>. SeqSee JSON uses the <a href="https://arxiv.org/abs/2501.18429" target="_blank" rel="noreferrer">SeqSee schema</a> (Beauvais-Feisthauer–Isaksen); Copy LaTeX block emits a <a href="https://ctan.org/pkg/spectralsequences" target="_blank" rel="noreferrer">spectralsequences</a> block for papers. ${escapeHtml(payload.warning || "")}`;
+}
+
+function initView() {
+  const requested = new URLSearchParams(window.location.search).get("view");
+  currentView = requested === "symbols" ? "symbols" : "labels";
+  for (const input of viewInputs) input.checked = input.value === currentView;
+  for (const input of viewInputs) {
+    input.addEventListener("change", () => {
+      if (!input.checked) return;
+      currentView = input.value;
+      renderAllCharts();
+      updateUrl();
+    });
+  }
 }
 
 async function boot() {
   initTheme();
+  initView();
   try {
     const response = await fetch(DATA_URL, { cache: "no-store" });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -416,6 +565,10 @@ async function boot() {
     maxStemInput.addEventListener("change", applyRangeInputs);
     maxFiltrationInput.addEventListener("change", applyRangeInputs);
     showDifferentialsInput.addEventListener("change", renderAllCharts);
+    document.querySelector("#stable-copy-latex").addEventListener("click", () => copyLatex("stable"));
+    document.querySelector("#unstable-copy-latex").addEventListener("click", () => copyLatex("unstable"));
+    document.querySelector("#stable-copy-seqsee").addEventListener("click", () => copySeqSee("stable"));
+    document.querySelector("#unstable-copy-seqsee").addEventListener("click", () => copySeqSee("unstable"));
     document.querySelector("#stable-export").addEventListener("click", () => exportSeqSee("stable"));
     document.querySelector("#unstable-export").addEventListener("click", () => exportSeqSee("unstable"));
     renderSource();

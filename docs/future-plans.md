@@ -109,10 +109,17 @@ Current artifacts and findings (2026-12-24):
   claims against Wang-Xu Theorem 4.5.1, with computed observations and
   literature kept separate.
 - `prototype/ext-rs/preview/` now labels every filled cell with its group
-  (`F_p^d`), states stable/unstable convergence targets, supports displayed
-  range controls and a differentials toggle, shows the recorded RP^2 p=2 d2
-  arrow, and exports SeqSee JSON (Beauvais-Feisthauer and Isaksen,
-  arXiv:2501.18429).
+  (`F_p^d`), offers a paper-style symbol view with hollow circles for `F_p`
+  summands (hollow square reserved for `Z_(p)`), states stable/unstable
+  convergence targets, supports displayed range controls and a differentials
+  toggle, shows the recorded RP^2 p=2 d2 arrow, and offers one-click copy for
+  both SeqSee JSON (Beauvais-Feisthauer and Isaksen, arXiv:2501.18429) and a
+  `spectralsequences` LaTeX block.
+- **UI direction (2026-12-27):** keep the preview minimal, with explicit
+  page/convergence statements, selectable group-label versus dot/square display,
+  and one-click paper-ready LaTeX export. Configurable pages/differentials and
+  proof views are future work; a proof-and-manipulation workspace may become a
+  separate app rather than bloating this preview.
 
 ## Lean and Tau Ceti (exploratory)
 
@@ -167,9 +174,13 @@ Do not write spectral sequence results into D1 until these are settled:
   for the odd-prime Milnor `q_degree` overflow. Verified p=7/p=11 Milnor
   agreement with the patch and two sphere d2 claims against Wang-Xu Theorem
   4.5.1. Research artifact only; no D1 or production writes.
-- 2026-12-23: extended the `ext-rs` adapter to odd primes and reduced modules,
-  added stable/unstable run capture, computed ten bounded records at
-  `p = 2, 3, 5, 7, 11`, and added a local chart preview. Worked around the
-  pinned Milnor-basis panic at `p = 7`/`p = 11` by declaring Adem notation for
-  odd-prime modules; `p = 3`/`p = 5` outputs matched Milnor cell-for-cell. No D1
-  or production writes.
+ - 2026-12-23: extended the `ext-rs` adapter to odd primes and reduced modules,
+   added stable/unstable run capture, computed ten bounded records at
+   `p = 2, 3, 5, 7, 11`, and added a local chart preview. Worked around the
+   pinned Milnor-basis panic at `p = 7`/`p = 11` by declaring Adem notation for
+   odd-prime modules; `p = 3`/`p = 5` outputs matched Milnor cell-for-cell. No D1
+   or production writes.
+- 2026-12-27: slimmed the local spectral-sequence preview, added a group-label
+  versus hollow-circle symbol toggle (with reserved square legend), one-click
+  copy of a `spectralsequences` LaTeX block and SeqSee JSON, and verified the
+  exported LaTeX blocks compile with `pdflatex`. No D1 or production writes.
