@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "preview": "npx wrangler dev",
+    "preview:check": "node prototype/ext-rs/preview/check_exports.mjs",
     "deploy": "npm run build && npx wrangler deploy",
     "import": "python3 scripts/project_cohomology_tables.py --gabriel ../cohomology-tables && python3 scripts/import_corpus.py",
     "preview:remote": "wrangler dev --remote",

@@ -285,9 +285,9 @@ Controls:
 - `Show differentials` draws the recorded d2 arrow for the RP^2 p=2 record
   when checked; other records state that no differentials are recorded.
 - `Copy LaTeX block` copies a `spectralsequences` LaTeX block for the displayed
-  chart; paste it into a paper with `\usepackage{amssymb,spectralsequences}`.
-  The block respects the current cell display and differential toggle and
-  includes the current range.
+  chart; paste it into a paper with `\usepackage{spectralsequences}`. The block
+  uses base-LaTeX labels and respects the current cell display and
+  differential toggle, including the current range.
 - `Copy SeqSee JSON` copies the displayed page in the SeqSee schema
   (Beauvais-Feisthauer and Isaksen, arXiv:2501.18429); `Download JSON` saves
   the same file. The exported JSON validates against SeqSee's JSON schema and
@@ -297,6 +297,18 @@ It has light and dark themes matching the atlas palette. It is not deployed or
 linked from production. The longer-term direction is a dedicated spectral
 sequence workspace for configuring pages, differentials and proofs; the current
 preview stays local until the D1 and format decisions are settled.
+
+Before claiming preview QA, run:
+
+```shell
+npm run preview:check
+```
+
+This generates every preview LaTeX block with a minimal
+`\usepackage{spectralsequences}` preamble and compiles them with `pdflatex`;
+it also checks the SeqSee JSON builders. The chart grid is fluid down to
+320 CSS pixels; check both display modes and a phone viewport in a real
+browser.
 
 ## Odd-prime notation note
 

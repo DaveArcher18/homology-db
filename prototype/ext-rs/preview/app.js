@@ -1,3 +1,5 @@
+import { buildLatexBlock, buildSeqSeeChart, displayedCells } from "./exports.js";
+
 const DATA_URL = "../results/selected-spaces.json";
 
 const select = document.querySelector("#record-select");
@@ -29,14 +31,6 @@ function fieldLabel(prime, rank = 1) {
   return rank > 1 ? `${base}<sup>${rank}</sup>` : base;
 }
 
-function latexField(prime, rank = 1) {
-  const base = `\\mathbb{F}_{${prime}}`;
-  return rank > 1 ? `${base}^{${rank}}` : base;
-}
-
-function latexGroup(prime, rank = 1) {
-  return latexField(prime, rank);
-}
 
 function groupText(prime, rank = 1) {
   return `F_${prime}${rank > 1 ? `^${rank}` : ""}`;
@@ -124,14 +118,6 @@ function cellDescription(record, mode, cell) {
   return `<strong>Ext<sup>${cell.s},${cell.t}</sup><sub>${algebra}</sub>(${module}, ${fieldLabel(record.prime)}) ≅ ${group}</strong> · dimension ${cell.dim} · as an abelian group ${abelian} · stem n = ${cell.n} (s = ${cell.s}, t = ${cell.t}).`;
 }
 
-function displayedCells(record, mode, bounds) {
-  const result = record[mode];
-  if (!result) return [];
-  const params = result.parameters;
-  const nMax = Math.min(bounds.maxStem, mode === "stable" ? params.max_t : params.max_n);
-  const sMax = Math.min(bounds.maxS, params.max_s);
-  return result.cells.filter((cell) => cell.n <= nMax && cell.s <= sMax && (mode === "stable" ? cell.t <= params.max_t : true));
-}
 
 function renderLegend(card, prime) {
   const legend = card.querySelector(".legend");
@@ -358,127 +344,6 @@ function applyRangeInputs() {
   renderAllCharts();
 }
 
-function buildSeqSeeChart(record, mode) {
-  const result = record[mode];
-  const shown = displayedCells(record, mode, currentDisplay);
-  const nodes = {};
-  for (const cell of shown) {
-    nodes[`s${cell.s}_n${cell.n}`] = {
-      x: cell.n,
-      y: cell.s,
-      label: `$${latexGroup(record.prime, cell.dim)}$`,
-    };
-  }
-  const edges = [];
-  for (const diff of result?.differentials || []) {
-    const source = `s${diff.source.s}_n${diff.source.n}`;
-    const target = `s${diff.target.s}_n${diff.target.n}`;
-    if (nodes[source] && nodes[target]) {
-      edges.push({ source, target, attributes: [{ color: "#b13a3a", arrowTip: "simple" }] });
-    }
-  }
-  const modeLabel = mode === "stable" ? "stable (suspension spectrum)" : "unstable (space)";
-  return {
-    $schema: "https://raw.githubusercontent.com/JoeyBF/SeqSee/refs/heads/master/seqsee/input_schema.json",
-    header: {
-      metadata: {
-        htmltitle: `${record.name} p=${record.prime} ${mode} Adams E2`,
-        displaytitle: `${record.name} · p=${record.prime} · ${mode} E_2`,
-        title: `${record.name} · p=${record.prime} · ${mode} Adams E_2`,
-        id: 2,
-        source: "Homology Atlas prototype ext-rs",
-        space: record.space,
-        prime: record.prime,
-        mode,
-        mode_label: modeLabel,
-        computed_range: mode === "stable"
-          ? `t <= ${result.parameters.max_t}, s <= ${result.parameters.max_s}`
-          : `n <= ${result.parameters.max_n}, s <= ${result.parameters.max_s}`,
-        displayed_range: `n <= ${Math.min(currentDisplay.maxStem, mode === "stable" ? result.parameters.max_t : result.parameters.max_n)}, s <= ${Math.min(currentDisplay.maxS, result.parameters.max_s)}`,
-        group_legend: "Each node is a finite F_p-vector space Ext^{s,t}(M,F_p); label F_p^d means dimension d.",
-        note: "E_2 page; differential arrows (when present) are recorded d2 observations; no higher differentials or extensions are computed.",
-      },
-      chart: { scale: 60, nodeSize: 0.04, nodeSpacing: 0.02 },
-      aliases: {
-        attributes: {
-          defaultNode: [{ color: "#2f66d0" }],
-          defaultEdge: [{ color: "#b13a3a", thickness: 0.02, arrowTip: "simple" }],
-        },
-      },
-    },
-    nodes,
-    edges,
-  };
-}
-
-function latexRecordName(record, mode) {
-  const slug = record.space.replace(/[^a-zA-Z0-9]+/g, " ").trim().split(/\s+/)
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join("");
-  return `homologyAtlas${slug}P${record.prime}${mode === "stable" ? "Stable" : "Unstable"}E2`;
-}
-
-function buildLatexBlock(record, mode) {
-  const result = record[mode];
-  if (!result) return `% No ${mode} computation is available for ${record.name} at p=${record.prime}.`;
-  const shown = displayedCells(record, mode, currentDisplay).slice()
-    .sort((a, b) => a.s - b.s || a.n - b.n);
-  const name = latexRecordName(record, mode);
-  const nMin = shown.length ? Math.min(...shown.map((cell) => cell.n)) : result.min_degree;
-  const nMax = shown.length ? Math.max(...shown.map((cell) => cell.n)) : result.min_degree;
-  const sMax = shown.length ? Math.max(...shown.map((cell) => cell.s)) : 0;
-  const lines = [
-    "% Homology Atlas prototype spectral-sequence block",
-    `% ${record.name} at p=${record.prime}; ${mode} Adams E_2; displayed range n <= ${nMax}, s <= ${sMax}.`,
-    "% Requires \\usepackage{amssymb,spectralsequences} in your preamble.",
-    "\\begin{sseqdata}[",
-    `  name = ${name},`,
-    "  Adams grading,",
-    `  xscale = ${Math.min(0.6, 9.4 / Math.max(1, nMax - nMin)).toFixed(2)},`,
-    "  yscale = 0.6,",
-  ];
-  if (currentView === "symbols") {
-    lines.push("  classes = {circle, draw},");
-  } else {
-    lines.push("  classes = {draw = none},");
-    lines.push("  class labels = {font = \\small},");
-  }
-  lines.push(`  x range = {${nMin}}{${nMax}},`);
-  lines.push(`  y range = {0}{${sMax}},`);
-  lines.push("]");
-  for (const cell of shown) {
-    if (currentView === "symbols") {
-      for (let i = 0; i < cell.dim; i += 1) lines.push(`  \\class(${cell.n},${cell.s})`);
-    } else {
-      lines.push(`  \\class["${latexField(record.prime, cell.dim)}"](${cell.n},${cell.s})`);
-    }
-  }
-  if (showDifferentialsInput.checked) {
-    for (const diff of result.differentials || []) {
-      const sourceInRange = shown.some((cell) => cell.n === diff.source.n && cell.s === diff.source.s);
-      const targetInRange = shown.some((cell) => cell.n === diff.target.n && cell.s === diff.target.s);
-      if (!sourceInRange || !targetInRange) continue;
-      const page = diff.page || 2;
-      if (currentView === "symbols") {
-        const sourceCell = shown.find((cell) => cell.n === diff.source.n && cell.s === diff.source.s);
-        const targetCell = shown.find((cell) => cell.n === diff.target.n && cell.s === diff.target.s);
-        const sourceIndex = (diff.source.basis_index || 0) + 1;
-        const targetIndex = Math.max(1, (diff.target.coefficients || []).findIndex((value) => value !== 0) + 1);
-        if ((sourceCell?.dim || 1) > 1 || (targetCell?.dim || 1) > 1) {
-          lines.push(`  \\d${page}(${diff.source.n},${diff.source.s},${sourceIndex},${targetIndex})`);
-        } else {
-          lines.push(`  \\d${page}(${diff.source.n},${diff.source.s})`);
-        }
-      } else {
-        lines.push(`  \\d${page}(${diff.source.n},${diff.source.s})`);
-      }
-    }
-  } else if ((result.differentials || []).length > 0) {
-    lines.push("% Recorded differentials are hidden in the preview; enable Show differentials to include them.");
-  }
-  lines.push("\\end{sseqdata}");
-  lines.push(`\\printpage[name = ${name}, page = 2]`);
-  return `${lines.join("\n")}\n`;
-}
 
 function downloadJson(filename, value) {
   const blob = new Blob([JSON.stringify(value, null, 2) + "\n"], { type: "application/json" });
@@ -494,7 +359,7 @@ function downloadJson(filename, value) {
 
 function exportSeqSee(mode) {
   if (!currentRecord) return;
-  const chart = buildSeqSeeChart(currentRecord, mode);
+  const chart = buildSeqSeeChart(currentRecord, mode, currentDisplay);
   const filename = `homology-${currentRecord.space}-p${currentRecord.prime}-${mode}-E2.json`;
   downloadJson(filename, chart);
 }
@@ -522,14 +387,18 @@ function copyLatex(mode) {
   if (!currentRecord) return;
   const button = document.querySelector(`#${mode}-copy-latex`);
   const status = document.querySelector(`#${mode}-copy-status`);
-  copyWithFeedback(buildLatexBlock(currentRecord, mode), button, status, "LaTeX block copied.");
+  copyWithFeedback(buildLatexBlock(currentRecord, mode, {
+    ...currentDisplay,
+    view: currentView,
+    showDifferentials: showDifferentialsInput.checked,
+  }), button, status, "LaTeX block copied.");
 }
 
 function copySeqSee(mode) {
   if (!currentRecord) return;
   const button = document.querySelector(`#${mode}-copy-seqsee`);
   const status = document.querySelector(`#${mode}-copy-status`);
-  copyWithFeedback(JSON.stringify(buildSeqSeeChart(currentRecord, mode), null, 2), button, status, "SeqSee JSON copied.");
+  copyWithFeedback(JSON.stringify(buildSeqSeeChart(currentRecord, mode, currentDisplay), null, 2), button, status, "SeqSee JSON copied.");
 }
 
 function renderSource() {
