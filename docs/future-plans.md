@@ -180,7 +180,15 @@ Do not write spectral sequence results into D1 until these are settled:
    pinned Milnor-basis panic at `p = 7`/`p = 11` by declaring Adem notation for
    odd-prime modules; `p = 3`/`p = 5` outputs matched Milnor cell-for-cell. No D1
    or production writes.
-- 2026-12-27: slimmed the local spectral-sequence preview, added a group-label
-  versus hollow-circle symbol toggle (with reserved square legend), one-click
-  copy of a `spectralsequences` LaTeX block and SeqSee JSON, and verified the
-  exported LaTeX blocks compile with `pdflatex`. No D1 or production writes.
+ - 2026-12-27: slimmed the local spectral-sequence preview, added a group-label
+   versus hollow-circle symbol toggle (with reserved square legend), one-click
+   copy of a `spectralsequences` LaTeX block and SeqSee JSON, and verified the
+   exported LaTeX blocks compile with `pdflatex`. No D1 or production writes.
+- 2026-12-27 correction: the copied LaTeX labels used `\mathbb` while the block
+   only declared `spectralsequences`, so a paper without `amssymb` failed to
+   compile. Switched exported labels to base-LaTeX `\mathbf`, extracted pure
+   export builders, added `npm run preview:check` (all records/modes/views
+  compiled with `\usepackage{spectralsequences}`), and made the chart grid
+  fluid down to 320 CSS pixels with larger symbol styling. Replaced the
+  fixed-height label legend cells with one readable `F_p^d = group of dimension
+  d` formula. No D1 or production writes.

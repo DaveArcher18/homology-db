@@ -57,6 +57,8 @@ handles, required state, commands and observable proof.
   shareable URL state and the static-server boundary.
 - [Spaces search](./spaces.md) covers name/id/alias search, empty state and
   browse-group navigation.
-- [Rendered mathematics](./math.md) covers visible Unicode math, the
-  client-selected theory panels, the `HF_3` Bockstein label and the full
-  rendered LaTeX sweep.
+ - [Rendered mathematics](./math.md) covers visible Unicode math, the
+   client-selected theory panels, the `HF_3` Bockstein label and the full
+   rendered LaTeX sweep.
+- [Spectral sequence preview](./preview.md) covers label/symbol modes, mobile
+  chart scaling, differential arrows and compiling exported LaTeX.

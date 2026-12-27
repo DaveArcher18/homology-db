@@ -13,6 +13,14 @@ Read `GLOSSARY.md`, `docs/architecture/change-framework.md`,
 `WORKSTATE.md` names an active Wayfinder map, read that too. Every change uses
 the change framework and declares its UI implications.
 
+## Preview checks
+
+| Rule | Enforced by |
+| --- | --- |
+| Exported LaTeX must compile with the minimal preamble it declares; do not depend on extra packages. | `npm run preview:check` (`prototype/ext-rs/preview/check_exports.mjs`) in CI and locally. |
+| Before claiming preview QA, check both cell display modes, both themes, and 320/390/1280 CSS-pixel viewports in a real browser; no horizontal page overflow. | The preview recipe in `.agents/skills/verify-homology-atlas/features/preview.md` and screenshots in `.wrangler/previews/`. |
+| Keep preview legends readable: one formula or symbol legend, not repeated fixed-height mini-cells with colliding scripts. | `.agents/skills/verify-homology-atlas/features/preview.md` (`.legend-formula` check). |
+
 ## Record checks
 
 The import/CI record consistency checks live in `scripts/ring_checks.py` and

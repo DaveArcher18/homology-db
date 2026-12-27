@@ -129,9 +129,7 @@ function renderLegend(card, prime) {
     ].join("");
   } else {
     legend.innerHTML = [
-      `<span class="legend-item"><span class="legend-cell">${fieldLabel(prime, 1)}</span>dim 1</span>`,
-      `<span class="legend-item"><span class="legend-cell">${fieldLabel(prime, 2)}</span>dim 2</span>`,
-      `<span class="legend-item"><span class="legend-cell">${fieldLabel(prime, 3)}</span>dim 3</span>`,
+      `<span class="legend-item"><span class="legend-formula" aria-label="F sub ${prime} superscript d"><span>F</span><span class="legend-scripts"><span>d</span><span>${prime}</span></span></span><span>= group of dimension d</span></span>`,
       `<span class="legend-item"><span class="legend-empty"></span>zero</span>`,
     ].join("");
   }
@@ -210,7 +208,7 @@ function renderChart(record, mode) {
   chart.replaceChildren();
   const grid = document.createElement("div");
   grid.className = "ss-grid";
-  grid.style.gridTemplateColumns = `2.4rem repeat(${nValues.length}, minmax(1.25rem, 1fr))`;
+  grid.style.gridTemplateColumns = `var(--ss-axis-w) repeat(${nValues.length}, minmax(0, 1fr))`;
 
   const corner = document.createElement("span");
   corner.className = "ss-corner";
@@ -218,7 +216,7 @@ function renderChart(record, mode) {
   grid.append(corner);
   for (const n of nValues) {
     const axis = document.createElement("span");
-    axis.className = "ss-axis-n";
+    axis.className = `ss-axis-n${n % 5 === 0 ? " major" : ""}`;
     axis.textContent = String(n);
     grid.append(axis);
   }
@@ -226,7 +224,7 @@ function renderChart(record, mode) {
   for (let s = sMax; s >= 0; s -= 1) {
     const axis = document.createElement("span");
     axis.className = "ss-axis-s";
-    axis.textContent = `s = ${s}`;
+    axis.innerHTML = `<span class="axis-s-prefix">s = </span>${s}`;
     grid.append(axis);
     for (const n of nValues) {
       const inDomain = mode === "stable" ? n + s <= params.max_t : true;
@@ -244,6 +242,7 @@ function renderChart(record, mode) {
         if (currentView === "symbols") {
           const symbolSet = document.createElement("span");
           symbolSet.className = "symbol-set";
+          symbolSet.dataset.dim = String(cell.dim);
           for (let i = 0; i < cell.dim; i += 1) {
             const symbol = document.createElement("span");
             symbol.className = "symbol-dot";
