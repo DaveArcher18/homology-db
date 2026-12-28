@@ -616,6 +616,11 @@
       "summary": "The rule reproduces the six computed projective records"
     },
     {
+      "path": "tests/test_proof_log.py",
+      "role": "python",
+      "summary": "Adams proof-log v1 rules, premise rejection, RP2 naturality derivation and bad-fixture verification"
+    },
+    {
       "path": "tests/test_v01_schema.py",
       "role": "python",
       "summary": "What the schema accepts and refuses, on an RP4 fixture"

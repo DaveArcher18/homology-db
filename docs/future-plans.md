@@ -184,11 +184,16 @@ Do not write spectral sequence results into D1 until these are settled:
    versus hollow-circle symbol toggle (with reserved square legend), one-click
    copy of a `spectralsequences` LaTeX block and SeqSee JSON, and verified the
    exported LaTeX blocks compile with `pdflatex`. No D1 or production writes.
-- 2026-12-27 correction: the copied LaTeX labels used `\mathbb` while the block
+ - 2026-12-27 correction: the copied LaTeX labels used `\mathbb` while the block
    only declared `spectralsequences`, so a paper without `amssymb` failed to
    compile. Switched exported labels to base-LaTeX `\mathbf`, extracted pure
    export builders, added `npm run preview:check` (all records/modes/views
   compiled with `\usepackage{spectralsequences}`), and made the chart grid
-  fluid down to 320 CSS pixels with larger symbol styling. Replaced the
-  fixed-height label legend cells with one readable `F_p^d = group of dimension
+   fluid down to 320 CSS pixels with larger symbol styling. Replaced the
+   fixed-height label legend cells with one readable `F_p^d = group of dimension
   d` formula. No D1 or production writes.
+- 2026-12-28: upgraded the Adams proof logger to v1 with explicit observation,
+   literature, Leibniz, naturality, cofiber and Mahowald steps. Added a
+   naturality derivation of the RP^2 d2 from the sphere unit summand, a bad-map
+   fixture that fails verification, and rule tests covering missing premises
+   and mismatches. No D1 or production writes.

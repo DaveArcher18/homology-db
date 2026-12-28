@@ -129,24 +129,37 @@ the unit module `S_2` (the 2-completed sphere spectrum) to `max_n=40`,
 `max_s=10`. It records 68 observations, 21 of them nonzero, with the E2 grid
 used to validate their dimensions. The upstream example supports only p = 2.
 
-`prototype/ext-rs/build_d2_proof.py` turns those observations into
-`prototype/ext-rs/results/d2-sphere-proof.json` using the schema
+ `prototype/ext-rs/build_d2_proof.py` turns those observations into
+`prototype/ext-rs/results/d2-sphere-proof.json` using the v1 schema
 `prototype/ext-rs/proof-log.schema.json`. The checker
 `prototype/ext-rs/proof_log.py` verifies E2 dimensions, the d2 bidegree shift
-`(n, s) -> (n - 1, s + 2)`, nonzero coefficient vectors, and literature
-matching. It records two `proved` claims against Wang and Xu, *A Survey of
-Computations of Homotopy Groups of Spheres and Cobordisms* (2010), Theorem
-4.5.1 (PDF page 54, `0 <= t - s <= 29`):
+`(n, s) -> (n - 1, s + 2)`, and explicit premises for `observation`,
+`literature`, `leibniz`, `naturality`, `cofiber` and `mahowald` steps. It
+records two `proved` claims against Wang and Xu, *A Survey of Computations of
+Homotopy Groups of Spheres and Cobordisms* (2010), Theorem 4.5.1 (PDF page 54,
+`0 <= t - s <= 29`):
 
 - `d2(h_4) = h_0 h_3^2` at `(n=15, s=1) -> (n=14, s=3)`;
 - `d2(e_0) = h_1^2 d_0` at `(n=17, s=4) -> (n=16, s=6)`.
 
-Computed observations and literature records are separate fields. The checker
-replays the `d2` and `lit` evidence now; the `L`, `N`, `C`, `M`, `T`, and `D`
-reasons are reserved in the schema but rejected until their rule data and
-implementations exist. The preview's RP^2 p=2 stable record carries the one
-bounded nonzero d2 observation for local UI inspection; it is still local
-research data and not written to D1 or production.
+ Computed observations and literature records are separate fields. Literature
+only evidence is never promoted to a proved claim. The checker replays
+observation steps directly, applies explicit E2 map matrices for naturality
+and cofiber steps, combines explicit product records for Leibniz steps, and
+checks recorded map-rank or zero-differential conditions for Mahowald steps.
+Missing or mismatched premises fail verification.
+
+`prototype/ext-rs/build_rp2_proof.py` produces the first rule-derived claim in
+`prototype/ext-rs/results/d2-rp2-proof.json`. It applies the unit-summand
+inclusion map `S^0 -> RP^2_+` to the proved sphere `d2(h_4)` claim. The map is
+the identity at `(15, 1)` and `(14, 3)` because the reduced RP^2 Ext vanishes
+there, and a separate ext-rs RP^2 observation confirms the result. The bad
+fixture `prototype/ext-rs/fixtures/d2-rp2-bad-naturality.json` corrupts the
+target action to zero and fails verification.
+
+The preview's RP^2 p=2 stable record carries the same bounded nonzero d2
+observation for local UI inspection; it is still local research data and not
+written to D1 or production.
 
 ## The process we want: literature to differentials to machine proofs
 
@@ -223,9 +236,9 @@ with a rule checker. The proposed process:
 - Extend `verify_known.py` with the remaining published sphere chart (full
   p=3 chart from green book, and p=5/7/11 if we find a machine-readable
   source).
-- Run `secondary` on the remaining small spheres/cofibers and map additional
-  bounded d2 claims into the proof-log schema; implement the reserved replay
-  rules only when their input maps/cofiber data exist.
+ - Run `secondary` on the remaining small spheres/cofibers and map additional
+  bounded d2 claims into the proof-log schema; add real cofiber and Mahowald
+  certificates when the corresponding map and exactness data exist.
 - When the patch proves stable, send the q-degree overflow fix upstream with a
   regression test for p=7/p=11 Milnor bases.
 - Add map support for corpus spaces where cell attachments are known; do not

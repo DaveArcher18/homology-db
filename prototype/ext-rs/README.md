@@ -221,8 +221,10 @@ python3 prototype/ext-rs/run_secondary.py \
   --module /tmp/sseq/ext/steenrod_modules/S_2.json \
   --label "S^0 sphere spectrum" --max-n 40 --max-s 10 \
   --out prototype/ext-rs/results/d2-sphere-observations.json
-python3 prototype/ext-rs/build_d2_proof.py
-python3 prototype/ext-rs/proof_log.py prototype/ext-rs/results/d2-sphere-proof.json
+ python3 prototype/ext-rs/build_d2_proof.py
+ python3 prototype/ext-rs/build_rp2_proof.py
+ python3 prototype/ext-rs/proof_log.py prototype/ext-rs/results/d2-sphere-proof.json
+ python3 prototype/ext-rs/proof_log.py prototype/ext-rs/results/d2-rp2-proof.json
 ```
 
 The run produces 68 observations (21 nonzero). The proof log records two
@@ -233,11 +235,25 @@ Spheres and Cobordisms* (2010), Theorem 4.5.1:
 - `d2(h_4) = h_0 h_3^2` at `(n=15, s=1) -> (n=14, s=3)`;
 - `d2(e_0) = h_1^2 d_0` at `(n=17, s=4) -> (n=16, s=6)`.
 
-The schema is [`proof-log.schema.json`](proof-log.schema.json). The checker
+ The v1 schema is [`proof-log.schema.json`](proof-log.schema.json). The checker
 verifies E2 dimensions, the d2 bidegree shift `(n, s) -> (n - 1, s + 2)`,
-nonzero vectors, and matching literature coordinates. It does not yet replay
-Leibniz, naturality, cofiber, or Mahowald steps; those reasons are reserved
-and currently rejected.
+matching literature records, and explicit premises for all six rule types:
+`observation`, `literature`, `leibniz`, `naturality`, `cofiber`, and
+`mahowald`. Literature-only claims are never promoted to proved, and a
+missing or mismatched premise is rejected.
+
+`build_rp2_proof.py` produces `results/d2-rp2-proof.json`, the first
+rule-derived RP^2 d2 proof. It applies the unit-summand inclusion
+`S^0 -> RP^2_+` to the proved sphere `d2(h_4)` claim. The reduced RP^2 Ext
+vanishes at `(15, 1)` and `(14, 3)`, so the map is the identity there. The
+separate RP^2 ext-rs observation confirms the derived claim. The deliberately
+bad fixture `fixtures/d2-rp2-bad-naturality.json` corrupts the target action
+of the unit-summand map and must fail verification.
+
+ The proof-log tests live in `tests/test_proof_log.py` and run with the schema
+unittest suite. They cover both artifacts, the bad naturality fixture, missing
+premises for each evidence type, literature-only non-promotion, and checked
+Leibniz, cofiber and Mahowald rules.
 
 For the local preview, `update_preview_d2.py` attaches one bounded d2
 observation from RP^2 at p=2 to that preview record and extends its E2 grid:

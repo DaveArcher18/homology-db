@@ -1,62 +1,161 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://homology-db.local/schema/adams-proof-log-v0.json",
-  "title": "Adams spectral sequence proof log (v0)",
-  "description": "Machine-checkable research log for Adams E2 and differential claims. Literature records and computed observations stay separate; a proved claim requires both a verified computed d2 observation and a matching literature record.",
+  "$id": "https://homology-db.local/schema/adams-proof-log-v1.json",
+  "title": "Adams spectral sequence proof log (v1)",
+  "description": "Machine-checkable research log for bounded Adams d2 claims. The v1 checker replays observation, literature, Leibniz, naturality, cofiber and Mahowald-conditioned steps from explicit premises. Literature-only evidence is never promoted to a proved claim.",
   "type": "object",
   "required": [
     "schema",
     "generated_by",
-    "object",
-    "parameters",
-    "e2_cells",
+    "objects",
+    "maps",
+    "products",
+    "cofibers",
+    "mahowald_certificates",
     "observations",
     "literature",
     "claims",
     "steps"
   ],
   "properties": {
-    "schema": { "const": "homology-db/adams-proof-log/v0" },
+    "schema": { "const": "homology-db/adams-proof-log/v1" },
     "generated_by": { "type": "string" },
-    "object": {
-      "type": "object",
-      "required": ["id", "kind", "label", "prime", "module"],
-      "properties": {
-        "id": { "type": "string" },
-        "kind": { "enum": ["spectrum", "space", "module"] },
-        "label": { "type": "string" },
-        "prime": { "type": "integer", "minimum": 2 },
-        "module": {
-          "type": "object",
-          "required": ["name", "min_degree"],
-          "properties": {
-            "name": { "type": "string" },
-            "min_degree": { "type": ["integer", "null"] },
-            "reduced": { "type": ["boolean", "null"] }
+    "notes": { "type": "string" },
+    "objects": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "label", "prime", "module", "parameters", "e2_cells"],
+        "properties": {
+          "id": { "type": "string" },
+          "kind": { "enum": ["spectrum", "space", "module"] },
+          "label": { "type": "string" },
+          "prime": { "type": "integer", "minimum": 2 },
+          "module": {
+            "type": "object",
+            "required": ["name", "min_degree"],
+            "properties": {
+              "name": { "type": "string" },
+              "min_degree": { "type": ["integer", "null"] },
+              "reduced": { "type": ["boolean", "null"] }
+            }
+          },
+          "parameters": {
+            "type": "object",
+            "required": ["max_n", "max_s", "e2_max_t", "e2_max_s"],
+            "properties": {
+              "max_n": { "type": "integer", "minimum": 0 },
+              "max_s": { "type": "integer", "minimum": 0 },
+              "e2_max_t": { "type": "integer", "minimum": 0 },
+              "e2_max_s": { "type": "integer", "minimum": 0 }
+            }
+          },
+          "e2_cells": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["n", "s", "t", "dim"],
+              "properties": {
+                "n": { "type": "integer" },
+                "s": { "type": "integer", "minimum": 0 },
+                "t": { "type": "integer" },
+                "dim": { "type": "integer", "minimum": 1 }
+              }
+            }
           }
         }
       }
     },
-    "parameters": {
-      "type": "object",
-      "required": ["max_n", "max_s", "e2_max_t", "e2_max_s"],
-      "properties": {
-        "max_n": { "type": "integer", "minimum": 0 },
-        "max_s": { "type": "integer", "minimum": 0 },
-        "e2_max_t": { "type": "integer", "minimum": 0 },
-        "e2_max_s": { "type": "integer", "minimum": 0 }
-      }
-    },
-    "e2_cells": {
+    "maps": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["n", "s", "t", "dim"],
+        "required": ["id", "name", "source", "target", "prime", "page", "kind", "provenance", "action"],
         "properties": {
-          "n": { "type": "integer" },
-          "s": { "type": "integer", "minimum": 0 },
-          "t": { "type": "integer" },
-          "dim": { "type": "integer", "minimum": 1 }
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "source": { "type": "string" },
+          "target": { "type": "string" },
+          "prime": { "type": "integer", "minimum": 2 },
+          "page": { "type": "integer", "minimum": 2 },
+          "kind": {
+            "enum": ["unit_summand_inclusion", "module_map", "spectrum_map", "cofiber_map", "cofiber_boundary"]
+          },
+          "cofiber": { "type": "string" },
+          "provenance": { "$ref": "#/$defs/provenance" },
+          "action": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["source_bidegree", "target_bidegree", "matrix"],
+              "properties": {
+                "source_bidegree": { "$ref": "#/$defs/bidegree" },
+                "target_bidegree": { "$ref": "#/$defs/bidegree" },
+                "matrix": {
+                  "type": "array",
+                  "items": { "type": "array", "items": { "type": "integer" } }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "products": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "object", "left", "right", "result", "provenance"],
+        "properties": {
+          "id": { "type": "string" },
+          "object": { "type": "string" },
+          "left": { "$ref": "#/$defs/class_ref" },
+          "right": { "$ref": "#/$defs/class_ref" },
+          "result": { "$ref": "#/$defs/vector_ref" },
+          "provenance": { "$ref": "#/$defs/provenance" }
+        }
+      }
+    },
+    "cofibers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "maps", "provenance"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "maps": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "provenance": { "$ref": "#/$defs/provenance" }
+        }
+      }
+    },
+    "mahowald_certificates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "cofiber", "map", "conditions", "provenance"],
+        "properties": {
+          "id": { "type": "string" },
+          "cofiber": { "type": "string" },
+          "map": { "type": "string" },
+          "conditions": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["kind"],
+              "properties": {
+                "kind": {
+                  "enum": ["map_zero", "map_injective", "map_surjective", "map_isomorphism", "differential_zero"]
+                },
+                "bidegree": { "$ref": "#/$defs/bidegree" },
+                "claim": { "type": "string" }
+              }
+            }
+          },
+          "provenance": { "$ref": "#/$defs/provenance" }
         }
       }
     },
@@ -64,9 +163,10 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "source", "target", "coefficients", "nonzero", "raw"],
+        "required": ["id", "object", "source", "target", "coefficients", "nonzero", "raw"],
         "properties": {
           "id": { "type": "string" },
+          "object": { "type": "string" },
           "source": {
             "type": "object",
             "required": ["n", "s", "t", "basis_index", "dim"],
@@ -119,7 +219,7 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "kind", "page", "object", "source", "target", "status", "evidence"],
+        "required": ["id", "kind", "page", "object", "source", "target", "status"],
         "properties": {
           "id": { "type": "string" },
           "kind": { "const": "differential" },
@@ -127,15 +227,7 @@
           "object": { "type": "string" },
           "source": { "$ref": "#/$defs/claim_source" },
           "target": { "$ref": "#/$defs/claim_target" },
-          "status": { "enum": ["proved", "computed", "literature"] },
-          "evidence": {
-            "type": "object",
-            "required": ["observation", "literature"],
-            "properties": {
-              "observation": { "type": ["string", "null"] },
-              "literature": { "type": ["string", "null"] }
-            }
-          }
+          "status": { "enum": ["proved", "computed", "literature"] }
         }
       }
     },
@@ -143,19 +235,20 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "claim", "depth", "reason", "page", "object", "source", "target", "status", "info"],
+        "required": ["id", "claim", "depth", "reason", "page", "object", "source", "target", "premises", "status", "info"],
         "properties": {
           "id": { "type": "string" },
           "claim": { "type": "string" },
           "depth": { "type": "integer", "minimum": 0 },
-          "reason": { "enum": ["d2", "lit", "L", "N", "C", "M", "T", "D"] },
+          "reason": {
+            "enum": ["observation", "literature", "leibniz", "naturality", "cofiber", "mahowald"]
+          },
           "page": { "type": "integer", "minimum": 2 },
           "object": { "type": "string" },
           "source": { "$ref": "#/$defs/claim_source" },
           "target": { "$ref": "#/$defs/claim_target" },
-          "observation": { "type": ["string", "null"] },
-          "literature": { "type": ["string", "null"] },
-          "status": { "enum": ["verified", "literature", "unverified"] },
+          "premises": { "type": "object" },
+          "status": { "enum": ["verified", "literature"] },
           "info": { "type": "string" }
         }
       }
@@ -168,6 +261,33 @@
       "properties": {
         "n": { "type": "integer" },
         "s": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "class_ref": {
+      "type": "object",
+      "required": ["n", "s", "basis_index"],
+      "properties": {
+        "n": { "type": "integer" },
+        "s": { "type": "integer", "minimum": 0 },
+        "basis_index": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "vector_ref": {
+      "type": "object",
+      "required": ["n", "s", "coefficients"],
+      "properties": {
+        "n": { "type": "integer" },
+        "s": { "type": "integer", "minimum": 0 },
+        "coefficients": { "type": "array", "items": { "type": "integer" } }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["method", "source"],
+      "properties": {
+        "method": { "type": "string" },
+        "source": { "type": "string" },
+        "note": { "type": "string" }
       }
     },
     "claim_source": {
